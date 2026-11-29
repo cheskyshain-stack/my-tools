@@ -6,29 +6,32 @@
 <body><header class="cj-page-header"><a class="cj-brand" href="/" aria-label="CJ Portal home"><img src="/logo.png" alt="CJ Portal"></a><h1>Page Rewards</h1></header>
 <main><p class="muted">A little learning. A growing reward.</p>
 <section class="cj-card panel"><h2>Learning progress</h2><label for="current">Last page completed</label><input id="current" type="number" min="2" max="178" step="1" inputmode="numeric" placeholder="Enter the page number"><small id="rangeHint">Count both numbered sides, starting at page 3.</small><progress id="progress" value="0" max="176" aria-label="Pages completed"></progress><small id="pageSummary"></small></section>
-<section class="cj-card panel"><h2>Already given</h2><div class="grid"><label for="packs">Packs given<input id="packs" type="number" min="0" max="1000000" step="1" inputmode="numeric" value="10"></label><label for="dollars">Dollars given<input id="dollars" type="number" min="0" max="1000000" step="1" inputmode="numeric" value="0"></label></div><small style="margin-top:12px">Enter the total given so far, including bonus packs. Each $1 replaces one pack.</small></section>
+<section class="cj-card panel"><h2>Already given</h2><div class="grid"><label for="packs">Packs given<input id="packs" type="number" min="0" max="1000000" step="1" inputmode="numeric" value="10"></label><label for="dollars">Dollars given<input id="dollars" type="number" min="0" max="1000000" step="1" inputmode="numeric" value="0"></label><label for="loose">Loose cards given<input id="loose" type="number" min="0" max="1000000" step="1" inputmode="numeric" value="0"></label></div><small style="margin-top:12px">Enter totals given so far, including bonus packs. Loose cards means extra cards given outside packs. Each $1 replaces one pack.</small></section>
 <p id="error" role="alert" hidden></p>
 <section class="hero" aria-live="polite"><div id="balanceLabel">Still owed</div><div class="number" id="balance">Enter a page</div><p id="cash"></p><small id="banked"></small></section>
-<section class="cj-card panel"><h2>How it adds up</h2><dl class="breakdown"><div><dt>Pages completed / cards earned</dt><dd id="cards">0</dd></div><div><dt>Regular packs</dt><dd id="regular">0</dd></div><div><dt>Bonus packs</dt><dd id="bonus">0</dd></div><div><dt>Total packs earned</dt><dd id="earned">0</dd></div><div><dt>Packs and dollars given</dt><dd id="given">10</dd></div></dl><p class="rule muted">1 numbered page = 1 card. 4 cards = 1 pack. Every 5 regular packs earns 1 bonus pack. Bonuses do not earn further bonuses. Dollars count the same as packs.</p><small id="next"></small></section>
+<section class="cj-card panel"><h2>How it adds up</h2><dl class="breakdown"><div><dt>Pages completed / cards earned</dt><dd id="cards">0</dd></div><div><dt>Regular packs</dt><dd id="regular">0</dd></div><div><dt>Bonus packs</dt><dd id="bonus">0</dd></div><div><dt>Total packs earned</dt><dd id="earned">0</dd></div><div><dt>Packs, dollars and loose cards given</dt><dd id="given">10</dd></div></dl><p class="rule muted">1 numbered page = 1 card. 4 cards = 1 pack. Every 5 regular packs earns 1 bonus pack. Bonuses do not earn further bonuses. Dollars count the same as packs.</p><small id="next"></small></section>
 <details class="cj-card panel"><summary>Page range and backup</summary><div class="grid"><label for="start">First page<input id="start" type="number" min="1" max="1000000" step="1" inputmode="numeric" value="3"></label><label for="end">Last page<input id="end" type="number" min="1" max="1000000" step="1" inputmode="numeric" value="178"></label></div><p class="muted">Saved on this browser. Download a backup to keep a copy or move to another device.</p><div class="actions"><button id="export" class="cj-btn cj-btn-primary">Download backup</button><button id="import" class="cj-btn cj-btn-ghost">Restore backup</button></div><input id="importFile" type="file" accept="application/json,.json"></details>
 <small id="status" role="status"></small></main>
 <script>
 (()=>{'use strict';
-const KEY='cjPageRewardsV1', ids=['start','end','current','packs','dollars'], $=id=>document.getElementById(id);
+const KEY='cjPageRewardsV1', ids=['start','end','current','packs','dollars','loose'], $=id=>document.getElementById(id);
 let storageBlocked=false, corrupt=false;
-function valid(s){return s&&ids.every(k=>k==='current'&&s[k]===''||Number.isSafeInteger(s[k])&&s[k]>=0&&s[k]<=1000000)&&s.start>=1&&s.end>=s.start&&(s.current===''||s.current>=s.start-1&&s.current<=s.end)}
+function valid(s){return s&&ids.every(k=>k==='current'&&s[k]===''||(k==='loose'&&s[k]===undefined||Number.isSafeInteger(s[k])&&s[k]>=0&&s[k]<=1000000))&&s.start>=1&&s.end>=s.start&&(s.current===''||s.current>=s.start-1&&s.current<=s.end)}
 function read(){return Object.fromEntries(ids.map(k=>[k,$(k).value===''&&k==='current'?'':$(k).value===''?NaN:Number($(k).value)]))}
-function fill(s){ids.forEach(k=>$(k).value=s[k])}
+function fill(s){ids.forEach(k=>$(k).value=s[k]??0)}
 try{const raw=localStorage.getItem(KEY);if(raw){const s=JSON.parse(raw);if(!valid(s))throw Error('Invalid saved data');fill(s)}}catch(e){corrupt=true;$('status').textContent='Saved data could not be loaded. Restore a backup or edit a field to save new totals.'}
 function render(save=false){const s=read();$('current').min=Number.isFinite(s.start)?s.start-1:0;$('current').max=s.end;
 if(!valid(s)){$('error').hidden=false;$('error').textContent='Use whole, nonnegative numbers. The completed page must be within your range, or one page before it if you have not started.';$('balance').textContent='Check the numbers';$('cash').textContent='';$('banked').textContent='';return}
-$('error').hidden=true;const count=s.current===''?0:s.current-s.start+1,regular=Math.floor(count/4),bonus=Math.floor(regular/5),earned=regular+bonus,given=s.packs+s.dollars,balance=earned-given,remainder=count%4;
+$('error').hidden=true;const count=s.current===''?0:s.current-s.start+1,regular=Math.floor(count/4),bonus=Math.floor(regular/5),earned=regular+bonus,given=s.packs+s.dollars,remainder=count%4,cardBalance=count+bonus*4-given*4-s.loose,absolute=Math.abs(cardBalance),packsOwed=Math.floor(absolute/4),cardsOwed=absolute%4;
 $('rangeHint').textContent=`Count both numbered sides, starting at page ${s.start}. Enter ${s.start-1} if not started.`;
 $('progress').max=s.end-s.start+1;$('progress').value=count;$('pageSummary').textContent=`${count} of ${s.end-s.start+1} numbered pages completed`;
-for(const [id,n] of Object.entries({cards:count,regular,bonus,earned,given}))$(id).textContent=n.toLocaleString();
-$('balanceLabel').textContent=balance<0?'Given in advance':'Still owed';$('balance').textContent=s.current===''?'Enter a page':`${Math.abs(balance)} ${Math.abs(balance)===1?'pack':'packs'}`;
-$('cash').textContent=s.current===''?'':`${balance<0?'Equivalent to':'Or'} $${Math.abs(balance)}${balance<0?' paid ahead':''}`;
-$('banked').textContent=s.current===''?'':`${remainder} ${remainder===1?'card':'cards'} saved toward the next pack. Partial packs stay as cards.`;
+for(const [id,n] of Object.entries({cards:count,regular,bonus,earned}))$(id).textContent=n.toLocaleString();
+const packText=`${packsOwed} ${packsOwed===1?'pack':'packs'}`,cardText=`${cardsOwed} ${cardsOwed===1?'card':'cards'}`;
+$('given').textContent=`${given} ${given===1?'pack':'packs'} + ${s.loose} ${s.loose===1?'card':'cards'}`;
+$('balanceLabel').textContent=s.current===''?'Still owed':cardBalance<0?'Given in advance':'Still owed';
+$('balance').textContent=s.current===''?'Enter a page':packsOwed&&cardsOwed?`${packText} + ${cardText}`:cardsOwed?cardText:packText;
+$('cash').textContent=s.current===''?'':`${cardBalance<0?'Equivalent to':'Or'} ${packsOwed}${cardsOwed?` plus ${cardText}`:''}${cardBalance<0?' paid ahead':''}`;
+$('banked').textContent=s.current===''?'':`${absolute} ${absolute===1?'card':'cards'} total ${cardBalance<0?'given in advance':'owed'}, including bonuses.`;
 const bonusAt=s.start+20*(bonus+1)-1;
 $('next').textContent=count===s.end-s.start+1?'Page range completed!':`Next pack in ${4-remainder} numbered ${4-remainder===1?'page':'pages'}.${bonusAt<=s.end?` Next bonus at page ${bonusAt}.`:''}`;
 if(save){try{localStorage.setItem(KEY,JSON.stringify(s));storageBlocked=false;corrupt=false;$('status').textContent='Saved on this browser.'}catch(e){storageBlocked=true;$('status').textContent='Could not save on this browser. Download a backup to keep these totals.'}}
