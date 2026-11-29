@@ -15,10 +15,10 @@
 <small id="status" role="status"></small></div>
 <div id="shmuelPanel" class="kid-panel" role="tabpanel" aria-labelledby="shmuelTab" hidden>
 <p class="muted">Shmuel's learning rewards</p>
-<section class="cj-card panel"><h2>Gemara baal peh</h2><p class="muted">Each completed half amud earns 3 cards for shakla v'tarya and 3 more for the words. Enter totals completed so far for each.</p><div class="grid">
+<section class="cj-card panel"><h2>Gemara baal peh</h2><p class="muted">Each completed half amud earns 3 packs for shakla v'tarya and 3 more packs for the words. Enter totals completed so far for each.</p><div class="grid">
 <label for="shakla">Half amud: shakla v'tarya<div class="step"><input id="shakla" type="number" min="0" max="1000000" step="1" inputmode="numeric" value="0"><button type="button" data-add="shakla" aria-label="Add one half amud of shakla v'tarya">+1</button></div></label>
 <label for="words">Half amud: words<div class="step"><input id="words" type="number" min="0" max="1000000" step="1" inputmode="numeric" value="0"><button type="button" data-add="words" aria-label="Add one half amud of words">+1</button></div></label></div>
-<small style="margin-top:14px">Doing both for the same half amud earns 6 cards.</small></section>
+<small style="margin-top:14px">Doing both for the same half amud earns 6 packs before bonuses.</small></section>
 <section class="cj-card panel"><h2>Already given to Shmuel</h2><div class="grid"><label for="sPacks">Packs given<input id="sPacks" type="number" min="0" max="1000000" step="1" inputmode="numeric" value="0"></label><label for="sDollars">Dollars given<input id="sDollars" type="number" min="0" max="1000000" step="1" inputmode="numeric" value="0"></label><label for="sLoose">Loose cards given<input id="sLoose" type="number" min="0" max="1000000" step="1" inputmode="numeric" value="0"></label></div><small style="margin-top:12px">Include all packs already given, including bonuses. Each dollar replaces one pack.</small></section>
 <p id="sError" role="alert" hidden></p><section class="hero" aria-live="polite"><div id="sBalanceLabel">Still owed</div><div class="number" id="sBalance">0 packs</div><p id="sCash"></p><small id="sCards"></small></section>
 <section class="cj-card panel"><h2>Gemara rewards</h2><dl class="breakdown"><div><dt>Cards earned from learning</dt><dd id="sEarnedCards">0</dd></div><div><dt>Regular packs</dt><dd id="sRegular">0</dd></div><div><dt>Bonus packs</dt><dd id="sBonus">0</dd></div></dl><p class="rule muted">4 cards = 1 pack. Every 5 regular packs earns 1 bonus pack. Bonuses do not earn further bonuses.</p><small id="sNext"></small></section>
@@ -67,7 +67,7 @@ try{const raw=localStorage.getItem(KEY);if(raw){const saved=JSON.parse(raw);if(!
 function render(save=false){
  const s=read();if(!valid(s)){$('sError').hidden=false;$('sError').textContent='Enter whole, nonnegative numbers in every field.';$('sBalance').textContent='Check the numbers';$('sCash').textContent='';$('sCards').textContent='';$('sPoints').textContent='Check the numbers';return}
  $('sError').hidden=true;
- const cards=3*(s.shakla+s.words),regular=Math.floor(cards/4),bonus=Math.floor(regular/5),balance=cards+bonus*4-4*(s.sPacks+s.sDollars)-s.sLoose,abs=Math.abs(balance),packs=Math.floor(abs/4),loose=abs%4,points=s.mishnah+s.chazara;
+ const cards=12*(s.shakla+s.words),regular=Math.floor(cards/4),bonus=Math.floor(regular/5),balance=cards+bonus*4-4*(s.sPacks+s.sDollars)-s.sLoose,abs=Math.abs(balance),packs=Math.floor(abs/4),loose=abs%4,points=s.mishnah+s.chazara;
  const p=packs+' '+(packs===1?'pack':'packs'),c=loose+' '+(loose===1?'card':'cards');
  $('sBalanceLabel').textContent=balance<0?'Given in advance':'Still owed';$('sBalance').textContent=packs&&loose?p+' + '+c:loose?c:p;
  $('sCash').textContent=(balance<0?'Equivalent to ':'Or ')+String.fromCharCode(36)+packs+(loose?' plus '+c:'')+(balance<0?' paid ahead':'');
