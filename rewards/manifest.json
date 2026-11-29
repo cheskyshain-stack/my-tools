@@ -1,0 +1,18 @@
+{
+  "name": "Page Rewards",
+  "short_name": "Rewards",
+  "description": "Track pages, packs, bonus packs and dollars given.",
+  "start_url": "/rewards/",
+  "scope": "/rewards/",
+  "display": "standalone",
+  "background_color": "#080b12",
+  "theme_color": "#080b12",
+  "icons": [
+    {
+      "src": "/rewards/icon.png?v=1",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
