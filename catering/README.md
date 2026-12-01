@@ -6,12 +6,19 @@ owner's explicit request: tapping it must keep the current screen open.
 
 ## Appearance
 
-The app uses a fixed light theme with white cards, a soft blue canvas, royal blue
-actions and dark text, including dialogs, native date controls and SMS bubbles.
+The app uses a fixed light theme inspired by the owner's visual references: a
+warm cream canvas, forest green accents, serif headings and rounded white cards.
+The booking overview groups real counts in one green summary. Native forms,
+dialogs, tables and SMS conversations remain light, including in dark system mode.
+One navigation serves both desktop and mobile. On phones it becomes a fixed,
+sideways-scrollable icon bar; all sections remain available by swiping. The active
+section is scrolled into the bar without moving the page. Safe-area padding keeps
+the final content and toast messages above the bar. Native dialogs cover it.
+
 Its `html[data-theme="light"]` tokens override the shared portal palette only
 inside this app. Keep the shared stylesheet after the inline styles; do not change
 other tools to restyle Simcha King. The manifest and browser theme colors match
-the light canvas. Bump the scoped service-worker cache when changing the palette.
+the cream canvas. Bump the scoped service-worker cache when changing the palette.
 
 ## Records and supplies
 
