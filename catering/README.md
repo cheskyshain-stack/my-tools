@@ -7,8 +7,9 @@ owner's explicit request: tapping it must keep the current screen open.
 ## Appearance
 
 The app uses a fixed light theme inspired by the owner's visual references: a
-warm cream canvas, forest green accents, serif headings and rounded white cards.
-The booking overview groups real counts in one green summary. Native forms,
+warm cream canvas, burgundy accents, serif headings and rounded white cards.
+The booking overview groups real counts in a burgundy summary with subtle gold
+accents that match the crown branding. Native forms,
 dialogs, tables and SMS conversations remain light, including in dark system mode.
 One navigation serves both desktop and mobile. On phones it becomes a fixed,
 sideways-scrollable icon bar; all sections remain available by swiping. The active

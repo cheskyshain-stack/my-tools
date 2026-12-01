@@ -6,8 +6,8 @@
   "start_url": "/catering/",
   "scope": "/catering/",
   "display": "standalone",
-  "background_color": "#f8f5ee",
-  "theme_color": "#f8f5ee",
+  "background_color": "#faf7f2",
+  "theme_color": "#faf7f2",
   "icons": [
     {
       "src": "/catering/icon.png?v=2",
