@@ -93,6 +93,14 @@ It steps across list pages and follows the current additional-word filter. Its c
 opens the list page containing the selected result. End buttons disable at the edges;
 it hides before selection and for no matches, and disables while work is running.
 Page padding keeps bottom content above the bar. Print CSS omits the controls.
+Previous and Next capture the section being read and its position before replacing
+content. They restore the corresponding pesukim card, letter-reference row, grid,
+additional-word section or other visible section immediately, without a smooth trip
+to the top. Passage pages and grid windows remain selected when available; shorter
+results clamp safely to an available page/card. Grid scroll offsets are retained.
+The operation disables document scroll anchoring while replacing the result so the
+browser cannot undo the explicit position. Choosing a card or pressing Results is
+still an explicit navigation action and can move to the result or list heading.
 
 First-letter postings and end-bound checks reduce work. A preflight rejects over
 50 million candidate checks. A worker stops at 15 seconds of scanning or 500 matches.

@@ -26,6 +26,10 @@ independent directions/skips, marked text, optional sequence mode, work/time lim
 areas after 500 raw primary hits, saved group validation and printing. Persistent
 Previous / Next controls are measured at different scroll positions on four screen
 sizes and inside the portal; checks cross list pages and respect filtered results.
+Reading-position checks measure the same section before and after Previous / Next
+with normal and reduced motion, different viewport sizes, varying pasuk counts,
+later passage pages and grid windows, filters, source details and the phone iframe.
+They verify that explicit Results navigation still opens the selected list page.
 See `torah-codes/README.md` for the edition, spelling choices and limits.
 
 ## Sunrise and sunset weather history
