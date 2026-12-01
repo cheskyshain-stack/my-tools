@@ -4,6 +4,15 @@ The workspace at /catering/ remains buildless HTML/JS on GitHub Pages. Its porta
 card stays in the personal tools group. The header logo is decorative at the
 owner's explicit request: tapping it must keep the current screen open.
 
+## Appearance
+
+The app uses a fixed light theme with white cards, a soft blue canvas, royal blue
+actions and dark text, including dialogs, native date controls and SMS bubbles.
+Its `html[data-theme="light"]` tokens override the shared portal palette only
+inside this app. Keep the shared stylesheet after the inline styles; do not change
+other tools to restyle Simcha King. The manifest and browser theme colors match
+the light canvas. Bump the scoped service-worker cache when changing the palette.
+
 ## Records and supplies
 
 State version 2 adds inventory, suppliers, purchases, and fees. The original
