@@ -154,6 +154,8 @@ try{
  await ctx.setOffline(true);const offline=await ctx.newPage();await offline.goto(BASE+'/catering/?offline-test=1');
  await offline.waitForFunction(()=>document.querySelector('#connection-status').textContent==='Working offline');
  check((await offline.locator('#connection-status').innerText()).includes('offline'),'A new offline page loads from the service-worker cache.');
+ await offline.setViewportSize({width:375,height:667});await button(offline,'More').click();await offline.locator('.section-menu [data-section=customers]').click();
+ check(await offline.evaluate(()=>view==='customers'&&!document.querySelector('#editor').open),'More opens the other sections when the app is reopened offline.');
  await create(offline,{name:'Offline Customer',kind:'bris',regular:8});
  check(await supply(offline,'Bagels').locator('.needed-cell strong').innerText()==='120','Bookings and calculations work offline.');
  await offline.reload();check((await stored(offline)).customers.some(c=>c.name==='Offline Customer'),'Offline edits survive reopening.');
@@ -162,6 +164,22 @@ try{
  // Every section and editing surface must fit an actual phone viewport.
  for(const [width,height] of [[375,667],[393,852],[412,839],[1280,900]]){
   await p.setViewportSize({width,height});
+  if(width<701){
+   await go(p,'bookings');
+   const more=await p.locator('.nav-more').boundingBox();
+   check(more&&more.x>=0&&more.x+more.width<=width&&more.y+more.height<=height&&more.height>=44,`${width}px More is visible and tappable at the bottom of the screen.`);
+   await p.locator('.navigation-links').evaluate(e=>e.scrollLeft=e.scrollWidth);
+   const after=await p.locator('.nav-more').boundingBox();check(Math.abs(after.x-more.x)<1,`${width}px More stays in place when the shortcuts are scrolled.`);
+   if(width===375){await go(p,'bookings');await p.screenshot({path:'/tmp/simcha-more-bar-mobile.png'});}
+   await button(p,'More').click();await fits(p,`${width}px all sections menu`);
+   check(await p.locator('.section-menu [data-section]').count()===13&&await p.locator('.nav-more').getAttribute('aria-expanded')==='true',`${width}px More reveals all 13 labeled sections.`);
+   if(width===375)await p.screenshot({path:'/tmp/simcha-more-menu-mobile.png'});
+   await p.locator('.section-menu [data-section=suppliers]').click();
+   check(await p.evaluate(()=>view==='suppliers'&&!document.querySelector('#editor').open)&&await p.locator('.nav-more').getAttribute('aria-expanded')==='false',`${width}px a More choice opens its section and closes the menu.`);
+   await button(p,'More').click();await p.keyboard.press('Escape');await p.waitForFunction(()=>document.querySelector('.nav-more').getAttribute('aria-expanded')==='false'&&document.activeElement===document.querySelector('.nav-more'));
+   check(await p.locator('.nav-more').getAttribute('aria-expanded')==='false'&&await p.locator('.nav-more').evaluate(e=>e===document.activeElement),`${width}px Escape dismisses the menu and restores focus to More.`);
+   if(width===375)for(const target of ['bookings','shopping','finance','inventory','sms','suppliers','purchases','account','customers','templates','neighborhoods','history','backups']){await button(p,'More').click();await p.locator(`.section-menu [data-section=${target}]`).click();check(await p.evaluate(target=>view===target&&!document.querySelector('#editor').open,target),'More can open '+target+' without swiping the shortcuts.');}
+  }else check(await p.locator('.nav-more').isHidden(),'Desktop keeps the full navigation without the phone More button.');
   for(const v of ['bookings','customers','templates','neighborhoods','history','backups']){await go(p,v);await fits(p,`${width}px ${v}`);}
   await go(p,'templates');await button(p,'+ Add item').click();await fits(p,`${width}px item editor`);await button(p,'Cancel').click();
   await go(p,'neighborhoods');await button(p,'+ Add neighborhood').click();await button(p,'+ Add adjustment').click();await fits(p,`${width}px neighborhood editor`);await button(p,'Cancel').click();
@@ -179,6 +197,8 @@ try{
  await home.locator('a[href="/catering/"]').click();await p.waitForURL(BASE+'/catering/');
  let frame=p.frames().find(f=>f!==p.mainFrame()&&f.url().includes('/catering/'));
  await fits(frame,'Portal iframe');
+ await p.setViewportSize({width:375,height:667});await button(frame,'More').click();await frame.locator('.section-menu [data-section=backups]').click();
+ check(await frame.evaluate(()=>view==='backups'&&!document.querySelector('#editor').open),'More also opens sections inside the phone portal iframe.');
  await frame.locator('.cj-brand img').click();
  check(p.url()===BASE+'/catering/'&&await frame.locator('#main').isVisible(),'Tapping the framed header icon does not navigate to the portal menu.');
  const fit=await p.locator('#shellFrame').evaluate(e=>({bottom:e.getBoundingClientRect().bottom,height:visualViewport.height}));

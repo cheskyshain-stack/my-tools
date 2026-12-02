@@ -190,6 +190,15 @@ html[data-theme="light"]{
  .overview-stats .stat strong{font-size:42px;font-weight:700;color:#fff7e8;margin:0 0 3px}
  .overview-stats .stat span{font-size:14px;color:#f1dfe4}
  .sms-bubble{border-radius:20px}.sms-bubble.customer{border-bottom-right-radius:6px}.sms-bubble.business{border-bottom-left-radius:6px}
+ .navigation{overflow:hidden}
+ .navigation-links{display:flex;flex:1;min-width:0;gap:6px;overflow-x:auto;scrollbar-width:none}
+ .navigation-links::-webkit-scrollbar{display:none}
+ .navigation-links button{flex-shrink:0}
+ .navigation .nav-more{display:none}
+ .section-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .section-menu .btn{min-height:72px;flex-direction:column;justify-content:center;text-align:center;gap:6px;font-size:14px;padding:10px 8px;line-height:1.35;overflow-wrap:normal}
+ .section-menu svg{width:23px;height:23px;flex-shrink:0;color:#7b3551}
+ .section-menu [aria-current="page"]{background:#f3e6eb;border-color:#c7a9b8;color:#6d2e49}
  @media(max-width:700px){
   .app{padding-bottom:calc(116px + env(safe-area-inset-bottom));padding-top:18px}
   .app .cj-page-header h1{font-size:24px}.app .cj-brand{width:44px;height:44px}
@@ -202,6 +211,8 @@ html[data-theme="light"]{
   .navigation button.active{background:#f3e6eb;color:#6d2e49;box-shadow:none;font-weight:600}
   .navigation button:not(.active):hover{background:#f8f0f3}
   .navigation button span{max-width:100%;overflow-wrap:anywhere;min-height:25px;display:flex;align-items:center;justify-content:center}
+  .navigation-links{gap:0;overscroll-behavior-x:contain;scroll-padding-inline:6px}
+  .navigation .nav-more{display:flex;background:#f6edf1;color:#6d2e49;border-left:1px solid #e5d9dd;border-radius:0 15px 15px 0;font-weight:600}
   .booking-overview{padding:25px 22px;border-radius:27px;margin-bottom:22px}
   .booking-overview .heading{display:block;margin-bottom:22px}
   .booking-overview .heading h2{font-size:41px;line-height:1.08;margin-bottom:12px}
@@ -229,7 +240,8 @@ html[data-theme="light"]{
     <div class="status" role="status"><span class="dot" id="connection-dot"></span><span class="status-text" id="connection-status">Preparing offline access</span></div>
   </header>
   <div id="company-bar" class="company-bar no-print"></div>
-  <nav class="navigation" aria-label="Planner sections" aria-description="On phones, swipe sideways for more sections.">
+  <nav class="navigation" aria-label="Planner sections" aria-description="On phones, choose More to see all sections.">
+   <div class="navigation-links">
     <button type="button" data-view="bookings" class="active"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 11h18M8 15h2M14 15h2"/></svg><span>Bookings</span></button>
     <button type="button" data-view="shopping"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 7 2 14h12l2-14H4ZM9 7V5a3 3 0 0 1 6 0v2"/></svg><span>Shopping list</span></button>
     <button type="button" data-view="finance"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 9h18M14 14h4M7 15h2"/></svg><span>Payments &amp; profit</span></button>
@@ -243,6 +255,8 @@ html[data-theme="light"]{
     <button type="button" data-view="neighborhoods"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Neighborhoods</span></button>
     <button type="button" data-view="history"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 3 8M3 4v7h7M12 7v5l3 2"/></svg><span>Feedback</span></button>
     <button type="button" data-view="backups"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18H5a4 4 0 0 1-.8-7.9A7 7 0 0 1 18 8a5 5 0 0 1 1 10h-2M12 20V10m-3 3 3-3 3 3"/></svg><span>Backups</span></button>
+   </div>
+   <button type="button" class="nav-more" data-action="more-sections" aria-haspopup="dialog" aria-controls="editor" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>More</span></button>
   </nav>
   <div id="recovery-notice" class="notice" hidden></div>
   <main id="main"></main>
@@ -1158,7 +1172,7 @@ function render(){
  if(view!=='bookings'||!selected)$('#main').classList.remove('booking-finance-view');
  if(typeof cloudGate==='function'&&cloudGate()){renderCloudGate();return;}
  $$('.navigation button').forEach(b=>{const on=b.dataset.view===view;b.classList.toggle('active',on);b.setAttribute('aria-current',on?'page':'false');});
- if(matchMedia('(max-width:700px)').matches){const nav=$('.navigation'),tab=nav.querySelector('.active');if(tab){if(tab.offsetLeft<nav.scrollLeft+6)nav.scrollLeft=Math.max(0,tab.offsetLeft-6);else if(tab.offsetLeft+tab.offsetWidth>nav.scrollLeft+nav.clientWidth-6)nav.scrollLeft=tab.offsetLeft+tab.offsetWidth-nav.clientWidth+6;}}
+ if(matchMedia('(max-width:700px)').matches){const nav=$('.navigation-links'),tab=nav.querySelector('.active');if(tab){const left=tab.offsetLeft-nav.offsetLeft;if(left<nav.scrollLeft+6)nav.scrollLeft=Math.max(0,left-6);else if(left+tab.offsetWidth>nav.scrollLeft+nav.clientWidth-6)nav.scrollLeft=left+tab.offsetWidth-nav.clientWidth+6;}}
  const warning=$('#recovery-notice');warning.hidden=!readError&&!recovered;
  if(!warning.hidden)warning.innerHTML=readError?'Saved records could not be read. Open Backups to download a recovery copy or restore a valid backup. New saves are paused to preserve the original data.':'Your last local backup was recovered. Download a backup now to keep a separate copy.';
  if(typeof renderCloudBar==='function')renderCloudBar();
@@ -1217,7 +1231,9 @@ function renderEvent(){
  }
 }
 function openDialog(title,body){$('#dialog-title').textContent=title;$('#dialog-content').innerHTML=body;$('#editor').showModal();}
-function closeDialog(){$('#editor').close();if(typeof scheduleCloudSync==='function')scheduleCloudSync();}
+function closeDialog(){$('#editor').close();$('.nav-more').setAttribute('aria-expanded','false');if(typeof scheduleCloudSync==='function')scheduleCloudSync();}
+function openNavigationMenu(){const sections=$$('.navigation-links [data-view]');openDialog('All sections',`<p class="muted">Choose where you want to go.</p><div class="section-menu">${sections.map(b=>`<button type="button" class="btn" data-section="${esc(b.dataset.view)}" ${b.dataset.view===view?'aria-current="page"':''}>${b.querySelector('svg').outerHTML}<span>${esc(b.textContent.trim())}</span></button>`).join('')}</div>`);$('.nav-more').setAttribute('aria-expanded','true');}
+$('#editor').addEventListener('close',()=>$('.nav-more').setAttribute('aria-expanded','false'));
 function field(label,name,value='',type='text',extra=''){return `<label class="field">${label}<input type="${type}" name="${name}" value="${esc(value)}" ${extra}></label>`;}
 function saveActions(label='Save'){return `<div class="error" id="form-error" role="alert"></div><div class="actions">${action('close-dialog','Cancel')}<button class="btn primary" type="submit">${label}</button></div>`;}
 function formError(msg){$('#form-error').textContent=msg;}
@@ -1264,10 +1280,11 @@ async function readBackup(file){if(!file)return;if(file.size>10*1024*1024){notif
 function restoreBackup(){if(!pendingImport)return;const replacement=cloud.company?mergeImport(state,pendingImport):structuredClone(pendingImport);if(!readError)download(`catering-before-restore-${today()}.json`,JSON.stringify({app:'cj-catering',version:1,exportedAt:new Date().toISOString(),data:state},null,2),'application/json');if(transact(s=>{Object.keys(s).forEach(k=>delete s[k]);Object.assign(s,replacement);},'Backup restored',true)){pendingImport=null;selected=null;search='';closeDialog();render();}}
 function confirmDelete(title,text,kind,id){openDialog(title,`<p class="muted">${text}</p><div class="actions">${action('close-dialog','Keep it')}<button type="button" class="btn danger" data-action="confirm-delete" data-kind="${kind}" data-id="${id}">Delete</button></div>`);}
 document.addEventListener('click',async event=>{
- const nav=event.target.closest('[data-view]');if(nav){if(feedbackDirty&&!confirm('Leave feedback without saving your edits?'))return;feedbackDirty=false;view=nav.dataset.view;selected=null;if(view==='purchases')selectedPurchase=null;search='';render();window.scrollTo(0,0);return;}
+ const nav=event.target.closest('[data-view],[data-section]');if(nav){if(feedbackDirty&&!confirm('Leave feedback without saving your edits?'))return;feedbackDirty=false;view=nav.dataset.view||nav.dataset.section;selected=null;if(view==='purchases')selectedPurchase=null;search='';if(nav.dataset.section)closeDialog();render();window.scrollTo(0,0);return;}
  const b=event.target.closest('[data-action]');if(!b)return;const id=b.dataset.id;
  if(smsClick(b)||financeClick(b)||shoppingClick(b)||operationsClick(b)||(typeof cloudClick==='function'&&cloudClick(b)))return;
  switch(b.dataset.action){
+ case 'more-sections':openNavigationMenu();break;
  case 'close-dialog':closeDialog();break;
  case 'new-event':eventDialog();break;
  case 'edit-event':eventDialog(id);break;

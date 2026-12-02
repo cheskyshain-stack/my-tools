@@ -11,10 +11,12 @@ warm cream canvas, burgundy accents, serif headings and rounded white cards.
 The booking overview groups real counts in a burgundy summary with subtle gold
 accents that match the crown branding. Native forms,
 dialogs, tables and SMS conversations remain light, including in dark system mode.
-One navigation serves both desktop and mobile. On phones it becomes a fixed,
-sideways-scrollable icon bar; all sections remain available by swiping. The active
-section is scrolled into the bar without moving the page. Safe-area padding keeps
-the final content and toast messages above the bar. Native dialogs cover it.
+One navigation serves both desktop and mobile. On phones its fixed icon bar has
+four visible shortcuts and a permanently visible More button. More opens a labeled
+grid of all sections, so nobody needs to discover horizontal scrolling. Swiping
+the shortcuts still works; the active section scrolls into that part of the bar
+without moving the page or hiding More. Safe-area padding keeps final content and
+toast messages above the bar. Native dialogs cover it.
 
 Its `html[data-theme="light"]` tokens override the shared portal palette only
 inside this app. Keep the shared stylesheet after the inline styles; do not change

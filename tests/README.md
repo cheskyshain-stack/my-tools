@@ -124,7 +124,9 @@ and four viewport widths plus the phone portal iframe.
 whole-pack arithmetic, bris table references, pricing snapshots, neighborhood
 adjustments, table types, packing, feedback, JSON backup/restore, CSV and print,
 offline reopening and edits, corrupt-data protection, phone layouts, and portal
-navigation. Serve the repository root and install this directory's dependencies
+navigation. It also checks the permanently visible mobile More button, all 13
+section choices, offline/iframe navigation, keyboard dismissal and focus return.
+Serve the repository root and install this directory's dependencies
 first. See `catering/README.md` for the data and offline contracts.
 
 ## Sunrise & Sunset Weather
