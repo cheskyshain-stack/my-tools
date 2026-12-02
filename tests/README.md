@@ -32,6 +32,15 @@ later passage pages and grid windows, filters, source details and the phone ifra
 They verify that explicit Results navigation still opens the selected list page.
 See `torah-codes/README.md` for the edition, spelling choices and limits.
 
+## Page Rewards
+
+Serve the repository root on a fresh unused port, then run
+`CJ_BASE_URL=http://127.0.0.1:<fresh-port> npm run test:rewards` from `tests/`.
+The suite checks pooled baal peh, Mishnah and chazara cards, bonus boundaries at
+19/20/21 and 39/40 cards, five bonuses at 25 regular packs, payments and overpayments,
+increments/decrements, unchanged saved fields, old backups, invalid inputs, independent
+Ari totals, maximum counts, four viewport sizes and the phone portal iframe.
+
 ## Sunrise and sunset weather history
 
 Serve the repository root on a fresh port, then run
