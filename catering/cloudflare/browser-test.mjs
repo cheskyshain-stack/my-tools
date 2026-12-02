@@ -3,11 +3,12 @@ import assert from 'node:assert/strict';
 import {readFileSync,mkdtempSync,rmSync} from 'node:fs';
 import {createServer} from 'node:http';
 import {tmpdir} from 'node:os';
+import {fileURLToPath} from 'node:url';
 import {join,resolve,extname} from 'node:path';
 import {build} from 'esbuild';
 import {Miniflare} from 'miniflare';
 import {launch} from '../../tests/pw.mjs';
-const root=resolve(new URL('../../',import.meta.url).pathname),dir=mkdtempSync(join(tmpdir(),'simcha-browser-'));
+const root=resolve(fileURLToPath(new URL('../../',import.meta.url))),dir=mkdtempSync(join(tmpdir(),'simcha-browser-'));
 let apiOrigin='';
 const server=createServer((req,res)=>{try{
  const path=decodeURIComponent(new URL(req.url,'http://local').pathname);
@@ -18,7 +19,7 @@ const server=createServer((req,res)=>{try{
  }catch{res.writeHead(404).end();}
 });
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));const base='http://127.0.0.1:'+server.address().port;
-const bundle=await build({entryPoints:[new URL('worker.js',import.meta.url).pathname],bundle:true,format:'esm',platform:'browser',write:false});
+const bundle=await build({entryPoints:[fileURLToPath(new URL('worker.js',import.meta.url))],bundle:true,format:'esm',platform:'browser',write:false});
 const mf=new Miniflare({modules:true,script:bundle.outputFiles[0].text,compatibilityDate:'2026-08-01',durableObjects:{API:{className:'SimchaApi',useSQLite:true}},d1Databases:['DB'],bindings:{APP_ORIGIN:base,OWNER_EMAIL:'owner@example.test',OWNER_SETUP_KEY:'private-browser-test-key'},d1Persist:join(dir,'d1'),durableObjectsPersist:join(dir,'do')});
 apiOrigin=(await mf.ready).origin;
 const db=await mf.getD1Database('DB');const schema=readFileSync(new URL('migrations/0001_accounts.sql',import.meta.url),'utf8').replace(/--[^\n]*/g,'');

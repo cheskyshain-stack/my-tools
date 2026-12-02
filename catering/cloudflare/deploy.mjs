@@ -3,16 +3,17 @@
 import {readFileSync,writeFileSync,mkdirSync,existsSync,unlinkSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
 import {resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {randomBytes} from 'node:crypto';
+import {cloudflareCredential} from './cli-auth.mjs';
 
-const root=new URL('.',import.meta.url).pathname,privateDir=resolve(root,'.wrangler/deployment');
+const root=fileURLToPath(new URL('.',import.meta.url)),privateDir=resolve(root,'.wrangler/deployment'),wranglerEntry=resolve(root,'node_modules/wrangler/bin/wrangler.js');
 const args=process.argv.slice(2),value=name=>{const i=args.indexOf(name);return i<0?'':args[i+1]||'';};
 const apiHost=value('--api-host')||'simcha-api.cjaffa.com';
-const appOrigin='https://tools.cjaffa.com',workerName='simcha-king-api',databaseName='simcha-king';
+const workerName='simcha-king-api',databaseName='simcha-king';
 const address=process.env.SIMCHA_OWNER_EMAIL?.trim().toLowerCase();
-const token=process.env.CLOUDFLARE_API_TOKEN;
+const token=cloudflareCredential({wrangler:wranglerEntry,cwd:root});
 const abort=message=>{throw Error(message);};
-if(!token)abort('Add CLOUDFLARE_API_TOKEN in private environment secret settings first. Never paste it into chat or commit it.');
 if(!address||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address))abort('Set SIMCHA_OWNER_EMAIL privately to the approved website administrator email.');
 if(!/^[a-z0-9-]+\.cjaffa\.com$/.test(apiHost)||['tools.cjaffa.com','www.cjaffa.com'].includes(apiHost))abort('Use a new, dedicated API hostname under cjaffa.com. The portal hostname is forbidden.');
 mkdirSync(privateDir,{recursive:true,mode:0o700});
@@ -29,24 +30,23 @@ if(process.env.CLOUDFLARE_ACCOUNT_ID&&process.env.CLOUDFLARE_ACCOUNT_ID!==accoun
 if(manifest.account&&manifest.account!==account)abort('This private deployment manifest belongs to another Cloudflare account.');
 if(manifest.apiHost&&manifest.apiHost!==apiHost)abort('This private deployment manifest uses another API hostname.');
 const domains=await api('/accounts/'+account+'/workers/domains'),domainsAtHost=domains.filter(d=>d.hostname===apiHost);
-const records=await api('/zones/'+zone.id+'/dns_records?name='+apiHost);
 const existing=await api('/accounts/'+account+'/workers/services/'+workerName,'GET',undefined,true);
 if(existing&&!manifest.workerCreated)abort('A Worker named '+workerName+' already exists. Inspect it before adopting or changing it.');
-if(domainsAtHost.some(d=>d.service!==workerName)||(!manifest.workerCreated&&(records.length||domainsAtHost.length)))abort('The API hostname is already in use. No DNS records or Worker domains were changed.');
-if(records.some(r=>r.type!=='AAAA'&&r.type!=='CNAME')&&manifest.workerCreated)abort('Unexpected API DNS records require review before deployment.');
+if(domainsAtHost.some(d=>d.service!==workerName)||(!manifest.workerCreated&&domainsAtHost.length))abort('The API hostname is already assigned to a Worker. No Worker domains were changed.');
 const databases=await api('/accounts/'+account+'/d1/database?per_page=100');
 const named=databases.filter(d=>d.name===databaseName);
 if(named.length>1)abort('More than one matching database requires review.');
 if(named.length&&!manifest.databaseId)abort('A database named '+databaseName+' already exists. No existing database was changed.');
 if(manifest.databaseId&&(!named.length||named[0].uuid!==manifest.databaseId))abort('The saved database does not match this account.');
-// All collision and permission checks precede the first mutation.
+// Worker/database collision checks precede the first mutation. Cloudflare checks
+// DNS conflicts atomically below, with both overwrite options explicitly false.
 Object.assign(manifest,{account,apiHost});save();
 if(!manifest.databaseId){const created=await api('/accounts/'+account+'/d1/database','POST',{name:databaseName});manifest.databaseId=created.uuid;save();console.log('Created the dedicated Simcha King database.');}
 const config=JSON.parse(readFileSync(resolve(root,'wrangler.jsonc'),'utf8'));
-Object.assign(config,{account_id:account,main:resolve(root,'worker.js'),routes:[{pattern:apiHost,custom_domain:true}]});
+Object.assign(config,{account_id:account,main:resolve(root,'worker.js')});
 config.d1_databases[0].database_id=manifest.databaseId;config.d1_databases[0].migrations_dir=resolve(root,'migrations');
 const configPath=resolve(privateDir,'wrangler.json');writeFileSync(configPath,JSON.stringify(config,null,2)+'\n',{mode:0o600});
-function wrangler(command,input){const result=spawnSync(resolve(root,'node_modules/.bin/wrangler'),[...command,'--config',configPath],{cwd:root,env:{...process.env,CLOUDFLARE_ACCOUNT_ID:account,WRANGLER_SEND_METRICS:'false'},input,encoding:'utf8',maxBuffer:4*1024*1024});
+function wrangler(command,input){const result=spawnSync(process.execPath,[wranglerEntry,...command,'--config',configPath],{cwd:root,env:{...process.env,CLOUDFLARE_ACCOUNT_ID:account,WRANGLER_SEND_METRICS:'false'},input,encoding:'utf8',maxBuffer:4*1024*1024});
  if(result.status!==0){writeFileSync(resolve(privateDir,'last-wrangler.log'),(result.stdout||'')+(result.stderr||''),{mode:0o600});abort('Wrangler could not complete '+command[0]+'. Its diagnostic output is saved privately in .wrangler/deployment/last-wrangler.log. Review it before retrying. No secrets were printed.');}
 }
 wrangler(['d1','migrations','apply',databaseName,'--remote']);console.log('Applied the D1 schema.');
@@ -57,6 +57,12 @@ writeFileSync(secretPath,JSON.stringify({OWNER_EMAIL:address,OWNER_SETUP_KEY:set
 // Persist ownership before upload so an interrupted first deployment can be resumed.
 manifest.workerCreated=true;save();
 try{wrangler(['deploy','--secrets-file',secretPath]);}finally{if(existsSync(secretPath))unlinkSync(secretPath);}
+// Wrangler's non-interactive domain publishing can overwrite existing DNS. Attach
+// explicitly with the API instead, so neither DNS nor another origin is replaced.
+await api('/accounts/'+account+'/workers/scripts/'+workerName+'/domains/records','PUT',{
+ override_scope:false,override_existing_origin:false,override_existing_dns_record:false,
+ origins:[{hostname:apiHost,zone_id:zone.id,previews_enabled:false}]
+});
 console.log('Deployed the API on https://'+apiHost+'.');
 const health=await fetch('https://'+apiHost+'/api/health');if(!health.ok)abort('The dedicated API hostname is not ready yet. Leave the frontend URL empty until HTTPS health checks pass.');
 if(!manifest.ownerBootstrapped){

@@ -1,16 +1,18 @@
 import assert from 'node:assert/strict';
 import {readFileSync,mkdtempSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
+import {fileURLToPath} from 'node:url';
 import {join} from 'node:path';
 import {pbkdf2Sync} from 'node:crypto';
 import {build} from 'esbuild';
 import {Miniflare} from 'miniflare';
 import {derive,ITERATIONS} from './crypto.js';
+import {cloudflareCredential} from './cli-auth.mjs';
 import {validateDocument} from './validator.generated.js';
 
 let checks=0;const check=(ok,message)=>{assert.ok(ok,message);checks++;console.log('PASS '+message);};
 const dir=mkdtempSync(join(tmpdir(),'simcha-cf-'));
-const bundle=await build({entryPoints:[new URL('worker.js',import.meta.url).pathname],bundle:true,format:'esm',platform:'browser',write:false});
+const bundle=await build({entryPoints:[fileURLToPath(new URL('worker.js',import.meta.url))],bundle:true,format:'esm',platform:'browser',write:false});
 const origin='https://tools.example.test',base='https://simcha-api.example.test/api';
 const mf=new Miniflare({modules:true,script:bundle.outputFiles[0].text,compatibilityDate:'2026-08-01',durableObjects:{API:{className:'SimchaApi',useSQLite:true}},d1Databases:['DB'],bindings:{APP_ORIGIN:origin,OWNER_EMAIL:'owner@example.test',OWNER_SETUP_KEY:'private-test-setup-key'},d1Persist:join(dir,'d1'),durableObjectsPersist:join(dir,'do')});
 const db=await mf.getD1Database('DB');
@@ -36,6 +38,10 @@ class Client{
 }
 function fixture(){return {version:2,customers:[{id:'c1',name:'Customer',phone:'',email:'',notes:''}],neighborhoods:[],events:[{id:'e1',customerId:'c1',contact:{name:'Customer',phone:''},kind:'bris',date:'2026-12-05',time:'10:00',location:'Hall',neighborhood:'',notes:'',status:'booked',counts:{regular:4,kids:0,head:0,coffee:0,adults:40,children:0},quote:1000,paid:0,items:[{id:'supply1',name:'Cups',unit:'cups',category:'Paper goods',basis:'table',rate:10,packSize:50,price:2,inventoryId:'i1'}],overrides:{},packed:{},feedback:{notes:'',outcome:'',items:{}},createdAt:'',updatedAt:'',sourceLabel:'',fees:{service:0,waiterCount:0,waiterRate:0,waiterHours:1,waiterBasis:'event',waiterNames:''},returnDate:'2026-12-05',financials:{actualSupplyCost:null,waiterCost:null}}],lastExport:null,templates:{bris:[],kiddush:[]},suppliers:[],inventory:[{id:'i1',name:'Cups',sku:'',unit:'cups',packSize:50,price:2,supplierId:null,type:'consumable',reorderLevel:0,location:'',notes:'',active:true,counted:true}],movements:[{id:'m1',inventoryId:'i1',unit:'cups',type:'opening',quantity:100,date:'2026-08-01',notes:'',bookingId:null,orderId:null,lineId:null}],purchaseOrders:[],settings:{companyName:'Simcha King',companyEmail:'',companyPhone:'',deliveryAddress:''},shoppingPlans:[],financeEntries:[]};}
 try{
+ check(cloudflareCredential({env:{},run:()=>({status:0,stdout:JSON.stringify({type:'oauth',token:'private-test-credential'})})})==='private-test-credential','desktop deployment can use browser-authorized Wrangler OAuth without a manual API token');
+ check(cloudflareCredential({env:{CLOUDFLARE_API_TOKEN:'private-test-token'},run:()=>{throw Error('Unexpected subprocess');}})==='private-test-token','an existing private API token remains supported');
+ let authError='';try{cloudflareCredential({env:{},run:()=>({status:1,stdout:'private-test-credential',stderr:'private-test-credential'})});}catch(error){authError=error.message;}
+ check(authError.includes('sign-in')&&!authError.includes('private-test-credential'),'failed desktop sign-in cannot leak captured credential output');
  const salt='01'.repeat(32),password='reference password';
  check(await derive(password,salt,{fallback:true})===pbkdf2Sync(password,Buffer.from(salt,'hex'),ITERATIONS,32,'sha256').toString('hex'),'password fallback matches the standard 600,000-iteration PBKDF2 reference');
  check(validateDocument(fixture()).events.length===1,'server uses the actual booking, stock and finance validator');

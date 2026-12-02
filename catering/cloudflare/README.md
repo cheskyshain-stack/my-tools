@@ -19,14 +19,19 @@ proxy status or GitHub Pages settings, or the unrelated Money Flow Worker.
 The API needs its own HTTPS hostname under `cjaffa.com`: `workers.dev` is a
 different site and is unsuitable for reliable cross-device cookie login here.
 
-Use Node 22 or later. Install dependencies with `npm ci`. Provisioning requires
-a Cloudflare API token in **private environment secret settings**, never a chat
-message, repository file, public frontend setting or command-line argument.
-Scope it to the website's account and zone with Workers Scripts Edit, D1 Edit,
-Zone Read, DNS Edit and Workers Routes Edit. Cloudflare may label the D1 permission
-Cloudflare D1 Edit. Use the account that owns `cjaffa.com`.
+Use Node 22 or later. Install dependencies with `npm ci`. The preferred Codex
+Desktop path is Cloudflare browser sign-in using Wrangler OAuth. Read
+[CODEX-DESKTOP.md](CODEX-DESKTOP.md) for the complete handoff. A manually created
+API token is not required: the helper captures Wrangler's authorized credential
+privately in memory without printing it. The user handles Cloudflare sign-in
+and verification in their own browser. Use the account that owns `cjaffa.com`.
 
-Set `CLOUDFLARE_API_TOKEN` and `SIMCHA_OWNER_EMAIL` privately, then run:
+Alternatively, an API token may be supplied in **private environment secret
+settings**, never a chat message, repository file, public frontend setting or
+command-line argument. Scope it to the website's account and zone with Workers
+Scripts Edit, D1 Edit, Zone Read and Workers Routes Edit.
+
+After Cloudflare sign-in, set `SIMCHA_OWNER_EMAIL` privately, then run:
 
 ```sh
 cd catering/cloudflare
@@ -36,12 +41,15 @@ npm run test:browser
 node deploy.mjs --api-host simcha-api.cjaffa.com
 ```
 
-The helper checks existing resources, creates a new dedicated D1 database, applies
+The helper checks existing Workers/databases, creates a new dedicated D1 database, applies
 the schema, deploys the API with its private owner email/setup secret, verifies
 HTTPS health and saves a one-time owner activation link privately in
 `.wrangler/deployment/owner-activation.txt`. All files in that directory are
 ignored by Git. Keep that directory private and retain its deployment manifest
-for updates. The helper prints neither the token nor the activation link.
+for updates. The helper prints neither the token nor the activation link. Custom-domain
+attachment explicitly forbids overriding existing DNS or another Worker origin.
+If that final hostname step conflicts, existing DNS stays untouched; new backend
+resources can remain provisioned for review and a safe retry.
 It makes no paid-plan changes or purchases. If Cloudflare reports a quota or plan
 constraint, inspect that response before changing an account plan.
 
