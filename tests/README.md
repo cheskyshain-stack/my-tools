@@ -81,7 +81,11 @@ approval/revocation, read-only roles, revision races, idempotency and inventory
 limits. The cloud suite uses that same database and two independent browser
 contexts; only managed email/password endpoints are simulated. It starts its
 server on a fresh ephemeral port. The invitation suite tests authorization and
-server-key separation without sending email.
+server-key separation without sending email. This PostgreSQL group remains a
+legacy compatibility test. The current Cloudflare backend has separate actual
+Workerd/D1 account and Chromium tests in `catering/cloudflare/` with real hashing,
+cookie sessions, company approvals, revocation, chunked files and offline sync.
+Run `npm test` and `npm run test:browser` in that directory after `npm ci`.
 
 The shopping suite checks inclusive date ranges, all or individual bookings,
 combined pack rounding, catalog prices, stock and incoming-order deductions,

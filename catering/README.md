@@ -90,8 +90,8 @@ financial entries and costs; explicitly replacing a device backup can restore an
 earlier local state, while shared imports retain accepted history.
 
 These are recorded payments, not payment processing. All financial operations work
-offline. Apply backend migration 003 before enabling shared accounts; its validation,
-revision transaction and history protection run inside the same company commit.
+offline. The Cloudflare backend validates the same financial rules and permanent
+history in every company commit. The older SQL migration 003 is a legacy reference.
 
 ## Price changes and booking history
 
@@ -134,7 +134,7 @@ Selections and bought checks survive reopening offline. They are local in
 device-only mode. Once company sync is activated, each approved editing login's
 shopping plan also synchronizes with that login on other devices through the same
 revision-controlled company document. Changing a shopping quantity requires a new
-checkmark. Apply migrations 001, 002 and 003 before activating shared accounts.
+checkmark. Use the Cloudflare schema when activating the current backend.
 
 Each booking can choose round, rectangular, or mixed tablecloths. Mixed bookings
 enter round dining tables; the remainder are rectangular. Regular, kids and head
@@ -231,11 +231,14 @@ The ordinary planner and conversation preview remain available offline.
 Empty public settings deliberately leave the app in local-only mode, explicitly
 labeled This device only. Existing records and all local operations remain usable.
 
-After configuring Supabase, managed Auth owns logins and email verification.
-The platform owner approves every company and user. Staff can edit; viewers can
-read. Database row-level security and procedures enforce isolation independently
-of the interface. Company admins cannot approve users themselves. See the backend
-README for setup and manually shared activation links that send no email.
+The current deployment target is the owner's Cloudflare account. See
+[cloudflare/README.md](cloudflare/README.md) for the Worker, D1 database, private
+activation links and deployment. The platform owner approves every company and
+user. Company admins and staff can edit; viewers can read. Server authorization
+enforces isolation independently of the interface. Company admins cannot approve
+users themselves. All routine company and user management stays in this app.
+The older backend/ directory documents the previous PostgreSQL option and is not
+required for Cloudflare. Empty settings do not mean that online login is active.
 
 Caches are separate per user and company. Existing local records migrate only
 after review and a downloaded backup. Original records are removed only after a
@@ -247,9 +250,10 @@ copies, warning before discarding unsynchronized changes.
 Edits save locally and sync approximately every five seconds while visible, after
 saves, and on reconnect/focus. A server revision check and idempotent operation
 receipt prevent lost or duplicated commits. Three-way merge keeps independent
-changes; conflicts in the same field require a choice. Stock checks run in the
-same database transaction, preventing competing dispatches or receipts from
-overdrawing inventory or overreceiving purchases. Unconfirmed movements can be
+changes; conflicts in the same field require a choice. The Cloudflare server validates stock and finance before storing the revision,
+document chunks, operation receipt and audit together in one atomic D1 batch,
+preventing competing dispatches or receipts from overdrawing inventory or
+overreceiving purchases. Unconfirmed movements can be
 reviewed; accepted history is permanent. Offline booking/notes edits queue, while
 shared stock confirmations require a connection and synchronization first.
 
@@ -279,8 +283,10 @@ offline caching, supplies, fees, supplier drafts, receipts and returns. PostgreS
 checks run the actual deployment SQL in PGlite. The two-device suite uses the same
 database and authorization; only managed password/verification endpoints are
 simulated. It covers isolation, approvals, offline queues, independent merges,
-explicit conflicts and sign-out. Actual Supabase Auth and email delivery must be
-verified against the configured project before production accounts are claimed.
+explicit conflicts and sign-out. The Cloudflare account/security tests use actual
+Workerd and D1 with real password hashing and sessions; the Cloudflare browser
+suite uses those same endpoints. Verify deployed HTTPS cookies and two-device
+sync before claiming production login is active. No automatic email is sent.
 Invitation tests check authentication, administrator and recipient approval,
 redirects, unsent activation links and separation of the server key.
 Shopping tests cover combined pack rounding, date boundaries, specific selections,

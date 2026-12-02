@@ -9,5 +9,10 @@ tests/node_modules
 tests/tiles
 tests/*.png
 
+# Private Cloudflare settings and local tooling.
+catering/cloudflare/.dev.vars*
+catering/cloudflare/.env*
+catering/cloudflare/node_modules/
+
 # Extra recovery checkpoint used by the historical weather updater.
 .weather-history-cache/

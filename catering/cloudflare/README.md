@@ -1,0 +1,141 @@
+# Simcha King on the owner's Cloudflare account
+
+The portal remains on GitHub Pages. A separate Cloudflare Worker, D1 database and
+SQLite Durable Object provide accounts and company sync. No Supabase account,
+external identity provider or hosted email service is involved. Cloudflare hosts
+the backend in the owner's account, rather than on a computer in their building.
+The existing optional Google Fonts are appearance assets, not account services.
+
+The public frontend setting stays empty until the API is deployed and tested.
+An empty URL means device-only storage. Code in this directory alone does not
+create a functioning online login.
+
+## Isolation and deployment
+
+**Never attach this Worker to tools.cjaffa.com or a route that covers it.**
+The proposed new hostname is `simcha-api.cjaffa.com`. The deployment helper refuses
+existing Worker, database and DNS collisions. It never changes the portal's CNAME,
+proxy status or GitHub Pages settings, or the unrelated Money Flow Worker.
+The API needs its own HTTPS hostname under `cjaffa.com`: `workers.dev` is a
+different site and is unsuitable for reliable cross-device cookie login here.
+
+Use Node 22 or later. Install dependencies with `npm ci`. Provisioning requires
+a Cloudflare API token in **private environment secret settings**, never a chat
+message, repository file, public frontend setting or command-line argument.
+Scope it to the website's account and zone with Workers Scripts Edit, D1 Edit,
+Zone Read, DNS Edit and Workers Routes Edit. Cloudflare may label the D1 permission
+Cloudflare D1 Edit. Use the account that owns `cjaffa.com`.
+
+Set `CLOUDFLARE_API_TOKEN` and `SIMCHA_OWNER_EMAIL` privately, then run:
+
+```sh
+cd catering/cloudflare
+npm ci
+npm test
+npm run test:browser
+node deploy.mjs --api-host simcha-api.cjaffa.com
+```
+
+The helper checks existing resources, creates a new dedicated D1 database, applies
+the schema, deploys the API with its private owner email/setup secret, verifies
+HTTPS health and saves a one-time owner activation link privately in
+`.wrangler/deployment/owner-activation.txt`. All files in that directory are
+ignored by Git. Keep that directory private and retain its deployment manifest
+for updates. The helper prints neither the token nor the activation link.
+It makes no paid-plan changes or purchases. If Cloudflare reports a quota or plan
+constraint, inspect that response before changing an account plan.
+
+After deploying, test the updated frontend and API with private browser request
+overrides while keeping the browser origin `https://tools.cjaffa.com`. A localhost
+origin is deliberately rejected by the production API. Verify actual HTTPS
+cookies, company isolation and two-device sync with temporary approved test
+accounts. Keep the owner activation link unused for the owner. Then set the public configuration to
+`provider:'cloudflare', url:'https://simcha-api.cjaffa.com/api'`, bump the scoped
+service-worker cache, publish the frontend through GitHub Pages and verify it live.
+The owner link expires after 48 hours and can be exchanged only once. Password
+setup lasts 15 minutes; choose the password before closing that setup window.
+After successful activation, remove the `OWNER_SETUP_KEY` Worker secret and delete
+the local bootstrap key and activation-link files. Keep `OWNER_EMAIL` reserved.
+Do not re-run initial bootstrap to recover an existing owner account.
+
+For an update, retain the private manifest and deploy the existing dedicated
+Worker using `.wrangler/deployment/wrangler.json`. Run migrations and tests first.
+Do not run the first-deployment helper after removing bootstrap secrets; ordinary
+updates use `wrangler deploy --config .wrangler/deployment/wrangler.json`.
+
+## Managing accounts on the website
+
+The owner approves companies and users in Company & sync. Company administrators
+and staff edit their company's records; viewers read them. Only the website owner
+approves accounts, changes access, suspends companies and creates login/reset
+links. Request a login submits an approval request without creating a usable
+password or signed-in session. The owner shares the one-time activation link
+directly with the approved person, who chooses their own password.
+
+Forgot password submits a request for the owner's dashboard. It does not send
+email. Reset login produces a new private link. Setting the replacement password
+revokes every previous session. The owner can request their own reset while
+signed in and create the link from their dashboard. Recovery after losing every
+owner session requires trusted Cloudflare account access: use a private D1
+operation to create an expiring setup token for the existing owner, rather than
+making another person an owner or deleting company data.
+
+## Storage and sync
+
+Passwords use salted PBKDF2-SHA256 with 600,000 iterations. Native WebCrypto is used
+when supported; the tested standard implementation preserves the same work factor
+on Workerd versions with native iteration caps. Hashing and validation run in the
+Durable Object, whose request CPU budget accommodates these operations.
+Sessions are opaque random tokens in HttpOnly, Secure, host-only cookies with
+SameSite=Strict. Only SHA256 token digests are stored in D1. The frontend stores
+a public session marker, not a bearer credential. Mutation requests require an
+exact allowed origin and a matching CSRF token. CORS allows only the portal origin.
+Public login, signup, reset and activation endpoints have durable rate limits.
+Worker application logs are disabled; do not enable request-body logging.
+
+Every API request authenticates the session and checks current company membership.
+Account and document operations are serialized by a dedicated Durable Object.
+D1 atomic batches store the revision, complete document chunks, operation receipt
+and audit entry together. Repeated operations are idempotent; stale revisions
+return the current data for the frontend's existing three-way merge and explicit
+conflict review. Accepted stock and financial histories remain permanent.
+
+Server validation is generated from the actual planner functions, not a second
+hand-written inventory/finance implementation. Run `npm run generate` after
+changing those functions. `npm test` detects stale generated code. D1's 2 MB row
+limit is handled with Unicode-safe chunks. A single sync request has an explicit
+8 MB limit. This is a small-company deployment, not a promise of unlimited storage
+or request volume; monitor actual Cloudflare quotas before onboarding at scale.
+
+Offline access uses the existing scoped service worker and separate user/company
+device caches. Reopening the installed app offline restores its approved cached
+workspace. Edits wait locally until reconnecting or Sync now; first login, a new
+device, approvals and shared stock confirmations require internet. Revocation
+blocks future API access; it cannot remotely erase a disconnected device's cached
+copy. Sign-out removes that user's local company caches after the existing
+unsynced-change warning. Offline sign-out records a signed-out marker, so a
+remaining HttpOnly cookie cannot silently sign the person back in when the device
+reconnects. The server logout is retried on reopening. Keep exported backups as
+well as D1 recovery history.
+
+## Text booking status
+
+The existing conversation preview remains available offline. This backend does
+not provision a phone number or SMS gateway, receive public webhook messages,
+send texts or approve requests by pretending a text succeeded. Live inbox reads
+are empty and sending/configuring live texting reports that it is not connected.
+A booking cannot link to an unverified incoming request.
+
+## Verification
+
+`npm test` uses the real Workerd and D1 runtime through Miniflare. It checks
+activation/replay, cookie attributes, password reference hashes, CSRF/CORS,
+company isolation, roles/revocation, concurrent revision saves, idempotency,
+permanent payment/stock history, refund/stock bounds, Unicode files larger than
+2 MB, request limits, password resets and rate limits.
+
+`npm run test:browser` runs real Chromium against this same backend. It exercises
+owner setup, company approval, user requests/invitations, both devices, offline
+reopening and sync, and measures 375/393/412/1280px layouts with zero page errors.
+Only the existing optional font assets may use another service. These local tests
+do not replace production HTTPS/cookie verification after Cloudflare deployment.

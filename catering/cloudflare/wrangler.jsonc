@@ -1,0 +1,16 @@
+{
+  "name": "simcha-king-api",
+  "main": "worker.js",
+  "compatibility_date": "2026-08-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": {"APP_ORIGIN": "https://tools.cjaffa.com"},
+  "durable_objects": {"bindings": [{"name": "API", "class_name": "SimchaApi"}]},
+  "migrations": [{"tag": "v1", "new_sqlite_classes": ["SimchaApi"]}],
+  "d1_databases": [{
+    "binding": "DB", "database_name": "simcha-king",
+    "database_id": "REPLACE_WITH_YOUR_NEW_D1_DATABASE_ID",
+    "migrations_dir": "migrations"
+  }],
+  "observability": {"enabled": false}
+}

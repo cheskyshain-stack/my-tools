@@ -871,8 +871,9 @@ function shoppingChange(target){
 }
 
 const CLOUD_AUTH_KEY='cjCateringCloudAuthV2';
-const cloud={auth:null,profile:null,company:null,base:null,revision:0,lastSync:null,busy:false,timer:null,poll:null,error:'',blocked:false,pending:null,conflicts:[],conflictRemote:null,loading:false,migrating:false};
-function cloudConfigured(){const c=window.CATERING_CLOUD;return !!(c&&c.url&&c.publishableKey);}
+const cloud={auth:null,profile:null,company:null,base:null,revision:0,lastSync:null,busy:false,timer:null,poll:null,error:'',blocked:false,pending:null,conflicts:[],conflictRemote:null,loading:false,migrating:false,generation:0};
+function selfHosted(){return ['cloudflare','self-hosted'].includes(window.CATERING_CLOUD?.provider);}
+function cloudConfigured(){const c=window.CATERING_CLOUD;return !!(c&&c.url&&(selfHosted()||c.publishableKey));}
 function cloudCanWrite(){return !cloudConfigured()||!cloud.company||cloud.profile?.isAdmin||cloud.company.role!=='viewer';}
 function cloudData(s){return {...structuredClone(s),lastExport:null};}
 function stableJSON(value){if(Array.isArray(value))return '['+value.map(stableJSON).join(',')+']';if(value&&typeof value==='object')return '{'+Object.keys(value).sort().map(k=>JSON.stringify(k)+':'+stableJSON(value[k])).join(',')+'}';return JSON.stringify(value);}
@@ -894,16 +895,23 @@ function mergeDocuments(base,local,remote,choices={}){
  return {data:merge(base,local,remote,'records'),conflicts};
 }
 function authStorage(){try{return JSON.parse(localStorage.getItem(CLOUD_AUTH_KEY)||'null');}catch{return null;}}
-function saveAuth(value){cloud.auth=value;if(value)localStorage.setItem(CLOUD_AUTH_KEY,JSON.stringify(value));else localStorage.removeItem(CLOUD_AUTH_KEY);}
+function resetCloudWorkspace(){clearTimeout(cloud.timer);cloud.generation++;cloud.busy=false;cloud.profile=null;cloud.company=null;cloud.base=null;cloud.pending=null;cloud.conflicts=[];cloud.conflictRemote=null;cloud.error='';cloud.blocked=false;cloud.migrating=false;cloud.revision=0;cloud.lastSync=null;KEY=LEGACY_KEY;BACKUP_KEY='cjCateringLastGoodV1';lastRaw=null;state=validState(fresh());selected=null;selectedPurchase=null;view='account';}
+function saveAuth(value){if(value?.user?.id&&cloud.profile?.userId&&value.user.id!==cloud.profile.userId)resetCloudWorkspace();cloud.auth=value;if(value)localStorage.setItem(CLOUD_AUTH_KEY,JSON.stringify(value));else localStorage.removeItem(CLOUD_AUTH_KEY);}
 async function cloudFetch(path,{method='GET',body=null,auth=true,retry=true}={}){
  const config=window.CATERING_CLOUD;
  if(!cloudConfigured())throw Error('Shared company accounts are not configured yet.');
  const url=new URL(config.url);if(url.protocol!=='https:'&&!['localhost','127.0.0.1'].includes(url.hostname))throw Error('The company server must use HTTPS.');
  if(auth&&cloud.auth&&cloud.auth.expires_at&&cloud.auth.expires_at<Date.now()/1000+30)await refreshCloudAuth();
- const headers={'apikey':config.publishableKey,'Content-Type':'application/json'};
+ const headers={'Content-Type':'application/json'};if(!selfHosted())headers.apikey=config.publishableKey;
+ if(selfHosted()&&method!=='GET'){
+  if(!cloud.csrfToken){const r=await fetch(config.url.replace(/\/$/,'')+'/auth/v1/csrf',{credentials:'include',cache:'no-store'});if(!r.ok)throw Error('The company server could not prepare a secure request.');cloud.csrfToken=(await r.json()).token;}
+  headers['X-CSRFToken']=cloud.csrfToken;
+ }
  if(auth){if(!cloud.auth?.access_token)throw Error('Sign in to your company first.');headers.Authorization='Bearer '+cloud.auth.access_token;}
- let response;try{response=await fetch(config.url.replace(/\/$/,'')+path,{method,headers,body:body===null?undefined:JSON.stringify(body),cache:'no-store'});}catch{const error=Error('Connection unavailable. Changes stay queued on this device.');error.network=true;throw error;}
+ let response;try{response=await fetch(config.url.replace(/\/$/,'')+path,{method,headers,body:body===null?undefined:JSON.stringify(body),cache:'no-store',credentials:selfHosted()?'include':'omit'});}catch{const error=Error('Connection unavailable. Changes stay queued on this device.');error.network=true;throw error;}
  let data=null;try{data=await response.json();}catch{}
+ if(selfHosted()&&data?.csrf_token)cloud.csrfToken=data.csrf_token;
+ if(selfHosted()&&response.status===403&&data?.code==='csrf_failed'&&retry){cloud.csrfToken=null;return cloudFetch(path,{method,body,auth,retry:false});}
  if(response.status===401&&auth&&retry&&cloud.auth?.refresh_token){await refreshCloudAuth();return cloudFetch(path,{method,body,auth,retry:false});}
  if(!response.ok){const error=Error(data?.msg||data?.message||data?.error_description||data?.error||'The company server rejected this request.');error.status=response.status;throw error;}
  return data;
@@ -932,7 +940,7 @@ function cloudGate(){return cloudConfigured()&&!cloud.company;}
 async function loadCloudProfile(){cloud.profile=await rpc('catering_session');return cloud.profile;}
 async function switchCompany(id,{initial=false}={}){
  const company=cloud.profile?.companies.find(c=>c.id===id&&c.status==='active');if(!company)throw Error('This company is not active or access has not been approved.');
- cloud.company=company;cloud.error='';cloud.blocked=false;cloud.conflicts=[];cloud.conflictRemote=null;cloud.pending=null;selected=null;selectedPurchase=null;search='';view='bookings';
+ cloud.generation++;cloud.busy=false;cloud.company=company;cloud.error='';cloud.blocked=false;cloud.conflicts=[];cloud.conflictRemote=null;cloud.pending=null;selected=null;selectedPurchase=null;search='';view='bookings';
  KEY='cjCateringCompanyV2:'+cloud.profile.userId+':'+id;BACKUP_KEY=KEY+':lastGood';
  let meta=null;try{meta=JSON.parse(localStorage.getItem(syncMetaKey())||'null');}catch{}
  lastRaw=localStorage.getItem(KEY);state=lastRaw?validState(JSON.parse(lastRaw)):validState(fresh());readError=false;recovered=false;
@@ -943,15 +951,22 @@ async function switchCompany(id,{initial=false}={}){
 }
 async function initializeCloud(){
  if(!cloudConfigured())return;
- cloud.auth=authStorage();cloud.loading=true;if(!cloud.poll)cloud.poll=setInterval(()=>{if(document.visibilityState==='visible'&&navigator.onLine&&cloud.company&&!cloud.blocked)syncCompany().catch(()=>{});},5000);render();
+ cloud.auth=authStorage();if(selfHosted()&&cloud.auth?.access_token!=='in-house-session')saveAuth(null);cloud.loading=true;if(!cloud.poll)cloud.poll=setInterval(()=>{if(document.visibilityState==='visible'&&navigator.onLine&&cloud.company&&!cloud.blocked)syncCompany().catch(()=>{});},5000);render();
  try{
   const hash=new URLSearchParams(location.hash.slice(1));
-  if(hash.has('access_token')){
+  if(selfHosted()&&hash.has('setup_token')){
+   resetCloudWorkspace();const token=hash.get('setup_token');history.replaceState(history.state,'',location.pathname+location.search);
+   const session=await cloudFetch('/auth/v1/exchange',{method:'POST',auth:false,body:{token}});localStorage.removeItem('cjCateringSignedOutV1');saveAuth({...session,expires_at:Math.floor(Date.now()/1000)+(session.expires_in||3600)});
+   cloud.loading=false;view='account';render();passwordRecoveryDialog();return;
+  }
+  if(!selfHosted()&&hash.has('access_token')){
    cloud.auth={access_token:hash.get('access_token'),refresh_token:hash.get('refresh_token'),expires_at:Math.floor(Date.now()/1000)+Number(hash.get('expires_in')||3600)};
    const user=await cloudFetch('/auth/v1/user');cloud.auth.user=user;saveAuth(cloud.auth);
    history.replaceState(history.state,'',location.pathname+location.search);
    if(['recovery','invite'].includes(hash.get('type'))){cloud.loading=false;view='account';render();passwordRecoveryDialog();return;}
   }
+  if(selfHosted()&&localStorage.getItem('cjCateringSignedOutV1')){saveAuth(null);if(navigator.onLine){try{await cloudFetch('/auth/v1/logout',{method:'POST',auth:false,body:{}});}catch{}}cloud.loading=false;render();return;}
+  if(!cloud.auth&&selfHosted()&&navigator.onLine){try{const session=await cloudFetch('/auth/v1/token?grant_type=refresh_token',{method:'POST',auth:false,body:{}});saveAuth({...session,expires_at:Math.floor(Date.now()/1000)+(session.expires_in||3600)});}catch{}}
   if(!cloud.auth){cloud.loading=false;render();return;}
   let selectedCompany=null;try{selectedCompany=JSON.parse(localStorage.getItem('cjCateringSelectedCompanyV2')||'null');}catch{}
   if(!navigator.onLine&&selectedCompany){
@@ -959,7 +974,7 @@ async function initializeCloud(){
    const meta=JSON.parse(localStorage.getItem(key+':sync')||'null');
    if(meta?.profile&&cloud.auth.user?.id===selectedCompany.userId){cloud.profile=meta.profile;cloud.loading=false;await switchCompany(selectedCompany.id,{initial:true});return;}
   }
-  await cloudFetch('/auth/v1/user');await loadCloudProfile();cloud.loading=false;
+  const identity=await cloudFetch('/auth/v1/user');if(selfHosted()&&identity.password_setup){cloud.loading=false;view='account';render();passwordRecoveryDialog();return;}await loadCloudProfile();cloud.loading=false;
   const available=cloud.profile.companies.filter(c=>c.status==='active');
   if(available.length)await switchCompany(available.find(c=>c.id===selectedCompany?.id)?.id||available[0].id,{initial:true});else render();
  }catch(error){cloud.loading=false;cloud.error=error.message;render();}
@@ -977,12 +992,13 @@ function applyMerged(remote,revision,choices={}){
 async function syncCompany({initial=false,force=false}={}){
  if(!cloudConfigured()||!cloud.company||cloud.busy||cloud.conflicts.length||(!force&&cloud.blocked))return;
  if(!navigator.onLine){renderCloudBar();return;}
+ const generation=cloud.generation,current=()=>generation===cloud.generation;
  cloud.busy=true;cloud.error='';renderCloudBar();
  try{
   if(!cloud.pending){
-   const head=await documentRecord(true);
+   const head=await documentRecord(true);if(!current())return;
    if(initial||Number(head.revision)!==cloud.revision||!cloud.base){
-    const remote=await documentRecord();
+    const remote=await documentRecord();if(!current())return;
     if(remote.data){
      const data=cloudData(validState(remote.data));
      if(editingCompanyRecord()&&!initial){cloud.busy=false;renderCloudBar();return;}
@@ -997,38 +1013,42 @@ async function syncCompany({initial=false,force=false}={}){
    if(!cloudCanWrite()){cloud.error='Read-only access: local changes cannot be uploaded.';break;}
    if(!cloud.pending){cloud.pending={operation:uid(),revision:cloud.revision,data:cloudData(state)};saveCloudMeta();}
    const pending=cloud.pending;
-   const result=await rpc('catering_commit',{p_company:cloud.company.id,p_expected_revision:pending.revision,p_operation:pending.operation,p_data:pending.data});
+   const result=await rpc('catering_commit',{p_company:cloud.company.id,p_expected_revision:pending.revision,p_operation:pending.operation,p_data:pending.data});if(!current())return;
    if(result.conflict){cloud.pending=null;saveCloudMeta();if(editingCompanyRecord())break;if(!applyMerged(cloudData(validState(result.data)),Number(result.revision)))break;continue;}
    cloud.base=pending.data;cloud.revision=Number(result.revision);cloud.pending=null;cloud.lastSync=new Date().toISOString();saveCloudMeta();
    if(cloud.migrating){localStorage.removeItem(LEGACY_KEY);localStorage.removeItem('cjCateringLastGoodV1');localStorage.setItem('cjCateringLegacyMigratedV2',cloud.company.id);cloud.migrating=false;}
   }
   cloud.lastSync=new Date().toISOString();saveCloudMeta();
   if(!editingCompanyRecord())render();else renderCloudBar();
- }catch(error){cloud.error=error.message;if(error.status&&error.status!==401&&error.status!==429){cloud.pending=null;cloud.blocked=true;try{saveCloudMeta();}catch{}}if(view==='account'&&!$('#editor').open)renderAccount();}
- finally{cloud.busy=false;renderCloudBar();}
+ }catch(error){if(!current())return;cloud.error=error.message;if(error.status&&error.status!==401&&error.status!==429){cloud.pending=null;cloud.blocked=true;try{saveCloudMeta();}catch{}}if(view==='account'&&!$('#editor').open)renderAccount();}
+ finally{if(current()){cloud.busy=false;renderCloudBar();}}
 }
 function renderCloudGate(){renderCloudBar();renderAccount();}
-function authForm(){return `<section class="panel auth-panel"><p class="eyebrow">Company workspace</p><h2>Sign in</h2><p class="muted">Each company has its own approved users and separate records.</p>${cloud.error?`<div class="error">${esc(cloud.error)}</div>`:''}<form id="cloud-login-form"><label class="field">Email<input name="email" type="email" autocomplete="username" required maxlength="200"></label><label class="field">Password<input name="password" type="password" autocomplete="current-password" required></label><div class="error" role="alert"></div><button type="submit" class="btn primary">Sign in</button></form><div class="row" style="margin-top:18px">${action('cloud-signup','Create login / request access')}${action('cloud-forgot','Forgot password')}</div><p class="hint">Creating a login does not grant company access. You must verify your email and be approved.</p></section>`;}
+function authForm(){return `<section class="panel auth-panel"><p class="eyebrow">Company workspace</p><h2>Sign in</h2><p class="muted">Each company has its own approved users and separate records.</p>${cloud.error?`<div class="error">${esc(cloud.error)}</div>`:''}<form id="cloud-login-form"><label class="field">Email<input name="email" type="email" autocomplete="username" required maxlength="200"></label><label class="field">Password<input name="password" type="password" autocomplete="current-password" required></label><div class="error" role="alert"></div><button type="submit" class="btn primary">Sign in</button></form><div class="row" style="margin-top:18px">${action('cloud-signup',selfHosted()?'Request a login':'Create login / request access')}${action('cloud-forgot','Forgot password')}</div><p class="hint">${selfHosted()?'The website administrator approves each company and user, then shares a private activation link.':'Creating a login does not grant company access. You must verify your email and be approved.'}</p></section>`;}
 function renderAccount(){
  const main=$('#main');
- if(!cloudConfigured()){main.innerHTML=heading('Company & sync','Company details, device records, and online access.')+`<section class="panel"><h3>${esc(state.settings.companyName)}</h3><p class="muted">This device’s records are still saved locally. Shared company accounts and device synchronization need the Supabase project connection to be completed.</p><p class="hint">The online database must be configured before anyone can sign in. Your existing records stay available here and can be migrated after an approved company is ready.</p>${action('company-settings','Edit company details','',true)}</section>`;return;}
+ if(!cloudConfigured()){main.innerHTML=heading('Company & sync','Company details, device records, and online access.')+`<section class="panel"><h3>${esc(state.settings.companyName)}</h3><p class="muted">This device’s records are still saved locally. Shared logins and synchronization are waiting for your Cloudflare backend to be connected.</p><p class="hint">Your Cloudflare account will store logins and company records. You will manage companies and users here. Device records can be imported after an approved company is ready.</p>${action('company-settings','Edit company details','',true)}</section>`;return;}
  if(cloud.loading){main.innerHTML='<div class="panel auth-panel"><h2>Opening your workspace…</h2><p class="muted">Checking your login and approved companies.</p></div>';return;}
  if(!cloud.auth||!cloud.profile){main.innerHTML=authForm();return;}
  const active=cloud.profile.companies.filter(c=>c.status==='active');
  main.innerHTML=heading('Company & sync',esc(cloud.profile.email),action('cloud-signout','Sign out'))+`<div class="account-grid"><section class="panel"><h3>Your company</h3>${active.length?`<label class="field">Workspace<select id="company-selector">${active.map(c=>`<option value="${c.id}" ${cloud.company?.id===c.id?'selected':''}>${esc(c.name)} (${c.role})</option>`).join('')}</select></label><div class="row" style="margin-top:16px">${action('cloud-switch','Open selected company')}${cloud.company?action('company-settings','Company details'):''}</div>`:'<p class="muted">No company access has been approved yet.</p><button type="button" class="btn" data-action="cloud-check-access">Check approval</button>'}<p class="hint">Company records and inventory are isolated. You can only open companies approved for your account.</p></section><section class="panel"><h3>Device synchronization</h3><p class="muted">${cloud.company?(cloud.lastSync?'Last synchronized: '+esc(new Date(cloud.lastSync).toLocaleString()):'This device has not completed a sync yet.'):'Open an approved company to sync its records.'}</p><p>${cloud.company?(unsynced()?'There are changes waiting on this device.':'This device is up to date.'):'Your local-only records have not been uploaded.'}</p>${cloud.error?`<div class="error">${esc(cloud.error)}</div>`:''}<div class="row">${cloud.company?action('cloud-sync','Sync now','',true):''}${cloud.conflicts.length?action('cloud-conflicts','Review conflicting changes'):''}${pendingMovements().length&&cloud.error?action('cloud-discard-movements','Review unconfirmed stock movements'):''}</div><p class="hint">Edits are saved locally first. Shared changes are checked about every five seconds while the app is open. Offline edits wait for a connection. Stock confirmations require a successful sync.</p></section></div><section class="panel"><h3>Request company access</h3><form id="cloud-access-form" class="form-grid"><label class="field">Company name<input name="companyName" maxlength="200" required value="${esc(localStorage.getItem('cjCateringRequestedCompanyV2')||'')}"></label><div class="row" style="align-self:end"><button type="submit" class="btn">Submit access request</button></div></form><p class="hint">The administrator reviews each company and user. Existing approval is never granted automatically.</p></section>${migrationAvailable()?`<section class="panel"><h3>Existing records on this device</h3><p class="muted">The original local planner has records that have not been uploaded. Review and import them into this company when you are ready.</p>${action('cloud-migrate','Review local records')}</section>`:''}${cloud.profile.isAdmin?'<section class="panel"><div class="row spread"><h3 class="no-margin">Company administration</h3>'+action('cloud-admin-refresh','Refresh requests')+'</div><div class="row" style="margin-top:18px">'+action('cloud-new-company','+ Approve new company','',true)+action('cloud-approve-member','Approve / update user')+'</div><div id="cloud-admin-content" style="margin-top:22px"></div></section>':''}`;
  if(cloud.profile.isAdmin)loadAdminPanel().catch(error=>{if($('#cloud-admin-content'))$('#cloud-admin-content').innerHTML=`<p class="cloud-error">${esc(error.message)}</p>`;});
 }
-async function login(form){const email=form.elements.email.value.trim(),password=form.elements.password.value;const result=await cloudFetch('/auth/v1/token?grant_type=password',{method:'POST',auth:false,body:{email,password}});saveAuth({...result,expires_at:Math.floor(Date.now()/1000)+(result.expires_in||3600)});await initializeCloud();}
-function signupDialog(){openDialog('Create your login',`<form id="cloud-signup-form"><p class="muted">Verify your email, then request access. Company access requires administrator approval.</p><div class="form-grid">${field('Email','email','','email','required maxlength="200" autocomplete="username"')}${field('Password (at least 10 characters)','password','','password','required minlength="10" autocomplete="new-password"')}<label class="field wide">Company name<input name="companyName" required maxlength="200"></label></div><div class="error" role="alert"></div><div class="actions">${action('close-dialog','Cancel')}<button type="submit" class="btn primary">Create login</button></div></form>`);}
-async function signup(form){const email=form.elements.email.value.trim(),password=form.elements.password.value,company=form.elements.companyName.value.trim();localStorage.setItem('cjCateringRequestedCompanyV2',company);const redirect=location.origin+'/catering/';const result=await cloudFetch('/auth/v1/signup?redirect_to='+encodeURIComponent(redirect),{method:'POST',auth:false,body:{email,password}});if(result.access_token){saveAuth({...result,expires_at:Math.floor(Date.now()/1000)+(result.expires_in||3600)});closeDialog();await initializeCloud();}else{closeDialog();notify('Check your email to verify the login, then sign in and submit your access request.');}}
-function forgotDialog(){openDialog('Reset password',`<form id="cloud-forgot-form">${field('Your login email','email','','email','required maxlength="200"')}<div class="error" role="alert"></div><div class="actions">${action('close-dialog','Cancel')}<button type="submit" class="btn primary">Send reset link</button></div></form>`);}
-function passwordRecoveryDialog(){openDialog('Choose a new password',`<form id="cloud-password-form">${field('New password','password','','password','required minlength="10" autocomplete="new-password"')}<div class="error" role="alert"></div><div class="actions"><button type="submit" class="btn primary">Update password</button></div></form>`);}
+async function login(form){const email=form.elements.email.value.trim(),password=form.elements.password.value;const result=await cloudFetch('/auth/v1/token?grant_type=password',{method:'POST',auth:false,body:{email,password}});if(selfHosted())localStorage.removeItem('cjCateringSignedOutV1');saveAuth({...result,expires_at:Math.floor(Date.now()/1000)+(result.expires_in||3600)});await initializeCloud();}
+function signupDialog(){if(selfHosted()){openDialog('Request your login',`<form id="cloud-signup-form"><p class="muted">The website administrator will review your request and share a private activation link. You will choose your password when you open it.</p><div class="form-grid">${field('Email','email','','email','required maxlength="200" autocomplete="username"')}<label class="field">Company name<input name="companyName" required maxlength="200"></label></div><div class="error" role="alert"></div><div class="actions">${action('close-dialog','Cancel')}<button type="submit" class="btn primary">Request login</button></div></form>`);return;}
+ openDialog('Create your login',`<form id="cloud-signup-form"><p class="muted">Verify your email, then request access. Company access requires administrator approval.</p><div class="form-grid">${field('Email','email','','email','required maxlength="200" autocomplete="username"')}${field('Password (at least 10 characters)','password','','password',`required minlength="${selfHosted()?12:10}" maxlength="256" autocomplete="new-password"`)}<label class="field wide">Company name<input name="companyName" required maxlength="200"></label></div><div class="error" role="alert"></div><div class="actions">${action('close-dialog','Cancel')}<button type="submit" class="btn primary">Create login</button></div></form>`);}
+
+async function signup(form){const email=form.elements.email.value.trim(),company=form.elements.companyName.value.trim();localStorage.setItem('cjCateringRequestedCompanyV2',company);if(selfHosted()){const result=await cloudFetch('/auth/v1/signup',{method:'POST',auth:false,body:{email,companyName:company}});closeDialog();notify(result.message);return;}const password=form.elements.password.value,redirect=location.origin+'/catering/';const result=await cloudFetch('/auth/v1/signup?redirect_to='+encodeURIComponent(redirect),{method:'POST',auth:false,body:{email,password}});if(result.access_token){saveAuth({...result,expires_at:Math.floor(Date.now()/1000)+(result.expires_in||3600)});closeDialog();await initializeCloud();}else{closeDialog();notify('Check your email to verify the login, then sign in and submit your access request.');}}
+
+function forgotDialog(){openDialog('Reset password',`<form id="cloud-forgot-form">${selfHosted()?'<p class="muted">The website administrator will review your request and share a private password reset link.</p>':''}${field('Your login email','email','','email','required maxlength="200"')}<div class="error" role="alert"></div><div class="actions">${action('close-dialog','Cancel')}<button type="submit" class="btn primary">${selfHosted()?'Request reset link':'Send reset link'}</button></div></form>`);}
+function passwordRecoveryDialog(){openDialog('Choose a new password',`<form id="cloud-password-form">${field('New password','password','','password',`required minlength="${selfHosted()?12:10}" maxlength="256" autocomplete="new-password"`)}<div class="error" role="alert"></div><div class="actions"><button type="submit" class="btn primary">Update password</button></div></form>`);}
 async function signout(){
  if(unsynced()&&!confirm('This device has unsynchronized changes. Download a backup before signing out. Sign out and remove this device’s company copies?'))return;
+ if(selfHosted())localStorage.setItem('cjCateringSignedOutV1','true');
  try{await cloudFetch('/auth/v1/logout',{method:'POST',body:{}});}catch{}
  const userId=cloud.profile?.userId||cloud.auth?.user?.id;
  if(userId){const prefix='cjCateringCompanyV2:'+userId+':';Object.keys(localStorage).filter(k=>k.startsWith(prefix)).forEach(k=>localStorage.removeItem(k));}
- saveAuth(null);cloud.profile=null;cloud.company=null;cloud.base=null;cloud.pending=null;cloud.conflicts=[];cloud.error='';cloud.loading=false;KEY=LEGACY_KEY;BACKUP_KEY='cjCateringLastGoodV1';lastRaw=localStorage.getItem(KEY);state=validState(fresh());selected=null;view='account';render();
+ cloud.generation++;saveAuth(null);cloud.csrfToken=null;cloud.profile=null;cloud.company=null;cloud.base=null;cloud.pending=null;cloud.conflicts=[];cloud.error='';cloud.loading=false;KEY=LEGACY_KEY;BACKUP_KEY='cjCateringLastGoodV1';lastRaw=localStorage.getItem(KEY);state=validState(fresh());selected=null;view='account';render();
 }
 function prepareSharedStock(open){if(!cloudConfigured()||!cloud.company){open();return;}if(!navigator.onLine){notify('Connect to confirm shared stock. Bookings and notes can still be edited offline.');return;}syncCompany({force:true}).then(()=>{if(cloud.error||cloud.conflicts.length||unsynced())throw Error('Finish synchronization before confirming shared stock. Open Company & sync for details.');open();}).catch(error=>notify(error.message));}
 function migrationAvailable(){return cloud.company&&cloudCanWrite()&&!localStorage.getItem('cjCateringLegacyMigratedV2')&&!!localStorage.getItem(LEGACY_KEY);}
@@ -1045,14 +1065,14 @@ function pendingStockDialog(){const moves=pendingMovements();openDialog('Unconfi
 async function discardPendingStock(){const ids=new Set(pendingMovements().map(m=>m.id));if(transact(s=>{s.movements=s.movements.filter(m=>!ids.has(m.id));refreshOrderStatuses(s);},'Unconfirmed movements discarded')){cloud.pending=null;cloud.blocked=false;cloud.error='';saveCloudMeta();closeDialog();await syncCompany({force:true});}}
 async function loadAdminPanel(){
  if(!cloud.profile?.isAdmin)return;
- const [requests,members]=await Promise.all([cloudFetch('/rest/v1/catering_access_requests?status=eq.pending&select=*&order=created_at.asc'),cloudFetch('/rest/v1/catering_members?select=company_id,email,role,status&order=email.asc')]);
+ const [requests,members,resets]=await Promise.all([cloudFetch('/rest/v1/catering_access_requests?status=eq.pending&select=*&order=created_at.asc'),cloudFetch('/rest/v1/catering_members?select=company_id,email,role,status&order=email.asc'),selfHosted()?cloudFetch('/admin/reset-requests'):Promise.resolve([])]);
  const target=$('#cloud-admin-content');if(!target)return;
- target.innerHTML=`<h3>Pending access requests (${requests.length})</h3>${requests.length?requests.map(r=>`<div class="list-row"><div><strong>${esc(r.email)}</strong><p class="muted">${esc(r.company_name)}</p></div><div class="row">${action('cloud-review-request','Review',`data-id="${r.id}" data-email="${esc(r.email)}" data-company="${esc(r.company_name)}"`)}${action('cloud-decline-request','Decline',`data-id="${r.id}"`)}</div></div>`).join(''):'<p class="hint">No requests waiting.</p>'}<h3 style="margin-top:26px">Approved companies</h3>${cloud.profile.companies.map(c=>`<div class="list-row"><div><strong>${esc(c.name)}</strong><p class="hint">${c.status}</p></div>${action('cloud-company-status',c.status==='active'?'Suspend':'Reactivate',`data-id="${c.id}" data-status="${c.status==='active'?'suspended':'active'}"`)}</div>`).join('')}<h3 style="margin-top:26px">Users</h3>${members.map(m=>`<div class="list-row"><div><strong>${esc(m.email)}</strong><p class="hint">${esc(cloud.profile.companies.find(c=>c.id===m.company_id)?.name||'Company')} · ${m.role} · ${m.status}</p></div><div class="row">${action('cloud-edit-member','Edit',`data-company-id="${m.company_id}" data-email="${esc(m.email)}" data-role="${m.role}" data-status="${m.status}"`)}${m.status==='active'?action('cloud-login-invite','Login invite',`data-company-id="${m.company_id}" data-email="${esc(m.email)}"`):''}</div></div>`).join('')}`;
+ target.innerHTML=`<h3>Pending access requests (${requests.length})</h3>${requests.length?requests.map(r=>`<div class="list-row"><div><strong>${esc(r.email)}</strong><p class="muted">${esc(r.company_name)}</p></div><div class="row">${action('cloud-review-request','Review',`data-id="${r.id}" data-email="${esc(r.email)}" data-company="${esc(r.company_name)}"`)}${action('cloud-decline-request','Decline',`data-id="${r.id}"`)}</div></div>`).join(''):'<p class="hint">No requests waiting.</p>'}<h3 style="margin-top:26px">Approved companies</h3>${cloud.profile.companies.map(c=>`<div class="list-row"><div><strong>${esc(c.name)}</strong><p class="hint">${c.status}</p></div>${action('cloud-company-status',c.status==='active'?'Suspend':'Reactivate',`data-id="${c.id}" data-status="${c.status==='active'?'suspended':'active'}"`)}</div>`).join('')}<h3 style="margin-top:26px">Users</h3>${members.map(m=>`<div class="list-row"><div><strong>${esc(m.email)}</strong><p class="hint">${esc(cloud.profile.companies.find(c=>c.id===m.company_id)?.name||'Company')} · ${m.role} · ${m.status}</p></div><div class="row">${action('cloud-edit-member','Edit',`data-company-id="${m.company_id}" data-email="${esc(m.email)}" data-role="${m.role}" data-status="${m.status}"`)}${m.status==='active'?action('cloud-login-invite',selfHosted()&&m.login_ready?'Reset login':'Login invite',`data-company-id="${m.company_id}" data-email="${esc(m.email)}" data-reset="${!!(selfHosted()&&m.login_ready)}"`):''}</div></div>`).join('')}${selfHosted()?'<h3 style="margin-top:26px">Password reset requests</h3>'+resets.map(r=>{const member=members.find(m=>m.email===r.user__email&&m.status==='active')||(r.user__email===cloud.profile.email?{company_id:''}:null);return `<div class="list-row"><div><strong>${esc(r.user__email)}</strong><p class="hint">${esc(new Date(r.requested_at).toLocaleString())}</p></div>${member?action('cloud-login-invite','Create reset link',`data-company-id="${member.company_id}" data-email="${esc(r.user__email)}" data-reset="true"`):'<span class="hint">Approve company access before creating a link.</span>'}</div>`;}).join('')+(resets.length?'':'<p class="hint">No password reset requests waiting.</p>'):''}`;
 }
-function createCompanyDialog(){openDialog('Approve a new company',`<form id="cloud-company-form"><div class="form-grid">${field('Company name','name','','text','required maxlength="200"')}${field('Approved company administrator email','email','','email','maxlength="200"')}</div><p class="hint">The approved person creates a login with this email and verifies it. No invitation email is sent automatically.</p><div class="error" role="alert"></div><div class="actions">${action('close-dialog','Cancel')}<button type="submit" class="btn primary">Approve company</button></div></form>`);}
+function createCompanyDialog(){openDialog('Approve a new company',`<form id="cloud-company-form"><div class="form-grid">${field('Company name','name','','text','required maxlength="200"')}${field('Approved company administrator email','email','','email','maxlength="200"')}</div><p class="hint">${selfHosted()?'After approval, use Login invite to create a private activation link for that person. They choose their own password.':'The approved person creates a login with this email and verifies it. No invitation email is sent automatically.'}</p><div class="error" role="alert"></div><div class="actions">${action('close-dialog','Cancel')}<button type="submit" class="btn primary">Approve company</button></div></form>`);}
 function memberDialog(b=null){openDialog('Approve or update a user',`<form id="cloud-member-form"><div class="form-grid"><label class="field">Company<select name="companyId">${cloud.profile.companies.map(c=>`<option value="${c.id}" ${b?.dataset.companyId===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label>${field('User email','email',b?.dataset.email||'','email','required maxlength="200"')}<label class="field">Role<select name="role"><option value="staff">Staff (edit records)</option><option value="admin">Company admin (edit records)</option><option value="viewer">Viewer (read only)</option></select></label><label class="field">Access<select name="status"><option value="active">Approved</option><option value="disabled">Disabled</option></select></label></div><div class="error" role="alert"></div><div class="actions">${action('close-dialog','Cancel')}<button type="submit" class="btn primary">Save approval</button></div></form>`);if(b){$('#cloud-member-form [name=role]').value=b.dataset.role;$('#cloud-member-form [name=status]').value=b.dataset.status;}}
 function requestDialog(b){openDialog('Review company access',`<form id="cloud-approve-form" data-id="${b.dataset.id}"><p><strong>${esc(b.dataset.email)}</strong><br>Requested company: ${esc(b.dataset.company)}</p><div class="form-grid"><label class="field">Approve into<select name="companyId"><option value="">Create requested company</option>${cloud.profile.companies.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select></label><label class="field">Role<select name="role"><option value="admin">Company admin</option><option value="staff">Staff</option><option value="viewer">Viewer</option></select></label></div><div class="error" role="alert"></div><div class="actions">${action('close-dialog','Cancel')}<button type="submit" class="btn primary">Approve access</button></div></form>`);}
-async function createLoginInvitation(companyId,email){const result=await cloudFetch('/functions/v1/catering-invite',{method:'POST',body:{companyId,email}});openDialog('Approved user activation link',`<p>This login is approved for <strong>${esc(email)}</strong>. Share this one-time activation link directly with that person. Opening it lets them choose their own password. No email has been sent.</p><label class="field">Activation link<input id="login-invite-link" type="url" readonly value="${esc(result.link)}"></label><div class="actions">${action('close-dialog','Close')}${action('cloud-copy-invite','Copy activation link','',true)}</div>`);}
+async function createLoginInvitation(companyId,email,reset=false){const result=await cloudFetch('/functions/v1/catering-invite',{method:'POST',body:{companyId,email,...(selfHosted()?{reset}:{})}});openDialog(reset?'Approved user password reset link':'Approved user activation link',`<p>This login is approved for <strong>${esc(email)}</strong>. Share this one-time activation link directly with that person. Opening it lets them choose their own password. No email has been sent.</p><label class="field">Activation link<input id="login-invite-link" type="url" readonly value="${esc(result.link)}"></label><div class="actions">${action('close-dialog','Close')}${action('cloud-copy-invite','Copy activation link','',true)}</div>`);}
 function cloudClick(b){
  const run=task=>Promise.resolve().then(task).catch(error=>notify(error.message));
  switch(b.dataset.action){
@@ -1071,7 +1091,7 @@ function cloudClick(b){
  case 'cloud-new-company':createCompanyDialog();return true;
  case 'cloud-approve-member':memberDialog();return true;
  case 'cloud-edit-member':memberDialog(b);return true;
- case 'cloud-login-invite':run(()=>createLoginInvitation(b.dataset.companyId,b.dataset.email));return true;
+ case 'cloud-login-invite':run(()=>createLoginInvitation(b.dataset.companyId,b.dataset.email,b.dataset.reset==='true'));return true;
  case 'cloud-copy-invite':navigator.clipboard.writeText($('#login-invite-link').value).then(()=>notify('Activation link copied')).catch(()=>{$('#login-invite-link').select();notify('Copy the selected activation link.');});return true;
  case 'cloud-review-request':requestDialog(b);return true;
  case 'cloud-decline-request':if(confirm('Decline this access request?'))run(async()=>{await rpc('catering_admin_decline_request',{p_request:b.dataset.id});await loadAdminPanel();});return true;
@@ -1083,8 +1103,8 @@ function cloudSubmit(form){
  const handlers={
   'cloud-login-form':()=>login(form),
   'cloud-signup-form':()=>signup(form),
-  'cloud-forgot-form':async()=>{await cloudFetch('/auth/v1/recover?redirect_to='+encodeURIComponent(location.origin+'/catering/'),{method:'POST',auth:false,body:{email:form.elements.email.value.trim()}});closeDialog();notify('If this login exists, check its email for a reset link.');},
-  'cloud-password-form':async()=>{await cloudFetch('/auth/v1/user',{method:'PUT',body:{password:form.elements.password.value}});closeDialog();await initializeCloud();notify('Password updated');},
+  'cloud-forgot-form':async()=>{const result=await cloudFetch('/auth/v1/recover?redirect_to='+encodeURIComponent(location.origin+'/catering/'),{method:'POST',auth:false,body:{email:form.elements.email.value.trim()}});closeDialog();notify(selfHosted()?result.message:'If this login exists, check its email for a reset link.');},
+  'cloud-password-form':async()=>{const result=await cloudFetch('/auth/v1/user',{method:'PUT',body:{password:form.elements.password.value}});if(selfHosted())saveAuth({...result,expires_at:Math.floor(Date.now()/1000)+(result.expires_in||3600)});closeDialog();await initializeCloud();notify('Password updated');},
   'cloud-access-form':async()=>{const name=form.elements.companyName.value.trim();await rpc('catering_request_access',{p_company_name:name});localStorage.setItem('cjCateringRequestedCompanyV2',name);notify('Access request submitted for administrator approval.');},
   'cloud-conflict-form':()=>resolveConflicts(form),
   'cloud-company-form':async()=>{await rpc('catering_admin_create_company',{p_name:form.elements.name.value.trim(),p_owner_email:form.elements.email.value.trim()});await loadCloudProfile();closeDialog();renderAccount();notify('Company approved');},
@@ -1095,6 +1115,7 @@ function cloudSubmit(form){
  const submit=form.querySelector('[type=submit]');if(submit)submit.disabled=true;
  Promise.resolve().then(handlers[form.id]).catch(error=>{const box=form.querySelector('.error');if(box)box.textContent=error.message;else notify(error.message);}).finally(()=>{if(submit)submit.disabled=false;});return true;
 }
+window.addEventListener('hashchange',()=>{if(selfHosted()&&new URLSearchParams(location.hash.slice(1)).has('setup_token'))initializeCloud();});
 window.addEventListener('online',()=>{if(cloudConfigured()&&cloud.company)syncCompany({force:true}).catch(()=>{});});
 window.addEventListener('focus',()=>{if(cloudConfigured()&&cloud.company)syncCompany().catch(()=>{});});
 

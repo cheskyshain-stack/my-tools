@@ -1,0 +1,21 @@
+{
+  "name": "simcha-king-cloudflare",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate": "node generate-validator.mjs",
+    "test": "node generate-validator.mjs --check && node test.mjs",
+    "dev": "wrangler dev --port 9041",
+    "deploy": "node deploy.mjs",
+    "test:browser": "node browser-test.mjs"
+  },
+  "dependencies": {
+    "@noble/hashes": "^2.0.1"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0",
+    "miniflare": "^4.0.0",
+    "acorn": "^8.15.0",
+    "acorn-walk": "^8.3.4"
+  }
+}
