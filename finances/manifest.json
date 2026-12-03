@@ -1,15 +1,21 @@
 {
   "name": "Money Flow",
   "short_name": "Money Flow",
-  "description": "Income splits, business tax savings, and the 10% charity goal in one place.",
+  "description": "Money Flow for Cole Healt Consulting LLC: income splits, business tax savings and charity.",
   "start_url": "/finances/",
   "scope": "/finances/",
   "display": "standalone",
-  "background_color": "#080b12",
-  "theme_color": "#080b12",
+  "background_color": "#f4f7f8",
+  "theme_color": "#f4f7f8",
   "icons": [
     {
-      "src": "/finances/icon.png",
+      "src": "/finances/icon.svg?v=4",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/finances/icon.png?v=4",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"

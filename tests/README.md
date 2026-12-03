@@ -32,6 +32,16 @@ later passage pages and grid windows, filters, source details and the phone ifra
 They verify that explicit Results navigation still opens the selected list page.
 See `torah-codes/README.md` for the edition, spelling choices and limits.
 
+## Money Flow
+
+Serve the repository root on a fresh unused port, then run
+`CJ_BASE_URL=http://127.0.0.1:<fresh-port> npm run test:money-flow` from `tests/`.
+The suite measures the light PIN screen and all seven panels at four viewport sizes,
+checks readable text contrast, new logo assets and install metadata, hidden portal
+navigation, seeded ledger preservation, pending transfers, account balances, charity
+obligations, business-entry previews, backup export, reload locking and disabled sync.
+It uses isolated sample data and makes no sync-server requests.
+
 ## Page Rewards
 
 Serve the repository root on a fresh unused port, then run
