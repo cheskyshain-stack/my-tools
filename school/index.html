@@ -1,15 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="school-light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#080b12">
-<meta name="description" content="The Yeshiva K'tana school calendar for 2026-2027, laid out month by month with every dismissal, vacation and event. Part of CJ Portal.">
+<meta name="theme-color" content="#f5f7fb">
+<meta name="description" content="School calendars for 2026-2027, with month swipes and class lists saved in your browser. Part of CJ Portal.">
 <title>School Calendar | CJ Portal</title>
-<link rel="manifest" href="/school/manifest.json">
+<link rel="manifest" href="/school/manifest.json?v=2">
 <link rel="apple-touch-icon" href="/school/icon.png">
+<link rel="icon" type="image/png" href="/school/icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="School Calendar">
 <style>
   *,*::before,*::after{box-sizing:border-box}
@@ -24,7 +25,7 @@
   }
   body .cj-page-header{width:100%;max-width:none;padding-left:0;padding-right:0}
   h2{font-family:var(--cj-display,Georgia,serif);font-weight:600;font-size:1.05rem;margin:0 0 10px;letter-spacing:-.2px}
-  p.hint{margin:0;color:var(--cj-muted,#93A3C7);font-size:12.5px}
+  p.hint{margin:0;color:var(--cj-muted,#50657a);font-size:12.5px}
 
   .card{
     background:var(--cj-card,#121D38);border:1px solid var(--cj-line,rgba(255,255,255,.08));
@@ -37,7 +38,7 @@
   .bar .spacer{flex:1 1 auto}
   .nav-btn{
     width:40px;height:40px;flex:none;border-radius:12px;cursor:pointer;
-    border:1px solid var(--cj-line,rgba(255,255,255,.09));background:rgba(255,255,255,.05);
+    border:1px solid var(--cj-line,rgba(255,255,255,.09));background:#f5f8fc;
     color:var(--cj-text,#EDF2FF);font:700 17px/1 inherit;
   }
   .nav-btn:disabled{opacity:.3}
@@ -45,24 +46,24 @@
     font-family:var(--cj-display,Georgia,serif);font-size:1.22rem;font-weight:600;
     letter-spacing:-.2px;min-width:170px;text-align:center;
   }
-  .month-name span{color:var(--cj-muted,#93A3C7);font-size:.85em;margin-left:5px}
+  .month-name span{color:var(--cj-muted,#50657a);font-size:.85em;margin-left:5px}
   .pill{
     height:38px;padding:0 14px;border-radius:999px;cursor:pointer;flex:none;
-    border:1px solid var(--cj-line,rgba(255,255,255,.09));background:rgba(255,255,255,.05);
-    color:var(--cj-muted,#93A3C7);font:700 12.5px/1 inherit;
+    border:1px solid var(--cj-line,rgba(255,255,255,.09));background:#f5f8fc;
+    color:var(--cj-muted,#50657a);font:700 12.5px/1 inherit;
   }
   .pill.on{background:linear-gradient(140deg,#2583F7,#1763CF);border-color:transparent;color:#fff}
   select.pill{appearance:none;padding-right:30px;
-    background-image:linear-gradient(45deg,transparent 50%,#93A3C7 50%),linear-gradient(135deg,#93A3C7 50%,transparent 50%);
+    background-image:linear-gradient(45deg,transparent 50%,#50657a 50%),linear-gradient(135deg,#50657a 50%,transparent 50%);
     background-position:calc(100% - 17px) 17px,calc(100% - 12px) 17px;background-size:5px 5px;background-repeat:no-repeat}
 
   /* ===== Whose calendar ===== */
   /* Three segments rather than a dropdown: which child you are looking at is
      the first thing you decide here, and it should be one tap, not two. */
   .who{display:flex;gap:4px;padding:4px;margin-bottom:11px;border-radius:14px;
-    background:rgba(255,255,255,.045);border:1px solid var(--cj-line,rgba(255,255,255,.08))}
+    background:#f5f8fc;border:1px solid var(--cj-line,rgba(255,255,255,.08))}
   .who button{flex:1 1 0;min-width:0;height:36px;padding:0 6px;border:0;border-radius:10px;cursor:pointer;
-    background:transparent;color:var(--cj-muted,#93A3C7);font:700 12.5px/1 inherit;
+    background:transparent;color:var(--cj-muted,#50657a);font:700 12.5px/1 inherit;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .who button.on{background:linear-gradient(140deg,#2583F7,#1763CF);color:#fff}
 
@@ -75,13 +76,13 @@
   .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;overscroll-behavior:contain}
   .day{
     position:relative;min-height:62px;border-radius:12px;padding:5px 6px 6px;
-    border:1px solid var(--cj-line,rgba(255,255,255,.07));background:rgba(255,255,255,.022);
+    border:1px solid var(--cj-line,#f5f8fc);background:#f5f8fc;
     display:flex;flex-direction:column;gap:3px;overflow:hidden;
     -webkit-tap-highlight-color:transparent;
   }
   .day.blank{background:transparent;border-color:transparent}
   .day.gone{opacity:.34}
-  .day.has{cursor:pointer;background:rgba(255,255,255,.05)}
+  .day.has{cursor:pointer;background:#f5f8fc}
   .day.hasheb{cursor:pointer}
   .day.sat{background:rgba(37,131,247,.06)}
   .day.today{outline:2px solid #2583F7;outline-offset:-2px}
@@ -91,16 +92,16 @@
   /* The parsha, or the Yom Tov. Tiny on purpose, and never the reason a cell
      grows: it wraps to two lines and stops. */
   .dheb2{
-    font-size:9px;line-height:1.15;color:#8ea3c9;letter-spacing:.01em;text-align:center;
+    font-size:9px;line-height:1.15;color:#496080;letter-spacing:.01em;text-align:center;
     overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
   }
-  .dheb2.yt{color:#f0c46a}
-  .sheet-heb{font-size:14px;color:#cfe0ff;margin:0 0 10px;padding:9px 11px;border-radius:12px;
+  .dheb2.yt{color:#805406}
+  .sheet-heb{font-size:14px;color:#254f87;margin:0 0 10px;padding:9px 11px;border-radius:12px;
     background:rgba(37,131,247,.10);border:1px solid rgba(37,131,247,.22)}
   .sheet-heb b{font-weight:700}
   .dots{display:flex;gap:3px;flex-wrap:wrap;margin-top:auto}
   .dot{width:7px;height:7px;border-radius:50%;flex:none}
-  .dtext{font-size:10px;line-height:1.25;color:var(--cj-muted,#93A3C7);
+  .dtext{font-size:10px;line-height:1.25;color:var(--cj-muted,#50657a);
     display:none;overflow:hidden;-webkit-line-clamp:3;-webkit-box-orient:vertical}
 
   /* A band across the days a multi day event covers. */
@@ -125,22 +126,22 @@
   }
 
   /* ===== The month's events, written out ===== */
-  .ev{display:flex;gap:11px;padding:10px 0;border-top:1px solid var(--cj-line-soft,rgba(255,255,255,.05))}
+  .ev{display:flex;gap:11px;padding:10px 0;border-top:1px solid var(--cj-line-soft,#f5f8fc)}
   .ev:first-child{border-top:0}
   .ev-when{flex:0 0 82px;min-width:0}
   .ev-date{font-family:var(--cj-mono,ui-monospace,Menlo,monospace);font-size:12.5px;font-weight:600}
   .ev-day{font-size:10.5px;color:var(--cj-dim,#67779C);margin-top:1px}
-  .ev-heb{font-size:11px;color:var(--cj-muted,#93A3C7);margin-top:2px}
+  .ev-heb{font-size:11px;color:var(--cj-muted,#50657a);margin-top:2px}
   .ev-what{flex:1 1 auto;min-width:0;font-size:13.5px;white-space:pre-line;word-break:break-word}
   .ev-tag{
     display:inline-block;margin-top:5px;padding:2px 9px;border-radius:999px;
     font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
   }
-  .t-off{background:rgba(244,112,125,.16);color:#f9a8b1}
-  .t-begins{background:rgba(52,211,153,.16);color:#6ee7b7}
-  .t-dismissal{background:rgba(76,155,245,.16);color:#9dc6ff}
-  .t-fds{background:rgba(245,179,1,.16);color:#f7d08a}
-  .t-event{background:rgba(167,139,250,.16);color:#c9b8fd}
+  .t-off{background:rgba(244,112,125,.16);color:#9f2639}
+  .t-begins{background:rgba(52,211,153,.16);color:#08704d}
+  .t-dismissal{background:rgba(76,155,245,.16);color:#245b9d}
+  .t-fds{background:rgba(245,179,1,.16);color:#805406}
+  .t-event{background:rgba(167,139,250,.16);color:#64429b}
 
   /* In Both, a kindergarten day keeps its category colour and wears a ring, so
      one glance still answers "what kind of day" and "whose". */
@@ -148,30 +149,29 @@
   .dot.is-kg.c-off{color:#F26D6D}.dot.is-kg.c-begins{color:#34D399}
   .dot.is-kg.c-dismissal{color:#4C9BF5}.dot.is-kg.c-fds{color:#F5B301}
   .dot.is-kg.c-event{color:#A78BFA}
-  .ev-tag.t-who{background:rgba(255,255,255,.07);color:var(--cj-muted,#93A3C7)}
-  .notes h3{font:600 12.5px/1.3 inherit;color:var(--cj-muted,#93A3C7);margin:14px 0 7px;
+  .ev-tag.t-who{background:#f5f8fc;color:var(--cj-muted,#50657a)}
+  .notes h3{font:600 12.5px/1.3 inherit;color:var(--cj-muted,#50657a);margin:14px 0 7px;
     text-transform:uppercase;letter-spacing:.5px}
   .notes h3:first-child{margin-top:0}
 
   .legend{display:flex;gap:13px;flex-wrap:wrap;margin-top:2px}
-  .legend span{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--cj-muted,#93A3C7)}
+  .legend span{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--cj-muted,#50657a)}
 
   .notes li{font-size:13px;margin-bottom:9px;white-space:pre-line}
   .notes li:last-child{margin-bottom:0}
   .notes ul{margin:0;padding-left:19px}
   /* The snow number dials. The underline is what says it is tappable,
      since a phone number reads as plain text otherwise. */
-  .notes a.tel{color:#9dc6ff;text-decoration:none;white-space:nowrap;
+  .notes a.tel{color:#245b9d;text-decoration:none;white-space:nowrap;
     border-bottom:1px solid rgba(157,198,255,.4);padding-bottom:1px}
-  .notes a.tel:active{color:#cfe2ff;border-bottom-color:#cfe2ff}
+  .notes a.tel:active{color:#174b93;border-bottom-color:#174b93}
   .notes .chunk{white-space:nowrap}
 
-  .empty{padding:20px 6px;text-align:center;color:var(--cj-muted,#93A3C7);font-size:13px}
+  .empty{padding:20px 6px;text-align:center;color:var(--cj-muted,#50657a);font-size:13px}
 
   /* A month arrives from the side it came from, so a swipe reads as movement
-     rather than a redraw. No touch-action is set anywhere: scrolling up and
-     down stays entirely the browser's, and a sideways flick is only ever
-     recognised after the fact. */
+     rather than a redraw. The month view reserves horizontal gestures for
+     paging, while vertical scrolling and pinch zoom stay with the browser. */
   @keyframes fromRight{from{opacity:.4;transform:translateX(7%)}to{opacity:1;transform:none}}
   @keyframes fromLeft{from{opacity:.4;transform:translateX(-7%)}to{opacity:1;transform:none}}
   #view.in-next{animation:fromRight .22s cubic-bezier(.22,.9,.28,1)}
@@ -183,11 +183,11 @@
     background:rgba(4,7,14,.72);padding:14px}
   #sheet.open{display:flex}
   .sheet-box{width:100%;max-width:520px;max-height:86vh;overflow:auto;
-    background:linear-gradient(180deg,#16233f,#101a31);border:1px solid var(--cj-line,rgba(255,255,255,.09));
-    border-radius:20px;padding:16px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+    background:#fff;border:1px solid var(--cj-line,rgba(255,255,255,.09));
+    border-radius:20px;padding:16px;box-shadow:0 24px 60px rgba(23,43,68,.16)}
   .sheet-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:4px}
-  .sheet-close{width:34px;height:34px;flex:none;border-radius:10px;cursor:pointer;
-    border:1px solid var(--cj-line,rgba(255,255,255,.09));background:rgba(255,255,255,.05);color:#93A3C7;font:700 15px/1 inherit}
+  .sheet-close{width:44px;height:44px;flex:none;border-radius:10px;cursor:pointer;
+    border:1px solid var(--cj-line,rgba(255,255,255,.09));background:#f5f8fc;color:#50657a;font:700 15px/1 inherit}
   @media(min-width:620px){ #sheet{align-items:center} }
 
   /* ===== Print: one month a page ===== */
@@ -203,6 +203,36 @@
     .dheb,.ev-day,.ev-heb,.legend span{color:#444}
     .notes a.tel{color:#000;border-bottom:none}
   }
+
+  :root.school-light{color-scheme:light;--cj-bg:#f5f7fb;--cj-card:#fff;--cj-card-hover:#f8fafc;--cj-text:#20354c;--cj-muted:#50657a;--cj-dim:#5c7085;--cj-line:#d8e2ee;--cj-line-soft:#e8eef5;--cj-shadow:0 8px 26px rgba(27,52,83,.07);--cj-shadow-sm:0 4px 14px rgba(27,52,83,.06)}
+  html.school-light,html.school-light body{background:var(--cj-bg);color:var(--cj-text)}
+  /* Shabbos keeps the distinct day background. School categories use dots and labels. */
+  .school-light .day:not(.blank){background:#f5f8fc}
+  .school-light .day.sat{background:#dceaff;border-color:#b9d0ee}
+  .school-light .day.blank{background:transparent}
+  .school-light .dow div:last-child{color:#245b9d;font-weight:800}
+  .school-light .nav-btn,.school-light .pill{background-color:#fff;min-height:44px;font-family:var(--cj-body);font-weight:600}
+  .school-light .nav-btn{width:44px;height:44px}.school-light .pill.on,.school-light .who button.on{background:#2563c6;color:#fff}.school-light .who{background:#edf2f8}.school-light .who button{min-height:40px;font-family:var(--cj-body);font-weight:600}
+  .school-light .c-off{background:#d34c60}.school-light .c-begins{background:#159364}.school-light .c-dismissal{background:#3478cb}.school-light .c-fds{background:#c88a07}.school-light .c-event{background:#8a5ccc}
+  .school-light .dot.is-kg{background:transparent}.school-light .dot.is-kg.c-off{color:#d34c60}.school-light .dot.is-kg.c-begins{color:#159364}.school-light .dot.is-kg.c-dismissal{color:#3478cb}.school-light .dot.is-kg.c-fds{color:#c88a07}.school-light .dot.is-kg.c-event{color:#8a5ccc}
+  .school-light a{color:#245b9d}.school-light .sheet-box{box-shadow:0 20px 60px rgba(23,43,68,.18)}
+  .school-light button:focus-visible,.school-light input:focus,.school-light select:focus,.school-light textarea:focus{outline:2px solid #2563c6;outline-offset:2px}
+  body.month-view #view{touch-action:pan-y pinch-zoom}
+  .swipe-hint{margin:-3px 0 12px!important;text-align:center;font-size:13px!important}
+  .school-tabs{display:flex;gap:8px;margin:10px 0 16px}.school-tabs button{flex:1;min-height:44px;border:1px solid var(--cj-line);border-radius:12px;background:#fff;color:var(--cj-muted);font:600 14px var(--cj-body)}.school-tabs button[aria-selected=true]{background:#2563c6;color:white;border-color:#2563c6}
+  [hidden]{display:none!important}
+
+  .contact-actions{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}.contact-btn{font:600 13px var(--cj-body);min-height:44px;padding:9px 13px;border:1px solid var(--cj-line);border-radius:11px;color:var(--cj-text);background:#fff;cursor:pointer}.contact-btn.primary{background:#2563c6;color:#fff;border-color:#2563c6}.contact-btn.danger{color:#9f2639;background:#fff1f3}.contact-btn:disabled{opacity:.5;cursor:default}
+  .contact-filters{display:grid;grid-template-columns:1fr 1fr;gap:12px}.contact-filters label,#contactForm>label{display:block;font-size:14px;font-weight:600;color:var(--cj-muted)}
+  #classLists input:not([type=checkbox]),#classLists select,#contactEditor input:not([type=checkbox]),#contactEditor select,#contactEditor textarea{width:100%;min-width:0;min-height:44px;margin:6px 0 11px;border:1px solid var(--cj-line);border-radius:10px;padding:10px 11px;font:14px var(--cj-body);color:var(--cj-text);background:#fff}
+  .contact-review-filter{display:flex!important;gap:8px;align-items:center;font-size:13px;color:var(--cj-muted);margin:6px 0 12px}.contact-review-filter input{width:18px;height:18px;accent-color:#2563c6}
+  .contact-status{font-size:13px;line-height:1.5;color:var(--cj-muted);overflow-wrap:anywhere}.contact-status.error,#contactFormStatus{color:#9f2639}.class-heading{margin:22px 2px 13px}.class-heading h2{margin-bottom:5px}
+  .contact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.contact-card{margin:0;overflow-wrap:anywhere}.contact-head{display:flex;gap:12px;justify-content:space-between;align-items:flex-start}.contact-head h3{margin:0;font-size:16px;line-height:1.5}.contact-head .contact-btn{min-height:44px;padding:6px 12px;flex:none}
+  .contact-address,.contact-phone{display:block;font-size:14px;line-height:1.7;margin-top:7px;text-decoration:underline;text-underline-offset:3px}.contact-phone{font-weight:600}.contact-note{font-size:13px;color:var(--cj-muted);white-space:pre-wrap;margin:9px 0 0}.contact-review{display:inline-block;font-size:12px;font-weight:600;color:#805406;background:#fff3cf;border-radius:7px;padding:4px 7px;margin:7px 0 0}
+  #contactEditor{width:min(520px,calc(100% - 28px));max-height:85dvh;overflow:auto;padding:20px;border:1px solid var(--cj-line);border-radius:20px;background:#fff;color:var(--cj-text);box-shadow:0 20px 70px #20354c22}#contactEditor::backdrop{background:#15284166}.contact-editor-head{display:flex;gap:14px;justify-content:space-between;align-items:center;margin-bottom:16px}.contact-editor-head h2{margin:0}
+  @media(max-width:650px){.contact-grid{grid-template-columns:1fr}}@media(max-width:430px){.contact-filters{grid-template-columns:1fr}}
+  @media print{.contact-actions,.contact-filters,.contact-review-filter,#contactEditor,#classStatus{display:none!important}.contact-card{break-inside:avoid}.contact-grid{display:block}.contact-card{margin:0 0 12px}.contact-address,.contact-phone{color:#000}}
+
 </style>
 <link rel="stylesheet" href="/assets/cj.css">
 </head>
@@ -213,6 +243,8 @@
   <h1>School Calendar</h1>
 </header>
 
+<nav class="school-tabs no-print" role="tablist" aria-label="School tools"><button id="calendarTab" role="tab" aria-selected="true" aria-controls="calendarApp" type="button">Calendar</button><button id="classListsTab" role="tab" aria-selected="false" aria-controls="classLists" type="button" tabindex="-1">Class lists</button></nav>
+<main id="calendarApp" role="tabpanel" aria-labelledby="calendarTab">
 <div class="who no-print" id="who" role="group" aria-label="Whose calendar to show">
   <button type="button" data-who="yk">Yeshiva K'tana</button>
   <button type="button" data-who="kg">Miriam</button>
@@ -230,6 +262,7 @@
   <button class="pill" id="pastBtn" type="button" style="display:none">Include past</button>
 </div>
 
+<p class="hint swipe-hint no-print" id="swipeHint">Swipe left for next month, right for previous month.</p>
 <div id="view"></div>
 
 <div class="card no-print">
@@ -248,6 +281,33 @@
   <h2>Notes</h2>
   <div id="notes"></div>
 </div>
+
+</main>
+
+<section id="classLists" role="tabpanel" aria-labelledby="classListsTab" hidden>
+  <div class="card">
+    <h2>Your class lists</h2>
+    <p class="hint">Names, phone numbers and addresses are saved only in this browser. Import your class-list file once, and download a backup to keep a copy or move it to another device.</p>
+    <div class="contact-actions no-print"><button type="button" class="contact-btn primary" id="importClasses">Import class lists</button><button type="button" class="contact-btn" id="exportClasses">Download backup</button><button type="button" class="contact-btn" id="addClass">Add class</button><button type="button" class="contact-btn" id="addContact">Add contact</button><input type="file" id="classFile" accept=".json,application/json" hidden></div>
+    <div class="contact-filters no-print"><label>Class<select id="classFilter" aria-label="Choose a class list"><option value="">All classes</option></select></label><label>Search contacts<input id="contactSearch" type="search" placeholder="Name, address or phone" autocomplete="off"></label></div>
+    <label class="contact-review-filter no-print"><input type="checkbox" id="reviewOnly"> Only contacts needing review</label>
+    <p class="hint" id="classSummary" role="status"></p><p class="contact-status" id="classStatus" role="status" aria-live="polite"></p>
+  </div>
+  <div id="contactGroups"></div>
+</section>
+<dialog id="contactEditor" role="dialog" aria-labelledby="contactEditorTitle">
+  <form id="contactForm">
+    <div class="contact-editor-head"><h2 id="contactEditorTitle">Contact</h2><button type="button" class="contact-btn" id="closeContact" aria-label="Close contact editor">Close</button></div>
+    <label>Class<select id="contactClass" required></select></label>
+    <div class="contact-filters"><label>First name<input id="contactFirst" maxlength="100" autocomplete="given-name"></label><label>Last name<input id="contactLast" maxlength="100" autocomplete="family-name"></label></div>
+    <label>Address<textarea id="contactAddress" maxlength="300" rows="2" autocomplete="street-address"></textarea></label>
+    <label>Phone<input id="contactPhone" type="tel" maxlength="50" autocomplete="tel" placeholder="10-digit phone number"></label>
+    <label>Notes<textarea id="contactNotes" maxlength="600" rows="2"></textarea></label>
+    <label class="contact-review-filter"><input type="checkbox" id="contactReview"> These details still need review</label>
+    <p class="contact-status" id="contactFormStatus" role="alert"></p>
+    <div class="contact-actions"><button type="submit" class="contact-btn primary">Save contact</button><button type="button" class="contact-btn danger" id="deleteContact" hidden>Delete contact</button></div>
+  </form>
+</dialog>
 
 <div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
   <div class="sheet-box">
@@ -463,6 +523,8 @@ var DATA = {"title":"Yeshiva K'tana School Calendar","year":"2026-2027","events"
   }
 
   function render() {
+    document.body.classList.toggle("month-view", !showAll);
+    el("swipeHint").hidden = showAll;
     var today = todayISO();
     if (showAll) {
       var hideOld = !showPast;
@@ -562,6 +624,7 @@ var DATA = {"title":"Yeshiva K'tana School Calendar","year":"2026-2027","events"
   function closeSheet() { el("sheet").classList.remove("open"); }
 
   el("view").addEventListener("click", function (e) {
+    if (Date.now() - lastSwipeAt < 400) { return; }
     var cell = e.target.closest("[data-day]");
     if (cell) { openDay(cell.getAttribute("data-day")); }
   });
@@ -574,7 +637,7 @@ var DATA = {"title":"Yeshiva K'tana School Calendar","year":"2026-2027","events"
   el("sheet").addEventListener("click", function (e) { if (e.target === el("sheet")) { closeSheet(); } });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") { closeSheet(); return; }
-    if (el("sheet").classList.contains("open")) { return; }
+    if (el("sheet").classList.contains("open") || el("calendarApp").hidden || e.target.closest("input,select,textarea,[contenteditable=true]")) { return; }
     if (e.key === "ArrowLeft") { el("prev").click(); }
     if (e.key === "ArrowRight") { el("next").click(); }
   });
@@ -584,7 +647,7 @@ var DATA = {"title":"Yeshiva K'tana School Calendar","year":"2026-2027","events"
      drag, and the day sheet keeps its own gestures. The vertical test matters
      more than the horizontal one, because scrolling a long month is the common
      gesture and it must never be mistaken for a swipe. */
-  var swipe = null;
+  var swipe = null, lastSwipeAt = 0;
 
   function slide(dir) {
     var v = el("view");
@@ -594,19 +657,28 @@ var DATA = {"title":"Yeshiva K'tana School Calendar","year":"2026-2027","events"
   }
 
   el("view").addEventListener("pointerdown", function (e) {
-    if (showAll || el("sheet").classList.contains("open")) { swipe = null; return; }
+    if (showAll || el("sheet").classList.contains("open") || e.isPrimary === false) { swipe = null; return; }
     if (e.pointerType === "mouse" && e.button !== 0) { swipe = null; return; }
-    swipe = { x: e.clientX, y: e.clientY, t: Date.now() };
+    swipe = { x: e.clientX, y: e.clientY, t: Date.now(), id: e.pointerId };
+  });
+
+  el("view").addEventListener("pointermove", function (e) {
+    if (!swipe || swipe.id !== e.pointerId) { return; }
+    var dx = e.clientX - swipe.x, dy = e.clientY - swipe.y;
+    if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.5 && el("view").setPointerCapture) {
+      el("view").setPointerCapture(e.pointerId);
+    }
   });
 
   el("view").addEventListener("pointerup", function (e) {
-    if (!swipe) { return; }
+    if (!swipe || swipe.id !== e.pointerId) { return; }
     var dx = e.clientX - swipe.x, dy = e.clientY - swipe.y;
     var ms = Date.now() - swipe.t;
     swipe = null;
     if (ms > 900) { return; }                       // a slow drag is not a flick
     if (Math.abs(dx) < 48) { return; }              // a tap, or a nudge
     if (Math.abs(dx) < Math.abs(dy) * 1.5) { return; }   // that was a scroll
+    lastSwipeAt = Date.now();
     if (dx < 0 && at < months.length - 1) { at++; render(); slide(1); }
     else if (dx > 0 && at > 0) { at--; render(); slide(-1); }
   });
@@ -715,6 +787,60 @@ var DATA = {"title":"Yeshiva K'tana School Calendar","year":"2026-2027","events"
   document.title = DATA.title + " " + DATA.year + " | CJ Portal";
   render();
 }());
+
+</script>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id),KEY='cjSchoolClassListsV1',APP='cjSchoolClassLists';
+let saved={version:1,classes:[]},editing=null;
+function message(text,error=false){$('classStatus').textContent=text;$('classStatus').classList.toggle('error',error);}
+function node(tag,attrs={},text=''){const n=document.createElement(tag);for(const[k,v]of Object.entries(attrs))n.setAttribute(k,v);if(text)n.textContent=text;return n;}
+function id(){return globalThis.crypto?.randomUUID?.()??'class-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);}
+function clean(value,max=100){if(typeof value!=='string'||value.length>max)throw Error('A name or field in this file is invalid.');return value.trim();}
+function digits(phone){return phone.replace(/\D/g,'');}
+function validPhone(phone){const d=digits(phone);return !phone||d.length===10||d.length===11&&d[0]==='1';}
+function validate(data){
+ if(!data||data.version!==1||data.app&&data.app!==APP||!Array.isArray(data.classes)||data.classes.length>50)throw Error('Choose a School Calendar class-list backup file.');
+ const ids=new Set();return{version:1,classes:data.classes.map(g=>{
+  const gid=clean(g.id,80);if(!gid||ids.has(gid)||!Array.isArray(g.contacts)||g.contacts.length>500)throw Error('This file has duplicate or invalid class lists.');ids.add(gid);
+  const record={id:gid,name:clean(g.name),school:clean(g.school??'',200),teacher:clean(g.teacher??''),grade:clean(g.grade??'',40),location:clean(g.location??'',100),contacts:[]};if(!record.name)throw Error('Every class needs a name.');
+  const contacts=new Set();record.contacts=g.contacts.map(c=>{const cid=clean(c.id,80);if(!cid||contacts.has(cid))throw Error('Duplicate or invalid contact.');contacts.add(cid);const row={id:cid,firstName:clean(c.firstName??''),lastName:clean(c.lastName??''),address:clean(c.address??'',300),phone:clean(c.phone??'',50),notes:clean(c.notes??'',600),needsReview:!!c.needsReview};if(!row.firstName&&!row.lastName||!validPhone(row.phone))throw Error('A contact has an invalid name or phone number.');return row;});return record;
+ })};
+}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(saved));return true;}catch{message('Could not save in this browser. Download a backup to keep your changes.',true);return false;}}
+function classOptions(select,all=false){const old=select.value;select.replaceChildren();if(all)select.append(node('option',{value:''},'All classes'));saved.classes.forEach(g=>select.append(node('option',{value:g.id},g.name)));if([...select.options].some(o=>o.value===old))select.value=old;}
+function filters(){classOptions($('classFilter'),true);$('exportClasses').disabled=!saved.classes.length;}
+function render(){
+ const q=$('contactSearch').value.trim().toLocaleLowerCase(),phoneQuery=/^[+\d().\s-]+$/.test(q)?digits(q):'',only=$('reviewOnly').checked,pick=$('classFilter').value,box=$('contactGroups');box.replaceChildren();let shown=0,total=0,review=0;
+ for(const g of saved.classes){total+=g.contacts.length;review+=g.contacts.filter(c=>c.needsReview).length;if(pick&&g.id!==pick)continue;
+  const rows=g.contacts.filter(c=>(!only||c.needsReview)&&(!q||[c.firstName,c.lastName,c.address,c.phone,c.notes].join(' ').toLocaleLowerCase().includes(q)||phoneQuery&&digits(c.phone).includes(phoneQuery))).sort((a,b)=>a.lastName.localeCompare(b.lastName)||a.firstName.localeCompare(b.firstName));if(!rows.length)continue;shown+=rows.length;
+  const section=node('section',{class:'class-group'}),head=node('div',{class:'class-heading'});head.append(node('h2',{},g.name));const meta=[g.school,g.grade?'Class '+g.grade:'',g.teacher].filter(Boolean).join(' · ');if(meta)head.append(node('p',{class:'hint'},meta));section.append(head);const grid=node('div',{class:'contact-grid'});
+  for(const c of rows){const full=[c.firstName,c.lastName].filter(Boolean).join(' '),card=node('article',{class:'card contact-card','data-contact-id':c.id}),title=node('div',{class:'contact-head'}),edit=node('button',{type:'button',class:'contact-btn no-print','aria-label':'Edit '+full},'Edit');edit.onclick=()=>openEditor(g.id,c.id);title.append(node('h3',{},full),edit);card.append(title);
+   if(c.needsReview)card.append(node('p',{class:'contact-review'},'Needs review'));
+   if(c.address){const query=c.address+(!/\b(?:NJ|NY|PA|FL|CA)\b/i.test(c.address)&&g.location?', '+g.location:'');card.append(node('a',{class:'contact-address',href:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(query),target:'_blank',rel:'noopener noreferrer'},c.address));}
+   if(c.phone){const d=digits(c.phone),phone=node('a',{class:'contact-phone',href:'tel:+'+(d.length===10?'1':'')+d},c.phone);card.append(phone);}else card.append(node('p',{class:'hint'},c.needsReview?'Phone needs review':'No phone saved'));
+   if(c.notes)card.append(node('p',{class:'contact-note'},c.notes));grid.append(card);
+  }section.append(grid);box.append(section);
+ }
+ if(!shown)box.append(node('div',{class:'card empty'},saved.classes.length?'No contacts match these filters.':'Import your class-list file, or add a class and contacts.'));
+ $('classSummary').textContent=shown+' of '+total+' contacts · '+saved.classes.length+' class '+(saved.classes.length===1?'list':'lists')+(review?' · '+review+' need review':'');
+}
+function show(which){const contacts=which==='contacts';$('calendarApp').hidden=contacts;$('classLists').hidden=!contacts;$('sheet').classList.remove('open');for(const [id,on]of[['calendarTab',!contacts],['classListsTab',contacts]]){$(id).setAttribute('aria-selected',String(on));$(id).tabIndex=on?0:-1;}if(contacts)render();}
+$('calendarTab').onclick=()=>show('calendar');$('classListsTab').onclick=()=>show('contacts');
+for(const name of['calendarTab','classListsTab'])$(name).onkeydown=e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();e.stopPropagation();const next=e.key==='Home'?'calendarTab':e.key==='End'?'classListsTab':name==='calendarTab'?'classListsTab':'calendarTab';$(next).click();$(next).focus();}};
+function addClass(){if(saved.classes.length>=50){message('You can save up to 50 class lists.',true);return null;}const name=prompt('Name for this class list');if(!name?.trim())return null;const g={id:id(),name:name.trim().slice(0,100),school:'',teacher:'',grade:'',location:'',contacts:[]};saved.classes.push(g);persist();filters();$('classFilter').value=g.id;render();return g;}
+$('addClass').onclick=addClass;
+function openEditor(gid,cid=null){const group=saved.classes.find(g=>g.id===gid);if(!group)return;const c=group.contacts.find(c=>c.id===cid);editing={classId:gid,contactId:cid};classOptions($('contactClass'));$('contactClass').value=gid;$('contactEditorTitle').textContent=c?'Edit contact':'Add contact';for(const[field,key]of[['contactFirst','firstName'],['contactLast','lastName'],['contactAddress','address'],['contactPhone','phone'],['contactNotes','notes']])$(field).value=c?.[key]??'';$('contactReview').checked=!!c?.needsReview;$('contactFormStatus').textContent='';$('deleteContact').hidden=!c;$('contactEditor').showModal();}
+$('addContact').onclick=()=>{let g=saved.classes.find(g=>g.id===$('classFilter').value)??saved.classes[0];if(!g)g=addClass();if(g)openEditor(g.id);};$('closeContact').onclick=()=>$('contactEditor').close();
+$('contactForm').onsubmit=e=>{e.preventDefault();if(!editing)return;const firstName=$('contactFirst').value.trim(),lastName=$('contactLast').value.trim(),phone=$('contactPhone').value.trim();if(!firstName&&!lastName){$('contactFormStatus').textContent='Enter a first or last name.';return;}if(!validPhone(phone)){$('contactFormStatus').textContent='Enter a 10-digit phone number, or leave it blank.';return;}const group=saved.classes.find(g=>g.id===$('contactClass').value);if(!group)return;if(group.contacts.length>=500&&(!editing.contactId||group.id!==editing.classId)){$('contactFormStatus').textContent='Each class list can have up to 500 contacts.';return;}const old=saved.classes.find(g=>g.id===editing.classId);if(editing.contactId)old.contacts=old.contacts.filter(c=>c.id!==editing.contactId);group.contacts.push({id:editing.contactId??id(),firstName,lastName,address:$('contactAddress').value.trim(),phone,notes:$('contactNotes').value.trim(),needsReview:$('contactReview').checked});const ok=persist();$('contactEditor').close();render();if(ok)message('Contact saved on this browser.');};
+$('deleteContact').onclick=()=>{if(!editing?.contactId)return;const g=saved.classes.find(g=>g.id===editing.classId),c=g.contacts.find(c=>c.id===editing.contactId);if(!c||!confirm('Delete '+[c.firstName,c.lastName].filter(Boolean).join(' ')+' from this class list?'))return;g.contacts=g.contacts.filter(row=>row.id!==c.id);const ok=persist();$('contactEditor').close();render();if(ok)message('Contact deleted.');};
+$('importClasses').onclick=()=>$('classFile').click();$('classFile').onchange=async()=>{const file=$('classFile').files[0];if(!file)return;try{if(file.size>1000000)throw Error('Class-list files must be smaller than 1 MB.');const incoming=validate(JSON.parse(await file.text())),overlap=incoming.classes.filter(g=>saved.classes.some(old=>old.id===g.id));if(overlap.length&&!confirm('Replace the saved copies of '+overlap.map(g=>g.name).join(', ')+'? Other class lists will be kept.'))return;const ids=new Set(incoming.classes.map(g=>g.id));saved=validate({version:1,classes:[...saved.classes.filter(g=>!ids.has(g.id)),...incoming.classes]});const ok=persist();filters();render();if(ok)message('Imported '+incoming.classes.reduce((n,g)=>n+g.contacts.length,0)+' contacts. Saved only in this browser.');}catch(e){message(e.message==='Unexpected end of JSON input'?'This is not a complete class-list file.':e.message||'Could not import that class list.',true);}finally{$('classFile').value='';}};
+$('exportClasses').onclick=()=>{const payload={app:APP,...saved},url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)+'\n'],{type:'application/json'})),a=node('a',{href:url,download:'school-class-lists.json'});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);message('Class-list backup downloaded.');};
+$('classFilter').onchange=render;$('contactSearch').oninput=render;$('reviewOnly').onchange=render;
+try{const raw=localStorage.getItem(KEY);if(raw)saved=validate(JSON.parse(raw));}catch{message('Saved class lists could not be read. Import your backup to restore them.',true);}filters();render();
+window.addEventListener('storage',e=>{if(e.key!==KEY||!e.newValue||$('contactEditor').open)return;try{saved=validate(JSON.parse(e.newValue));filters();render();}catch{message('A class-list update could not be read.',true);}});
+})();
 
 </script>
 <script src="/assets/cj-refresh.js" defer></script>

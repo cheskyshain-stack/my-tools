@@ -1,0 +1,79 @@
+# School Calendar
+
+A single HTML page for the two supplied 2026 to 2027 school calendars. The workbook
+data in `DATA`, Hebrew dates, parshiyos and school notes are independent of the UI.
+Preserve them exactly when changing the presentation. `CLAUDE.md` documents the
+differences between the schools and how the source data was checked.
+
+The page uses a light theme with scoped tokens, leaving the rest of CJ Portal alone.
+Shabbos has a consistent blue background, including school event days. Sunday and
+weekdays use the regular surface. School categories retain their colored dots,
+labels and Miriam's ring markers.
+
+In month view, swipe left for next month and right for previous month. The view
+uses `touch-action: pan-y pinch-zoom` so real Android horizontal gestures reach the
+pointer handlers. Vertical scrolling and pinch zoom stay native. Horizontal pointer
+capture begins only after 12px of intentional movement. A completed swipe needs
+48px, a 1.5 horizontal/vertical ratio and at most 900ms. It suppresses a following
+click briefly so the swipe does not open a day sheet. Year view and day sheets do
+not change months through swipes. Buttons, keyboard and grid wheel navigation remain.
+
+## Class lists
+
+Open **Class lists** and use **Import class lists** for a prepared backup, or add a
+class and contacts manually. Search by name, address or phone, filter by class or
+review status, tap a phone number to call, or tap an address to open Maps. Edit a
+contact to correct details, move it to another class or delete with confirmation.
+**Download backup** exports all classes, regardless of current filters.
+
+Contacts are saved only in `localStorage.cjSchoolClassListsV1`. There is no server
+upload or automatic device sync. Clearing browser data removes the saved lists;
+keep a downloaded backup. Calling and Maps happen only through deliberate taps.
+The public repository and website must contain no actual class roster. Prepare
+private imports outside the checkout. Unreadable photo details should be left
+blank and marked `needsReview`, with an explanatory note.
+
+Import shape, using fictional data:
+
+```json
+{
+  "app": "cjSchoolClassLists",
+  "version": 1,
+  "classes": [{
+    "id": "example-class",
+    "name": "Example class",
+    "school": "Example school",
+    "teacher": "Example teacher",
+    "grade": "2a",
+    "location": "Lakewood, NJ",
+    "contacts": [{
+      "id": "example-contact",
+      "firstName": "Example",
+      "lastName": "Student",
+      "address": "",
+      "phone": "",
+      "notes": "Verify phone from original list.",
+      "needsReview": true
+    }]
+  }]
+}
+```
+
+IDs remain stable across exports. Import replaces lists with matching class IDs
+only after confirmation and keeps other saved lists. Files are validated before
+changing stored data. Limits: 1 MB per file, 50 classes, 500 contacts per class,
+field lengths as in the form, blank or valid US phone numbers. No phone is fabricated
+for a row marked for review. All displayed text uses DOM text nodes.
+
+## Verification
+
+Serve the repository on a fresh unused port. From `tests/`, run
+`CJ_BASE_URL=http://127.0.0.1:<port> npm run test:school`.
+Tests use fictional contacts. Optionally set `CJ_SCHOOL_CONTACTS` to a private
+two-class photo import outside the repository to check its 54 rows and six
+unreadable phone numbers. No private contacts are printed or saved as screenshots.
+
+The suite checks real Chromium touch gestures, vertical scrolling, boundaries,
+year view, keyboard navigation, school data preservation, Shabbos colors, text
+contrast, four viewport widths, class imports, searching, edits, confirmed deletion,
+backups, storage after reload and the portal iframe.

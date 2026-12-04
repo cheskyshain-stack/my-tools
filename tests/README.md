@@ -1,5 +1,20 @@
 # Tests
 
+## School Calendar
+
+Serve the repository on a fresh unused port, then run
+`CJ_BASE_URL=http://127.0.0.1:<port> npm run test:school` from `tests/`.
+The Chromium suite covers the light calendar, a consistent Shabbos tint with
+ordinary Sunday backgrounds, readable text contrast, real CDP touch swipes in
+both directions, native vertical scrolling, month boundaries, year view and day
+sheet guards, keyboard navigation, separate school schedules and remembered
+school choice. Four widths and the portal iframe are measured for overflow.
+Fictional class lists exercise import, filters, editing and validation, confirmed
+deletion, backup, reload persistence and moving contacts between classes.
+The source workbook data must remain byte identical to the pre-change calendar.
+An optional `CJ_SCHOOL_CONTACTS` path checks a private photo transcription outside
+the repository without printing names or writing contact screenshots.
+
 ## Torah Codes
 
 Serve the repository root on a fresh unused port, then run

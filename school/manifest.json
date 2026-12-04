@@ -1,13 +1,18 @@
 {
   "name": "School Calendar",
   "short_name": "School Cal",
-  "description": "The Yeshiva K'tana school calendar for 2026-2027, month by month.",
+  "description": "School calendars and browser-saved class lists.",
   "start_url": "/school/",
   "scope": "/school/",
   "display": "standalone",
-  "background_color": "#080b12",
-  "theme_color": "#080b12",
+  "background_color": "#f5f7fb",
+  "theme_color": "#f5f7fb",
   "icons": [
-    { "src": "/school/icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+    {
+      "src": "/school/icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
   ]
 }

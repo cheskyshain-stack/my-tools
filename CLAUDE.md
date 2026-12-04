@@ -183,12 +183,20 @@ them distinguishable rather than blended:
 - On a Shabbos the **parsha leads** and a Yom Tov follows it, because a Shabbos is named
   by its parsha: ט״ו בשבט 5787 falls on פרשת בשלח and the cell shows both. A Shabbos that
   is a full Yom Tov has no parsha, so the Yom Tov stands alone there.
-- A sideways flick changes month, in the single month view only. **No `touch-action` is
-  set anywhere**, so scrolling up and down stays entirely the browser's; a swipe is only
-  recognised after the fact, from the pointer down and up positions. It needs 48px of
-  travel, more horizontal than vertical by half again, and under 900ms, which is what
-  keeps a scroll, a nudge and a tap from turning the page. The tests assert all four
-  non-cases as well as the two that work.
+- A sideways flick changes month in the single month view. `touch-action: pan-y
+  pinch-zoom` is scoped to that view so Android does not cancel horizontal pointer
+  events. Native vertical scrolling and pinch zoom remain available. The year view
+  keeps normal browser gestures. A month swipe needs 48px, 1.5 times as much horizontal
+  as vertical travel, and under 900ms. Horizontal pointer capture and a short click
+  guard prevent the same gesture opening a day sheet. Test with real CDP touch events.
+- The user requested a light calendar and a consistent Shabbos background. All Shabbos
+  cells use blue, including dates with school events; Sunday and weekdays keep the
+  regular surface. Category dots, Miriam's rings and event labels retain their colors.
+- Class lists use browser-local `cjSchoolClassListsV1` storage with JSON import/export.
+  Children's names, addresses and phone numbers must not be embedded in public HTML,
+  fixtures or repository files. Prepare private imports outside the checkout and let
+  the user import them on their device. Mark unreadable photo details for review;
+  never invent phone digits. See `school/README.md` for the file format and checks.
 - Scrolling with the pointer **over the grid** pages through the months, which is the
   desktop half of the flick. Only over the grid: the month written out, the legend and
   the notes all scroll the page as usual, and so does the grid in the year view. A

@@ -15,6 +15,7 @@
     "test:prospr": "node prospr-test.mjs",
     "test:rewards": "node rewards-test.mjs",
     "test:money-flow": "node money-flow-light-test.mjs",
+    "test:school": "node school-test.mjs",
     "test:torah-codes": "node torah-codes-engine-test.mjs && node torah-codes-test.mjs && node torah-codes-print-test.mjs && node torah-codes-collections-test.mjs && node torah-codes-nearby-test.mjs && node torah-codes-position-test.mjs"
   },
   "keywords": [],
