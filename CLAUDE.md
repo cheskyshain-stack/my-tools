@@ -117,6 +117,19 @@ frame, so an icon carrying its own visible frame reads as boxed in: crop inside 
 that is taller than it is wide should be centred on black rather than cover-cropped, or
 the longer labels lose their ends.
 
+## QwikPen
+
+`qwikpen/` has two independent named calculation tracks, defaulting to Person 1
+and Person 2. `cjQwikPenProfilesV1` stores both pen strengths, wanted doses, names
+and the selected track. On migration only Person 1 receives the old
+`qwikPenStrength`/`qwikWantedDose` choices; leave those old keys intact. Keep the
+existing calculation and dose limits unchanged. The selected name must appear
+with the result so switching people is clear. Names stay browser-local and are
+never added to a shared URL. JSON backups include both tracks and restore only
+after validation and confirmation. Preserve unreadable records, focused name
+fields and the other person's latest values from another open tab. See
+`qwikpen/README.md` and `tests/qwikpen-test.mjs`.
+
 ## The school calendar
 
 `school/` is the family's school calendar for 2026 to 2027, a hidden tool. It holds two

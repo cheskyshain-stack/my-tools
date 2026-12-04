@@ -1,5 +1,16 @@
 # Tests
 
+## QwikPen
+
+Serve the repository root on a fresh unused port, then run
+`CJ_BASE_URL=http://127.0.0.1:<port> npm run test:qwikpen` from `tests/`.
+Checks cover migration of old choices into Person 1 only, independent pen/dose
+settings, renaming and cancelling edits, active-person labels, reload persistence,
+keyboard navigation, long Hebrew names, escaped display, backup round trips,
+confirmed replacement, invalid files, independent arithmetic cases and boundaries,
+multi-tab preservation, unreadable records, blocked storage, four viewport sizes,
+the hidden phone portal card and zero browser errors.
+
 ## School Calendar
 
 Serve the repository on a fresh unused port, then run

@@ -4,9 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
 <meta name="theme-color" content="#0f766e">
-<title>QwikPen Click Calculator</title>
-<link rel="manifest" href="/qwikpen/manifest.json">
+<title>QwikPen Click Calculator | CJ Portal</title>
+<link rel="manifest" href="/qwikpen/manifest.json?v=2">
 <link rel="apple-touch-icon" href="/qwikpen/icon.png">
+<link rel="icon" type="image/png" href="/qwikpen/icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="QwikPen">
@@ -416,21 +417,52 @@ html,body{
 }
 </style>
 
+<style>
+/* Two independent calculation tracks, kept compact for a phone. */
+[hidden]{display:none!important}
+.profile-card{padding:9px 12px!important}
+.profile-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px}
+.profile-heading h2{font-size:13px;margin:0;color:var(--muted);font-weight:600}
+.small-btn{min-height:44px;border:1px solid #334155;border-radius:10px;padding:8px 12px;background:#17243b;color:var(--text);font:600 13px "Plus Jakarta Sans",sans-serif;cursor:pointer;touch-action:manipulation}
+.small-btn.primary{background:#1763cf;border-color:#1763cf;color:#fff}.small-btn:disabled{opacity:.5;cursor:default}
+.profile-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.profile-tabs button{min-width:0;min-height:44px;padding:9px 12px;border:1px solid #334155;border-radius:11px;background:#0d1420;color:var(--muted);font:700 14px "Plus Jakarta Sans",sans-serif;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;cursor:pointer;touch-action:manipulation}
+.profile-tabs button[aria-selected=true]{background:#1763cf;border-color:#4c9aff;color:#fff}
+#resultName{overflow-wrap:anywhere;unicode-bidi:isolate}
+.save-status{font-size:12px;line-height:1.5;margin:0;overflow-wrap:anywhere;color:var(--muted)}.save-status:empty{display:none}.save-status.error{color:#ffb8b8}
+.backup-tools{padding:0 12px!important}.backup-tools summary{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer;font-size:12px;color:var(--muted)}.backup-tools summary::before{content:'▸'}.backup-tools[open] summary::before{content:'▾'}
+.backup-tools p{font-size:12px;line-height:1.5;color:var(--muted);margin:0 0 10px}.backup-actions{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+#nameDialog{width:min(440px,calc(100% - 28px));max-height:85dvh;overflow:auto;border:1px solid #334155;border-radius:18px;background:#121d38;color:var(--text);padding:20px;color-scheme:dark}
+#nameDialog::backdrop{background:#020617b8}#nameTitle{font:600 22px "Fraunces",Georgia,serif;margin:0 0 20px}
+#nameForm label{font-size:14px;font-weight:600;margin:0 0 15px}#nameForm input{display:block;width:100%;min-width:0;min-height:46px;margin-top:7px;border:1px solid #475569;border-radius:10px;padding:10px;font:16px "Plus Jakarta Sans",sans-serif;background:#0d1420;color:var(--text)}
+#nameForm .backup-actions{margin:15px 0 0}button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid #00c8ff;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.cj-brand img{animation:none}}
+</style>
+<link rel="stylesheet" href="/assets/cj.css">
 </head>
 <body>
 <main class="app">
   <div class="shell">
     <header class="cj-page-header">
-      <div class="cj-brand">
+      <a class="cj-brand" href="/" aria-label="CJ Portal home">
         <img src="/qwikpen/icon.png" alt="QwikPen Click Calculator">
-      </div>
+      </a>
       <div class="cj-heading">
         <h1>QwikPen Click Calculator</h1>
         <p>Based on 60 clicks for one full selected pen dose.</p>
       </div>
     </header>
 
-    <section class="card">
+    <section class="card profile-card" aria-label="Calculation tracks">
+      <div class="profile-heading"><h2>Calculation for</h2><button id="editNames" class="small-btn" type="button">Edit names</button></div>
+      <div class="profile-tabs" role="tablist" aria-label="Whose calculation">
+        <button id="tab-person1" data-person="person1" dir="auto" role="tab" aria-selected="true" aria-controls="calculator" type="button">Person 1</button>
+        <button id="tab-person2" data-person="person2" dir="auto" role="tab" aria-selected="false" aria-controls="calculator" tabindex="-1" type="button">Person 2</button>
+      </div>
+    </section>
+    <p id="saveStatus" class="save-status" role="status" aria-live="polite"></p>
+    <button id="startFresh" class="small-btn" type="button" hidden>Start fresh</button>
+    <section class="card" id="calculator" role="tabpanel" aria-labelledby="tab-person1" tabindex="0">
       <div class="controls-column">
         <div class="control-block">
           <label>Pen strength</label>
@@ -452,7 +484,7 @@ html,body{
       </div>
 
       <div class="result" aria-live="polite">
-        <div class="result-label">Total nearest whole clicks</div>
+        <div class="result-label"><span id="resultName" dir="auto">Person 1</span>: Total nearest whole clicks</div>
         <div id="clickCount" class="clicks">60</div>
         <div id="split" class="split">60 clicks from one full pen</div>
         <div id="details" class="details">Exact: 60.00 clicks · Estimated dose: 5.00 mg</div>
@@ -466,11 +498,26 @@ html,body{
         -->
         <div class="footer">
           Dose wanted ÷ pen strength × 60<br>
-          Your last choices are saved on this phone.
+          <span id="savedHint">Each person's choices are saved on this phone.</span>
         </div>
       </div>
     </section>
 
+    <details class="card backup-tools">
+      <summary>Backup and restore</summary>
+      <p>Save both names and calculations, or restore them on another device. Your names and choices stay in this browser unless you download a backup.</p>
+      <div class="backup-actions"><button id="downloadBackup" class="small-btn" type="button">Download backup</button><button id="restoreBackup" class="small-btn" type="button">Restore backup</button></div>
+      <input id="backupFile" type="file" accept=".json,application/json" hidden>
+    </details>
+    <dialog id="nameDialog" role="dialog" aria-labelledby="nameTitle">
+      <form id="nameForm">
+        <h2 id="nameTitle">Edit names</h2>
+        <label for="namePerson1">Person 1<input id="namePerson1" type="text" maxlength="40" required dir="auto" autocomplete="off"></label>
+        <label for="namePerson2">Person 2<input id="namePerson2" type="text" maxlength="40" required dir="auto" autocomplete="off"></label>
+        <p id="nameError" class="save-status error" role="alert"></p>
+        <div class="backup-actions"><button class="small-btn primary" type="submit">Save names</button><button id="cancelNames" class="small-btn" type="button">Cancel</button></div>
+      </form>
+    </dialog>
     <div id="cj-share"></div>
     <script src="/assets/share-widget.js" defer></script>
   </div>
@@ -481,36 +528,108 @@ const PEN_STRENGTHS = [2.5, 5, 7.5, 10, 12.5, 15];
 const MIN_DOSE = 2.5;
 const MAX_DOSE = 15;
 const DOSE_STEP = 0.5;
+const PROFILE_KEY = 'cjQwikPenProfilesV1';
+const $ = id => document.getElementById(id);
+const profileButtons = [...document.querySelectorAll('[data-person]')];
+const penValue = $('penValue'), doseValue = $('doseValue');
+const clickCount = $('clickCount'), split = $('split'), details = $('details');
+const penMinus = $('penMinus'), penPlus = $('penPlus');
+const doseMinus = $('doseMinus'), dosePlus = $('dosePlus');
+let state = defaults(), unreadable = false, savedHere = true, importing = false;
 
-const penValue = document.getElementById("penValue");
-const doseValue = document.getElementById("doseValue");
-const clickCount = document.getElementById("clickCount");
-const split = document.getElementById("split");
-const details = document.getElementById("details");
+function defaults() {
+  return {version:1, active:'person1', profiles:[1,2].map(n => ({
+    id:'person'+n, name:'Person '+n, strength:5, wantedDose:5
+  }))};
+}
 
-const penMinus = document.getElementById("penMinus");
-const penPlus = document.getElementById("penPlus");
-const doseMinus = document.getElementById("doseMinus");
-const dosePlus = document.getElementById("dosePlus");
+function validate(data) {
+  if (!data || data.version !== 1 || (data.app && data.app !== 'cjQwikPen') ||
+      !['person1','person2'].includes(data.active) || !Array.isArray(data.profiles) || data.profiles.length !== 2) {
+    throw Error('Choose a QwikPen two-person backup file.');
+  }
+  const profiles = ['person1','person2'].map(id => {
+    const p = data.profiles.find(p => p && p.id === id);
+    if (!p || typeof p.name !== 'string' || !p.name.trim() || p.name.length > 40 ||
+        !PEN_STRENGTHS.includes(p.strength) || typeof p.wantedDose !== 'number' ||
+        !Number.isFinite(p.wantedDose) || p.wantedDose < MIN_DOSE || p.wantedDose > MAX_DOSE ||
+        !Number.isInteger(p.wantedDose / DOSE_STEP)) {
+      throw Error('This backup has an invalid name, pen strength or dose. No saved choices were changed.');
+    }
+    return {id, name:p.name.trim(), strength:p.strength, wantedDose:p.wantedDose};
+  });
+  return {version:1, active:data.active, profiles};
+}
 
-let savedPen = Number(localStorage.getItem("qwikPenStrength"));
-let penIndex = PEN_STRENGTHS.indexOf(savedPen);
-if (penIndex < 0) penIndex = 1;
+function message(text, error=false) {
+  $('saveStatus').textContent = text;
+  $('saveStatus').classList.toggle('error', error);
+}
 
-const savedWantedDose = localStorage.getItem("qwikWantedDose");
-let wantedDose = savedWantedDose === null ? 5.0 : Number(savedWantedDose);
-wantedDose = Math.min(MAX_DOSE, Math.max(MIN_DOSE, wantedDose));
-wantedDose = Math.round(wantedDose * 2) / 2;
+function save() {
+  try {
+    localStorage.setItem(PROFILE_KEY, JSON.stringify(state));
+    savedHere = true;
+    return true;
+  } catch {
+    savedHere = false;
+    message('This browser could not save your choices. Download a backup before closing this page.', true);
+    return false;
+  }
+}
+
+function load() {
+  try {
+    const raw = localStorage.getItem(PROFILE_KEY);
+    if (raw !== null) {
+      try { state = validate(JSON.parse(raw)); }
+      catch {
+        unreadable = true;
+        message('Saved tracks could not be read. Restore a backup, or start fresh. The saved data has been kept.', true);
+      }
+      return;
+    }
+    // Existing single-person choices belong to Person 1 only. Leave the old keys intact.
+    const strength = Number(localStorage.getItem('qwikPenStrength'));
+    const oldDose = localStorage.getItem('qwikWantedDose');
+    const dose = oldDose === null ? 5 : Number(oldDose);
+    state.profiles[0].strength = PEN_STRENGTHS.includes(strength) ? strength : 5;
+    state.profiles[0].wantedDose = Number.isFinite(dose)
+      ? Math.round(Math.min(MAX_DOSE, Math.max(MIN_DOSE, dose)) / DOSE_STEP) * DOSE_STEP : 5;
+    save();
+  } catch {
+    savedHere = false;
+    message('This browser is blocking saved data. Download a backup to keep these choices after closing the page.', true);
+  }
+}
+
+function activeProfile() { return state.profiles.find(p => p.id === state.active); }
+
+// Merge the latest other person's choices before a write from another open tab.
+function update(change) {
+  if (unreadable) return;
+  try {
+    const raw = localStorage.getItem(PROFILE_KEY);
+    if (raw !== null) {
+      const latest = validate(JSON.parse(raw));
+      latest.active = state.active;
+      state = latest;
+    }
+  } catch { /* Keep the current in-memory choices if browser storage is unavailable. */ }
+  change(state);
+  if (save()) message('');
+  render();
+}
 
 function penLabel(value) {
   return Number.isInteger(value) ? `${value} mg` : `${value.toFixed(1)} mg`;
 }
-
-function doseLabel(value) {
-  return `${value.toFixed(1)} mg`;
-}
+function doseLabel(value) { return `${value.toFixed(1)} mg`; }
 
 function calculate() {
+  const person = activeProfile();
+  const penIndex = PEN_STRENGTHS.indexOf(person.strength);
+  const wantedDose = person.wantedDose;
   const strength = PEN_STRENGTHS[penIndex];
   const exactClicks = (wantedDose / strength) * 60;
   const roundedClicks = Math.round(exactClicks);
@@ -519,59 +638,121 @@ function calculate() {
   penValue.textContent = penLabel(strength);
   doseValue.textContent = doseLabel(wantedDose);
   clickCount.textContent = roundedClicks;
+  $('resultName').textContent = person.name;
 
   const fullPens = Math.floor(roundedClicks / 60);
   const remainder = roundedClicks % 60;
-
   if (roundedClicks < 60) {
     split.textContent = `${roundedClicks} clicks from one pen`;
   } else if (roundedClicks === 60) {
-    split.textContent = "60 clicks from one full pen";
+    split.textContent = '60 clicks from one full pen';
   } else if (remainder === 0) {
     split.textContent = `${fullPens} full pens × 60 clicks`;
   } else {
-    const penWord = fullPens === 1 ? "pen" : "pens";
-    split.textContent =
-      `${fullPens} full ${penWord} (${fullPens * 60}) + ${remainder} clicks from another pen`;
+    const penWord = fullPens === 1 ? 'pen' : 'pens';
+    split.textContent = `${fullPens} full ${penWord} (${fullPens * 60}) + ${remainder} clicks from another pen`;
   }
-
-  details.textContent =
-    `Exact: ${exactClicks.toFixed(2)} clicks · Estimated dose: ${estimatedDose.toFixed(2)} mg`;
-
-  localStorage.setItem("qwikPenStrength", String(strength));
-  localStorage.setItem("qwikWantedDose", wantedDose.toFixed(1));
-
-  penMinus.disabled = penIndex === 0;
-  penPlus.disabled = penIndex === PEN_STRENGTHS.length - 1;
-  doseMinus.disabled = wantedDose <= MIN_DOSE;
-  dosePlus.disabled = wantedDose >= MAX_DOSE;
+  details.textContent = `Exact: ${exactClicks.toFixed(2)} clicks · Estimated dose: ${estimatedDose.toFixed(2)} mg`;
+  penMinus.disabled = unreadable || penIndex === 0;
+  penPlus.disabled = unreadable || penIndex === PEN_STRENGTHS.length - 1;
+  doseMinus.disabled = unreadable || wantedDose <= MIN_DOSE;
+  dosePlus.disabled = unreadable || wantedDose >= MAX_DOSE;
 }
 
-penMinus.addEventListener("click", () => {
-  if (penIndex > 0) {
-    penIndex--;
-    calculate();
+function render() {
+  for (const button of profileButtons) {
+    const person = state.profiles.find(p => p.id === button.dataset.person);
+    const active = person.id === state.active;
+    button.textContent = person.name;
+    button.title = person.name;
+    button.setAttribute('aria-selected', String(active));
+    button.tabIndex = active ? 0 : -1;
+    button.disabled = unreadable;
   }
-});
+  $('calculator').setAttribute('aria-labelledby', 'tab-'+state.active);
+  $('calculator').hidden = unreadable;
+  $('editNames').disabled = unreadable;
+  $('downloadBackup').disabled = unreadable;
+  $('startFresh').hidden = !unreadable;
+  $('savedHint').textContent = savedHere
+    ? "Each person's choices are saved on this phone."
+    : 'Choices are kept only while this page stays open. Download a backup.';
+  calculate();
+}
 
-penPlus.addEventListener("click", () => {
-  if (penIndex < PEN_STRENGTHS.length - 1) {
-    penIndex++;
-    calculate();
+for (const button of profileButtons) {
+  button.onclick = () => update(s => { s.active = button.dataset.person; });
+  button.onkeydown = e => {
+    if (!['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) return;
+    e.preventDefault();
+    const next = e.key === 'Home' ? profileButtons[0] : e.key === 'End' ? profileButtons[1]
+      : profileButtons.find(b => b !== button);
+    next.click(); next.focus();
+  };
+}
+penMinus.onclick = () => update(() => { const p=activeProfile(); p.strength=PEN_STRENGTHS[Math.max(0,PEN_STRENGTHS.indexOf(p.strength)-1)]; });
+penPlus.onclick = () => update(() => { const p=activeProfile(); p.strength=PEN_STRENGTHS[Math.min(PEN_STRENGTHS.length-1,PEN_STRENGTHS.indexOf(p.strength)+1)]; });
+doseMinus.onclick = () => update(() => { const p=activeProfile(); p.wantedDose=Math.max(MIN_DOSE,p.wantedDose-DOSE_STEP); });
+dosePlus.onclick = () => update(() => { const p=activeProfile(); p.wantedDose=Math.min(MAX_DOSE,p.wantedDose+DOSE_STEP); });
+
+$('editNames').onclick = () => {
+  $('namePerson1').value = state.profiles[0].name;
+  $('namePerson2').value = state.profiles[1].name;
+  $('nameError').textContent = '';
+  $('nameDialog').showModal();
+};
+$('cancelNames').onclick = () => $('nameDialog').close();
+$('nameForm').onsubmit = e => {
+  e.preventDefault();
+  const names = [$('namePerson1').value.trim(),$('namePerson2').value.trim()];
+  if (names.some(name => !name || name.length > 40)) {
+    $('nameError').textContent = 'Enter a name for each person, up to 40 characters.';
+    return;
   }
-});
+  update(s => { s.profiles.forEach((p,i) => { p.name=names[i]; }); });
+  $('nameDialog').close();
+};
 
-doseMinus.addEventListener("click", () => {
-  wantedDose = Math.max(MIN_DOSE, wantedDose - DOSE_STEP);
-  calculate();
+$('downloadBackup').onclick = () => {
+  if (unreadable) return;
+  const blob = new Blob([JSON.stringify({app:'cjQwikPen',...state},null,2)+'\n'], {type:'application/json'});
+  const url = URL.createObjectURL(blob), a = document.createElement('a');
+  a.href=url; a.download='qwikpen-two-people.json'; document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url),1000);
+};
+$('restoreBackup').onclick = () => $('backupFile').click();
+$('backupFile').onchange = async () => {
+  const file=$('backupFile').files[0];
+  if (!file || importing) return;
+  importing=true; $('restoreBackup').disabled=true;
+  try {
+    if (file.size > 50000) throw Error('Choose a QwikPen backup file smaller than 50 KB.');
+    const next=validate(JSON.parse(await file.text()));
+    if (!confirm('Replace both saved tracks with this backup?\n\n'+next.profiles.map(p => p.name+': '+penLabel(p.strength)+' pen, '+doseLabel(p.wantedDose)+' wanted').join('\n'))) return;
+    state=next; unreadable=false;
+    const ok=save(); render();
+    if (ok) message('Both tracks restored.');
+  } catch (e) {
+    message(e instanceof SyntaxError ? 'This is not a valid QwikPen backup. No saved choices were changed.' : e.message, true);
+  } finally { importing=false; $('restoreBackup').disabled=false; $('backupFile').value=''; }
+};
+$('startFresh').onclick = () => {
+  if (!confirm('Start two new tracks? The unreadable saved data will be kept as a recovery copy in this browser.')) return;
+  try { localStorage.setItem(PROFILE_KEY+'Recovery',localStorage.getItem(PROFILE_KEY)); }
+  catch { message('Could not preserve the saved data. Restore a backup instead.',true); return; }
+  state=defaults(); unreadable=false;
+  const ok=save(); render(); if(ok)message('Two new tracks are ready.');
+};
+window.addEventListener('storage', e => {
+  if (e.key !== PROFILE_KEY || !e.newValue) return;
+  try {
+    const next=validate(JSON.parse(e.newValue));
+    next.active=state.active; state=next; unreadable=false;
+    render(); message('Saved choices updated from another open tab.');
+  } catch { message('An update from another tab could not be read. Your current choices have been kept.',true); }
 });
-
-dosePlus.addEventListener("click", () => {
-  wantedDose = Math.min(MAX_DOSE, wantedDose + DOSE_STEP);
-  calculate();
-});
-
-calculate();
+load();
+render();
 </script>
 <script src="/assets/cj-refresh.js" defer></script>
 </body>

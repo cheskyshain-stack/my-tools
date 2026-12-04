@@ -1,7 +1,7 @@
 {
   "name": "QwikPen Click Calculator",
   "short_name": "QwikPen",
-  "description": "Calculate clicks for a selected dose.",
+  "description": "Two named tracks with separate saved pen strengths and doses.",
   "start_url": "/qwikpen/",
   "scope": "/qwikpen/",
   "display": "standalone",
