@@ -117,6 +117,22 @@ frame, so an icon carrying its own visible frame reads as boxed in: crop inside 
 that is taller than it is wide should be centred on black rather than cover-cropped, or
 the longer labels lose their ends.
 
+## Care Log
+
+`care-log/` is a light, browser-local medicine and symptom tracker, in the personal
+hidden-tools group. It starts with one child; additional named children have
+separate plans and records. `cjCareLogV1` holds the data. Read its README before
+changing timing or the saved schema. Never treat a time as assurance a medicine
+is safe or needed. Plans must be explicitly saved from a label/clinician, and
+alternating view is opt-in. Keep each medicine's interval and rolling 24-hour
+count independent. Staggering never shortens an individual interval. An unknown
+previous dose stays unverified; a future recorded dose requires correction.
+Keep actual elapsed time across DST, resolve repeated local times explicitly,
+preserve timestamps when editing notes, permit truthful historical early-dose
+logging with a warning, and confirm deletions. Never mix children's records or
+write into focused form fields during countdown/storage updates. Backups include
+all children; records are not uploaded or automatically shared between devices.
+
 ## QwikPen
 
 `qwikpen/` has two independent named calculation tracks, defaulting to Person 1

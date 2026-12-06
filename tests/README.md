@@ -1,5 +1,21 @@
 # Tests
 
+## Care Log
+
+Serve the repository root on a fresh unused port, then run
+`CJ_BASE_URL=http://127.0.0.1:<port> npm run test:care-log` from `tests/`.
+The engine suite checks independent interval/count fixtures, minute-by-minute
+rolling-window reference cases, optional staggering without shortening an
+individual medicine interval, unknown and future dose times, backdated records,
+strict backups, and actual elapsed time across both DST transitions. The browser
+suite checks the light layout at four widths, one initial child, named and
+independent children, actual medicine and symptom entries, temperatures, history,
+editing without timestamp drift, future/duplicate rejection, early-dose logging
+warnings, plans, backup round trips and invalid imports, confirmed deletion,
+input/cursor preservation during countdown updates, DST time selection, multi-tab
+child isolation, unreadable/blocked storage and the phone portal. All data is
+fictional; no clinical dose amounts are calculated and no reminders are sent.
+
 ## QwikPen
 
 Serve the repository root on a fresh unused port, then run

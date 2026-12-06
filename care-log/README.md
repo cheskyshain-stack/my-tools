@@ -1,0 +1,105 @@
+# Care Log
+
+A light, phone-friendly tracker for each child's medicine times and how they feel.
+It starts with **Child 1**, supports adding more children, and saves separate plans
+and history for each. The generic tool card is in the portal's personal hidden
+group, alongside QwikPen. It also opens directly at `/care-log/`.
+
+## Using it
+
+1. Rename the first child under **Manage**, or use **+ Add child**.
+2. Open **Timing plan** and copy that child's interval and maximum dose count from
+   the product label or clinician's instructions. The initial six-hour/four-dose
+   form values are examples and do nothing until the plan is explicitly saved.
+3. **Record medicine** saves what was actually given, when, an optional amount
+   with units/concentration, and notes. **How they feel** records comfort, sleep,
+   symptoms and optional temperature. History entries can be corrected or deleted.
+
+The staggered alternating view is opt-in for a clinician-advised plan. It requires
+both medicine intervals to be equal and targets a half-interval between different
+medicines. Two six-hour intervals therefore target three hours between slots.
+Each medicine's own minimum interval and dose count still apply. There is no
+automatic administration, dose calculation, prescription, notification or
+background reminder. Medicines should be used only as directed and when needed.
+
+## Timing and its limits
+
+The inline `care-engine` script is also the exact engine extracted by tests.
+Tylenol means acetaminophen; Motrin means ibuprofen. Another brand with the same
+active ingredient must not be treated as an additional independent medicine.
+
+For a medicine with a saved dose, the initial next time is its latest actual
+recorded time plus its own saved interval. If staggering is enabled, an opposite
+medicine's later recorded dose can move that time later, never earlier. A rolling
+24-hour window can move it later again: the next saved dose must keep the count
+at or below the user's saved cap. A dose exactly 24 hours old leaves that window.
+All calculations use UTC timestamps and elapsed milliseconds, not calendar days.
+A displayed next clock time is rounded up to a minute, so seconds are not silently
+rounded to an earlier displayed time.
+
+An unlogged medicine has no verified next-dose time. In staggered view it may show
+an explicitly **unverified plan slot** based on the other medicine, with a warning
+that previous doses are not recorded. An imported future medicine time suppresses
+the normal time and asks for correction. "Plan time passed" is not an instruction
+to give medicine. Counts cover saved entries only and do not check milligrams,
+concentration, age, weight, contraindications or unlogged administration.
+
+The UI cannot record a future plan as an already-given dose. It rejects exact
+same-medicine/time duplicates. A truthful historical early or over-count dose can
+still be logged with a warning, since omitting it would make subsequent timing
+less accurate. Backdated records are sorted by actual time. Editing only a note
+preserves the full original timestamp, including seconds and milliseconds.
+
+`datetime-local` uses the device's timezone. Nonexistent spring-forward times are
+rejected. A repeated fall-back time requires selecting which occurrence, unless
+Now or an existing entry already identifies it. The countdown updates every
+15 seconds while open; it never rewrites form inputs. History uses dated clock
+stamps so a midnight change does not silently relabel an old event as today.
+
+US reference links, checked December 6, 2026:
+
+- [AAP acetaminophen guidance](https://www.healthychildren.org/English/safety-prevention/at-home/medication-safety/Pages/Acetaminophen-for-Fever-and-Pain.aspx)
+- [AAP ibuprofen guidance](https://www.healthychildren.org/English/safety-prevention/at-home/medication-safety/Pages/Ibuprofen-for-Fever-and-Pain.aspx)
+- [MOTRIN product guidance](https://www.motrin.com/children-infants/dosing-charts)
+
+The supported timing ranges do not permit less than four hours for acetaminophen
+or six for ibuprofen. Count settings permit at most five and four respectively;
+the child's product or clinician may require lower limits. These bounds are not
+recommendations for any particular child. The application does not establish
+clinical suitability or calculate a dose amount. Age and infant-fever cautions
+are included in the app's medicine notes.
+
+## Records and backups
+
+`localStorage.cjCareLogV1` contains a version-1 object with `active` child ID and a
+`children` array. Each child has `id`, a distinct `name`, `plan` and `entries`.
+Plans have `confirmed`, `alternating`, and separate `tylenol`/`motrin` objects with
+`hours` and `max24`. Entries have stable IDs, a `type`, UTC ISO `at` and a note.
+Medicine entries add `medicine` and free-text `amount`. Feeling entries add
+`feeling`, optional numeric `temperature` (null when absent), and `unit` F or C.
+Names and records must never be embedded in public HTML or repository fixtures.
+
+**Manage > Download backup** exports all children, plans and records as compact
+JSON with `app: "cjCareLog"`. Restore validates every record, then requires explicit
+confirmation before replacing anything. Invalid imports leave data untouched.
+Limits are 30 children, 10,000 entries per child, 30,000 total, 1.8 MB canonical
+records and 2 MB import files. Child names are limited to 60 characters, notes to
+1,000 and amount descriptions to 100. Unknown medicines, duplicate IDs, invalid
+calendar dates and plans are rejected.
+
+Storage failure leaves unsaved records in memory with a persistent backup warning
+and an unload prompt. Pull to refresh is disabled for this tool to avoid losing
+an unsaved care entry. Unreadable stored data stays intact and hides medical times;
+Manage can download the raw recovery data, restore a valid backup or confirm a
+fresh start that preserves a recovery key. Other tabs update without switching
+the person being viewed. An open form retains its original child's ID, and saving
+fails if that child or edited entry was removed elsewhere. There is no server,
+patient-data upload or automatic sharing between caregiver devices.
+
+## Verification
+
+Serve the repository on a fresh unused port and run from `tests/`:
+`CJ_BASE_URL=http://127.0.0.1:<port> npm run test:care-log`.
+The engine and Chromium suites use fictional children and check timing, rolling
+limits, DST, records, input preservation, validation, recovery, the portal iframe,
+four viewport widths, a light theme and zero browser errors.

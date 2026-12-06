@@ -1,0 +1,11 @@
+{
+  "name": "Care Log",
+  "short_name": "Care Log",
+  "description": "Separate medicine and symptom logs for each child, with your saved timing plan.",
+  "start_url": "/care-log/",
+  "scope": "/care-log/",
+  "display": "standalone",
+  "background_color": "#f5f7fb",
+  "theme_color": "#f5f7fb",
+  "icons": [{"src":"/care-log/icon.png?v=1","sizes":"512x512","type":"image/png","purpose":"any"}]
+}
