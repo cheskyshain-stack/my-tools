@@ -123,15 +123,23 @@ the longer labels lose their ends.
 hidden-tools group. It starts with one child; additional named children have
 separate plans and records. `cjCareLogV1` holds the data. Read its README before
 changing timing or the saved schema. Never treat a time as assurance a medicine
-is safe or needed. Plans must be explicitly saved from a label/clinician, and
-alternating view is opt-in. Keep each medicine's interval and rolling 24-hour
-count independent. Staggering never shortens an individual interval. An unknown
+is safe or needed. The user explicitly requested six-hour tracking: new children
+and old unconfirmed six-hour defaults use six hours for each medicine. Preserve
+confirmed custom plans and all actual records; Timing plan can adjust the rule
+to the label/clinician. Alternating view is opt-in. Keep each medicine's interval
+and rolling 24-hour count independent. Staggering never shortens an individual interval. An unknown
 previous dose stays unverified; a future recorded dose requires correction.
 Keep actual elapsed time across DST, resolve repeated local times explicitly,
 preserve timestamps when editing notes, permit truthful historical early-dose
 logging with a warning, and confirm deletions. Never mix children's records or
 write into focused form fields during countdown/storage updates. Backups include
 all children; records are not uploaded or automatically shared between devices.
+Overview and History are separate accessible tabs. Direct name editing sits by
+the child selector. The overview has progress bars and a past-12h/next-12h medicine
+timeline: actual doses are solid, derived plan times outlined, unknown slots
+unverified. Never save projected timeline points as given doses. Full records
+stay in History with filtering and Show more. See the timeline tests for geometry
+and preservation checks.
 
 ## QwikPen
 

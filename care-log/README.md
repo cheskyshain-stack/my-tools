@@ -7,13 +7,24 @@ group, alongside QwikPen. It also opens directly at `/care-log/`.
 
 ## Using it
 
-1. Rename the first child under **Manage**, or use **+ Add child**.
-2. Open **Timing plan** and copy that child's interval and maximum dose count from
-   the product label or clinician's instructions. The initial six-hour/four-dose
-   form values are examples and do nothing until the plan is explicitly saved.
+1. Tap **Name child** or **Edit name** beside the child selector. The name field
+   focuses and selects its existing text so it is easy to replace. **+ Child** adds
+   another child with separate records.
+2. New children use the user's requested **six-hour tracking interval for each
+   medicine**, with four logged doses per rolling 24 hours. Adjust **Timing plan**
+   to match that child's label or clinician. A time calculation is not assurance
+   that medicine is appropriate or needed.
 3. **Record medicine** saves what was actually given, when, an optional amount
    with units/concentration, and notes. **How they feel** records comfort, sleep,
-   symptoms and optional temperature. History entries can be corrected or deleted.
+   symptoms and optional temperature.
+4. **Overview** shows given times, next times, interval progress and a medicine
+   timeline. **History** is a separate page with all the selected child's records,
+   including feelings. It has type filters and Show more for older entries.
+
+An existing unconfirmed six-hour default is activated on loading or restoring
+an old backup, without changing any recorded event. Already-confirmed custom
+plans are preserved. A visible **Use 6 hours** shortcut changes only the selected
+child's intervals when explicitly pressed; lower saved dose counts remain intact.
 
 The staggered alternating view is opt-in for a clinician-advised plan. It requires
 both medicine intervals to be equal and targets a half-interval between different
@@ -25,6 +36,7 @@ background reminder. Medicines should be used only as directed and when needed.
 ## Timing and its limits
 
 The inline `care-engine` script is also the exact engine extracted by tests.
+The engine is unchanged by the overview/timeline update.
 Tylenol means acetaminophen; Motrin means ibuprofen. Another brand with the same
 active ingredient must not be treated as an additional independent medicine.
 
@@ -55,6 +67,33 @@ rejected. A repeated fall-back time requires selecting which occurrence, unless
 Now or an existing entry already identifies it. The countdown updates every
 15 seconds while open; it never rewrites form inputs. History uses dated clock
 stamps so a midnight change does not silently relabel an old event as today.
+
+
+## Visual overview and history
+
+Each medicine card states the actual given time and, when applicable, **6 hours
+later** with the next clock time. Its progress bar uses actual elapsed time up to
+the next calculated time. A count-limit or staggered delay is labeled as a later
+plan time instead of falsely claiming it is exactly six hours after the dose.
+
+The timeline covers 12 elapsed hours before and after Now. Its two lanes keep
+Tylenol and Motrin separate. Solid circles are actual recorded doses; outlined
+diamonds are derived plan times, never additional saved administrations. An
+unknown-history slot has an explicit unverified label and dashed amber outline.
+Now stays in the center and each marker position follows UTC elapsed time, even
+across a clock change. Labels include the device's timezone. Planned marker times
+round up to the same minute displayed on the cards. Future recorded doses are
+not plotted as already given and still request correction. Times outside the
+view and plots over 200 doses per medicine are explained; History retains every
+record. The graph's labelled markers are a visual display, and **See medicine
+history** opens the full, filterable list for reading or editing exact records.
+
+Overview and History are accessible keyboard tabs with `#overview` and `#history`
+links. Refresh preserves the current view without changing saved records. History
+can filter all entries, medicines, one medicine, or feelings. Its count includes
+older entries and Show more reveals them on the same page. The view/filter state
+is not added to patient backups. Adding a child opens their Overview. Changing
+children clears the old history filter to avoid hiding the new child's records.
 
 US reference links, checked December 6, 2026:
 
@@ -100,6 +139,12 @@ patient-data upload or automatic sharing between caregiver devices.
 
 Serve the repository on a fresh unused port and run from `tests/`:
 `CJ_BASE_URL=http://127.0.0.1:<port> npm run test:care-log`.
-The engine and Chromium suites use fictional children and check timing, rolling
+The engine, Chromium and visual timeline suites use fictional children and check timing, rolling
 limits, DST, records, input preservation, validation, recovery, the portal iframe,
 four viewport widths, a light theme and zero browser errors.
+
+The overview/timeline suite verifies default and legacy six-hour behavior, exact
+preservation of medicine records, unchanged calculation-engine bytes, direct name
+entry, actual versus projected markers, marker geometry, independent progress,
+separate History, filtering/pagination, custom-plan preservation, count limits,
+future/unknown times, fractional-minute consistency, four widths and the iframe.

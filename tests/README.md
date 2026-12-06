@@ -15,6 +15,11 @@ warnings, plans, backup round trips and invalid imports, confirmed deletion,
 input/cursor preservation during countdown updates, DST time selection, multi-tab
 child isolation, unreadable/blocked storage and the phone portal. All data is
 fictional; no clinical dose amounts are calculated and no reminders are sent.
+The overview/timeline suite also checks direct name entry, requested six-hour
+defaults and old-default migration, preserved custom plans and exact records,
+actual versus planned markers, elapsed-time geometry, progress bars, separate
+History and filters, older records on the same page, unknown/future/out-of-view
+times, conservative displayed minutes, keyboard tabs, four widths and the iframe.
 
 ## QwikPen
 
