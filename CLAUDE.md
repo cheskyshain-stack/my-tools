@@ -207,8 +207,12 @@ them distinguishable rather than blended:
   regular surface. Category dots, Miriam's rings and event labels retain their colors.
 - Class lists use browser-local `cjSchoolClassListsV1` storage with JSON import/export.
   Children's names, addresses and phone numbers must not be embedded in public HTML,
-  fixtures or repository files. Prepare private imports outside the checkout and let
-  the user import them on their device. Mark unreadable photo details for review;
+  fixtures or repository files. Prepare private imports outside the checkout. A
+  private gzip/base64url
+  URL fragment can load them without a file picker; strip the fragment before
+  decoding, cap its size, and keep all payloads out of public source. Replacing
+  changed saved lists still needs confirmation. Call buttons use 44px `tel:` links.
+  Mark unreadable photo details for review;
   never invent phone digits. See `school/README.md` for the file format and checks.
 - Scrolling with the pointer **over the grid** pages through the months, which is the
   desktop half of the flick. Only over the grid: the month written out, the legend and

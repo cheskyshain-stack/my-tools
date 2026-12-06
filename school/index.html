@@ -228,10 +228,10 @@
   .contact-review-filter{display:flex!important;gap:8px;align-items:center;font-size:13px;color:var(--cj-muted);margin:6px 0 12px}.contact-review-filter input{width:18px;height:18px;accent-color:#2563c6}
   .contact-status{font-size:13px;line-height:1.5;color:var(--cj-muted);overflow-wrap:anywhere}.contact-status.error,#contactFormStatus{color:#9f2639}.class-heading{margin:22px 2px 13px}.class-heading h2{margin-bottom:5px}
   .contact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.contact-card{margin:0;overflow-wrap:anywhere}.contact-head{display:flex;gap:12px;justify-content:space-between;align-items:flex-start}.contact-head h3{margin:0;font-size:16px;line-height:1.5}.contact-head .contact-btn{min-height:44px;padding:6px 12px;flex:none}
-  .contact-address,.contact-phone{display:block;font-size:14px;line-height:1.7;margin-top:7px;text-decoration:underline;text-underline-offset:3px}.contact-phone{font-weight:600}.contact-note{font-size:13px;color:var(--cj-muted);white-space:pre-wrap;margin:9px 0 0}.contact-review{display:inline-block;font-size:12px;font-weight:600;color:#805406;background:#fff3cf;border-radius:7px;padding:4px 7px;margin:7px 0 0}
+  .contact-address,.contact-phone{display:block;font-size:14px;line-height:1.7;margin-top:7px;text-decoration:underline;text-underline-offset:3px}.contact-phone{font-weight:600}.school-light .contact-call{display:flex;align-items:center;justify-content:center;gap:7px;width:fit-content;max-width:100%;min-height:44px;padding:9px 13px;border-radius:10px;background:#2563c6;color:#fff;line-height:1.4;text-decoration:none}.school-light .contact-call:active{background:#1e4f9e}.contact-note{font-size:13px;color:var(--cj-muted);white-space:pre-wrap;margin:9px 0 0}.contact-review{display:inline-block;font-size:12px;font-weight:600;color:#805406;background:#fff3cf;border-radius:7px;padding:4px 7px;margin:7px 0 0}
   #contactEditor{width:min(520px,calc(100% - 28px));max-height:85dvh;overflow:auto;padding:20px;border:1px solid var(--cj-line);border-radius:20px;background:#fff;color:var(--cj-text);box-shadow:0 20px 70px #20354c22}#contactEditor::backdrop{background:#15284166}.contact-editor-head{display:flex;gap:14px;justify-content:space-between;align-items:center;margin-bottom:16px}.contact-editor-head h2{margin:0}
   @media(max-width:650px){.contact-grid{grid-template-columns:1fr}}@media(max-width:430px){.contact-filters{grid-template-columns:1fr}}
-  @media print{.contact-actions,.contact-filters,.contact-review-filter,#contactEditor,#classStatus{display:none!important}.contact-card{break-inside:avoid}.contact-grid{display:block}.contact-card{margin:0 0 12px}.contact-address,.contact-phone{color:#000}}
+  @media print{.contact-actions,.contact-filters,.contact-review-filter,#contactEditor,#classStatus{display:none!important}.contact-card{break-inside:avoid}.contact-grid{display:block}.contact-card{margin:0 0 12px}.contact-address,.contact-phone{color:#000}.school-light .contact-call{background:transparent;color:#000;padding:0;min-height:0}}
 
 </style>
 <link rel="stylesheet" href="/assets/cj.css">
@@ -287,7 +287,7 @@
 <section id="classLists" role="tabpanel" aria-labelledby="classListsTab" hidden>
   <div class="card">
     <h2>Your class lists</h2>
-    <p class="hint">Names, phone numbers and addresses are saved only in this browser. Import your class-list file once, and download a backup to keep a copy or move it to another device.</p>
+    <p class="hint">Tap Call to dial a phone number. Contacts are saved in this browser. Download a backup to keep a copy or move them to another device.</p>
     <div class="contact-actions no-print"><button type="button" class="contact-btn primary" id="importClasses">Import class lists</button><button type="button" class="contact-btn" id="exportClasses">Download backup</button><button type="button" class="contact-btn" id="addClass">Add class</button><button type="button" class="contact-btn" id="addContact">Add contact</button><input type="file" id="classFile" accept=".json,application/json" hidden></div>
     <div class="contact-filters no-print"><label>Class<select id="classFilter" aria-label="Choose a class list"><option value="">All classes</option></select></label><label>Search contacts<input id="contactSearch" type="search" placeholder="Name, address or phone" autocomplete="off"></label></div>
     <label class="contact-review-filter no-print"><input type="checkbox" id="reviewOnly"> Only contacts needing review</label>
@@ -819,7 +819,7 @@ function render(){
   for(const c of rows){const full=[c.firstName,c.lastName].filter(Boolean).join(' '),card=node('article',{class:'card contact-card','data-contact-id':c.id}),title=node('div',{class:'contact-head'}),edit=node('button',{type:'button',class:'contact-btn no-print','aria-label':'Edit '+full},'Edit');edit.onclick=()=>openEditor(g.id,c.id);title.append(node('h3',{},full),edit);card.append(title);
    if(c.needsReview)card.append(node('p',{class:'contact-review'},'Needs review'));
    if(c.address){const query=c.address+(!/\b(?:NJ|NY|PA|FL|CA)\b/i.test(c.address)&&g.location?', '+g.location:'');card.append(node('a',{class:'contact-address',href:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(query),target:'_blank',rel:'noopener noreferrer'},c.address));}
-   if(c.phone){const d=digits(c.phone),phone=node('a',{class:'contact-phone',href:'tel:+'+(d.length===10?'1':'')+d},c.phone);card.append(phone);}else card.append(node('p',{class:'hint'},c.needsReview?'Phone needs review':'No phone saved'));
+   if(c.phone){const d=digits(c.phone),phone=node('a',{class:'contact-phone contact-call',href:'tel:+'+(d.length===10?'1':'')+d,'aria-label':'Call '+full+' at '+c.phone});phone.append(node('span',{class:'no-print'},'Call'),document.createTextNode(c.phone));card.append(phone);}else card.append(node('p',{class:'hint'},c.needsReview?'Phone needs review':'No phone saved'));
    if(c.notes)card.append(node('p',{class:'contact-note'},c.notes));grid.append(card);
   }section.append(grid);box.append(section);
  }
@@ -835,10 +835,48 @@ function openEditor(gid,cid=null){const group=saved.classes.find(g=>g.id===gid);
 $('addContact').onclick=()=>{let g=saved.classes.find(g=>g.id===$('classFilter').value)??saved.classes[0];if(!g)g=addClass();if(g)openEditor(g.id);};$('closeContact').onclick=()=>$('contactEditor').close();
 $('contactForm').onsubmit=e=>{e.preventDefault();if(!editing)return;const firstName=$('contactFirst').value.trim(),lastName=$('contactLast').value.trim(),phone=$('contactPhone').value.trim();if(!firstName&&!lastName){$('contactFormStatus').textContent='Enter a first or last name.';return;}if(!validPhone(phone)){$('contactFormStatus').textContent='Enter a 10-digit phone number, or leave it blank.';return;}const group=saved.classes.find(g=>g.id===$('contactClass').value);if(!group)return;if(group.contacts.length>=500&&(!editing.contactId||group.id!==editing.classId)){$('contactFormStatus').textContent='Each class list can have up to 500 contacts.';return;}const old=saved.classes.find(g=>g.id===editing.classId);if(editing.contactId)old.contacts=old.contacts.filter(c=>c.id!==editing.contactId);group.contacts.push({id:editing.contactId??id(),firstName,lastName,address:$('contactAddress').value.trim(),phone,notes:$('contactNotes').value.trim(),needsReview:$('contactReview').checked});const ok=persist();$('contactEditor').close();render();if(ok)message('Contact saved on this browser.');};
 $('deleteContact').onclick=()=>{if(!editing?.contactId)return;const g=saved.classes.find(g=>g.id===editing.classId),c=g.contacts.find(c=>c.id===editing.contactId);if(!c||!confirm('Delete '+[c.firstName,c.lastName].filter(Boolean).join(' ')+' from this class list?'))return;g.contacts=g.contacts.filter(row=>row.id!==c.id);const ok=persist();$('contactEditor').close();render();if(ok)message('Contact deleted.');};
-$('importClasses').onclick=()=>$('classFile').click();$('classFile').onchange=async()=>{const file=$('classFile').files[0];if(!file)return;try{if(file.size>1000000)throw Error('Class-list files must be smaller than 1 MB.');const incoming=validate(JSON.parse(await file.text())),overlap=incoming.classes.filter(g=>saved.classes.some(old=>old.id===g.id));if(overlap.length&&!confirm('Replace the saved copies of '+overlap.map(g=>g.name).join(', ')+'? Other class lists will be kept.'))return;const ids=new Set(incoming.classes.map(g=>g.id));saved=validate({version:1,classes:[...saved.classes.filter(g=>!ids.has(g.id)),...incoming.classes]});const ok=persist();filters();render();if(ok)message('Imported '+incoming.classes.reduce((n,g)=>n+g.contacts.length,0)+' contacts. Saved only in this browser.');}catch(e){message(e.message==='Unexpected end of JSON input'?'This is not a complete class-list file.':e.message||'Could not import that class list.',true);}finally{$('classFile').value='';}};
+function importClassData(data){
+ const incoming=validate(data),changed=incoming.classes.filter(g=>{const old=saved.classes.find(old=>old.id===g.id);return old&&JSON.stringify(old)!==JSON.stringify(g);});
+ if(changed.length&&!confirm('Replace the saved copies of '+changed.map(g=>g.name).join(', ')+'? Other class lists will be kept.')){message('Your saved class lists were kept.');return false;}
+ const ids=new Set(incoming.classes.map(g=>g.id));
+ saved=validate({version:1,classes:[...saved.classes.filter(g=>!ids.has(g.id)),...incoming.classes]});
+ const ok=persist();filters();render();
+ if(ok)message('Imported '+incoming.classes.reduce((n,g)=>n+g.contacts.length,0)+' contacts. Tap Call to dial a number. Saved in this browser.');
+ return true;
+}
+$('importClasses').onclick=()=>$('classFile').click();
+$('classFile').onchange=async()=>{
+ const file=$('classFile').files[0];if(!file)return;
+ try{if(file.size>1000000)throw Error('Class-list files must be smaller than 1 MB.');importClassData(JSON.parse(await file.text()));}
+ catch(e){message(e instanceof SyntaxError?'This is not a valid class-list file.':e.message||'Could not import that class list.',true);}
+ finally{$('classFile').value='';}
+};
+let linkSequence=0;
+async function openClassLink(){
+ const sequence=++linkSequence,params=new URLSearchParams(location.hash.slice(1)),encoded=params.get('class-list-import');
+ if(encoded===null){if(location.hash==='#class-lists')show('contacts');return;}
+ // The contact payload stays in the fragment, never the HTTP request. Remove it immediately.
+ history.replaceState(history.state,'',location.pathname+location.search+'#class-lists');
+ show('contacts');message('Opening your class lists...');
+ try{
+  if(!encoded||encoded.length>32000||!/^[A-Za-z0-9_-]+$/.test(encoded))throw Error('This class-list link is incomplete or invalid. Your saved lists were kept.');
+  if(typeof DecompressionStream==='undefined')throw Error('This browser cannot open this link. Import the class-list JSON backup instead.');
+  const bytes=Uint8Array.from(atob(encoded.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-encoded.length%4)%4)),c=>c.charCodeAt(0));
+  const reader=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')).getReader(),chunks=[];let size=0;
+  for(;;){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>1000000){await reader.cancel();throw Error('This class-list link is too large. Your saved lists were kept.');}chunks.push(value);}
+  if(sequence!==linkSequence)return;
+  const decoded=new Uint8Array(size);let offset=0;for(const chunk of chunks){decoded.set(chunk,offset);offset+=chunk.length;}
+  if(importClassData(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(decoded)))){
+   if(document.activeElement!==$('contactSearch'))$('contactSearch').value='';
+   if(document.activeElement!==$('classFilter'))$('classFilter').value='';if(document.activeElement!==$('reviewOnly'))$('reviewOnly').checked=false;render();
+  }
+ }catch(e){if(sequence===linkSequence)message(e?.name==='Error'?e.message:'Could not open this class-list link. Your saved lists were kept. You can also import the JSON backup.',true);}
+}
+window.addEventListener('hashchange',openClassLink);
 $('exportClasses').onclick=()=>{const payload={app:APP,...saved},url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)+'\n'],{type:'application/json'})),a=node('a',{href:url,download:'school-class-lists.json'});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);message('Class-list backup downloaded.');};
 $('classFilter').onchange=render;$('contactSearch').oninput=render;$('reviewOnly').onchange=render;
 try{const raw=localStorage.getItem(KEY);if(raw)saved=validate(JSON.parse(raw));}catch{message('Saved class lists could not be read. Import your backup to restore them.',true);}filters();render();
+openClassLink();
 window.addEventListener('storage',e=>{if(e.key!==KEY||!e.newValue||$('contactEditor').open)return;try{saved=validate(JSON.parse(e.newValue));filters();render();}catch{message('A class-list update could not be read.',true);}});
 })();
 

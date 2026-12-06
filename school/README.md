@@ -22,7 +22,7 @@ not change months through swipes. Buttons, keyboard and grid wheel navigation re
 
 Open **Class lists** and use **Import class lists** for a prepared backup, or add a
 class and contacts manually. Search by name, address or phone, filter by class or
-review status, tap a phone number to call, or tap an address to open Maps. Edit a
+review status, tap a **Call** button to open the phone dialer, or tap an address to open Maps. Edit a
 contact to correct details, move it to another class or delete with confirmation.
 **Download backup** exports all classes, regardless of current filters.
 
@@ -32,6 +32,17 @@ keep a downloaded backup. Calling and Maps happen only through deliberate taps.
 The public repository and website must contain no actual class roster. Prepare
 private imports outside the checkout. Unreadable photo details should be left
 blank and marked `needsReview`, with an explanatory note.
+
+A private direct-import link can also load prepared lists without a file picker:
+`/school/#class-list-import=<payload>`. The payload is UTF-8 JSON in the format
+below, gzip compressed and encoded as unpadded base64url. Actual contact payloads
+must stay outside the public repository. A link containing a roster is private
+data, not a public share link. URL fragments are not sent in HTTP requests; the
+page immediately replaces the payload with `#class-lists`, validates it, saves it
+in this browser and opens the contacts panel. Refreshing then keeps that panel
+open. There is no server upload. Limits are 32,000 encoded characters and 1 MB
+of decompressed data. Invalid links preserve existing lists. Identical saved
+lists need no confirmation; replacing changed lists still requires confirmation.
 
 Import shape, using fictional data:
 
@@ -59,7 +70,7 @@ Import shape, using fictional data:
 }
 ```
 
-IDs remain stable across exports. Import replaces lists with matching class IDs
+IDs remain stable across exports. Import replaces changed lists with matching class IDs
 only after confirmation and keeps other saved lists. Files are validated before
 changing stored data. Limits: 1 MB per file, 50 classes, 500 contacts per class,
 field lengths as in the form, blank or valid US phone numbers. No phone is fabricated
@@ -77,3 +88,10 @@ The suite checks real Chromium touch gestures, vertical scrolling, boundaries,
 year view, keyboard navigation, school data preservation, Shabbos colors, text
 contrast, four viewport widths, class imports, searching, edits, confirmed deletion,
 backups, storage after reload and the portal iframe.
+
+The call/link suite checks real touch on 44px Call buttons while intercepting the
+`tel:` URL, so it places no calls. It also checks direct imports, address-bar
+cleanup, absence of payloads in HTTP requests, repeated imports, edited-phone
+protection and invalid/oversized links. With the optional private file it verifies
+all 54 contacts, 48 readable call targets and six entries needing review without
+logging contact details.

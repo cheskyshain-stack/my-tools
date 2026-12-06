@@ -20,6 +20,9 @@ ordinary Sunday backgrounds, readable text contrast, real CDP touch swipes in
 both directions, native vertical scrolling, month boundaries, year view and day
 sheet guards, keyboard navigation, separate school schedules and remembered
 school choice. Four widths and the portal iframe are measured for overflow.
+The call/link suite checks direct private imports, fragment cleanup, HTTP request
+privacy, 44px Call targets through real touch, repeated imports, changed-phone
+protection and invalid/oversized links. Calls are intercepted during tests.
 Fictional class lists exercise import, filters, editing and validation, confirmed
 deletion, backup, reload persistence and moving contacts between classes.
 The source workbook data must remain byte identical to the pre-change calendar.
