@@ -212,6 +212,9 @@ them distinguishable rather than blended:
   URL fragment can load them without a file picker; strip the fragment before
   decoding, cap its size, and keep all payloads out of public source. Replacing
   changed saved lists still needs confirmation. Call buttons use 44px `tel:` links.
+  Keep the class-list screen compact: names, phone numbers and Call are the main
+  rows. Name taps reveal address and edit options. Setup belongs under Manage.
+  Expanding rows must not rewrite saved contacts; print still includes details.
   Mark unreadable photo details for review;
   never invent phone digits. See `school/README.md` for the file format and checks.
 - Scrolling with the pointer **over the grid** pages through the months, which is the

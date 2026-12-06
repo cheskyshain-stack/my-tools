@@ -20,11 +20,16 @@ not change months through swipes. Buttons, keyboard and grid wheel navigation re
 
 ## Class lists
 
-Open **Class lists** and use **Import class lists** for a prepared backup, or add a
-class and contacts manually. Search by name, address or phone, filter by class or
-review status, tap a **Call** button to open the phone dialer, or tap an address to open Maps. Edit a
-contact to correct details, move it to another class or delete with confirmation.
-**Download backup** exports all classes, regardless of current filters.
+Open **Class lists** for compact rows with a name, phone number and **Call** button.
+Search by name, address or phone and filter by class or review status. Tap a name
+for the address, notes and **Edit contact**. Tapping Call opens the phone dialer;
+it does not expand the row. Names stay full length and can wrap on small screens.
+
+**Manage** holds importing, adding contacts or classes, and **Download backup**.
+The backup includes every class regardless of filters. Editing lets you correct
+contact details, move the contact to another class or delete with confirmation.
+Addresses and notes remain in the printable version even when rows are collapsed.
+The stored data format and private-import link are unchanged.
 
 Contacts are saved only in `localStorage.cjSchoolClassListsV1`. There is no server
 upload or automatic device sync. Clearing browser data removes the saved lists;
@@ -95,3 +100,7 @@ cleanup, absence of payloads in HTTP requests, repeated imports, edited-phone
 protection and invalid/oversized links. With the optional private file it verifies
 all 54 contacts, 48 readable call targets and six entries needing review without
 logging contact details.
+
+Presentation checks keep setup controls behind Manage, verify expandable contact
+rows and retained storage bytes, native dialog closing, visible first-screen Call
+actions, and multiple actual contacts fitting on a phone before scrolling.

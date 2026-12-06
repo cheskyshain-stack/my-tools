@@ -21,7 +21,9 @@ both directions, native vertical scrolling, month boundaries, year view and day
 sheet guards, keyboard navigation, separate school schedules and remembered
 school choice. Four widths and the portal iframe are measured for overflow.
 The call/link suite checks direct private imports, fragment cleanup, HTTP request
-privacy, 44px Call targets through real touch, repeated imports, changed-phone
+privacy, compact rows with hidden setup controls, name/detail toggles, unchanged
+saved records, native Manage dialogs, visible first-screen contacts, 44px Call
+targets through real touch, repeated imports, changed-phone
 protection and invalid/oversized links. Calls are intercepted during tests.
 Fictional class lists exercise import, filters, editing and validation, confirmed
 deletion, backup, reload persistence and moving contacts between classes.

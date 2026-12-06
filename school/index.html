@@ -222,16 +222,48 @@
   .school-tabs{display:flex;gap:8px;margin:10px 0 16px}.school-tabs button{flex:1;min-height:44px;border:1px solid var(--cj-line);border-radius:12px;background:#fff;color:var(--cj-muted);font:600 14px var(--cj-body)}.school-tabs button[aria-selected=true]{background:#2563c6;color:white;border-color:#2563c6}
   [hidden]{display:none!important}
 
-  .contact-actions{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}.contact-btn{font:600 13px var(--cj-body);min-height:44px;padding:9px 13px;border:1px solid var(--cj-line);border-radius:11px;color:var(--cj-text);background:#fff;cursor:pointer}.contact-btn.primary{background:#2563c6;color:#fff;border-color:#2563c6}.contact-btn.danger{color:#9f2639;background:#fff1f3}.contact-btn:disabled{opacity:.5;cursor:default}
+  /* A quiet contact list, with setup behind Manage. */
+  #classLists{max-width:800px;margin:0 auto}
+  .class-list-top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:16px 0 12px}
+  .class-list-top h2{font-size:24px;letter-spacing:-.5px;margin:0}
+  .contact-btn{font:600 13px var(--cj-body);min-height:44px;padding:9px 13px;border:1px solid var(--cj-line);border-radius:10px;color:var(--cj-text);background:#fff;cursor:pointer}
+  .contact-btn.primary{background:#2563c6;color:#fff;border-color:#2563c6}.contact-btn.danger{color:#9f2639;background:#fff1f3}.contact-btn:disabled{opacity:.5;cursor:default}
+  .contact-actions{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}
+  .class-list-search{display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,40%);gap:9px}
+  .class-list-search label{min-width:0}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  #classLists input:not([type=checkbox]),#classLists select,#contactEditor input:not([type=checkbox]),#contactEditor select,#contactEditor textarea{width:100%;min-width:0;min-height:46px;border:1px solid var(--cj-line);border-radius:10px;padding:10px 12px;font:14px var(--cj-body);color:var(--cj-text);background:#fff}
+  #contactEditor input:not([type=checkbox]),#contactEditor select,#contactEditor textarea{margin:6px 0 11px}
+  .class-list-meta{display:flex;gap:12px;align-items:center;justify-content:space-between;min-height:48px}
+  .class-list-meta .hint{font-size:12px}
+  .contact-review-filter{display:flex!important;gap:7px;align-items:center;font-size:12px;color:var(--cj-muted);min-height:44px;margin:0;cursor:pointer}
+  #reviewFilter[hidden]{display:none!important}
+  .contact-review-filter input{width:17px;height:17px;accent-color:#2563c6}
+  .contact-status{font-size:13px;line-height:1.5;color:var(--cj-muted);overflow-wrap:anywhere;margin:0 0 14px}.contact-status:empty{display:none}
+  #classStatus:not(.error){position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+  .contact-status.error,#contactFormStatus{color:#9f2639}
+  .class-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:12px 2px 10px}.class-heading h2{margin:0;font-size:18px}.class-heading .hint{font-size:12px;margin-top:3px}
+  .class-count{font:500 12px var(--cj-body);color:var(--cj-muted);white-space:nowrap}
+  .contact-grid{display:block;border:1px solid var(--cj-line);border-radius:15px;overflow:hidden;background:#fff;margin-bottom:28px}
+  .contact-card{margin:0;border-bottom:1px solid var(--cj-line-soft);overflow-wrap:anywhere}.contact-card:last-child{border-bottom:0}
+  .contact-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center;padding-right:13px}
+  .contact-name{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;min-height:76px;padding:12px 14px;border:0;background:transparent;color:var(--cj-text);text-align:left;cursor:pointer;font-family:var(--cj-body)}
+  .contact-name-text{min-width:0}.contact-fullname{display:block;font-size:15px;font-weight:600;line-height:1.45}.contact-number{display:block;font-size:12.5px;font-weight:400;line-height:1.5;color:var(--cj-muted);margin-top:3px}.contact-chevron{font-size:21px;font-weight:400;color:#62758b;flex:none;transition:transform .15s}.contact-name[aria-expanded=true] .contact-chevron{transform:rotate(90deg)}
+  .contact-name:hover{background:#f8fafc}.contact-name:focus-visible{outline-offset:-3px}
+  .school-light .contact-call{display:inline-flex;align-items:center;justify-content:center;min-width:62px;min-height:44px;padding:8px 14px;border:1px solid #cfdef4;border-radius:10px;background:#edf4ff;color:#245b9d;font:600 13px var(--cj-body);text-decoration:none}
+  .school-light .contact-call:active{background:#dceaff}
+  .contact-review{font-size:11px;font-weight:600;color:#805406;background:#fff3cf;border-radius:7px;padding:5px 8px}
+  .contact-details{padding:0 14px 14px;background:#f8fafc;border-top:1px solid var(--cj-line-soft)}
+  .contact-address{display:block;width:fit-content;font-size:13px;line-height:1.6;margin:12px 0;text-decoration:underline;text-underline-offset:3px}
+  .contact-note{font-size:13px;color:var(--cj-muted);white-space:pre-wrap;margin:12px 0}
+  .contact-edit{margin-top:10px;font-size:12px;background:#fff}
   .contact-filters{display:grid;grid-template-columns:1fr 1fr;gap:12px}.contact-filters label,#contactForm>label{display:block;font-size:14px;font-weight:600;color:var(--cj-muted)}
-  #classLists input:not([type=checkbox]),#classLists select,#contactEditor input:not([type=checkbox]),#contactEditor select,#contactEditor textarea{width:100%;min-width:0;min-height:44px;margin:6px 0 11px;border:1px solid var(--cj-line);border-radius:10px;padding:10px 11px;font:14px var(--cj-body);color:var(--cj-text);background:#fff}
-  .contact-review-filter{display:flex!important;gap:8px;align-items:center;font-size:13px;color:var(--cj-muted);margin:6px 0 12px}.contact-review-filter input{width:18px;height:18px;accent-color:#2563c6}
-  .contact-status{font-size:13px;line-height:1.5;color:var(--cj-muted);overflow-wrap:anywhere}.contact-status.error,#contactFormStatus{color:#9f2639}.class-heading{margin:22px 2px 13px}.class-heading h2{margin-bottom:5px}
-  .contact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.contact-card{margin:0;overflow-wrap:anywhere}.contact-head{display:flex;gap:12px;justify-content:space-between;align-items:flex-start}.contact-head h3{margin:0;font-size:16px;line-height:1.5}.contact-head .contact-btn{min-height:44px;padding:6px 12px;flex:none}
-  .contact-address,.contact-phone{display:block;font-size:14px;line-height:1.7;margin-top:7px;text-decoration:underline;text-underline-offset:3px}.contact-phone{font-weight:600}.school-light .contact-call{display:flex;align-items:center;justify-content:center;gap:7px;width:fit-content;max-width:100%;min-height:44px;padding:9px 13px;border-radius:10px;background:#2563c6;color:#fff;line-height:1.4;text-decoration:none}.school-light .contact-call:active{background:#1e4f9e}.contact-note{font-size:13px;color:var(--cj-muted);white-space:pre-wrap;margin:9px 0 0}.contact-review{display:inline-block;font-size:12px;font-weight:600;color:#805406;background:#fff3cf;border-radius:7px;padding:4px 7px;margin:7px 0 0}
-  #contactEditor{width:min(520px,calc(100% - 28px));max-height:85dvh;overflow:auto;padding:20px;border:1px solid var(--cj-line);border-radius:20px;background:#fff;color:var(--cj-text);box-shadow:0 20px 70px #20354c22}#contactEditor::backdrop{background:#15284166}.contact-editor-head{display:flex;gap:14px;justify-content:space-between;align-items:center;margin-bottom:16px}.contact-editor-head h2{margin:0}
-  @media(max-width:650px){.contact-grid{grid-template-columns:1fr}}@media(max-width:430px){.contact-filters{grid-template-columns:1fr}}
-  @media print{.contact-actions,.contact-filters,.contact-review-filter,#contactEditor,#classStatus{display:none!important}.contact-card{break-inside:avoid}.contact-grid{display:block}.contact-card{margin:0 0 12px}.contact-address,.contact-phone{color:#000}.school-light .contact-call{background:transparent;color:#000;padding:0;min-height:0}}
+  #contactEditor,#classManager{width:min(520px,calc(100% - 28px));max-height:85dvh;overflow:auto;padding:20px;border:1px solid var(--cj-line);border-radius:18px;background:#fff;color:var(--cj-text);box-shadow:0 20px 70px #20354c22}
+  #contactEditor::backdrop,#classManager::backdrop{background:#15284166}.contact-editor-head{display:flex;gap:14px;justify-content:space-between;align-items:center;margin-bottom:16px}.contact-editor-head h2{margin:0;font-size:20px}
+  #classManager .contact-actions{display:grid;grid-template-columns:1fr 1fr}.empty-list{padding:26px 18px;text-align:center;border:1px dashed var(--cj-line);border-radius:15px;color:var(--cj-muted);font-size:13px;background:#fff}.empty-list p{margin:0 0 12px}
+  @media(max-width:430px){.contact-filters{grid-template-columns:1fr}.class-list-top h2{font-size:22px}}
+  @media(prefers-reduced-motion:reduce){.contact-chevron{transition:none}}
+  @media print{.class-list-top,.class-list-search,.class-list-meta,.contact-actions,.contact-filters,.contact-review-filter,#contactEditor,#classManager,#classStatus,.contact-call,.contact-chevron,.contact-edit{display:none!important}.class-heading{margin-top:16px}.contact-name{display:block;padding:10px 12px;min-height:0}.contact-number{color:#000}.contact-card{break-inside:avoid}.contact-grid{display:block;margin-bottom:12px}.contact-details[hidden]{display:block!important}.contact-details{border-top:0;background:#fff}.contact-address{color:#000}}
 
 </style>
 <link rel="stylesheet" href="/assets/cj.css">
@@ -285,16 +317,21 @@
 </main>
 
 <section id="classLists" role="tabpanel" aria-labelledby="classListsTab" hidden>
-  <div class="card">
-    <h2>Your class lists</h2>
-    <p class="hint">Tap Call to dial a phone number. Contacts are saved in this browser. Download a backup to keep a copy or move them to another device.</p>
-    <div class="contact-actions no-print"><button type="button" class="contact-btn primary" id="importClasses">Import class lists</button><button type="button" class="contact-btn" id="exportClasses">Download backup</button><button type="button" class="contact-btn" id="addClass">Add class</button><button type="button" class="contact-btn" id="addContact">Add contact</button><input type="file" id="classFile" accept=".json,application/json" hidden></div>
-    <div class="contact-filters no-print"><label>Class<select id="classFilter" aria-label="Choose a class list"><option value="">All classes</option></select></label><label>Search contacts<input id="contactSearch" type="search" placeholder="Name, address or phone" autocomplete="off"></label></div>
-    <label class="contact-review-filter no-print"><input type="checkbox" id="reviewOnly"> Only contacts needing review</label>
-    <p class="hint" id="classSummary" role="status"></p><p class="contact-status" id="classStatus" role="status" aria-live="polite"></p>
+  <div class="class-list-top"><h2>Class lists</h2><button id="manageClasses" class="contact-btn" type="button" aria-haspopup="dialog">Manage</button></div>
+  <div class="class-list-search no-print">
+    <label><span class="sr-only">Search contacts</span><input id="contactSearch" type="search" placeholder="Search contacts" autocomplete="off"></label>
+    <label><span class="sr-only">Class</span><select id="classFilter" aria-label="Choose a class list"><option value="">All classes</option></select></label>
   </div>
+  <div class="class-list-meta no-print"><p class="hint" id="classSummary" role="status"></p><label class="contact-review-filter" id="reviewFilter"><input type="checkbox" id="reviewOnly"> Needs review</label></div>
+  <p class="contact-status" id="classStatus" role="status" aria-live="polite"></p>
   <div id="contactGroups"></div>
 </section>
+<dialog id="classManager" role="dialog" aria-labelledby="classManagerTitle">
+  <div class="contact-editor-head"><h2 id="classManagerTitle">Manage class lists</h2><button class="contact-btn" id="closeClassManager" type="button">Done</button></div>
+  <p class="hint">Contacts are saved in this browser. Keep a backup to move them to another device.</p>
+  <div class="contact-actions"><button type="button" class="contact-btn primary" id="addContact">Add contact</button><button type="button" class="contact-btn" id="addClass">Add class</button><button type="button" class="contact-btn" id="importClasses">Import class lists</button><button type="button" class="contact-btn" id="exportClasses">Download backup</button><input type="file" id="classFile" accept=".json,application/json" hidden></div>
+  <p class="contact-status" id="manageStatus" role="status" aria-live="polite"></p>
+</dialog>
 <dialog id="contactEditor" role="dialog" aria-labelledby="contactEditorTitle">
   <form id="contactForm">
     <div class="contact-editor-head"><h2 id="contactEditorTitle">Contact</h2><button type="button" class="contact-btn" id="closeContact" aria-label="Close contact editor">Close</button></div>
@@ -794,7 +831,7 @@ var DATA = {"title":"Yeshiva K'tana School Calendar","year":"2026-2027","events"
 'use strict';
 const $=id=>document.getElementById(id),KEY='cjSchoolClassListsV1',APP='cjSchoolClassLists';
 let saved={version:1,classes:[]},editing=null;
-function message(text,error=false){$('classStatus').textContent=text;$('classStatus').classList.toggle('error',error);}
+function message(text,error=false){for(const target of['classStatus','manageStatus']){$(target).textContent=text;$(target).classList.toggle('error',error);}}
 function node(tag,attrs={},text=''){const n=document.createElement(tag);for(const[k,v]of Object.entries(attrs))n.setAttribute(k,v);if(text)n.textContent=text;return n;}
 function id(){return globalThis.crypto?.randomUUID?.()??'class-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);}
 function clean(value,max=100){if(typeof value!=='string'||value.length>max)throw Error('A name or field in this file is invalid.');return value.trim();}
@@ -811,28 +848,35 @@ function validate(data){
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(saved));return true;}catch{message('Could not save in this browser. Download a backup to keep your changes.',true);return false;}}
 function classOptions(select,all=false){const old=select.value;select.replaceChildren();if(all)select.append(node('option',{value:''},'All classes'));saved.classes.forEach(g=>select.append(node('option',{value:g.id},g.name)));if([...select.options].some(o=>o.value===old))select.value=old;}
 function filters(){classOptions($('classFilter'),true);$('exportClasses').disabled=!saved.classes.length;}
+const openDetails=new Set();
 function render(){
- const q=$('contactSearch').value.trim().toLocaleLowerCase(),phoneQuery=/^[+\d().\s-]+$/.test(q)?digits(q):'',only=$('reviewOnly').checked,pick=$('classFilter').value,box=$('contactGroups');box.replaceChildren();let shown=0,total=0,review=0;
- for(const g of saved.classes){total+=g.contacts.length;review+=g.contacts.filter(c=>c.needsReview).length;if(pick&&g.id!==pick)continue;
+ const q=$('contactSearch').value.trim().toLocaleLowerCase(),phoneQuery=/^[+\d().\s-]+$/.test(q)?digits(q):'',only=$('reviewOnly').checked,pick=$('classFilter').value,box=$('contactGroups');box.replaceChildren();let shown=0,total=0;
+ for(const g of saved.classes){total+=g.contacts.length;if(pick&&g.id!==pick)continue;
   const rows=g.contacts.filter(c=>(!only||c.needsReview)&&(!q||[c.firstName,c.lastName,c.address,c.phone,c.notes].join(' ').toLocaleLowerCase().includes(q)||phoneQuery&&digits(c.phone).includes(phoneQuery))).sort((a,b)=>a.lastName.localeCompare(b.lastName)||a.firstName.localeCompare(b.firstName));if(!rows.length)continue;shown+=rows.length;
-  const section=node('section',{class:'class-group'}),head=node('div',{class:'class-heading'});head.append(node('h2',{},g.name));const meta=[g.school,g.grade?'Class '+g.grade:'',g.teacher].filter(Boolean).join(' · ');if(meta)head.append(node('p',{class:'hint'},meta));section.append(head);const grid=node('div',{class:'contact-grid'});
-  for(const c of rows){const full=[c.firstName,c.lastName].filter(Boolean).join(' '),card=node('article',{class:'card contact-card','data-contact-id':c.id}),title=node('div',{class:'contact-head'}),edit=node('button',{type:'button',class:'contact-btn no-print','aria-label':'Edit '+full},'Edit');edit.onclick=()=>openEditor(g.id,c.id);title.append(node('h3',{},full),edit);card.append(title);
-   if(c.needsReview)card.append(node('p',{class:'contact-review'},'Needs review'));
-   if(c.address){const query=c.address+(!/\b(?:NJ|NY|PA|FL|CA)\b/i.test(c.address)&&g.location?', '+g.location:'');card.append(node('a',{class:'contact-address',href:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(query),target:'_blank',rel:'noopener noreferrer'},c.address));}
-   if(c.phone){const d=digits(c.phone),phone=node('a',{class:'contact-phone contact-call',href:'tel:+'+(d.length===10?'1':'')+d,'aria-label':'Call '+full+' at '+c.phone});phone.append(node('span',{class:'no-print'},'Call'),document.createTextNode(c.phone));card.append(phone);}else card.append(node('p',{class:'hint'},c.needsReview?'Phone needs review':'No phone saved'));
-   if(c.notes)card.append(node('p',{class:'contact-note'},c.notes));grid.append(card);
+  const section=node('section',{class:'class-group'}),head=node('div',{class:'class-heading'}),heading=node('div');heading.append(node('h2',{},g.name));const meta=[g.grade?'Class '+g.grade:'',g.teacher].filter(Boolean).join(' · ');if(meta)heading.append(node('p',{class:'hint',title:g.school},meta));head.append(heading,node('span',{class:'class-count'},rows.length+' contacts'));section.append(head);const grid=node('div',{class:'contact-grid'});
+  for(const c of rows){
+   const full=[c.firstName,c.lastName].filter(Boolean).join(' '),key=JSON.stringify([g.id,c.id]),detailId='contact-'+id(),expanded=openDetails.has(key),card=node('article',{class:'contact-card','data-contact-id':c.id}),row=node('div',{class:'contact-row'}),name=node('button',{type:'button',class:'contact-name','aria-label':(expanded?'Hide':'Show')+' details for '+full,'aria-expanded':String(expanded),'aria-controls':detailId}),text=node('span',{class:'contact-name-text'}),details=node('div',{class:'contact-details',id:detailId});details.hidden=!expanded;
+   text.append(node('span',{class:'contact-fullname'},full),node('span',{class:'contact-number'},c.phone||(c.needsReview?'Number needs review':'No phone saved')));name.append(text,node('span',{class:'contact-chevron no-print','aria-hidden':'true'},'›'));
+   name.onclick=()=>{const show=details.hidden;details.hidden=!show;name.setAttribute('aria-expanded',String(show));name.setAttribute('aria-label',(show?'Hide':'Show')+' details for '+full);if(show)openDetails.add(key);else openDetails.delete(key);};row.append(name);
+   if(c.phone){const d=digits(c.phone);row.append(node('a',{class:'contact-phone contact-call no-print',href:'tel:+'+(d.length===10?'1':'')+d,'aria-label':'Call '+full+' at '+c.phone},'Call'));}else if(c.needsReview)row.append(node('span',{class:'contact-review'},'Review'));
+   if(c.address){const query=c.address+(!/\b(?:NJ|NY|PA|FL|CA)\b/i.test(c.address)&&g.location?', '+g.location:'');details.append(node('a',{class:'contact-address',href:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(query),target:'_blank',rel:'noopener noreferrer'},c.address));}
+   if(c.needsReview&&c.phone)details.append(node('p',{class:'contact-review'},'Needs review'));
+   if(c.notes)details.append(node('p',{class:'contact-note'},c.notes));
+   const edit=node('button',{type:'button',class:'contact-btn contact-edit no-print','aria-label':'Edit '+full},'Edit contact');edit.onclick=()=>openEditor(g.id,c.id);details.append(edit);card.append(row,details);grid.append(card);
   }section.append(grid);box.append(section);
  }
- if(!shown)box.append(node('div',{class:'card empty'},saved.classes.length?'No contacts match these filters.':'Import your class-list file, or add a class and contacts.'));
- $('classSummary').textContent=shown+' of '+total+' contacts · '+saved.classes.length+' class '+(saved.classes.length===1?'list':'lists')+(review?' · '+review+' need review':'');
+ if(!shown){const empty=node('div',{class:'empty-list'});empty.append(node('p',{},saved.classes.length?'No contacts match your search.':'Add your class list to get started.'));if(!saved.classes.length){const button=node('button',{type:'button',class:'contact-btn primary'},'Import class lists');button.onclick=()=>$('classFile').click();empty.append(button);}box.append(empty);}
+ $('classSummary').textContent=(q||only||pick?shown+' of '+total:total)+' contacts';
+ $('reviewFilter').hidden=!only&&!saved.classes.some(g=>g.contacts.some(c=>c.needsReview));
 }
 function show(which){const contacts=which==='contacts';$('calendarApp').hidden=contacts;$('classLists').hidden=!contacts;$('sheet').classList.remove('open');for(const [id,on]of[['calendarTab',!contacts],['classListsTab',contacts]]){$(id).setAttribute('aria-selected',String(on));$(id).tabIndex=on?0:-1;}if(contacts)render();}
+$('manageClasses').onclick=()=>$('classManager').showModal();$('closeClassManager').onclick=()=>$('classManager').close();
 $('calendarTab').onclick=()=>show('calendar');$('classListsTab').onclick=()=>show('contacts');
 for(const name of['calendarTab','classListsTab'])$(name).onkeydown=e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();e.stopPropagation();const next=e.key==='Home'?'calendarTab':e.key==='End'?'classListsTab':name==='calendarTab'?'classListsTab':'calendarTab';$(next).click();$(next).focus();}};
 function addClass(){if(saved.classes.length>=50){message('You can save up to 50 class lists.',true);return null;}const name=prompt('Name for this class list');if(!name?.trim())return null;const g={id:id(),name:name.trim().slice(0,100),school:'',teacher:'',grade:'',location:'',contacts:[]};saved.classes.push(g);persist();filters();$('classFilter').value=g.id;render();return g;}
 $('addClass').onclick=addClass;
 function openEditor(gid,cid=null){const group=saved.classes.find(g=>g.id===gid);if(!group)return;const c=group.contacts.find(c=>c.id===cid);editing={classId:gid,contactId:cid};classOptions($('contactClass'));$('contactClass').value=gid;$('contactEditorTitle').textContent=c?'Edit contact':'Add contact';for(const[field,key]of[['contactFirst','firstName'],['contactLast','lastName'],['contactAddress','address'],['contactPhone','phone'],['contactNotes','notes']])$(field).value=c?.[key]??'';$('contactReview').checked=!!c?.needsReview;$('contactFormStatus').textContent='';$('deleteContact').hidden=!c;$('contactEditor').showModal();}
-$('addContact').onclick=()=>{let g=saved.classes.find(g=>g.id===$('classFilter').value)??saved.classes[0];if(!g)g=addClass();if(g)openEditor(g.id);};$('closeContact').onclick=()=>$('contactEditor').close();
+$('addContact').onclick=()=>{let g=saved.classes.find(g=>g.id===$('classFilter').value)??saved.classes[0];if(!g)g=addClass();if(g){$('classManager').close();openEditor(g.id);}};$('closeContact').onclick=()=>$('contactEditor').close();
 $('contactForm').onsubmit=e=>{e.preventDefault();if(!editing)return;const firstName=$('contactFirst').value.trim(),lastName=$('contactLast').value.trim(),phone=$('contactPhone').value.trim();if(!firstName&&!lastName){$('contactFormStatus').textContent='Enter a first or last name.';return;}if(!validPhone(phone)){$('contactFormStatus').textContent='Enter a 10-digit phone number, or leave it blank.';return;}const group=saved.classes.find(g=>g.id===$('contactClass').value);if(!group)return;if(group.contacts.length>=500&&(!editing.contactId||group.id!==editing.classId)){$('contactFormStatus').textContent='Each class list can have up to 500 contacts.';return;}const old=saved.classes.find(g=>g.id===editing.classId);if(editing.contactId)old.contacts=old.contacts.filter(c=>c.id!==editing.contactId);group.contacts.push({id:editing.contactId??id(),firstName,lastName,address:$('contactAddress').value.trim(),phone,notes:$('contactNotes').value.trim(),needsReview:$('contactReview').checked});const ok=persist();$('contactEditor').close();render();if(ok)message('Contact saved on this browser.');};
 $('deleteContact').onclick=()=>{if(!editing?.contactId)return;const g=saved.classes.find(g=>g.id===editing.classId),c=g.contacts.find(c=>c.id===editing.contactId);if(!c||!confirm('Delete '+[c.firstName,c.lastName].filter(Boolean).join(' ')+' from this class list?'))return;g.contacts=g.contacts.filter(row=>row.id!==c.id);const ok=persist();$('contactEditor').close();render();if(ok)message('Contact deleted.');};
 function importClassData(data){
@@ -840,7 +884,7 @@ function importClassData(data){
  if(changed.length&&!confirm('Replace the saved copies of '+changed.map(g=>g.name).join(', ')+'? Other class lists will be kept.')){message('Your saved class lists were kept.');return false;}
  const ids=new Set(incoming.classes.map(g=>g.id));
  saved=validate({version:1,classes:[...saved.classes.filter(g=>!ids.has(g.id)),...incoming.classes]});
- const ok=persist();filters();render();
+ const ok=persist();filters();render();$('classManager').close();
  if(ok)message('Imported '+incoming.classes.reduce((n,g)=>n+g.contacts.length,0)+' contacts. Tap Call to dial a number. Saved in this browser.');
  return true;
 }
