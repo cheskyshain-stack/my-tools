@@ -352,3 +352,13 @@ retries, company isolation, authorization, linked-booking review, outbox claims,
 provider failures and uncertain sends. Chromium checks the preview, offline
 reopening, request history, reviewed booking creation, confirmation, mobile widths
 and portal iframe. All provider traffic is simulated; it sends no real SMS.
+
+
+Care Log medicine courses are included in `npm run test:care-log`:
+`care-log-courses-engine-test.mjs` checks exact target counts, explicit intervals,
+DST, actual versus future doses, independent OTC calculations, v1 compatibility,
+v2 protection against older clients, strict course/reference/size validation and
+backup round trips. `care-log-courses-test.mjs` uses synthetic children to check
+phone setup, refrigeration labels, first/later doses, history and timeline,
+backdating/editing/deletion, course completion/stopping, backups, cross-tab forms,
+focused fields, child separation, four viewport widths and the portal iframe.

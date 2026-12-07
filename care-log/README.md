@@ -33,10 +33,66 @@ Each medicine's own minimum interval and dose count still apply. There is no
 automatic administration, dose calculation, prescription, notification or
 background reminder. Medicines should be used only as directed and when needed.
 
+## Medicine courses
+
+Use **Medicine courses > + Add course** for a separate prescribed medicine. Enter
+its name, the amount/instructions from the label, the number of days and doses
+per day. Five days twice daily means 10 planned doses; ten days once daily also
+means 10. This is a target count, not an automatically computed course end date.
+No administration is saved by creating or editing a course.
+
+Choose refrigeration based on the actual label: **Not checked yet**, **Label says
+keep refrigerated**, or **Label says no refrigeration required**. The card keeps
+that choice visible. Use notes for temperature ranges, discard dates, meal/clock
+times and other instructions. The app does not infer storage for a medicine name.
+
+**Record first dose** and **Record dose** use the actual given date/time and an
+editable amount. Courses also appear in the common Record medicine selector.
+The card shows first and latest recorded times, given/target counts, remaining
+doses, today's recorded count and a progress bar. Every actual dose appears in
+History, including a first-dose label on the earliest saved administration.
+Backdated records, edits and confirmed deletion recompute that summary. Course
+doses appear as solid points in the scrollable medicine timeline.
+
+An optional **Hours apart from the label** field accepts an explicit elapsed
+interval. Twice daily alone does not imply every 12 hours. Without an interval,
+the card says to follow the prescription and produces no next-dose time. With
+one, the latest actual dose plus that interval gives a clearly labeled plan time
+and outlined timeline point. No amount or clinical suitability is calculated.
+The explicit fixed interval must agree with the entered doses per day. A
+recorded rolling-24h count at the entered frequency can move that time later,
+never earlier; an explanation appears on the card. The displayed time rounds
+up to the next minute. The app does not resolve
+missed-dose instructions, medication interactions or medicine-specific dose limits;
+a passed plan time is not permission to double or make up a dose. The daily
+count is a calendar-day tally, not a rolling-24h safety calculation. Projected
+points disappear when browsing past dates. Future recorded times ask for
+correction and suppress projection.
+
+Recorded count reaching the target says **All planned doses recorded**, without
+instructing the caregiver to stop. Excess truthful administrations stay in
+History. Early or excess actual doses can be recorded with a warning. An editor
+can mark the course finished/stopped; it moves to a disclosure, retains history,
+and has no future projection. An unused course can be deleted only after
+confirmation. A course with recorded doses must be kept, or its individual
+records deleted with confirmation, to avoid silently losing history.
+
+Use the existing Tylenol/acetaminophen and Motrin/ibuprofen trackers for those
+active ingredients. The course editor redirects common English names to those
+trackers so their independent dose counts stay together. This name check is
+not a general medicine/ingredient database. Never infer that two differently
+named products have different ingredients.
+
+Course limits are 100 per child, 1 to 365 days, 1 to 12 daily doses, optional
+0.5 to 168 elapsed hours in half-hour increments, medicine names of 80 characters,
+and the existing amount/note/history/backup limits. These are software capacity
+limits, not medical recommendations.
+
 ## Timing and its limits
 
 The inline `care-engine` script is also the exact engine extracted by tests.
-The engine is unchanged by the overview/timeline update.
+The original interval/count/DST engine remains byte-for-byte unchanged. A separate
+inline `care-courses-engine` extends validation and course summaries.
 Tylenol means acetaminophen; Motrin means ibuprofen. Another brand with the same
 active ingredient must not be treated as an additional independent medicine.
 
@@ -127,12 +183,21 @@ are included in the app's medicine notes.
 
 ## Records and backups
 
-`localStorage.cjCareLogV1` contains a version-1 object with `active` child ID and a
+`localStorage.cjCareLogV1` contains a version-1 or version-2 object with `active` child ID and a
 `children` array. Each child has `id`, a distinct `name`, `plan` and `entries`.
 Plans have `confirmed`, `alternating`, and separate `tylenol`/`motrin` objects with
 `hours` and `max24`. Entries have stable IDs, a `type`, UTC ISO `at` and a note.
 Medicine entries add `medicine` and free-text `amount`. Feeling entries add
 `feeling`, optional numeric `temperature` (null when absent), and `unit` F or C.
+Version 2 adds each child's `courses` array. Each course has `id`, `name`, `days`,
+`perDay`, optional explicit `hours` (null when absent), `storage` (unknown,
+refrigerate or room), `amount`, `note` and `closed`. A course administration has
+`type: "course"`, `courseId`, `id`, exact UTC `at`, actual `amount` and `note`.
+IDs refer only to that child's courses. Amounts recorded on doses are preserved
+when the course instructions later change. Unknown references are rejected.
+Older v1 backups still load unchanged. Adding course data promotes the log to
+v2; the previous app rejects v2 before writing, rather than silently stripping
+courses from another open tab. All children and courses travel in one backup.
 Names and records must never be embedded in public HTML or repository fixtures.
 
 **Manage > Download backup** exports all children, plans and records as compact
@@ -165,6 +230,13 @@ preservation of medicine records, unchanged calculation-engine bytes, direct nam
 entry, actual versus projected markers, marker geometry, independent progress,
 separate History, filtering/pagination, custom-plan preservation, count limits,
 future/unknown times, fractional-minute consistency, four widths and the iframe.
+
+The courses suites verify explicit 5-day/twice-daily and 10-day/once-daily totals,
+first/later/backdated actual doses, absence of invented intervals, storage choices,
+optional elapsed timing/DST, completion/stopped views, truthful excess doses,
+independent children and OTC counts, schema validation and older-tab protection,
+whole backup round trips, duplicate/future/orphan records, edits/deletion,
+focused-input preservation, four widths and the portal iframe.
 
 The browsing suite exercises real Chromium horizontal and vertical touch,
 mouse drag, horizontal wheel, keyboard navigation and bounds, pinned refresh,

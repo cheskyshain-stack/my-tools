@@ -144,6 +144,15 @@ is pinned across refresh ticks and shows actual administrations only. Keep the
 next-dose cards on real current time. Switching children resets the view to Now;
 never recenter historical axes as if they were current. Browsing never writes
 patient data. See the timeline tests for geometry and preservation checks.
+Medicine courses are a separate per-child extension: entered days times doses per
+day gives a target count, while actual doses remain explicit records. Never infer
+an interval from twice daily, a storage condition from a medicine name, or a
+missed-dose instruction. Optional explicit label hours use elapsed time; future
+records suppress projection. Storage stays visible. Completed/stopped courses
+keep history. Adding courses promotes the schema to v2 so older clients cannot
+silently discard them. Preserve v1 imports, all-child backups, original OTC timing
+rules and actual amount snapshots. Read the Care Log README and courses tests
+before changing this extension.
 
 ## QwikPen
 
