@@ -20,6 +20,10 @@ defaults and old-default migration, preserved custom plans and exact records,
 actual versus planned markers, elapsed-time geometry, progress bars, separate
 History and filters, older records on the same page, unknown/future/out-of-view
 times, conservative displayed minutes, keyboard tabs, four widths and the iframe.
+The browsing suite verifies real touch panning, preserved vertical scrolling,
+mouse drag, trackpad wheel, Earlier/Later/Now, earliest/live bounds, pinned refresh,
+current next-dose cards, actual versus projected markers, year/DST labels, child
+reset, unchanged data and the phone portal.
 
 ## QwikPen
 

@@ -138,8 +138,12 @@ Overview and History are separate accessible tabs. Direct name editing sits by
 the child selector. The overview has progress bars and a past-12h/next-12h medicine
 timeline: actual doses are solid, derived plan times outlined, unknown slots
 unverified. Never save projected timeline points as given doses. Full records
-stay in History with filtering and Show more. See the timeline tests for geometry
-and preservation checks.
+stay in History with filtering and Show more. The timeline supports horizontal
+touch/drag/wheel, Earlier/Later and Now, plus keyboard navigation. Past browsing
+is pinned across refresh ticks and shows actual administrations only. Keep the
+next-dose cards on real current time. Switching children resets the view to Now;
+never recenter historical axes as if they were current. Browsing never writes
+patient data. See the timeline tests for geometry and preservation checks.
 
 ## QwikPen
 

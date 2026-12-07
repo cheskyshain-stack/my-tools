@@ -76,17 +76,34 @@ later** with the next clock time. Its progress bar uses actual elapsed time up t
 the next calculated time. A count-limit or staggered delay is labeled as a later
 plan time instead of falsely claiming it is exactly six hours after the dose.
 
-The timeline covers 12 elapsed hours before and after Now. Its two lanes keep
+The live timeline covers 12 elapsed hours before and after Now. Its two lanes keep
 Tylenol and Motrin separate. Solid circles are actual recorded doses; outlined
 diamonds are derived plan times, never additional saved administrations. An
 unknown-history slot has an explicit unverified label and dashed amber outline.
-Now stays in the center and each marker position follows UTC elapsed time, even
+In live view Now stays in the center and each marker position follows UTC elapsed time, even
 across a clock change. Labels include the device's timezone. Planned marker times
 round up to the same minute displayed on the cards. Future recorded doses are
 not plotted as already given and still request correction. Times outside the
 view and plots over 200 doses per medicine are explained; History retains every
 record. The graph's labelled markers are a visual display, and **See medicine
 history** opens the full, filterable list for reading or editing exact records.
+
+
+Swipe or drag the timeline horizontally to browse earlier recorded doses. Earlier
+and Later move 12 elapsed hours at a time; Now returns to the current live view.
+Horizontal trackpad scrolling and Shift + wheel also work. Ordinary vertical touch
+and wheel scrolling still move the page. A focused timeline supports Left/Right
+in six-hour steps, Home to the earliest saved medicine, and End to Now. Browsing
+stops at the child's first actual saved medicine and at the live view.
+
+A browsed range is pinned, so the 15-second refresh does not snap it back.
+Returning within a minute of the live position resumes Now. It shows
+actual administrations only, with an explicit earlier-date range; current planned
+markers return in live view. The next-dose cards always use the real current time,
+not the date being viewed. Now is never falsely drawn at a historical center; its
+line is shown at the actual position only when current time is inside the view.
+Earlier years are explicit in labels. Changing children returns to their live
+view. Timeline browsing is UI-only and never changes saved doses or timing plans.
 
 Overview and History are accessible keyboard tabs with `#overview` and `#history`
 links. Refresh preserves the current view without changing saved records. History
@@ -148,3 +165,8 @@ preservation of medicine records, unchanged calculation-engine bytes, direct nam
 entry, actual versus projected markers, marker geometry, independent progress,
 separate History, filtering/pagination, custom-plan preservation, count limits,
 future/unknown times, fractional-minute consistency, four widths and the iframe.
+
+The browsing suite exercises real Chromium horizontal and vertical touch,
+mouse drag, horizontal wheel, keyboard navigation and bounds, pinned refresh,
+returning to Now, current timer preservation, year/DST labels, child isolation,
+unchanged records, four viewports and the portal iframe.
