@@ -91,8 +91,6 @@ dialog::backdrop{background:#1526407a}
 .dialog-body{padding:12px 15px 16px}
 .dialog-body .apps{grid-template-columns:minmax(0,1fr);gap:8px}
 .dialog-body .app-row{box-shadow:none;padding:7px 9px}
-.feedback{font-size:.85rem;color:#87490f;margin:0}
-.feedback:not(:empty){padding-top:6px}
 @media(max-width:750px){
   .pins,.categories{grid-template-columns:repeat(2,minmax(0,1fr))}
   .apps{grid-template-columns:minmax(0,1fr)}
@@ -160,7 +158,7 @@ dialog::backdrop{background:#1526407a}
 </main>
 <dialog id="pin-dialog" aria-labelledby="pin-dialog-heading">
   <div class="dialog-head">
-    <div><h2 id="pin-dialog-heading">Edit pins</h2><p id="pin-count"></p><div class="feedback" id="feedback" role="status"></div></div>
+    <div><h2 id="pin-dialog-heading">Edit pins</h2><p id="pin-count" aria-live="polite"></p></div>
     <form method="dialog"><button class="text-button" type="submit">Done</button></form>
   </div>
   <div class="dialog-body"><div class="apps" id="pin-options"></div></div>
@@ -212,7 +210,6 @@ const all = catalog.flatMap(group => group.apps.map(app => ({...app,group})));
 const defaults = ['groceries','horizon','hours','qr-code'];
 const pinKey = 'cjPortalHomePinsV1';
 const hiddenKey = 'cjAppsHiddenToolsVisible';
-const limit = 4;
 const query = $('query');
 const dialog = $('pin-dialog');
 
@@ -226,7 +223,7 @@ function save(key, value) {
 }
 function readPins() {
   const stored = load(pinKey,defaults);
-  return Array.isArray(stored) ? [...new Set(stored.filter(id => all.some(app => app.id === id)))].slice(0,limit) : defaults;
+  return Array.isArray(stored) ? [...new Set(stored.filter(id => all.some(app => app.id === id)))] : defaults;
 }
 let pins = readPins();
 function readHidden() {
@@ -284,7 +281,7 @@ function render() {
       '<div><h3>'+esc(group.name)+'</h3><p>'+esc(group.desc)+'</p></div></a>').join('');
   }
   if (dialog.open) {
-    $('pin-count').textContent = pins.length+' of '+limit+' pinned';
+    $('pin-count').textContent = pins.length+' pinned';
     $('pin-options').innerHTML = visible.map(toolCard).join('');
   }
 }
@@ -297,16 +294,8 @@ function home() {
 }
 function togglePin(id, container) {
   if (!shown().some(app => app.id === id)) return;
-  if (pins.includes(id)) pins = pins.filter(item => item !== id);
-  else if (pins.length < limit) pins = [...pins,id];
-  else {
-    if (!dialog.open) dialog.showModal();
-    render();
-    $('feedback').textContent = 'Unpin an app to make room for another.';
-    return;
-  }
+  pins = pins.includes(id) ? pins.filter(item => item !== id) : [...pins,id];
   save(pinKey,pins);
-  $('feedback').textContent = '';
   render();
   container.querySelector('[data-pin="'+id+'"]')?.focus();
 }
@@ -319,7 +308,7 @@ query.addEventListener('input',saveSearch);
 $('clear-query').addEventListener('click',() => {query.value='';saveSearch();query.focus();});
 $('back-home').addEventListener('click',event => {event.preventDefault();home();$('categories').querySelector('a').focus();});
 dialog.addEventListener('close',() => $('pin-options').replaceChildren());
-$('edit-pins').addEventListener('click',() => {dialog.showModal();$('feedback').textContent='';render();});
+$('edit-pins').addEventListener('click',() => {dialog.showModal();render();});
 $('brand-home').addEventListener('click',event => {event.preventDefault();home();});
 $('secretLogo').addEventListener('click',() => {
   clearTimeout(logoTimer);
