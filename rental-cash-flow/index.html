@@ -1,0 +1,914 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#080b12">
+<meta name="description" content="Track rent, mortgage payments, and the money available to cover your bills.">
+<title>Rental Cash Flow | CJ Portal</title>
+<link rel="manifest" href="/rental-cash-flow/manifest.json">
+<link rel="icon" href="/rental-cash-flow/icon.png?v=1">
+<link rel="apple-touch-icon" href="/rental-cash-flow/icon.png?v=1">
+<style>
+  :root{color-scheme:dark;--paper:#0c1628;--stroke:#26374f;--soft:#9cafcc;--white:#f2f6ff;--mint:#7ae5c3;--amber:#ffc080;--lavender:#a8beff}
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html,body{margin:0;min-height:100%;overscroll-behavior-y:none}
+  .rental{background:radial-gradient(950px 460px at 35% 0,#142341 0%,transparent 70%),#080f1e;color:var(--white);font-size:1rem;line-height:1.5}
+  button,input,select,textarea{font:inherit}
+  button{cursor:pointer}
+  button:disabled{opacity:.45;cursor:default}
+  :focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+  .shell{max-width:1320px;margin:auto;padding:0 clamp(16px,4vw,56px)}
+  .topbar{background:#090f1ddb;border-bottom:1px solid #23314b}
+  .topbar .shell{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:68px}
+  .home-link{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font-weight:700;font-size:.9rem}
+  .home-link img{width:36px;height:36px;border-radius:10px}
+  .top-actions,.actions,.month-nav,.filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;border-radius:10px;padding:8px 12px;border:1px solid var(--stroke);background:#142139;color:var(--white);font-size:.875rem;font-weight:700;line-height:1.25;text-align:center;text-decoration:none}
+  .btn:hover{background:#1f3051}
+  .btn.primary{background:var(--mint);color:#09271d;border-color:var(--mint)}
+  .btn.primary:hover{background:#a3f2db}
+  .btn.danger{color:#ffb6bf}
+  .btn.square{width:44px;padding:0;font-size:1.3rem}
+  main.shell{padding-top:33px;padding-bottom:48px}
+  h1,h2,h3,p{margin:0}
+  .intro,.section-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .intro{align-items:flex-end;margin-bottom:22px}
+  .intro h1{font:600 clamp(2.05rem,5vw,3.55rem)/1.06 var(--cj-display,Georgia,serif);letter-spacing:-.04em}
+  .intro p{margin-top:8px;color:var(--soft);font-size:.94rem}
+  .month-nav{flex-wrap:nowrap}
+  .month-nav input{min-width:0;width:192px;text-align:center}
+  .metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-bottom:14px}
+  .metric,.panel,.setup{background:var(--paper);border:1px solid var(--stroke);border-radius:16px;min-width:0}
+  .metric{padding:17px 18px 15px}
+  .metric.main-metric{background:linear-gradient(125deg,#203556,#10233a);border-color:#355579}
+  .metric-label{font-weight:700;font-size:.875rem;color:#cbd8ed}
+  .metric output{font:600 clamp(1.5rem,3.3vw,2.2rem)/1.18 var(--cj-display,Georgia,serif);font-variant-numeric:tabular-nums;margin:9px 0 5px;display:block;overflow-wrap:anywhere}
+  .metric small,.subtle,.footer-note{color:var(--soft);font-size:.83rem}
+  .metric small{display:block}
+  .metric .balance-detail{color:var(--white)}
+  .positive{color:var(--mint)}
+  .negative{color:var(--amber)}
+  .setup{padding:12px 16px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .setup p{font-size:.88rem;color:var(--soft)}
+  .pair{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(285px,1fr);gap:14px;align-items:start}
+  .panel{overflow:hidden}
+  .section-head{padding:17px 17px 12px}
+  .section-head h2{font-size:1.07rem;letter-spacing:-.015em}
+  .panel-header-copy{min-width:0}
+  .panel-header-copy .subtle{margin-top:2px}
+  .filters{padding:0 17px 13px}
+  .filters select{max-width:100%;min-width:0}
+  input,select,textarea{border:1px solid var(--stroke);background:#0b1425;color:var(--white);border-radius:9px;padding:8px 10px;min-height:43px;max-width:100%}
+  select{padding-right:27px}
+  input::-webkit-calendar-picker-indicator{opacity:.82}
+  input[type=checkbox]{width:20px;min-height:20px;accent-color:var(--mint)}
+  .summary{padding:0 17px 13px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}
+  .summary>div{padding:10px 11px;border-radius:10px;background:#101e34}
+  .summary dt{font-size:.84rem;color:#c0d0e9;margin-bottom:3px}
+  .summary dd{font-size:.95rem;margin:0;font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .ledger-top,.transaction{display:grid;grid-template-columns:minmax(110px,1.3fr) minmax(64px,.7fr) minmax(64px,.7fr) minmax(64px,.65fr);gap:9px;align-items:start}
+  .ledger-top{background:#101d31;padding:9px 17px;color:var(--soft);font-size:.83rem;font-weight:700}
+  .transaction{padding:12px 17px;border-top:1px solid #202f46}
+  .transaction:first-child{border-top:0}
+  .transaction-title{font-size:.9rem;font-weight:700;overflow-wrap:anywhere}
+  .transaction-meta{color:var(--soft);font-size:.77rem;overflow-wrap:anywhere}
+  .amount{font-size:.88rem;font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .transaction .actions{grid-column:1/-1;gap:7px}
+  .transaction .actions .btn{min-height:38px}
+  .state{display:inline-block;border-radius:7px;padding:3px 6px;background:#232f45;color:#d4def1;font-size:.77rem;line-height:1.35}
+  .state.good{background:#13392f;color:#b1f4db}
+  .state.warn{background:#382b22;color:#ffce98}
+  .mobile-label{display:none}
+  .empty{padding:24px 17px;color:var(--soft);font-size:.9rem;text-align:center}
+  .empty .btn{margin-top:11px}
+  .forecast-breakdown{margin:0;padding:0 17px 12px;display:grid;gap:8px}
+  .forecast-breakdown div,.forecast-entry{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+  .forecast-breakdown dt,.forecast-entry span{color:var(--soft);font-size:.86rem}
+  .forecast-breakdown dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+  .forecast-table{list-style:none;margin:0;padding:0 17px}
+  .forecast-entry{border-top:1px solid #24354c;padding:8px 0}
+  .forecast-entry small{font-size:.76rem;color:var(--soft);display:block}
+  .forecast-entry strong{text-align:right;overflow-wrap:anywhere}
+  .right-col{display:grid;gap:14px}
+  .foot{padding:0 17px 15px;margin-top:10px}
+  .footer-note{padding-top:16px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .footer-note a{color:var(--lavender)}
+  .notice{border:1px solid #735740;background:#2b231f;color:#ffdbc0;border-radius:10px;padding:10px 13px;margin-bottom:12px}
+  .toast{padding:10px 17px;background:#13392e;border:1px solid #3b836e;color:#ddfff5;margin-bottom:12px;border-radius:10px}
+  dialog{background:#101c30;border:1px solid #344b6d;color:var(--white);border-radius:16px;width:min(535px,calc(100% - 24px));padding:0;max-height:calc(100dvh - 24px);overflow:auto}
+  dialog::backdrop{background:#020711d9}
+  .dialog-body{padding:17px}
+  .dialog-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+  .dialog-head h2{font-size:1.24rem}
+  .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .form-grid label{font-size:.875rem;font-weight:700;min-width:0}
+  .form-grid label>input,.form-grid label>select,.form-grid label>textarea{display:block;width:100%;margin-top:4px}
+  .wide{grid-column:1/-1}
+  .form-grid .inline-check{display:flex;align-items:center;gap:8px;align-self:end;min-height:44px}
+  .form-grid .inline-check input{width:20px;margin:0}
+  .dialog-actions{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .dialog-actions .actions:last-child{margin-left:auto}
+  .form-error{color:#ffc1c6;margin-top:10px;font-size:.88rem}
+  .form-help{color:var(--soft);font-size:.84rem;margin-top:9px}
+  .payment-list{margin:13px 0 0;padding:0;list-style:none}
+  .payment-list li{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--stroke);gap:9px;padding:8px 0}
+  .payment-list li span:first-child{min-width:0;overflow-wrap:anywhere}
+  .payment-list .actions{justify-content:flex-end}
+  .property-list:empty{display:none}
+  @media(max-width:930px){.pair{grid-template-columns:minmax(0,1fr)}}
+  @media(max-width:600px){
+    main.shell{padding-top:21px}
+    .topbar .shell{min-height:60px}
+    .home-link span{display:none}
+    .top-actions{flex-wrap:nowrap}
+    .intro{gap:12px;margin-bottom:14px}
+    .intro p{font-size:.86rem}
+    .month-nav input{width:188px}
+    .filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+    .filters select{width:100%}
+    .metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .metric{padding:11px 12px}
+    .metric.main-metric{grid-column:1/-1}
+    .metric small{font-size:.77rem}
+    .metric output{margin-top:6px}
+    .section-head,.filters,.transaction{padding-left:12px;padding-right:12px}
+    .summary{padding-left:12px;padding-right:12px}
+    .ledger-top{display:none}
+    .transaction{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:7px}
+    .transaction>div:first-child{grid-column:1/-1}
+    .transaction .actions{justify-content:flex-start}
+    .transaction .actions .btn{min-height:44px}
+    .mobile-label{display:block;color:var(--soft);font-size:.77rem}
+  }
+</style>
+<link rel="stylesheet" href="/assets/cj.css">
+</head>
+<body class="rental">
+<header class="topbar">
+  <div class="shell">
+    <a class="home-link" href="/" aria-label="CJ Portal"><img src="/logo.png" alt=""><span>CJ Portal</span></a>
+    <div class="top-actions">
+      <button type="button" class="btn" id="data-button">Backup</button>
+      <button type="button" class="btn primary" id="add-button"><span aria-hidden="true">+</span> Add transaction</button>
+    </div>
+  </div>
+</header>
+<main class="shell">
+  <section class="intro" aria-labelledby="heading">
+    <div>
+      <h1 id="heading">Rental Cash Flow</h1>
+      <p>Rent, mortgage payments, and the cash to cover what’s due.</p>
+    </div>
+    <div class="month-nav" aria-label="Month navigation">
+      <button type="button" class="btn square" id="previous-month" aria-label="Previous month">‹</button>
+      <input type="month" id="month" aria-label="Month" min="1900-01" max="9999-12">
+      <button type="button" class="btn square" id="next-month" aria-label="Next month">›</button>
+    </div>
+  </section>
+  <div class="notice" role="alert" id="storage-message" hidden></div>
+  <div class="toast" role="status" id="toast" hidden></div>
+  <section class="metrics" aria-label="Balances across all properties">
+    <article class="metric main-metric">
+      <div class="metric-label">Actual bank balance</div>
+      <output id="actual-balance"></output>
+      <small id="actual-caption"></small>
+    </article>
+    <article class="metric">
+      <div class="metric-label">Projected month-end</div>
+      <output id="projected-balance"></output>
+      <small id="projected-caption"></small>
+    </article>
+    <article class="metric">
+      <div class="metric-label">Projected cash needed</div>
+      <output id="needed-balance"></output>
+      <small id="needed-caption"></small>
+      <small class="balance-detail" id="needed-actual"></small>
+    </article>
+  </section>
+  <div class="setup">
+    <p id="opening-summary"></p>
+    <button type="button" class="btn" id="opening-button">Set opening balance</button>
+  </div>
+  <div class="pair">
+    <section class="panel" aria-labelledby="ledger-heading">
+      <div class="section-head">
+        <div class="panel-header-copy">
+          <h2 id="ledger-heading">Transactions</h2>
+          <p class="subtle" id="month-title"></p>
+        </div>
+        <button type="button" class="btn" id="copy-button">Copy prior rent &amp; mortgages</button>
+      </div>
+      <div class="filters">
+        <select id="property-filter" aria-label="Filter by property"><option value="all">All properties</option></select>
+        <select id="status-filter" aria-label="Filter by transaction status">
+          <option value="all">All statuses</option>
+          <option value="open">Still open</option>
+          <option value="posted">Has actual entries</option>
+          <option value="done">Completed</option>
+        </select>
+      </div>
+      <dl class="summary" id="month-summary"></dl>
+      <div class="ledger-top" aria-hidden="true"><span>Transaction</span><span>Expected</span><span>Actual</span><span>Status</span></div>
+      <div id="transactions"></div>
+    </section>
+    <div class="right-col">
+      <section class="panel" aria-labelledby="forecast-heading">
+        <div class="section-head">
+          <div class="panel-header-copy">
+            <h2 id="forecast-heading">Cash outlook</h2>
+            <p class="subtle">All properties and other transactions</p>
+          </div>
+        </div>
+        <dl class="forecast-breakdown" id="forecast-breakdown"></dl>
+        <ul class="forecast-table" id="forecast-dates"></ul>
+        <p class="subtle foot" id="forecast-note"></p>
+      </section>
+      <section class="panel" aria-labelledby="properties-heading">
+        <div class="section-head">
+          <div class="panel-header-copy">
+            <h2 id="properties-heading">Properties</h2>
+            <p class="subtle" id="property-count"></p>
+          </div>
+          <button type="button" class="btn" id="properties-button">Manage</button>
+        </div>
+      </section>
+    </div>
+  </div>
+  <footer class="footer-note"><span>Entries are saved in this browser.</span><button class="btn" type="button" id="backup-footer">Back up or restore</button></footer>
+</main>
+
+<dialog id="editor" aria-labelledby="dialog-title">
+  <div class="dialog-body">
+    <div class="dialog-head">
+      <h2 id="dialog-title"></h2>
+      <button type="button" class="btn square" id="close-dialog" aria-label="Close">×</button>
+    </div>
+    <form id="dialog-form"></form>
+  </div>
+</dialog>
+<script src="/assets/cj-refresh.js" defer></script>
+<script>
+'use strict';
+const STORAGE_KEY = 'cjRentalCashFlowV1';
+const KINDS = {rent:'Rent', mortgage:'Mortgage', income:'Other income', expense:'Other expense'};
+const currency = new Intl.NumberFormat('en-US', {style:'currency', currency:'USD'});
+const calendar = new Intl.DateTimeFormat('en-US', {month:'short', day:'numeric', year:'numeric', timeZone:'UTC'});
+const monthFormat = new Intl.DateTimeFormat('en-US', {month:'long', year:'numeric', timeZone:'UTC'});
+const $ = id => document.getElementById(id);
+const form = $('dialog-form');
+const editor = $('editor');
+
+function blank() {
+  return {version:1, opening:null, properties:[], rows:[]};
+}
+function today() {
+  const now = new Date();
+  return [now.getFullYear(), String(now.getMonth()+1).padStart(2,'0'), String(now.getDate()).padStart(2,'0')].join('-');
+}
+function validDate(value) {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value) || value < '1900-01-01') return false;
+  const date = new Date(value+'T12:00:00Z');
+  return Number.isFinite(+date) && date.toISOString().slice(0,10) === value;
+}
+function shiftMonth(value, offset) {
+  const [year, month] = value.split('-').map(Number);
+  const shifted = year * 12 + month - 1 + offset;
+  const targetYear = Math.floor(shifted / 12);
+  if (targetYear < 1900 || targetYear > 9999) return value;
+  return targetYear+'-'+String(shifted % 12 + 1).padStart(2,'0');
+}
+function monthEnd(month) {
+  const [year, number] = month.split('-').map(Number);
+  return month+'-'+new Date(Date.UTC(year, number, 0)).getUTCDate();
+}
+function rounded(value) {
+  if (!/^-?(?:\d+(?:\.\d{0,2})?|\.\d{1,2})$/.test(value)) throw new Error('Enter a dollar amount with up to two decimal places.');
+  const result = Math.round(Number(value) * 100);
+  if (!isMoney(result)) throw new Error('Enter a valid dollar amount.');
+  return result;
+}
+function isMoney(value) {
+  return Number.isSafeInteger(value) && Math.abs(value) <= 99999999999;
+}
+function id() {
+  return globalThis.crypto.randomUUID?.() || Array.from(
+    globalThis.crypto.getRandomValues(new Uint32Array(4)), n => n.toString(16).padStart(8,'0')
+  ).join('');
+}
+function isId(value) {
+  return typeof value === 'string' && /^[a-zA-Z0-9_-]{1,75}$/.test(value);
+}
+function isText(value, limit, empty = false) {
+  return typeof value === 'string' && value.length <= limit && (empty || value.trim().length > 0);
+}
+function checkData(data) {
+  if (!data || data.version !== 1 || !Array.isArray(data.rows) || !Array.isArray(data.properties)) throw new Error('This file is not a Rental Cash Flow backup.');
+  if (data.opening !== null && (!data.opening || !isMoney(data.opening.amount) || !validDate(data.opening.date) || data.opening.date > today())) {
+    throw new Error('The backup has an invalid opening balance.');
+  }
+  const propertyIds = new Set();
+  for (const p of data.properties) {
+    if (!p || !isId(p.id) || propertyIds.has(p.id) || p.id === 'all' || !isText(p.name,80)) throw new Error('The backup has an invalid property.');
+    propertyIds.add(p.id);
+  }
+  const rowIds = new Set();
+  for (const row of data.rows) {
+    if (!row || !isId(row.id) || rowIds.has(row.id) || !Object.hasOwn(KINDS,row.kind) ||
+        (row.property !== '' && !propertyIds.has(row.property)) || !isText(row.name,120) ||
+        !validDate(row.due) || !isMoney(row.expected) || row.expected < 0 || !isText(row.note,500,true) ||
+        (row.closed !== null && (!validDate(row.closed) || row.closed > today())) ||
+        (row.source != null && !isId(row.source)) || !Array.isArray(row.payments)) {
+      throw new Error('The backup has an invalid transaction.');
+    }
+    rowIds.add(row.id);
+    const paymentIds = new Set();
+    for (const payment of row.payments) {
+      if (!payment || !isId(payment.id) || paymentIds.has(payment.id) || !validDate(payment.date) ||
+          payment.date > today() || !isMoney(payment.amount) || payment.amount <= 0 || !isText(payment.note,500,true)) {
+        throw new Error('The backup has an invalid recorded payment.');
+      }
+      paymentIds.add(payment.id);
+    }
+  }
+  return data;
+}
+function readData() {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  return saved ? checkData(JSON.parse(saved)) : blank();
+}
+let state = blank();
+let selectedMonth = today().slice(0,7);
+let toastTimer;
+let submitForm;
+let dialogClick;
+let saving = false;
+
+function load() {
+  try {
+    state = readData();
+    $('storage-message').hidden = true;
+  } catch {
+    $('storage-message').textContent = 'Saved entries could not be read. Restore a backup if you have one.';
+    $('storage-message').hidden = false;
+  }
+}
+async function save(change, replacement) {
+  const write = () => {
+    const draft = replacement ?? readData();
+    change(draft);
+    checkData(draft);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(draft));
+    state = draft;
+  };
+  if (navigator.locks) await navigator.locks.request(STORAGE_KEY, write);
+  else write();
+  $('storage-message').hidden = true;
+  render();
+}
+function announce(message) {
+  const toast = $('toast');
+  toast.textContent = message;
+  toast.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { toast.hidden = true; }, 4800);
+}
+function esc(value) {
+  return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+function dollars(cents) {
+  return cents === null ? '–' : currency.format(cents / 100);
+}
+function dateLabel(value) {
+  return calendar.format(new Date(value+'T12:00:00Z'));
+}
+function monthLabel(value) {
+  return monthFormat.format(new Date(value+'-01T12:00:00Z'));
+}
+function numeric(cents) {
+  return (cents / 100).toFixed(2);
+}
+function isIncome(row) {
+  return row.kind === 'rent' || row.kind === 'income';
+}
+function postedThrough(row, date) {
+  return row.payments.reduce((total,p) => total + (p.date <= date ? p.amount : 0), 0);
+}
+function openAmount(row, date) {
+  if (row.closed && row.closed <= date) return 0;
+  return Math.max(0, row.expected - postedThrough(row,date));
+}
+function forecast(data, month, now) {
+  const end = monthEnd(month);
+  const cutoff = now < end ? now : end;
+  const hasOpening = data.opening !== null && data.opening.date <= cutoff;
+  const balance = hasOpening ? data.rows.reduce((sum,row) => {
+    const included = row.payments.filter(p => p.date >= data.opening.date && p.date <= cutoff);
+    return included.reduce((value,p) => value + (isIncome(row) ? p.amount : -p.amount), sum);
+  }, data.opening.amount) : null;
+
+  const pending = new Map();
+  let incoming = 0;
+  let outgoing = 0;
+  for (const row of data.rows) {
+    if (row.due > end) continue;
+    const amount = openAmount(row, cutoff);
+    if (!amount) continue;
+    const date = row.due < cutoff ? cutoff : row.due;
+    if (!pending.has(date)) pending.set(date, {date, inflow:0, outflow:0});
+    const entry = pending.get(date);
+    if (isIncome(row)) {
+      entry.inflow += amount;
+      incoming += amount;
+    } else {
+      entry.outflow += amount;
+      outgoing += amount;
+    }
+  }
+  let running = balance;
+  let lowest = balance;
+  const timeline = [...pending.values()].sort((a,b) => a.date.localeCompare(b.date));
+  for (const day of timeline) {
+    if (running !== null) {
+      running += day.inflow - day.outflow;
+      lowest = Math.min(lowest, running);
+    }
+    day.balance = running;
+  }
+  return {
+    cutoff, end, balance, incoming, outgoing, timeline, projected:running,
+    needed:lowest === null ? null : Math.max(0,-lowest),
+    withoutIncome:balance === null ? null : Math.max(0,outgoing-balance)
+  };
+}
+function sectionAmount(id, value, shortage = false) {
+  const el = $(id);
+  el.textContent = dollars(value);
+  el.classList.toggle('negative', value !== null && (shortage ? value > 0 : value < 0));
+}
+function breakdown(label, amount) {
+  return '<div><dt>'+label+'</dt><dd>'+dollars(amount)+'</dd></div>';
+}
+function renderForecast() {
+  const outlook = forecast(state, selectedMonth, today());
+  sectionAmount('actual-balance',outlook.balance);
+  sectionAmount('projected-balance',outlook.projected);
+  sectionAmount('needed-balance',outlook.needed,true);
+  $('actual-caption').textContent = outlook.balance !== null ? 'Recorded through '+dateLabel(outlook.cutoff) :
+    state.opening ? 'Before the starting date' : 'Enter a starting balance to calculate';
+  $('projected-caption').textContent = 'Through '+dateLabel(outlook.end);
+  $('needed-caption').textContent = 'Largest shortfall as bills come due';
+  $('needed-actual').textContent = outlook.withoutIncome === null ? '' : dollars(outlook.withoutIncome)+' needed without more income';
+  $('opening-summary').textContent = state.opening
+    ? 'Opening balance: '+dollars(state.opening.amount)+' on '+dateLabel(state.opening.date)
+    : 'Set the bank balance before the first transaction you want counted.';
+  $('opening-button').textContent = state.opening ? 'Edit opening balance' : 'Set opening balance';
+  $('forecast-breakdown').innerHTML = breakdown('Income still expected',outlook.incoming)+breakdown('Bills and expenses still due',outlook.outgoing);
+  $('forecast-dates').innerHTML = outlook.timeline.map(entry =>
+    '<li class="forecast-entry"><div><span>'+dateLabel(entry.date)+'</span><small>'+
+    [entry.inflow ? '+'+dollars(entry.inflow) : '', entry.outflow ? '−'+dollars(entry.outflow) : ''].filter(Boolean).join(' / ')+
+    '</small></div><strong'+(entry.balance < 0 ? ' class="negative"' : '')+'>'+dollars(entry.balance)+'</strong></li>'
+  ).join('');
+  $('forecast-note').textContent = outlook.timeline.length
+    ? 'Overdue amounts are included. Money expected on the same date is combined.'
+    : 'No remaining transactions due by this month’s end.';
+}
+function propertyName(key) {
+  return state.properties.find(p => p.id === key)?.name || '';
+}
+function propertyOptions(selected, any = false) {
+  const base = any
+    ? '<option value="all">All properties</option><option value="">No property</option>'
+    : '<option value="">No property</option>';
+  return base + state.properties.slice().sort((a,b) => a.name.localeCompare(b.name)).map(p =>
+    '<option value="'+esc(p.id)+'"'+(p.id === selected ? ' selected' : '')+'>'+esc(p.name)+'</option>'
+  ).join('');
+}
+function renderLedger() {
+  const propertyFilter = $('property-filter');
+  const selectedProperty = propertyFilter.value;
+  propertyFilter.innerHTML = propertyOptions(selectedProperty,true);
+  propertyFilter.value = [...propertyFilter.options].some(option => option.value === selectedProperty) ? selectedProperty : 'all';
+
+  const start = selectedMonth+'-01';
+  const end = monthEnd(selectedMonth);
+  const cutoff = today() < end ? today() : end;
+  const scope = state.rows.filter(r => propertyFilter.value === 'all' || r.property === propertyFilter.value);
+  const status = $('status-filter').value;
+  const inMonth = date => date >= start && date <= end;
+  let rentExpected = 0, rentReceived = 0, mortgageExpected = 0, mortgagePaid = 0;
+  for (const row of scope) {
+    const actualInMonth = row.payments.reduce((sum,p) => sum+(inMonth(p.date) ? p.amount : 0),0);
+    if (row.kind === 'rent') {
+      rentExpected += inMonth(row.due) ? row.expected : 0;
+      rentReceived += actualInMonth;
+    }
+    if (row.kind === 'mortgage') {
+      mortgageExpected += inMonth(row.due) ? row.expected : 0;
+      mortgagePaid += actualInMonth;
+    }
+  }
+  $('month-summary').innerHTML = breakdown('Rent expected',rentExpected)+breakdown('Rent received',rentReceived)+
+    breakdown('Mortgages scheduled',mortgageExpected)+breakdown('Mortgages paid',mortgagePaid);
+  $('month-title').textContent = monthLabel(selectedMonth);
+  const rows = scope.filter(row => {
+    const remaining = openAmount(row,cutoff);
+    const posted = postedThrough(row,cutoff);
+    if (!inMonth(row.due) && !row.payments.some(p => inMonth(p.date)) && !(row.due < start && remaining)) return false;
+    if (status === 'open') return remaining > 0;
+    if (status === 'posted') return posted > 0;
+    if (status === 'done') return remaining === 0;
+    return true;
+  }).sort((a,b) => a.due.localeCompare(b.due) || a.name.localeCompare(b.name));
+  $('transactions').innerHTML = rows.length ? rows.map(row => renderRow(row,cutoff)).join('') :
+    '<div class="empty">No transactions match this view.<br><button class="btn" type="button" data-action="add">Add a transaction</button></div>';
+  const source = shiftMonth(selectedMonth,-1);
+  $('copy-button').disabled = source === selectedMonth || !state.rows.some(r =>
+    r.due.startsWith(source+'-') && r.expected > 0 && (r.kind === 'rent' || r.kind === 'mortgage')
+  );
+}
+function renderRow(row, cutoff) {
+  const actual = postedThrough(row,cutoff);
+  const remaining = openAmount(row,cutoff);
+  const group = [KINDS[row.kind], propertyName(row.property), (row.expected ? 'Due ' : '')+dateLabel(row.due)].filter(Boolean).join(' · ');
+  const done = row.closed && row.closed <= cutoff;
+  const overdue = remaining && row.due < cutoff;
+  const status = done ? 'Closed' : remaining ? (overdue ? 'Overdue' : actual ? 'Partly posted' : 'Expected') :
+    actual ? 'Posted' : 'No amount';
+  const statusClass = remaining ? (overdue ? ' warn' : '') : (actual || done ? ' good' : '');
+  const textSign = isIncome(row) ? '+' : '−';
+  return '<article class="transaction">'+
+    '<div><h3 class="transaction-title">'+esc(row.name)+'</h3><p class="transaction-meta">'+esc(group)+'</p></div>'+
+    '<div class="amount"><span class="mobile-label">Expected</span>'+(row.expected ? textSign+dollars(row.expected) : dollars(null))+'</div>'+
+    '<div class="amount'+(actual && isIncome(row) ? ' positive' : '')+'"><span class="mobile-label">Actual</span>'+(actual ? textSign+dollars(actual) : dollars(null))+'</div>'+
+    '<div><span class="mobile-label">Status</span><span class="state'+statusClass+'">'+status+'</span>'+
+    (remaining && (actual || overdue) ? '<p class="transaction-meta">'+dollars(remaining)+' open</p>' : '')+'</div>'+
+    '<div class="actions"><button type="button" class="btn" data-action="record" data-id="'+esc(row.id)+'">Record '+(isIncome(row) ? 'receipt' : 'payment')+
+    '</button><button type="button" class="btn" data-action="edit" data-id="'+esc(row.id)+'">Details</button></div></article>';
+}
+function render() {
+  $('month').value = selectedMonth;
+  $('previous-month').disabled = shiftMonth(selectedMonth,-1) === selectedMonth;
+  $('next-month').disabled = shiftMonth(selectedMonth,1) === selectedMonth;
+  $('property-count').textContent = state.properties.length
+    ? state.properties.length+' '+(state.properties.length === 1 ? 'property' : 'properties')+' tracked'
+    : 'Add property names to group rent and mortgages.';
+  renderForecast();
+  renderLedger();
+}
+function action(label, dataAction, style = '') {
+  return '<button class="btn '+style+'" type="button" data-action="'+dataAction+'">'+label+'</button>';
+}
+function fields(html) {
+  return '<div class="form-grid">'+html+'</div><p class="form-error" id="form-error" role="alert" hidden></p>';
+}
+function bar(saveLabel, extra = '') {
+  return '<div class="dialog-actions">'+extra+'<div class="actions">'+action('Cancel','cancel')+
+    '<button class="btn primary" type="submit">'+saveLabel+'</button></div></div>';
+}
+function showDialog(title, html, submit, click) {
+  $('dialog-title').textContent = title;
+  form.innerHTML = html;
+  submitForm = submit;
+  dialogClick = click;
+  if (!editor.open) editor.showModal();
+  const field = form.querySelector('input:not([type=checkbox]):not([type=file]), select, textarea');
+  if (field && field.getBoundingClientRect().top < innerHeight * .75) {
+    if (!matchMedia('(pointer:coarse)').matches) field.focus();
+  } else {
+    $('close-dialog').focus();
+  }
+}
+function formError(error) {
+  const message = $('form-error');
+  if (message) {
+    message.textContent = error.message || 'Could not save. Try again.';
+    message.hidden = false;
+  }
+}
+function value(data, key) {
+  return String(data.get(key) ?? '').trim();
+}
+function getDate(data, name, maximum) {
+  const date = value(data,name);
+  if (!validDate(date) || (maximum && date > maximum)) throw new Error('Enter a valid date.');
+  return date;
+}
+function getAmount(data, name, optional = false) {
+  const amount = value(data,name);
+  return optional && amount === '' ? 0 : rounded(amount);
+}
+function dueDefault() {
+  return today().startsWith(selectedMonth+'-') ? today() : selectedMonth+'-01';
+}
+function findRow(data, key) {
+  const row = data.rows.find(entry => entry.id === key);
+  if (!row) throw new Error('This transaction is no longer available. Reopen the form.');
+  return row;
+}
+function openOpening() {
+  const initial = state.opening;
+  showDialog(initial ? 'Edit opening balance' : 'Set opening balance', fields(
+    '<label>Opening balance ($)<input name="amount" type="number" step="0.01" inputmode="decimal" placeholder="0.00" required value="'+
+    (initial ? numeric(initial.amount) : '')+'"></label>'+
+    '<label>Starting date<input name="date" type="date" required min="1900-01-01" max="'+today()+'" value="'+(initial?.date || (dueDefault() > today() ? today() : dueDefault()))+'"></label>'
+  )+'<p class="form-help">Use your balance before any transactions dated on the starting date. Actual entries from that date onward count toward the bank balance.</p>'+
+    bar('Save balance'), async data => {
+      const opening = {date:getDate(data,'date',today()), amount:getAmount(data,'amount')};
+      await save(draft => {
+        if (JSON.stringify(draft.opening) !== JSON.stringify(initial)) throw new Error('The opening balance changed in another tab. Reopen the form.');
+        draft.opening = opening;
+      });
+      editor.close();
+      announce('Opening balance saved.');
+    });
+}
+function kindOptions(key) {
+  return Object.entries(KINDS).map(([id,label]) =>
+    '<option value="'+id+'"'+(id === key ? ' selected' : '')+'>'+label+'</option>'
+  ).join('');
+}
+function openTransaction(row) {
+  const editing = Boolean(row);
+  const group = row?.property ?? ($('property-filter').value === 'all' ? '' : $('property-filter').value);
+  const firstPayment = editing ? '' :
+    '<label>Actual amount ($)<input name="actual" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="Optional"></label>'+
+    '<label>Actual date<input name="posted" type="date" min="1900-01-01" max="'+today()+'" value="'+today()+'"></label>';
+  const closing = editing ? '<label class="wide inline-check"><input type="checkbox" name="closed"'+(row.closed ? ' checked' : '')+
+    '> Close any remaining balance</label>' : '';
+  const paymentList = row?.payments.length ?
+    '<ul class="payment-list" aria-label="Recorded payments">'+row.payments.slice().sort((a,b) => a.date.localeCompare(b.date)).map(p =>
+      '<li><span><strong>'+dollars(p.amount)+'</strong><br><span class="subtle">'+dateLabel(p.date)+(p.note ? ' · '+esc(p.note) : '')+
+      '</span></span><div class="actions"><button class="btn" type="button" data-action="edit-payment" data-id="'+esc(p.id)+'">Edit</button></div></li>'
+    ).join('')+'</ul>' : '';
+  showDialog(editing ? 'Transaction details' : 'Add transaction', fields(
+    '<label class="wide">Description<input name="description" maxlength="120" placeholder="e.g. Monthly rent" required value="'+esc(row?.name)+'"></label>'+
+    '<label>Type<select name="kind" aria-label="Type">'+kindOptions(row?.kind || 'rent')+'</select></label>'+
+    '<label>Property<select name="property" aria-label="Property">'+propertyOptions(group)+'</select></label>'+
+    '<label>Expected amount ($)<input name="expected" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00" value="'+
+      (editing ? numeric(row.expected) : '')+'"></label>'+
+    '<label>Due / expected date<input name="due" type="date" min="1900-01-01" required value="'+(row?.due || dueDefault())+'"></label>'+
+    firstPayment+closing+
+    '<label class="wide">Notes<textarea name="note" maxlength="500" rows="2">'+esc(row?.note)+'</textarea></label>'
+  )+paymentList+(editing ? '<div class="actions">'+action(isIncome(row) ? 'Record receipt' : 'Record payment','record')+'</div>' :
+    '<p class="form-help">Leave actual amount empty for a future receipt or bill.</p>')+
+    bar(editing ? 'Save changes' : 'Save transaction',editing ? action('Delete transaction','delete','danger') : ''),
+  async data => {
+    const expected = getAmount(data,'expected',true);
+    const actual = editing ? 0 : getAmount(data,'actual',true);
+    const changes = {
+      name:value(data,'description'), kind:value(data,'kind'), property:value(data,'property'),
+      due:getDate(data,'due'), expected, note:value(data,'note'),
+      closed:data.has('closed') ? row.closed || today() : null
+    };
+    if (!changes.name) throw new Error('Enter a description.');
+    if (expected < 0 || actual < 0 || (!editing && !expected && !actual)) throw new Error('Enter an expected amount, an actual amount, or both.');
+    const payments = actual ? [{id:id(), date:getDate(data,'posted',today()), amount:actual, note:''}] : [];
+    await save(draft => {
+      if (editing) {
+        const current = findRow(draft,row.id);
+        const {payments:currentPayments, ...currentPlan} = current;
+        const {payments:originalPayments, ...originalPlan} = row;
+        if (JSON.stringify(originalPlan) !== JSON.stringify(currentPlan)) throw new Error('This transaction changed in another tab. Reopen its details.');
+        if (currentPayments.length && isIncome(current) !== isIncome(changes)) {
+          throw new Error('Remove the recorded amounts before changing between income and expense.');
+        }
+        if (!expected && !currentPayments.length) throw new Error('Enter an expected amount or record an actual amount.');
+        Object.assign(current,changes);
+      } else {
+        draft.rows.push({id:id(), ...changes, source:null, payments});
+      }
+    });
+    if (!editing) selectedMonth = changes.due.slice(0,7);
+    render();
+    editor.close();
+    announce(editing ? 'Transaction updated.' : 'Transaction saved.');
+  }, async (command,key) => {
+    if (command === 'record') openPayment(findRow(state,row.id),null,true);
+    if (command === 'edit-payment') {
+      const current = findRow(state,row.id);
+      const payment = current.payments.find(p => p.id === key);
+      if (payment) openPayment(current,payment,true);
+    }
+    if (command === 'delete' && confirm('Delete this transaction and all its recorded amounts?')) {
+      await save(draft => {
+        const current = findRow(draft,row.id);
+        if (JSON.stringify(current) !== JSON.stringify(row)) throw new Error('This transaction changed in another tab. Reopen its details.');
+        draft.rows = draft.rows.filter(r => r.id !== row.id);
+      });
+      editor.close();
+      announce('Transaction deleted.');
+    }
+  });
+}
+function openPayment(row, payment, backToDetails = false) {
+  const heading = isIncome(row) ? 'receipt' : 'payment';
+  const remaining = openAmount(row,today());
+  const amount = payment?.amount ?? remaining;
+  const label = payment ? 'Edit '+heading : 'Record '+heading;
+  function closePayment() {
+    if (backToDetails) openTransaction(findRow(state,row.id));
+    else editor.close();
+  }
+  showDialog(label,'<p class="form-help">'+esc(row.name)+(remaining ? ' · '+dollars(remaining)+' expected to clear' : '')+'</p>'+
+    fields('<label>Actual amount ($)<input name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" required value="'+
+      (amount ? numeric(amount) : '')+'"></label>'+
+      '<label>Date posted<input name="date" type="date" min="1900-01-01" max="'+today()+'" required value="'+(payment?.date || today())+'"></label>'+
+      '<label class="wide">Notes<textarea name="note" maxlength="500" rows="2">'+esc(payment?.note)+'</textarea></label>')+
+      bar('Save '+heading,payment ? action('Remove '+heading,'delete-payment','danger') : ''),
+    async data => {
+      const entry = {id:payment?.id || id(), amount:getAmount(data,'amount'), date:getDate(data,'date',today()), note:value(data,'note')};
+      if (entry.amount <= 0) throw new Error('Enter an amount greater than zero.');
+      await save(draft => {
+        const current = findRow(draft,row.id);
+        if (isIncome(current) !== isIncome(row)) throw new Error('This transaction changed in another tab. Reopen the form.');
+        if (payment) {
+          const index = current.payments.findIndex(p => p.id === payment.id);
+          if (JSON.stringify(current.payments[index]) !== JSON.stringify(payment)) throw new Error('This amount changed in another tab. Reopen its details.');
+          current.payments[index] = entry;
+        } else {
+          current.payments.push(entry);
+        }
+      });
+      closePayment();
+      announce(isIncome(row) ? 'Receipt saved.' : 'Payment saved.');
+    }, async command => {
+      if (command === 'delete-payment' && confirm('Remove this recorded '+heading+'?')) {
+        await save(draft => {
+          const current = findRow(draft,row.id);
+          const match = current.payments.find(p => p.id === payment.id);
+          if (JSON.stringify(match) !== JSON.stringify(payment)) throw new Error('This amount changed in another tab. Reopen its details.');
+          current.payments = current.payments.filter(p => p.id !== payment.id);
+        });
+        closePayment();
+        announce('Recorded amount removed.');
+      }
+    });
+}
+function openProperties() {
+  const list = state.properties.map(p => '<li><span>'+esc(p.name)+'</span><button type="button" class="btn" data-action="rename" data-id="'+
+    esc(p.id)+'">Edit</button></li>').join('');
+  showDialog('Manage properties',fields('<label class="wide">New property name<input name="name" maxlength="80" placeholder="e.g. Oak Street" required></label>')+
+    bar('Add property')+'<ul class="payment-list property-list">'+list+'</ul>',
+  async data => {
+    const name = value(data,'name');
+    if (!name) throw new Error('Enter a name for the property.');
+    await save(draft => {
+      if (draft.properties.some(p => p.name.toLowerCase() === name.toLowerCase())) throw new Error('That property already exists.');
+      draft.properties.push({id:id(),name});
+    });
+    openProperties();
+    announce('Property added.');
+  }, (command,key) => {
+    if (command === 'rename') {
+      const current = state.properties.find(p => p.id === key);
+      if (current) openProperty(current);
+    }
+  });
+}
+function openProperty(property) {
+  const used = state.rows.some(r => r.property === property.id);
+  showDialog('Edit property',fields('<label class="wide">Property name<input name="name" maxlength="80" required value="'+esc(property.name)+'"></label>')+
+    bar('Save property',used ? '' : action('Delete property','delete-property','danger')),
+  async data => {
+    const name = value(data,'name');
+    if (!name) throw new Error('Enter a name for the property.');
+    await save(draft => {
+      const current = draft.properties.find(p => p.id === property.id);
+      if (!current || current.name !== property.name) throw new Error('This property changed in another tab. Reopen its details.');
+      if (draft.properties.some(p => p.id !== current.id && p.name.toLowerCase() === name.toLowerCase())) throw new Error('That property already exists.');
+      current.name = name;
+    });
+    openProperties();
+    announce('Property updated.');
+  }, async command => {
+    if (command === 'delete-property' && confirm('Delete this property?')) {
+      await save(draft => {
+        if (draft.rows.some(r => r.property === property.id)) throw new Error('Move the transactions to another property first.');
+        draft.properties = draft.properties.filter(p => p.id !== property.id);
+      });
+      openProperties();
+      announce('Property deleted.');
+    }
+  });
+}
+function copyPrevious() {
+  const target = selectedMonth;
+  const source = shiftMonth(target,-1);
+  showDialog('Copy rent and mortgages',fields('<p class="wide">Copy scheduled rent and mortgages from '+monthLabel(source)+' into '+monthLabel(target)+
+    '. Recorded payments stay in their original month.</p>')+bar('Copy plan'),async () => {
+    let added = 0;
+    await save(draft => {
+      const sources = draft.rows.filter(row => row.due.startsWith(source+'-') && row.expected > 0 && (row.kind === 'rent' || row.kind === 'mortgage'));
+      const endDay = Number(monthEnd(target).slice(8));
+      for (const row of sources) {
+        const due = target+'-'+String(Math.min(endDay,Number(row.due.slice(8)))).padStart(2,'0');
+        const exists = draft.rows.some(current => current.due.startsWith(target+'-') &&
+          (current.source === row.id || (current.due === due && current.kind === row.kind &&
+          current.property === row.property && current.name.toLowerCase() === row.name.toLowerCase())));
+        if (exists) continue;
+        draft.rows.push({...row,id:id(),due,source:row.id,closed:null,payments:[]});
+        added++;
+      }
+    });
+    editor.close();
+    announce(added ? 'Copied '+added+' '+(added === 1 ? 'transaction.' : 'transactions.') : 'This month already has those transactions.');
+  });
+}
+function downloadBackup() {
+  const data = readData();
+  const url = URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'rental-cash-flow-'+today()+'.json';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url),1000);
+}
+function openBackup() {
+  showDialog('Backup and restore',fields(
+    '<p class="wide">Download a copy of your balance, properties, and transactions. Store it somewhere you can find it.</p>'+
+    '<div class="wide">'+action('Download backup','download')+'</div>'+
+    '<label class="wide">Backup file to restore<input name="backup" type="file" accept=".json,application/json" required></label>'
+  )+bar('Restore backup'),async data => {
+    const file = data.get('backup');
+    if (!file?.size || file.size > 5*1024*1024) throw new Error('Choose a backup file under 5 MB.');
+    let imported;
+    try { imported = JSON.parse(await file.text()); }
+    catch { throw new Error('This file is not valid JSON.'); }
+    checkData(imported);
+    if (!confirm('Replace the entries in this browser with this backup?')) return;
+    await save(() => {},imported);
+    selectedMonth = imported.rows.length ? imported.rows.reduce((latest,row) => row.due > latest ? row.due : latest,'').slice(0,7) : today().slice(0,7);
+    render();
+    editor.close();
+    announce('Backup restored.');
+  },command => {
+    if (command === 'download') {
+      downloadBackup();
+      announce('Backup downloaded.');
+    }
+  });
+}
+async function runDialog(task) {
+  if (saving) return;
+  saving = true;
+  const buttons = [...form.querySelectorAll('button')];
+  for (const button of buttons) button.disabled = true;
+  if ($('form-error')) $('form-error').hidden = true;
+  try { await task(); }
+  catch (error) { formError(error); }
+  finally {
+    saving = false;
+    for (const button of buttons) button.disabled = false;
+  }
+}
+form.addEventListener('submit',event => {
+  event.preventDefault();
+  if (submitForm) runDialog(() => submitForm(new FormData(form)));
+});
+form.addEventListener('click',event => {
+  const button = event.target.closest('button[data-action]');
+  if (!button) return;
+  if (button.dataset.action === 'cancel') editor.close();
+  else if (dialogClick) runDialog(() => dialogClick(button.dataset.action,button.dataset.id));
+});
+$('close-dialog').addEventListener('click',() => editor.close());
+$('add-button').addEventListener('click',() => openTransaction(null));
+$('opening-button').addEventListener('click',openOpening);
+$('properties-button').addEventListener('click',openProperties);
+$('data-button').addEventListener('click',openBackup);
+$('backup-footer').addEventListener('click',openBackup);
+$('copy-button').addEventListener('click',copyPrevious);
+$('property-filter').addEventListener('change',renderLedger);
+$('status-filter').addEventListener('change',renderLedger);
+$('month').addEventListener('change',event => {
+  if (validDate(event.target.value+'-01')) selectedMonth = event.target.value;
+  render();
+});
+$('previous-month').addEventListener('click',() => { selectedMonth = shiftMonth(selectedMonth,-1); render(); });
+$('next-month').addEventListener('click',() => { selectedMonth = shiftMonth(selectedMonth,1); render(); });
+$('transactions').addEventListener('click',event => {
+  const button = event.target.closest('button[data-action]');
+  if (!button) return;
+  if (button.dataset.action === 'add') {
+    openTransaction(null);
+    return;
+  }
+  const row = state.rows.find(r => r.id === button.dataset.id);
+  if (!row) return;
+  if (button.dataset.action === 'record') openPayment(row);
+  if (button.dataset.action === 'edit') openTransaction(row);
+});
+window.addEventListener('storage',event => {
+  if (event.key === STORAGE_KEY || event.key === null) {
+    load();
+    render();
+  }
+});
+window.addEventListener('pageshow',render);
+load();
+render();
+</script>
+</body>
+</html>

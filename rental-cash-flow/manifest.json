@@ -1,0 +1,11 @@
+{
+  "name": "Rental Cash Flow",
+  "short_name": "Rental Cash Flow",
+  "description": "Track rent, mortgages, and actual and projected bank cash.",
+  "start_url": "/rental-cash-flow/",
+  "scope": "/rental-cash-flow/",
+  "display": "standalone",
+  "background_color": "#080f1e",
+  "theme_color": "#080b12",
+  "icons": [{"src":"/rental-cash-flow/icon.png?v=1","sizes":"512x512","type":"image/png","purpose":"any"}]
+}
