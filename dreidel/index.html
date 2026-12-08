@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf7ef">
+<meta name="description" content="Spin a digital dreidel or play a Hanukkah game with friends and family.">
+<title>Dreidel | CJ Portal</title>
+<link rel="manifest" href="/dreidel/manifest.json?v=2" crossorigin="use-credentials">
+<link rel="icon" href="/dreidel/icon-192.png?v=1" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/dreidel/icon-192.png?v=1">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; }
+  button, select { font: inherit; }
+  button { cursor: pointer; }
+  button[aria-disabled="true"] { cursor: wait; }
+  button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid #397867; outline-offset: 3px; }
+  .shell { max-width: 1100px; margin: auto; padding: 0 24px 48px; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; min-height: 72px; border-bottom: 1px solid #e3dece; }
+  .home-link { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: #28483e; font-size: 14px; font-weight: 700; }
+  .home-link img { width: 35px; height: 35px; border-radius: 9px; }
+  .topbar #cj-share { width: auto; margin: 0; padding: 0; }
+  .topbar #cj-share .cj-share-panel { inset: calc(100% + 10px) 0 auto auto; transform: none; }
+  .intro { padding: 32px 0 24px; }
+  .intro h1 { margin: 0; color: #203e34; font: 600 clamp(50px, 8vw, 78px)/.98 var(--cj-display); letter-spacing: -.045em; }
+  .intro p { color: #526458; margin: 14px 0 0; font-size: 15px; }
+  .game-layout { display: grid; gap: 22px; grid-template-columns: minmax(0, 1.65fr) minmax(280px, 1fr); align-items: start; }
+  .board, .info { border: 1px solid #e4decd; border-radius: 24px; overflow: hidden; box-shadow: 0 14px 36px #49351913; }
+  .board { background: #fffdf7; }
+  .toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding: 15px 16px; border-bottom: 1px solid #eae4d7; }
+  .modes { display: flex; gap: 3px; border-radius: 11px; padding: 3px; background: #f0efe7; }
+  .mode { border: 0; border-radius: 8px; padding: 8px 12px; background: none; color: #445a4e; font-size: 13px; font-weight: 700; white-space: nowrap; }
+  .mode[aria-pressed="true"] { background: #fff; box-shadow: 0 1px 5px #203e3420; color: #234f41; }
+  .colors { display: flex; gap: 6px; }
+  .color { width: 36px; height: 36px; padding: 0; border-radius: 50%; background: #fffdf7; border: 1px solid transparent; display: grid; place-items: center; }
+  .color[aria-pressed="true"] { border-color: #68786a; }
+  .color::before { content: ""; width: 21px; height: 21px; border-radius: 50%; background: linear-gradient(145deg, #ffc871, #dc6913); box-shadow: inset 0 0 0 1px #88451142; }
+  .color[data-color="green"]::before { background: linear-gradient(145deg, #b8df77, #367529); box-shadow: inset 0 0 0 1px #21491642; }
+  .stage {
+    position: relative; height: clamp(205px, 34vw, 330px); isolation: isolate; overflow: hidden;
+    display: grid; place-items: center;
+    background:
+      radial-gradient(ellipse at 50% 30%, #fffdfa 0, #fbf2df99 47%, #f1e7d4 100%),
+      #f8f0e1;
+  }
+  .stage::before {
+    content: ""; position: absolute; z-index: -1; left: 50%; top: 54%; width: 390px; height: 390px;
+    transform: translate(-50%, -28%) rotateX(65deg);
+    border-radius: 50%;
+    background: repeating-radial-gradient(circle, transparent 0 29px, #83724926 30px 31px, transparent 32px 48px);
+    mask-image: radial-gradient(circle, #000 22%, transparent 68%);
+  }
+  .shadow { position: absolute; z-index: -1; left: 50%; top: calc(49% + 85px); width: 150px; height: 24px; transform: translateX(-42%); border-radius: 50%; background: radial-gradient(ellipse, #5039135c, transparent 72%); filter: blur(4px); }
+  .stage.spinning .shadow { animation: shadow-pulse .24s linear infinite alternate; }
+  @keyframes shadow-pulse { to { transform: translateX(-49%) scaleX(.84); opacity: .68; } }
+  .model {
+    --rim: #d35c0e; --reflect: #ffbd62; --lit: #fa9a32; --base: #e87414; --shade: #b94c0a;
+    --letter: #733006; --line: #94440555;
+    position: absolute; left: 50%; top: 49%; width: 108px; height: 98px;
+    transform: translate(-50%, -50%) perspective(630px) rotateX(-14deg) rotateZ(-7deg);
+    transform-style: preserve-3d;
+  }
+  .stage[data-color="green"] .model {
+    --rim: #4f8d39; --reflect: #d6efa0; --lit: #8ab850; --base: #589835; --shade: #295a2d;
+    --letter: #17391b; --line: #244a2677;
+  }
+  .rotor { position: absolute; inset: 0; transform: rotateY(-23deg); transform-style: preserve-3d; }
+  .side, .tip, .cap, .stem, .stem-top { position: absolute; backface-visibility: hidden; }
+  .side {
+    inset: 0; transform: rotateY(var(--face)) translateZ(54px);
+    background: linear-gradient(137deg, var(--reflect), var(--lit) 30%, var(--base) 72%, var(--rim));
+    border: 1px solid var(--rim); border-radius: 8px 8px 2px 2px;
+    text-align: center; color: var(--letter);
+    box-shadow: inset 0 2px 5px #fff6, inset 1px 0 6px #fff3;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .side:nth-child(even) { background: linear-gradient(140deg, var(--lit), var(--base) 38%, var(--shade)); }
+  .side::before { content: ""; position: absolute; inset: 8px; border: 2px dotted var(--line); border-radius: 5px; }
+  .face-letter { font: 700 49px/1 Arial, sans-serif; text-shadow: 0 1px 0 #fffb, 0 -1px 1px #0002; }
+  .face-name { font-size: 9px; font-weight: 800; letter-spacing: .13em; margin-top: 2px; text-transform: uppercase; }
+  .tip {
+    top: 97px; left: 0; width: 108px; height: 73px; transform-origin: top center;
+    transform: rotateY(var(--face)) translateZ(54px) rotateX(-48deg);
+    clip-path: polygon(0 0, 100% 0, 100% 3%, 56% 97%, 50% 100%, 44% 97%, 0 3%);
+    background: linear-gradient(128deg, var(--lit), var(--base) 48%, var(--shade) 89%);
+  }
+  .cap {
+    top: -54px; width: 108px; height: 108px;
+    transform: rotateX(90deg); border-radius: 8px;
+    background: linear-gradient(130deg, var(--reflect), var(--lit) 50%, var(--rim));
+    border: 1px solid var(--rim); box-shadow: inset 0 2px 6px #fff8;
+  }
+  .stem {
+    top: -48px; left: 44px; width: 20px; height: 49px;
+    transform: rotateY(var(--face)) translateZ(10px);
+    background: linear-gradient(90deg, var(--rim), var(--lit) 21%, var(--reflect) 39%, var(--base) 80%, var(--rim));
+  }
+  .stem-top {
+    top: -59px; left: 44px; width: 20px; height: 20px; border-radius: 5px;
+    transform: rotateX(90deg);
+    background: linear-gradient(135deg, var(--reflect), var(--base)); border: 1px solid var(--rim);
+  }
+  .control { display: grid; gap: 12px; padding: 16px 18px 18px; align-items: center; }
+  .status { display: flex; align-items: center; gap: 10px; min-height: 41px; }
+  .status-letter { display: grid; place-items: center; width: 38px; height: 38px; flex: none; border-radius: 10px; background: #eff2e8; color: #315f4a; font-size: 23px; line-height: 1; }
+  .status-letter[hidden] { display: none; }
+  .status strong, .status span { display: block; }
+  .status strong { font-size: 15px; color: #203e34; }
+  .status small { display: block; font-size: 13px; color: #586759; margin-top: 3px; }
+  .spin { display: flex; justify-content: center; align-items: center; gap: 9px; width: 100%; padding: 11px 16px; min-height: 49px; border: 0; border-radius: 12px; color: #fff; background: #285a48; font-weight: 700; }
+  .spin[hidden] { display: none; }
+  .spin:hover { background: #1c4738; }
+  .spin[aria-disabled="true"] { opacity: .65; }
+  .spin-glyph { font-size: 20px; line-height: 1; }
+  .info { background: #fffdf8; padding: 20px; }
+  .info h2 { font: 600 25px/1.1 var(--cj-display); color: #203e34; margin: 0 0 14px; }
+  .face-list { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+  .face-list li { display: grid; grid-template-columns: 39px 1fr; align-items: center; gap: 12px; padding: 10px 0; min-width: 0; }
+  .face-list li + li { border-top: 1px solid #eee8dc; }
+  .face-list .letter { display: grid; width: 39px; height: 39px; place-items: center; border-radius: 10px; background: var(--tile); color: var(--ink); font: 700 24px/1 Arial, sans-serif; }
+  .face-list strong, .face-list small { display: block; }
+  .face-list strong { color: #233d32; font-size: 14px; }
+  .face-list small { color: #546559; font-size: 12px; margin-top: 2px; }
+  .game-panel { padding: 15px 18px; border-top: 1px solid #eae4d7; }
+  .game-panel[hidden], .game-setup[hidden], .scoreboard[hidden] { display: none; }
+  .game-setup { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .game-setup label { font-size: 13px; font-weight: 700; }
+  .game-setup select, .new-game, .start-game { min-height: 40px; padding: 6px 11px; border-radius: 9px; font-size: 13px; font-weight: 700; border: 1px solid #d8e0d5; background: #f3f5ed; color: #244737; }
+  .game-setup p { margin: 2px 0 0; width: 100%; font-size: 12px; color: #546559; }
+  .scorebar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .scorebar p { margin: 0; font-size: 13px; }
+  .scores { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(99px, 1fr)); gap: 7px; padding: 0; margin: 10px 0 0; }
+  .scores li { border: 1px solid #e8e3d8; border-radius: 8px; display: flex; justify-content: space-between; gap: 4px; padding: 7px; color: #425649; font-size: 12px; }
+  .scores li[aria-current="true"] { font-weight: 700; color: #234737; border-color: #8faa95; background: #edf3e8; }
+  .scores li.out { color: #6a6259; }
+  @media (max-width: 700px) {
+    .shell { padding: 0 14px 30px; }
+    .topbar { min-height: 59px; }
+    .intro { padding: 24px 0 18px; }
+    .intro p { margin-top: 10px; font-size: 13px; }
+    .game-layout { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .toolbar { padding: 10px 12px; }
+    .model { transform: translate(-50%, -50%) perspective(630px) scale(.88) rotateX(-14deg) rotateZ(-7deg); }
+    .shadow { top: calc(49% + 74px); }
+    .control { padding: 10px 13px 13px; gap: 7px; }
+    .info { padding: 15px; }
+    .info h2 { font-size: 22px; margin-bottom: 7px; }
+    .face-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 10px; }
+    .face-list li { padding: 8px 0; gap: 7px; grid-template-columns: 31px 1fr; }
+    .face-list li:nth-child(2) { border-top: 0; }
+    .face-list .letter { width: 31px; height: 33px; font-size: 21px; }
+    .face-list small { font-size: 11px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stage.spinning .shadow { animation: none; }
+  }
+</style>
+<link rel="stylesheet" href="/assets/cj.css?v=5">
+<style>
+  html, body { background: radial-gradient(ellipse 1100px 500px at 86% 0, #eaf0e5, transparent 80%), #faf7ef; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <a class="home-link" href="/home/"><img src="/dreidel/icon.png?v=1" alt="">CJ Portal</a>
+    <div id="cj-share"></div>
+  </header>
+  <main>
+    <div class="intro">
+      <h1>Dreidel</h1>
+      <p>Spin for fun or play for gelt on one device.</p>
+    </div>
+    <div class="game-layout">
+      <section class="board" aria-label="Dreidel game">
+        <div class="toolbar">
+          <div class="modes" role="group" aria-label="Play mode">
+            <button class="mode" type="button" data-mode="quick" aria-pressed="true">Quick spin</button>
+            <button class="mode" type="button" data-mode="game" aria-pressed="false">Play together</button>
+          </div>
+          <div class="colors" role="group" aria-label="Dreidel color">
+            <button class="color" type="button" data-color="orange" aria-pressed="true" aria-label="Orange"></button>
+            <button class="color" type="button" data-color="green" aria-pressed="false" aria-label="Green"></button>
+          </div>
+        </div>
+        <div class="stage" data-color="orange" aria-hidden="true">
+          <div class="shadow"></div>
+          <div class="model">
+            <div class="rotor">
+              <div class="side" style="--face:0deg"><span class="face-letter" lang="he">נ</span><span class="face-name">Nun</span></div>
+              <div class="side" style="--face:90deg"><span class="face-letter" lang="he">ג</span><span class="face-name">Gimel</span></div>
+              <div class="side" style="--face:180deg"><span class="face-letter" lang="he">ה</span><span class="face-name">Hei</span></div>
+              <div class="side" style="--face:270deg"><span class="face-letter" lang="he">ש</span><span class="face-name">Shin</span></div>
+              <div class="tip" style="--face:0deg"></div><div class="tip" style="--face:90deg"></div>
+              <div class="tip" style="--face:180deg"></div><div class="tip" style="--face:270deg"></div>
+              <div class="cap"></div>
+              <div class="stem" style="--face:0deg"></div><div class="stem" style="--face:90deg"></div>
+              <div class="stem" style="--face:180deg"></div><div class="stem" style="--face:270deg"></div>
+              <div class="stem-top"></div>
+            </div>
+          </div>
+        </div>
+        <div class="control">
+          <div class="status" role="status" aria-live="polite" aria-atomic="true">
+            <span id="result-letter" class="status-letter" lang="he" aria-hidden="true" hidden></span>
+            <div><strong id="result">Ready to spin</strong><small id="detail">See which letter lands facing you.</small></div>
+          </div>
+          <button class="spin" type="button" id="spin"><span class="spin-glyph" aria-hidden="true">⟳</span><span id="spin-label">Spin dreidel</span></button>
+        </div>
+        <div class="game-panel" id="game-panel" hidden>
+          <form class="game-setup" id="game-setup">
+            <label for="players">Players</label>
+            <select id="players">
+              <option value="2">2</option><option value="3">3</option><option value="4">4</option>
+              <option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option>
+            </select>
+            <button class="start-game" type="submit">Start game</button>
+            <p>Each player starts with 10 pieces of gelt and puts one in the pot.</p>
+          </form>
+          <div class="scoreboard" id="scoreboard" hidden>
+            <div class="scorebar">
+              <p><strong>Pot</strong> <span id="pot"></span></p>
+              <button class="new-game" id="new-game" type="button">New game</button>
+            </div>
+            <ul class="scores" id="scores" aria-label="Player balances"></ul>
+          </div>
+        </div>
+      </section>
+      <aside class="info">
+        <h2>What each letter means</h2>
+        <ul class="face-list">
+          <li style="--tile:#f7e9d7;--ink:#844719"><span class="letter" lang="he">נ</span><div><strong>Nun</strong><small>Nothing happens</small></div></li>
+          <li style="--tile:#e5efe3;--ink:#315f43"><span class="letter" lang="he">ג</span><div><strong>Gimel</strong><small>Take the whole pot</small></div></li>
+          <li style="--tile:#f4ebd2;--ink:#735516"><span class="letter" lang="he">ה</span><div><strong>Hei</strong><small>Take half, rounded up</small></div></li>
+          <li style="--tile:#f4e7e6;--ink:#864c49"><span class="letter" lang="he">ש</span><div><strong>Shin</strong><small>Put one in the pot</small></div></li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+</div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const stage = document.querySelector('.stage');
+const rotor = document.querySelector('.rotor');
+const modes = document.querySelectorAll('.mode');
+const faces = [
+  { letter: 'נ', name: 'Nun', detail: 'Nothing happens.' },
+  { letter: 'ג', name: 'Gimel', detail: 'Take everything in the pot.' },
+  { letter: 'ה', name: 'Hei', detail: 'Take half the pot, rounded up.' },
+  { letter: 'ש', name: 'Shin', detail: 'Put one piece into the pot.' }
+];
+let mode = 'quick';
+let game = null;
+let spinning = false;
+let angle = -23;
+
+function showResult(face, title, detail) {
+  $('result-letter').hidden = !face;
+  $('result-letter').textContent = face?.letter ?? '';
+  $('result').textContent = title;
+  $('detail').textContent = detail;
+}
+
+function playerName(index) {
+  return 'Player ' + (index + 1);
+}
+
+function showControls() {
+  const inGame = mode === 'game';
+  $('game-panel').hidden = !inGame;
+  $('game-setup').hidden = Boolean(game);
+  $('scoreboard').hidden = !game;
+  $('spin').hidden = inGame && (!game || game.over);
+  $('spin').setAttribute('aria-disabled', String(spinning));
+  $('spin-label').textContent = spinning ? 'Spinning…' : inGame && game ? 'Spin for ' + playerName(game.turn) : 'Spin dreidel';
+  $('new-game').disabled = spinning;
+  for (const button of modes) {
+    button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
+    button.setAttribute('aria-disabled', String(spinning));
+  }
+  if (!game) return;
+
+  $('pot').textContent = game.pot;
+  $('scores').replaceChildren(...game.balances.map((balance, index) => {
+    const row = document.createElement('li');
+    const name = document.createElement('span');
+    name.textContent = playerName(index);
+    const amount = document.createElement('strong');
+    amount.textContent = balance || 'Out';
+    if (balance === 0) row.classList.add('out');
+    if (index === game.turn && !game.over) row.setAttribute('aria-current', 'true');
+    row.append(name, amount);
+    return row;
+  }));
+}
+
+function showReady() {
+  if (mode === 'quick') showResult(null, 'Ready to spin', 'See which letter lands facing you.');
+  else if (!game) showResult(null, 'Set up your game', 'Choose the number of players below.');
+  else if (game.over) showResult(null, playerName(game.turn) + ' wins!', 'Start a new game to play again.');
+  else showResult(null, playerName(game.turn) + '’s turn', 'Pass the device to the next player.');
+  showControls();
+}
+
+function settleTurn(faceIndex) {
+  const current = game.turn;
+  let change = 0;
+  if (faceIndex === 1) change = game.pot;
+  if (faceIndex === 2) change = Math.ceil(game.pot / 2);
+  if (faceIndex === 3) change = -1;
+  game.balances[current] += change;
+  game.pot -= change;
+
+  const player = playerName(current);
+  const pieces = Math.abs(change) === 1 ? 'piece' : 'pieces';
+  const action = change > 0 ? player + ' takes ' + change + ' ' + pieces + '.'
+    : change < 0 ? player + ' adds one piece.' : player + ' keeps their gelt.';
+  const active = game.balances.flatMap((balance, index) => balance > 0 ? [index] : []);
+  let refill = '';
+  if (game.pot === 0 && active.length > 1) {
+    for (const index of active) {
+      game.balances[index] -= 1;
+      game.pot += 1;
+    }
+    refill = ' Each player still in adds one to the pot.';
+  }
+  const remaining = active.filter(index => game.balances[index] > 0);
+  if (remaining.length === 1) {
+    game.turn = remaining[0];
+    game.over = true;
+    game.balances[game.turn] += game.pot;
+    game.pot = 0;
+    return action + refill + ' ' + playerName(game.turn) + ' wins!';
+  }
+  do {
+    game.turn = (game.turn + 1) % game.balances.length;
+  } while (game.balances[game.turn] === 0);
+  return action + refill + ' Next is ' + playerName(game.turn) + '.';
+}
+
+async function spin() {
+  if (spinning || (mode === 'game' && (!game || game.over))) return;
+  spinning = true;
+  stage.classList.add('spinning');
+  showResult(null, 'Spinning…', mode === 'game' ? playerName(game.turn) + '’s turn' : '');
+  showControls();
+
+  const faceIndex = crypto.getRandomValues(new Uint8Array(1))[0] % faces.length;
+  const face = faces[faceIndex];
+  const target = -faceIndex * 90 - 14;
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const finish = target + 360 * (Math.ceil((angle - target) / 360) + 5);
+    await rotor.animate([
+      { transform: 'rotateY(' + angle + 'deg)' },
+      { transform: 'rotateY(' + finish + 'deg)' }
+    ], { duration: 1650, easing: 'cubic-bezier(.14,.43,.18,1)' }).finished;
+  }
+  angle = target;
+  rotor.style.transform = 'rotateY(' + angle + 'deg)';
+  spinning = false;
+  stage.classList.remove('spinning');
+  const hadSpinFocus = document.activeElement === $('spin');
+  showResult(face, face.name, mode === 'game' ? settleTurn(faceIndex) : face.detail);
+  showControls();
+  if (mode === 'game' && game.over && hadSpinFocus) $('new-game').focus();
+}
+
+for (const button of modes) {
+  button.addEventListener('click', () => {
+    if (spinning || mode === button.dataset.mode) return;
+    mode = button.dataset.mode;
+    showReady();
+  });
+}
+for (const button of document.querySelectorAll('.color')) {
+  button.addEventListener('click', () => {
+    stage.dataset.color = button.dataset.color;
+    for (const other of document.querySelectorAll('.color')) other.setAttribute('aria-pressed', String(other === button));
+  });
+}
+$('spin').addEventListener('click', spin);
+$('game-setup').addEventListener('submit', event => {
+  event.preventDefault();
+  const count = Number($('players').value);
+  game = { balances: Array(count).fill(9), pot: count, turn: 0, over: false };
+  showReady();
+  $('spin').focus();
+});
+$('new-game').addEventListener('click', () => {
+  if (!game.over && !confirm('Start over and clear the current game?')) return;
+  game = null;
+  showReady();
+  $('players').focus();
+});
+</script>
+<script src="/assets/share-widget.js?v=5" defer></script>
+<script src="/assets/cj-refresh.js" defer></script>
+</body>
+</html>
