@@ -7,5 +7,5 @@
   "display": "standalone",
   "background_color": "#f5f7fb",
   "theme_color": "#f5f7fb",
-  "icons": [{"src":"/care-log/icon.png?v=1","sizes":"512x512","type":"image/png","purpose":"any"}]
+  "icons": [{"src":"/care-log/icon.png?v=5","sizes":"512x512","type":"image/png","purpose":"any"}]
 }

@@ -19,7 +19,7 @@ const r=await pg.evaluate(()=>{
 });
 check("the card is named for the artwork", r.name, "Netz & Shkiya");
 check("and so is the alt text", r.alt, "Netz and Shkiya");
-check("the icon is stamped fresh", r.src, "/horizon/icon.png?v=3");
+check("the icon is stamped fresh", r.src, "/horizon/icon.png?v=5");
 check("it is a square 512", r.nat, [512,512]);
 check("no icon failed to load", bad, []);
 await (await pg.locator('a.tool[href="/horizon/"]')).screenshot({path:"icon-in-portal.png"});

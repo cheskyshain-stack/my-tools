@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
-<meta name="theme-color" content="#0f766e">
+<meta name="theme-color" content="#f4f6fb">
 <title>QwikPen Click Calculator | CJ Portal</title>
-<link rel="manifest" href="/qwikpen/manifest.json?v=2">
-<link rel="apple-touch-icon" href="/qwikpen/icon.png">
-<link rel="icon" type="image/png" href="/qwikpen/icon.png">
+<link rel="manifest" href="/qwikpen/manifest.json?v=5">
+<link rel="apple-touch-icon" href="/qwikpen/icon.png?v=5">
+<link rel="icon" type="image/png" href="/qwikpen/icon.png?v=5">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="QwikPen">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -384,9 +384,9 @@ label {
 }
 
 :root{
-  --bg:#050A18;--card:#121D38;--text:#EDF2FF;--muted:#93A3C7;
-  --accent:#2583F7;--accent-dark:#1763CF;--border:rgba(255,255,255,.08);
-  --warn:#231d0f;--warn-border:#6b5722;
+  --bg:#f4f6fb;--card:#fff;--text:#152640;--muted:#50617b;
+  --accent:#205bb0;--accent-dark:#194783;--border:rgba(30,57,95,.08);
+  --warn:#fff7df;--warn-border:#d5dfed;
 }
 html,body{
   background:radial-gradient(1100px 620px at 12% -8%,rgba(37,131,247,.20),transparent 62%),
@@ -397,15 +397,15 @@ html,body{
 .cj-page-header{
   display:grid;grid-template-columns:56px minmax(0,1fr);align-items:center;gap:12px;text-align:left;
 }
-.cj-brand{width:56px;height:56px;border-radius:14px;overflow:hidden;box-shadow:0 10px 28px rgba(0,0,0,.32)}
+.cj-brand{width:56px;height:56px;border-radius:14px;overflow:hidden;box-shadow:0 10px 28px rgba(24,44,78,0.17)}
 .cj-brand img{width:100%;height:100%;object-fit:cover;display:block;animation:cjLogoDock .55s cubic-bezier(.2,.8,.2,1) both}
 .cj-heading h1{color:var(--text);font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:clamp(1.25rem,4.5vw,1.8rem);letter-spacing:-.4px;margin:0}
 .cj-heading p{color:var(--muted)}
-.card{background:linear-gradient(145deg,#121D38,#0d1420)!important;border-color:var(--border)!important;box-shadow:0 18px 44px rgba(0,0,0,.55)!important;border-radius:22px!important}
-.value-box{background:#0d1420!important;color:var(--text)!important;border-color:#334155!important}
+.card{background:linear-gradient(145deg,#fff,#f7faff)!important;border-color:var(--border)!important;box-shadow:0 18px 44px rgba(24,44,78,0.17)!important;border-radius:22px!important}
+.value-box{background:#f7faff!important;color:var(--text)!important;border-color:#d5dfed!important}
 .step-btn{background:linear-gradient(140deg,#2583F7,#1763CF)!important;color:#fff!important}
-.result{background:linear-gradient(145deg,#1f1608,#221a0a)!important;border-color:#6b5722!important}
-.clicks{color:#00C8FF!important}
+.result{background:linear-gradient(145deg,#fff0df,#fff0df)!important;border-color:#d5dfed!important}
+.clicks{color:#0e688a!important}
 .details,.footer{color:var(--muted)!important}
 @media(max-width:520px){
   .cj-page-header{grid-template-columns:48px minmax(0,1fr);gap:9px}
@@ -423,29 +423,29 @@ html,body{
 .profile-card{padding:9px 12px!important}
 .profile-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px}
 .profile-heading h2{font-size:13px;margin:0;color:var(--muted);font-weight:600}
-.small-btn{min-height:44px;border:1px solid #334155;border-radius:10px;padding:8px 12px;background:#17243b;color:var(--text);font:600 13px "Plus Jakarta Sans",sans-serif;cursor:pointer;touch-action:manipulation}
+.small-btn{min-height:44px;border:1px solid #d5dfed;border-radius:10px;padding:8px 12px;background:#f0f5fb;color:var(--text);font:600 13px "Plus Jakarta Sans",sans-serif;cursor:pointer;touch-action:manipulation}
 .small-btn.primary{background:#1763cf;border-color:#1763cf;color:#fff}.small-btn:disabled{opacity:.5;cursor:default}
 .profile-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-.profile-tabs button{min-width:0;min-height:44px;padding:9px 12px;border:1px solid #334155;border-radius:11px;background:#0d1420;color:var(--muted);font:700 14px "Plus Jakarta Sans",sans-serif;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;cursor:pointer;touch-action:manipulation}
+.profile-tabs button{min-width:0;min-height:44px;padding:9px 12px;border:1px solid #d5dfed;border-radius:11px;background:#f7faff;color:var(--muted);font:700 14px "Plus Jakarta Sans",sans-serif;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;cursor:pointer;touch-action:manipulation}
 .profile-tabs button[aria-selected=true]{background:#1763cf;border-color:#4c9aff;color:#fff}
 #resultName{overflow-wrap:anywhere;unicode-bidi:isolate}
-.save-status{font-size:12px;line-height:1.5;margin:0;overflow-wrap:anywhere;color:var(--muted)}.save-status:empty{display:none}.save-status.error{color:#ffb8b8}
+.save-status{font-size:12px;line-height:1.5;margin:0;overflow-wrap:anywhere;color:var(--muted)}.save-status:empty{display:none}.save-status.error{color:#8d1616}
 .backup-tools{padding:0 12px!important}.backup-tools summary{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer;font-size:12px;color:var(--muted)}.backup-tools summary::before{content:'▸'}.backup-tools[open] summary::before{content:'▾'}
 .backup-tools p{font-size:12px;line-height:1.5;color:var(--muted);margin:0 0 10px}.backup-actions{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-#nameDialog{width:min(440px,calc(100% - 28px));max-height:85dvh;overflow:auto;border:1px solid #334155;border-radius:18px;background:#121d38;color:var(--text);padding:20px;color-scheme:dark}
+#nameDialog{width:min(440px,calc(100% - 28px));max-height:85dvh;overflow:auto;border:1px solid #d5dfed;border-radius:18px;background:#fff;color:var(--text);padding:20px;color-scheme:light}
 #nameDialog::backdrop{background:#020617b8}#nameTitle{font:600 22px "Fraunces",Georgia,serif;margin:0 0 20px}
-#nameForm label{font-size:14px;font-weight:600;margin:0 0 15px}#nameForm input{display:block;width:100%;min-width:0;min-height:46px;margin-top:7px;border:1px solid #475569;border-radius:10px;padding:10px;font:16px "Plus Jakarta Sans",sans-serif;background:#0d1420;color:var(--text)}
+#nameForm label{font-size:14px;font-weight:600;margin:0 0 15px}#nameForm input{display:block;width:100%;min-width:0;min-height:46px;margin-top:7px;border:1px solid #a3b3c9;border-radius:10px;padding:10px;font:16px "Plus Jakarta Sans",sans-serif;background:#f7faff;color:var(--text)}
 #nameForm .backup-actions{margin:15px 0 0}button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid #00c8ff;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.cj-brand img{animation:none}}
 </style>
-<link rel="stylesheet" href="/assets/cj.css">
+<link rel="stylesheet" href="/assets/cj.css?v=5">
 </head>
 <body>
 <main class="app">
   <div class="shell">
     <header class="cj-page-header">
       <a class="cj-brand" href="/" aria-label="CJ Portal home">
-        <img src="/qwikpen/icon.png" alt="QwikPen Click Calculator">
+        <img src="/qwikpen/icon.png?v=5" alt="QwikPen Click Calculator">
       </a>
       <div class="cj-heading">
         <h1>QwikPen Click Calculator</h1>
@@ -519,7 +519,7 @@ html,body{
       </form>
     </dialog>
     <div id="cj-share"></div>
-    <script src="/assets/share-widget.js" defer></script>
+    <script src="/assets/share-widget.js?v=5" defer></script>
   </div>
 </main>
 

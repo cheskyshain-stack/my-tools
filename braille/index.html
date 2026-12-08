@@ -3,20 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080b12">
+<meta name="theme-color" content="#f4f6fb">
 <meta name="description" content="Translate English or Hebrew text into Braille. Part of CJ Portal.">
 <title>Braille Translator | CJ Portal</title>
-<link rel="manifest" href="/braille/manifest.json">
-<link rel="apple-touch-icon" href="/braille/icon.png">
+<link rel="manifest" href="/braille/manifest.json?v=5">
+<link rel="apple-touch-icon" href="/braille/icon.png?v=5">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Braille">
 <style>
   /* Design tokens (--bg/--panel/--ink etc) are defined further down, in
      the <style> block after /assets/cj.css - that one loads later and
      wins the cascade for every one of these custom properties, so this
      is the block that actually determines what renders. It already
-     handles dark-as-default with a working light-mode toggle (#darkBtn) -
+     handles the light and dark palettes and the theme toggle -
      no separate token definition needed here. */
   *{box-sizing:border-box}
   html,body{margin:0;padding:0;overscroll-behavior-y:none}
@@ -116,9 +116,9 @@
   }
 </style>
 
-<link rel="stylesheet" href="/assets/cj.css">
+<link rel="stylesheet" href="/assets/cj.css?v=5">
 <style>
-  /* CJ Portal dark palette - light mode stays available via the toggle */
+  /* Light is the default; the theme toggle still supports dark mode. */
   :root{
     --bg:#050A18;--panel:#121D38;--ink:#EDF2FF;--muted:#93A3C7;
     --line:rgba(255,255,255,.08);--accent:#2583F7;--accent-ink:#fff;--focus:#00C8FF;
@@ -129,7 +129,8 @@
     --line:#dfe5f2;--accent:#2f7df6;--accent-ink:#fff;--focus:#7c3aed;
     --chip:#edf2ff;--shadow:0 1px 3px rgba(30,32,38,.08);
   }
-  body.light{background:var(--bg)!important}
+  body{color-scheme:dark}
+  body.light{color-scheme:light;background:var(--bg)!important}
   body{max-width:760px;margin:0 auto;padding:0 12px 40px}
   button.primary{background:linear-gradient(140deg,#2583F7,#1763CF);border-color:transparent;box-shadow:0 10px 22px rgba(37,131,247,.3)}
   body.light button.primary{background:linear-gradient(135deg,#2583F7,#1763CF);border-color:#2583F7;box-shadow:none}
@@ -139,11 +140,11 @@
   .cell span{background:var(--accent)}
 </style>
 </head>
-<body>
+<body class="light">
 <header class="cj-page-header">
-  <a class="cj-brand" href="/" aria-label="CJ Portal home"><img src="/braille/icon.png" alt="Braille Translator"></a>
+  <a class="cj-brand" href="/" aria-label="CJ Portal home"><img src="/braille/icon.png?v=5" alt="Braille Translator"></a>
   <h1>Braille</h1>
-  <button id="darkBtn" class="small" aria-pressed="false" title="Toggle light mode">☀️ Light</button>
+  <button id="darkBtn" class="small" aria-pressed="false" title="Toggle dark mode">🌙 Dark</button>
 </header>
 
 <label for="input">Text input</label>
@@ -169,7 +170,7 @@
 </details>
 
 <div id="cj-share"></div>
-<script src="/assets/share-widget.js" defer></script>
+<script src="/assets/share-widget.js?v=5" defer></script>
 
 <div class="toast" id="toast" role="status"></div>
 
@@ -316,7 +317,7 @@ function setFont(px){
 $("darkBtn").addEventListener("click", () => {
   const light = document.body.classList.toggle("light");
   $("darkBtn").textContent = light ? "🌙 Dark" : "☀️ Light";
-  $("darkBtn").setAttribute("aria-pressed", light);
+  $("darkBtn").setAttribute("aria-pressed", !light);
 });
 
 // Download output as .txt

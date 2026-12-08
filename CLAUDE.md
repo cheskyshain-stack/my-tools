@@ -67,8 +67,7 @@ failed deploy. When a card icon changes, bump the stamp on its `src` in
   mirrors the iframe's path into the address bar with `replaceState`, so Back and Forward
   feel normal while each tool runs in its own document. A tool must also work when
   opened directly, since that is what a bookmark or a shared link does.
-- `home/index.html` is the portal page itself: logo, three swipeable tabs (Music, Tools,
-  Games), and a grid of cards.
+- `home/index.html` holds the searchable app directory, pinned shortcuts and categories.
 - One folder per tool, each holding `index.html`, `icon.png` and `manifest.json`.
 - `assets/cj.css` is the shared design system. **Link it after the page's own `<style>`
   block**, so its tokens win. `assets/share-widget.js` renders the Share button.
@@ -77,12 +76,11 @@ failed deploy. When a card icon changes, bump the stamp on its `src` in
 
 1. `newtool/index.html`, plus `manifest.json` (copy a neighbour's and change the name,
    description, `start_url` and `scope`) and a 512x512 `icon.png`.
-2. In the page head: title as `Name | CJ Portal`, theme-color `#080b12`, the manifest and
-   apple-touch-icon links, then `<link rel="stylesheet" href="/assets/cj.css">` last.
+2. In the page head, set the title to `Name | CJ Portal` and the theme color to the light page background.
+   Link the manifest, apple-touch icon and current cache-stamped `/assets/cj.css`.
 3. Give it a way home. Scrolling pages use `.cj-page-header` with `.cj-brand`;
    full-screen pages use `.cj-float`, a small logo pinned to the top left.
-4. Add a card to the Tools or Games grid in `home/index.html`, matching the markup of the
-   cards around it.
+4. Add the app to its category in the catalog in `home/index.html`.
 
 ### The PIN on Money Flow
 
@@ -102,20 +100,9 @@ triple click hides them again. Anything personal goes in this group.
 
 ### Icons
 
-512x512, black tile, artwork bleeding to the edge, the tool's name baked into the image
-as a neon label.
-
-An icon arriving with a checkerboard around it usually has that checkerboard **painted
-in**, not transparent: the School Calendar one was fully opaque and every corner pixel
-was a solid grey square. Do not crop it away. Cropping inside the tile to clear its
-rounded corners cost the binder rings off the top and clipped the wordmark at the sides.
-Paint the checkerboard black instead and keep the whole tile: the cards set
-`background:#000` behind the image, so black corners vanish into the card and the tile's
-own rounded corners land right on the card's frame. Check by sampling the outer ring of
-the finished file, which should be 0. The cards render them with `object-fit: cover` inside their own rounded
-frame, so an icon carrying its own visible frame reads as boxed in: crop inside it. Art
-that is taller than it is wide should be centred on black rather than cover-cropped, or
-the longer labels lose their ends.
+Use a 512x512 app icon with a light background and a distinctive, high-contrast mark.
+Check it at the size shown in the directory and in app headers. Version references
+when the art changes so installed icons and directory cards pick up the new artwork.
 
 ## Care Log
 

@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-<meta name="theme-color" content="#080b12">
+<meta name="theme-color" content="#f4f6fb">
 <meta name="description" content="Find multiple shipping labels in a PDF and save them together in an original-quality 4 by 6 or 6 by 4 inch PDF for your label printer.">
 <title>PDF Label Cropper | CJ Portal</title>
-<link rel="manifest" href="/label-cropper/manifest.json">
-<link rel="icon" href="/label-cropper/icon.png?v=1" type="image/png">
-<link rel="apple-touch-icon" href="/label-cropper/icon.png?v=1">
+<link rel="manifest" href="/label-cropper/manifest.json?v=5">
+<link rel="icon" href="/label-cropper/icon.png?v=5" type="image/png">
+<link rel="apple-touch-icon" href="/label-cropper/icon.png?v=5">
 <style>
  *,*::before,*::after{box-sizing:border-box}[hidden]{display:none!important}
  html,body{margin:0;overscroll-behavior-y:none}
@@ -25,12 +25,12 @@
  .picker-help{font-size:11px;color:var(--cj-muted);margin:0 0 12px}.picker-help summary{min-height:30px;padding:5px 0}.picker-help p{margin:4px 0 9px}
  input::file-selector-button{min-height:38px;border:1px solid var(--cj-line);border-radius:10px;background:var(--cj-card);color:var(--cj-text);padding:7px 13px;margin-right:10px;cursor:pointer}
  .status{font-size:12px;min-height:19px;margin:8px 0;color:var(--cj-muted);overflow-wrap:anywhere}
- .error{color:#ffb4b4;border:1px solid rgba(239,68,68,.35);border-radius:12px;background:rgba(239,68,68,.06);padding:11px;font-size:13px;overflow-wrap:anywhere}
+ .error{color:#a12a3e;border:1px solid rgba(239,68,68,.35);border-radius:12px;background:rgba(239,68,68,.06);padding:11px;font-size:13px;overflow-wrap:anywhere}
  .workspace{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:16px;align-items:start}
  .card{min-width:0;border:1px solid var(--cj-line);border-radius:var(--cj-r-lg);padding:17px;background:var(--cj-card);box-shadow:var(--cj-shadow)}
  .bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px}.bar h2{font-size:20px}
  button,select,input{font-family:var(--cj-body,system-ui);min-width:0}
- .small-button,select,input[type=number]{min-height:40px;padding:8px 10px;border:1px solid var(--cj-line);border-radius:10px;background:#0c1529;color:var(--cj-text);font-size:12px}
+ .small-button,select,input[type=number]{min-height:40px;padding:8px 10px;border:1px solid var(--cj-line);border-radius:10px;background:#f7faff;color:var(--cj-text);font-size:12px}
  .small-button{cursor:pointer}button:disabled{opacity:.4;cursor:default}
  .page-controls{display:flex;align-items:center;gap:7px}.page-controls label{font-size:12px;color:var(--cj-muted)}#pageNumber{max-width:95px}
  .tools{display:flex;gap:7px;flex-wrap:wrap;margin:9px 0 12px}
@@ -50,7 +50,7 @@
  .label-review{display:flex;align-items:end;gap:7px;margin-top:13px}.label-review label{flex:1;min-width:0;font-size:12px}.label-review select{display:block;width:100%;margin-top:5px;font-size:12px}.label-review button{flex:none}
  .include-label{display:flex;align-items:center;gap:8px;margin:9px 0;font-size:12px;min-height:30px}.include-label input{width:18px;height:18px;accent-color:var(--cj-cyan)}
  .page-review{border:1px solid var(--cj-line);border-radius:10px;padding:9px;margin:9px 0}.page-review p{margin:0 0 6px}.page-review .links{display:flex;gap:6px;flex-wrap:wrap}
- #outputFrame{width:100%;max-width:280px;margin:14px auto;background:white;border:1px solid rgba(255,255,255,.2);box-shadow:0 6px 20px #0005;line-height:0}
+ #outputFrame{width:100%;max-width:280px;margin:14px auto;background:white;border:1px solid rgba(30,57,95,.2);box-shadow:0 6px 20px #0005;line-height:0}
  #outputCanvas{display:block;width:100%;height:auto}
  .quality{font-size:12px;color:var(--cj-success);margin:11px 0 6px}
  .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.actions .cj-btn{min-height:44px;padding:0 15px;font-size:12px}.actions #download{flex:1}
@@ -61,10 +61,10 @@
  :focus-visible{outline:2px solid var(--cj-cyan);outline-offset:3px}
  @media(max-width:720px){.workspace{grid-template-columns:1fr}.card{padding:14px}.upload{padding:16px}.workspace .result{grid-row:1}#outputFrame{max-width:185px}.output-controls{margin:12px 0}.actions{margin-top:12px}}
 </style>
-<link rel="stylesheet" href="/assets/cj.css">
+<link rel="stylesheet" href="/assets/cj.css?v=5">
 </head>
 <body>
-<header class="cj-page-header"><div class="cj-brand"><img src="/label-cropper/icon.png?v=1" alt="PDF Label Cropper"></div><h1>PDF label cropper</h1></header>
+<header class="cj-page-header"><div class="cj-brand"><img src="/label-cropper/icon.png?v=5" alt="PDF Label Cropper"></div><h1>PDF label cropper</h1></header>
 <main>
  <p class="intro">Choose one or more PDFs, then print all their labels or select just some. Each selected label gets its own 4×6 or 6×4 page, with original PDF quality kept.</p>
  <label class="upload" id="dropArea"><strong>Choose PDFs</strong><span class="hint">Select multiple PDFs or drop them here. Your files stay on this device.</span><input id="file" type="file" accept="application/pdf,.pdf" multiple aria-label="Choose one or more PDFs to crop"></label>
@@ -105,7 +105,7 @@
  <div id="cj-share"></div><a class="back" href="/">Back to CJ Portal</a>
 </main>
 <noscript><p class="empty">Turn on JavaScript to open and crop a PDF.</p></noscript>
-<script src="/assets/share-widget.js" defer></script>
+<script src="/assets/share-widget.js?v=5" defer></script>
 <script src="/assets/cj-refresh.js" defer></script>
 <script src="/label-cropper/vendor/pdf-lib.min.js"></script>
 <script>

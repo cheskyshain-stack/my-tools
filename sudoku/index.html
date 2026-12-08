@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#080b12">
+<meta name="theme-color" content="#f4f6fb">
 <meta name="description" content="Sudoku - generate, check, solve, save and print puzzles. Part of CJ Portal.">
 <title>Sudoku | CJ Portal</title>
-<link rel="manifest" href="/sudoku/manifest.json">
-<link rel="apple-touch-icon" href="/sudoku/icon.png">
+<link rel="manifest" href="/sudoku/manifest.json?v=5">
+<link rel="apple-touch-icon" href="/sudoku/icon.png?v=5">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Sudoku">
 <style>
   *{box-sizing:border-box}
@@ -20,11 +20,11 @@
   }
 
   #game{
-    background:var(--cj-card,#121D38);
-    border:1px solid var(--cj-line,#243044);
+    background:var(--cj-card,#fff);
+    border:1px solid var(--cj-line,#d5dfed);
     padding:14px;
     border-radius:var(--cj-r-lg,22px);
-    box-shadow:var(--cj-shadow,0 18px 45px rgba(0,0,0,.34));
+    box-shadow:var(--cj-shadow,0 18px 45px rgba(24,44,78,0.17));
     max-width:440px;width:100%;
     margin-top:8px;
   }
@@ -36,20 +36,20 @@
     border-radius:6px;
     overflow:hidden;
     aspect-ratio:1 / 1;
-    background:#0d1420;
+    background:#f7faff;
   }
   .cell{
-    border:1px solid #2a3850;
+    border:1px solid #d5dfed;
     display:flex;align-items:center;justify-content:center;
     font-size:clamp(1rem,3.4vw,1.45rem);
     font-weight:600;
-    color:#7cc0ff;
+    color:#16548d;
     cursor:pointer;user-select:none;
-    background:#111a29;
+    background:#f0f5fb;
     -webkit-tap-highlight-color:transparent;
   }
-  .cell.given{background:#182437;color:#f8fafc;font-weight:800}
-  .cell.selected{background:#1d3358;box-shadow:inset 0 0 0 2px #00C8FF}
+  .cell.given{background:#f0f5fb;color:#152640;font-weight:800}
+  .cell.selected{background:#e4edf7;box-shadow:inset 0 0 0 2px #00C8FF}
   .cell:nth-child(3n+1){border-left:3px solid #5b7091}
   .cell:nth-child(-n+9){border-top:none}
   .cell:nth-child(9n){border-right:none}
@@ -58,20 +58,20 @@
 
   .number-pad{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:16px}
   .num-btn{
-    background:#152238;border:1px solid #27405e;border-radius:var(--cj-r-md,16px);
-    color:#5ba2ff;font-size:1.25rem;font-weight:700;padding:12px 0;
+    background:#edf3fa;border:1px solid #d5dfed;border-radius:var(--cj-r-md,16px);
+    color:#164a8d;font-size:1.25rem;font-weight:700;padding:12px 0;
     cursor:pointer;font-family:inherit;transition:transform .16s var(--cj-ease,ease);
     -webkit-tap-highlight-color:transparent;
   }
-  .num-btn:active{background:#1d3358;transform:scale(.95)}
-  .num-btn.erase{color:#fb7185;border-color:#4a2733;background:#241722}
+  .num-btn:active{background:#e4edf7;transform:scale(.95)}
+  .num-btn.erase{color:#8a192a;border-color:#d5dfed;background:#fbeaf1}
 
   .controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
   .ctrl-btn{
-    flex:1 1 auto;min-width:72px;border:1px solid var(--cj-line,#243044);
+    flex:1 1 auto;min-width:72px;border:1px solid var(--cj-line,#d5dfed);
     border-radius:999px;padding:11px;cursor:pointer;
     font-weight:700;font-size:.88rem;font-family:inherit;
-    background:#101622;color:#cbd5e1;transition:transform .16s var(--cj-ease,ease);
+    background:#fff;color:#41546f;transition:transform .16s var(--cj-ease,ease);
   }
   .ctrl-btn.primary{
     background:linear-gradient(140deg,#2583F7,#1763CF);
@@ -79,25 +79,25 @@
     box-shadow:0 10px 22px rgba(37,131,247,.3);
   }
   .ctrl-btn:active{transform:scale(.965)}
-  #status{margin-top:12px;font-size:.9rem;min-height:20px;text-align:center;color:#94a3b8;font-weight:600}
+  #status{margin-top:12px;font-size:.9rem;min-height:20px;text-align:center;color:#526480;font-weight:600}
 
   @media print{
     body{background:#fff!important;padding:0;display:block}
     .number-pad,.controls,#status{display:none!important}
     #game{box-shadow:none;border:none;padding:0;background:#fff;max-width:100%}
-    .grid{width:100%;border:2px solid #000;background:#fff;border-radius:0}
-    .cell{border:1px solid #000;background:#fff!important;color:#000!important;font-size:18pt}
+    .grid{width:100%;border:2px solid #d5dfed;background:#fff;border-radius:0}
+    .cell{border:1px solid #d5dfed;background:#fff!important;color:#000!important;font-size:18pt}
     .cell.given{background:#fff!important;color:#000!important}
-    .cell:nth-child(3n+1){border-left:2px solid #000}
-    .row-3,.row-6{border-bottom:2px solid #000}
+    .cell:nth-child(3n+1){border-left:2px solid #d5dfed}
+    .row-3,.row-6{border-bottom:2px solid #d5dfed}
   }
 </style>
-<link rel="stylesheet" href="/assets/cj.css">
+<link rel="stylesheet" href="/assets/cj.css?v=5">
 </head>
 <body>
 
 <header class="cj-page-header">
-  <a class="cj-brand" href="/" aria-label="CJ Portal home"><img src="/sudoku/icon.png" alt="Sudoku"></a>
+  <a class="cj-brand" href="/" aria-label="CJ Portal home"><img src="/sudoku/icon.png?v=5" alt="Sudoku"></a>
   <h1>Sudoku</h1>
 </header>
 
@@ -115,7 +115,7 @@
 </div>
 
 <div id="cj-share"></div>
-<script src="/assets/share-widget.js" defer></script>
+<script src="/assets/share-widget.js?v=5" defer></script>
 
 <script>
   const gridEl = document.getElementById('grid');
@@ -226,13 +226,13 @@
       for(let c=0;c<9;c++){
         if(puzzle[r][c] && puzzle[r][c]!==solution[r][c]){
           statusEl.textContent="There is a mistake!";
-          statusEl.style.color="#fb7185"; return;
+          statusEl.style.color="#ab2940"; return;
         }
       }
     }
     const complete=puzzle.every(row=>row.every(v=>v!==0));
     statusEl.textContent=complete?"Solved perfectly!":"So far so good.";
-    statusEl.style.color=complete?"#34d399":"#94a3b8";
+    statusEl.style.color=complete?"#096a52":"#526480";
   }
 
   function clearEditable(){
@@ -254,7 +254,7 @@
       puzzle[r][c]=solution[r][c];
     });
     statusEl.textContent="Solved!";
-    statusEl.style.color="#5ba2ff";
+    statusEl.style.color="#205bb0";
     saveProgress();
   }
 
@@ -265,7 +265,7 @@
     puzzle=makePuzzle(full,42);
     renderGrid(puzzle);
     statusEl.textContent="New puzzle ready!";
-    statusEl.style.color="#94a3b8";
+    statusEl.style.color="#526480";
     selectedCell=null;
     saveProgress(true);
   }

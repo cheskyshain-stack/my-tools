@@ -9,7 +9,7 @@
   "theme_color": "#f5f7fb",
   "icons": [
     {
-      "src": "/school/icon.png",
+      "src": "/school/icon.png?v=5",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"

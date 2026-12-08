@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#080b12">
+<meta name="theme-color" content="#f4f6fb">
 <meta name="description" content="Paste daily hours, change the hourly rate, see the breakdown and total, and copy the grand total.">
 <title>Hours &amp; Total | CJ Portal</title>
-<link rel="manifest" href="/hours/manifest.json">
-<link rel="icon" type="image/png" href="/hours/icon.png?v=1">
-<link rel="apple-touch-icon" href="/hours/icon.png?v=1">
+<link rel="manifest" href="/hours/manifest.json?v=5">
+<link rel="icon" type="image/png" href="/hours/icon.png?v=5">
+<link rel="apple-touch-icon" href="/hours/icon.png?v=5">
 <style>
   *,*::before,*::after{box-sizing:border-box}
   html,body{margin:0;overscroll-behavior-y:none}
@@ -19,15 +19,15 @@
   h2{font:600 19px var(--cj-display,Georgia,serif);margin:0}
   label{display:block;font-size:13px;font-weight:700}
   .input-heading,.total-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;min-height:40px}
-  .small-button{min-height:40px;padding:8px 12px;border:1px solid var(--cj-line);border-radius:11px;background:rgba(255,255,255,.04);color:var(--cj-muted);font:600 12px var(--cj-body);cursor:pointer;flex:none}
-  textarea,input{width:100%;min-width:0;background:rgba(255,255,255,.045);border:1px solid var(--cj-line);border-radius:12px;color:var(--cj-text);font:16px/1.5 var(--cj-body,system-ui,sans-serif);padding:11px 12px}
+  .small-button{min-height:40px;padding:8px 12px;border:1px solid var(--cj-line);border-radius:11px;background:rgba(30,57,95,.04);color:var(--cj-muted);font:600 12px var(--cj-body);cursor:pointer;flex:none}
+  textarea,input{width:100%;min-width:0;background:rgba(30,57,95,.045);border:1px solid var(--cj-line);border-radius:12px;color:var(--cj-text);font:16px/1.5 var(--cj-body,system-ui,sans-serif);padding:11px 12px}
   textarea{display:block;resize:vertical;min-height:106px;max-height:420px}
-  textarea::placeholder{color:var(--cj-dim,#67779C)}
+  textarea::placeholder{color:var(--cj-dim,#576a85)}
   .rate-row{margin-top:14px;display:grid;grid-template-columns:minmax(0,1fr) 126px;gap:14px;align-items:center}
   .rate-row input{text-align:right;font-variant-numeric:tabular-nums}
   .hint{font-size:12px;color:var(--cj-muted);margin:6px 0 0;overflow-wrap:anywhere}
   #parseStatus{min-height:18px}
-  .error{color:#ffb4b4}
+  .error{color:#a12a3e}
   [aria-invalid="true"]{border-color:#ffb4b4}
   .grand-card{border-color:rgba(245,184,65,.28);background:linear-gradient(140deg,rgba(245,184,65,.055),transparent),var(--cj-card)}
   #grandTotal{display:block;font:700 clamp(25px,8vw,46px)/1.2 var(--cj-mono,monospace);font-variant-numeric:tabular-nums;color:var(--cj-gold);user-select:text}
@@ -49,10 +49,10 @@
   .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
   @media(max-width:430px){.card{padding:14px}.rate-row{grid-template-columns:minmax(0,1fr) 110px;gap:10px}table{font-size:13px}th,td{padding:10px 4px}.total-heading .cj-btn{padding:0 15px}}
 </style>
-<link rel="stylesheet" href="/assets/cj.css">
+<link rel="stylesheet" href="/assets/cj.css?v=5">
 </head>
 <body>
-<header class="cj-page-header"><div class="cj-brand"><img src="/hours/icon.png?v=1" alt="Hours and Total"></div><h1>Hours &amp; Total</h1></header>
+<header class="cj-page-header"><div class="cj-brand"><img src="/hours/icon.png?v=5" alt="Hours and Total"></div><h1>Hours &amp; Total</h1></header>
 <main>
   <p class="intro">Paste your daily hours. Set your rate. Get the breakdown and grand total.</p>
   <section class="card" aria-label="Hours and rate">
@@ -83,7 +83,7 @@
   <p id="saveStatus" class="hint" style="text-align:center">Calculates in your browser.</p>
   <div id="cj-share"></div><a href="/" class="back">Back to CJ Portal</a>
 </main>
-<script src="/assets/share-widget.js" defer></script>
+<script src="/assets/share-widget.js?v=5" defer></script>
 <script src="/assets/cj-refresh.js" defer></script>
 <script>
 (function () {

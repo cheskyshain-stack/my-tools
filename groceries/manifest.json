@@ -5,9 +5,9 @@
   "start_url": "/groceries/",
   "scope": "/groceries/",
   "display": "standalone",
-  "background_color": "#030712",
-  "theme_color": "#2563eb",
+  "background_color": "#f4f6fb",
+  "theme_color": "#f4f6fb",
   "icons": [
-    { "src": "/groceries/icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+    { "src": "/groceries/icon.png?v=5", "sizes": "512x512", "type": "image/png", "purpose": "any" }
   ]
 }

@@ -5,16 +5,16 @@
 <title>Stopwatch | CJ Portal</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="description" content="A mechanical stopwatch that sweeps round and round, ten seconds to a turn or any length you choose, for getting a feel for how long a second takes. Part of CJ Portal.">
-<meta name="theme-color" content="#080b12">
+<meta name="theme-color" content="#f4f6fb">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Stopwatch">
-<link rel="manifest" href="/stopwatch/manifest.json">
-<link rel="apple-touch-icon" href="/stopwatch/icon.png">
+<link rel="manifest" href="/stopwatch/manifest.json?v=5">
+<link rel="apple-touch-icon" href="/stopwatch/icon.png?v=5">
 <style>
   :root {
-    --ink: #e8e4da;
+    --ink: #243853;
     --pad: 8px;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -26,7 +26,7 @@
     width: 100%;
     overflow: hidden;
     overscroll-behavior: none;
-    background: #14161a;
+    background: #f4f6fb;
     -webkit-user-select: none;
     user-select: none;
     -webkit-touch-callout: none;
@@ -39,7 +39,7 @@
     font-family: Georgia, "Times New Roman", serif;
     color: var(--ink);
     background:
-      radial-gradient(120% 80% at 50% 0%, #262a31 0%, #14161a 60%, #0c0d10 100%);
+      radial-gradient(120% 80% at 50% 0%, #fff 0%, #f4f6fb 60%, #e6eef8 100%);
     background-attachment: fixed;
   }
 
@@ -91,13 +91,13 @@
     width: 100%;
     text-align: center;
     font: 400 12px/1.35 "Helvetica Neue", Arial, sans-serif;
-    color: #8b8f97;
+    color: #526480;
     opacity: 0;
     transition: opacity 300ms ease;
     pointer-events: none;
   }
   #note.show { opacity: 1; }
-  #note.warn { color: #d9a273; }
+  #note.warn { color: #8c510b; }
 
   /* The screen keeper: real playing video, 2px of it, out of the way. */
   #keeper {
@@ -123,7 +123,7 @@
   button.pusher {
     flex: 1 1 0;
     min-height: 62px;
-    border: 1px solid #0a0b0d;
+    border: 1px solid #b9c8db;
     border-radius: 12px;
     font: 600 15px/1 "Helvetica Neue", Arial, sans-serif;
     letter-spacing: 0.16em;
@@ -132,11 +132,11 @@
     cursor: pointer;
     padding: 0;
     background:
-      linear-gradient(180deg, #f2f1ee 0%, #d3d1cb 42%, #a9a7a1 58%, #cfcdc7 100%);
+      linear-gradient(180deg, #fff 0%, #d3d1cb 42%, #a9a7a1 58%, #cfcdc7 100%);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.9),
       inset 0 -2px 3px rgba(0, 0, 0, 0.35),
-      0 4px 0 #4a4d53,
+      0 4px 0 #a0aec1,
       0 6px 12px rgba(0, 0, 0, 0.5);
     transition: transform 60ms ease, box-shadow 60ms ease;
   }
@@ -145,7 +145,7 @@
     transform: translateY(3px);
     box-shadow:
       inset 0 2px 5px rgba(0, 0, 0, 0.5),
-      0 1px 0 #4a4d53,
+      0 1px 0 #a0aec1,
       0 2px 5px rgba(0, 0, 0, 0.5);
   }
 
@@ -174,7 +174,7 @@
     align-items: center;
     justify-content: center;
     padding: calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));
-    background: rgba(6, 7, 9, 0.74);
+    background: rgba(24, 44, 78, 0.34);
   }
   #picker.open { display: flex; }
 
@@ -183,23 +183,23 @@
     max-width: 370px;
     max-height: 100%;
     overflow: auto;
-    border: 1px solid #0a0b0d;
+    border: 1px solid #b9c8db;
     border-radius: 16px;
     padding: 16px;
-    background: linear-gradient(180deg, #23262c 0%, #171a1e 100%);
-    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.66);
+    background: linear-gradient(180deg, #fff 0%, #eff4fa 100%);
+    box-shadow: 0 22px 54px rgba(24, 44, 78, 0.22);
   }
   .sheet h2 {
     margin: 0 0 4px;
     font: 600 15px/1.2 "Helvetica Neue", Arial, sans-serif;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #d3cec1;
+    color: #243853;
   }
   .sheet p {
     margin: 0 0 14px;
     font: 400 12.5px/1.45 "Helvetica Neue", Arial, sans-serif;
-    color: #8b8f97;
+    color: #526480;
   }
   /* Four to a row, but wrapping rather than a grid, so a last row that does
      not fill sits in the middle instead of hanging off to the left. */
@@ -213,18 +213,18 @@
   .chip {
     flex: 0 0 calc((100% - 24px) / 4);
     height: 48px;
-    border: 1px solid #0a0b0d;
+    border: 1px solid #b9c8db;
     border-radius: 10px;
     cursor: pointer;
     padding: 0;
     color: #22262c;
     font: 600 14px/1 "Helvetica Neue", Arial, sans-serif;
-    background: linear-gradient(180deg, #efede8 0%, #bcbab4 100%);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.85), 0 2px 0 #4a4d53;
+    background: linear-gradient(180deg, #fff 0%, #e1e9f4 100%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.85), 0 2px 0 #a0aec1;
   }
   .chip:active { transform: translateY(2px); box-shadow: inset 0 2px 4px rgba(0,0,0,.45); }
   .chip.on {
-    background: linear-gradient(180deg, #e6bda9 0%, #b46a54 100%);
+    background: linear-gradient(180deg, #fff0e7 0%, #c37d64 100%);
     color: #2b120c;
   }
   .row { display: flex; gap: 8px; }
@@ -232,27 +232,27 @@
     flex: 1 1 auto;
     min-width: 0;
     height: 48px;
-    border: 1px solid #0a0b0d;
+    border: 1px solid #b9c8db;
     border-radius: 10px;
-    background: #0e1013;
-    color: #e8e4da;
+    background: #f8fbff;
+    color: #243853;
     text-align: center;
     padding: 0 10px;
     font: 600 17px/1 "Helvetica Neue", Arial, sans-serif;
   }
-  .row input:focus { outline: 2px solid #b46a54; outline-offset: 1px; }
+  .row input:focus { outline: 2px solid #c37d64; outline-offset: 1px; }
   .row button {
     flex: 0 0 108px;
     height: 48px;
-    border: 1px solid #0a0b0d;
+    border: 1px solid #b9c8db;
     border-radius: 10px;
     cursor: pointer;
     color: #22262c;
     font: 600 14px/1 "Helvetica Neue", Arial, sans-serif;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    background: linear-gradient(180deg, #f2f1ee 0%, #b9b7b1 100%);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.85), 0 2px 0 #4a4d53;
+    background: linear-gradient(180deg, #fff 0%, #dce5f1 100%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.85), 0 2px 0 #a0aec1;
   }
   .row button:active { transform: translateY(2px); }
 
@@ -284,10 +284,10 @@
     button.pusher#btnSeconds { flex: 0 0 auto; height: 52px; }
   }
 </style>
-<link rel="stylesheet" href="/assets/cj.css">
+<link rel="stylesheet" href="/assets/cj.css?v=5">
 </head>
 <body>
-<a class="cj-float" href="/" aria-label="CJ Portal home" title="CJ Portal Home"><img src="/stopwatch/icon.png" alt="Stopwatch"></a>
+<a class="cj-float" href="/" aria-label="CJ Portal home" title="CJ Portal Home"><img src="/stopwatch/icon.png?v=5" alt="Stopwatch"></a>
 
 <div id="app">
   <div id="dialWrap">
@@ -372,10 +372,10 @@
       <!-- lap aperture -->
       <g id="aperture">
         <rect x="167" y="243" width="66" height="30" rx="5"
-              fill="#1c1a17" stroke="#8d836c" stroke-width="1.2"/>
+              fill="#fffaf0" stroke="#8d836c" stroke-width="1.2"/>
         <text x="200" y="264" id="lapText" text-anchor="middle"
               font-family="Georgia, 'Times New Roman', serif" font-size="19"
-              fill="#efe7d2" letter-spacing="1">0</text>
+              fill="#342b21" letter-spacing="1">0</text>
         <text x="200" y="288" text-anchor="middle"
               font-family="Georgia, 'Times New Roman', serif" font-size="11"
               fill="#6d6350" letter-spacing="3">ROUNDS</text>

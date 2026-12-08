@@ -5,11 +5,11 @@
   "start_url": "/rewards/",
   "scope": "/rewards/",
   "display": "standalone",
-  "background_color": "#080b12",
-  "theme_color": "#080b12",
+  "background_color": "#f4f6fb",
+  "theme_color": "#f4f6fb",
   "icons": [
     {
-      "src": "/rewards/icon.png?v=1",
+      "src": "/rewards/icon.png?v=5",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"

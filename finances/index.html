@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#f4f7f8">
 <meta name="description" content="Track income splits, business tax savings, and the 10% charity obligation in one place. Cole Healt Consulting LLC. Part of CJ Portal.">
 <title>Money Flow | Cole Healt Consulting LLC</title>
-<link rel="manifest" href="/finances/manifest.json?v=4">
+<link rel="manifest" href="/finances/manifest.json?v=5">
 <link rel="icon" href="/finances/icon.svg?v=4" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/finances/icon.png?v=4">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -16,7 +16,7 @@
   *{box-sizing:border-box}
   html,body{margin:0;padding:0;overscroll-behavior-y:none}
   body{
-    background:var(--cj-bg,#050A18);
+    background:var(--cj-bg,#f5f7fb);
     color:var(--cj-text,#EDF2FF);
     font-family:var(--cj-body,"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif);
     line-height:1.45;
@@ -47,14 +47,14 @@
 
   /* ===== Cards and tiles ===== */
   .card{
-    background:var(--cj-card,#121D38);border:1px solid var(--cj-line,rgba(255,255,255,.08));
+    background:var(--cj-card,#fff);border:1px solid var(--cj-line,rgba(255,255,255,.08));
     border-radius:var(--cj-r-lg,20px);box-shadow:var(--cj-shadow,0 18px 44px rgba(22,59,75,.09));
     padding:16px;margin-bottom:14px;
   }
   .tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
   @media(min-width:720px){.tiles{grid-template-columns:repeat(4,1fr)}}
   .tile{
-    background:var(--cj-card,#121D38);border:1px solid var(--cj-line,rgba(255,255,255,.08));
+    background:var(--cj-card,#fff);border:1px solid var(--cj-line,rgba(255,255,255,.08));
     border-radius:16px;padding:13px 14px;min-width:0;
   }
   .tile .label{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--cj-dim,#607480);
@@ -213,7 +213,7 @@
   .lock{
     position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;
     padding:calc(18px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));
-    background:var(--cj-bg,#050A18);
+    background:var(--cj-bg,#f5f7fb);
   }
   .lock-box{width:100%;max-width:330px;text-align:center}
   .lock-logo{width:74px;height:74px;border-radius:18px;display:block;margin:0 auto 14px;
@@ -296,7 +296,7 @@
   .money-flow-light .toast-action{background:#e3f3f0;color:#075e5b;border-color:#8ac9c1}
   @media(max-height:640px){.lock-box{padding:16px}.lock-logo{width:52px;height:52px}.keypad button,.keypad a,.keypad .ghostkey{height:48px;line-height:48px}}
 </style>
-<link rel="stylesheet" href="/assets/cj.css">
+<link rel="stylesheet" href="/assets/cj.css?v=5">
 </head>
 <body class="locked">
 

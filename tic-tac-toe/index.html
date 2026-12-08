@@ -3,23 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080b12">
+<meta name="theme-color" content="#f4f6fb">
 <meta name="description" content="Play Tic-Tac-Toe against a friend or against your phone. Part of CJ Portal.">
 <title>Tic-Tac-Toe | CJ Portal</title>
-<link rel="manifest" href="/tic-tac-toe/manifest.json">
-<link rel="apple-touch-icon" href="/tic-tac-toe/icon.png">
+<link rel="manifest" href="/tic-tac-toe/manifest.json?v=5">
+<link rel="apple-touch-icon" href="/tic-tac-toe/icon.png?v=5">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Tic-Tac-Toe">
 <style>
   :root {
-    --bg: #0f172a;
-    --fg: #f8fafc;
-    --board: #1e293b;
-    --cell: #334155;
-    --accent: #38bdf8;
+    --bg: #f4f6fb;
+    --fg: #152640;
+    --board: #f0f5fb;
+    --cell: #e4edf7;
+    --accent: #186f96;
     --xcolor: #22c55e;
-    --ocolor: #ef4444;
+    --ocolor: #af233c;
   }
 
   body {
@@ -87,13 +87,14 @@
   }
 </style>
 
-<link rel="stylesheet" href="/assets/cj.css">
+<link rel="stylesheet" href="/assets/cj.css?v=5">
 <style>
   :root{
-    --bg:#050A18;--fg:#EDF2FF;--board:#121D38;--cell:#182747;
-    --accent:#2583F7;--xcolor:#22c55e;--ocolor:#fbbf24;
+    --bg:#f4f6fb;--fg:#152640;--board:#fff;--cell:#eaf1fc;
+    --accent:#205bb0;--xcolor:#22c55e;--ocolor:#8c5609;
   }
   body{height:auto;min-height:100vh;display:block;padding:0 14px 40px}
+  .cj-page-header{box-sizing:border-box}
   .game{margin:6px auto 0}
   .mode-row{display:flex;gap:8px;justify-content:center;margin:0 0 12px}
   .mode-btn{
@@ -123,9 +124,9 @@
   }
   .controls button:active{transform:scale(.965)}
   .board{
-    background:var(--board);border:1px solid var(--cj-line,#243044);
+    background:var(--board);border:1px solid var(--cj-line,#d5dfed);
     border-radius:var(--cj-r-lg,22px);
-    box-shadow:var(--cj-shadow,0 18px 45px rgba(0,0,0,.34))!important;
+    box-shadow:var(--cj-shadow,0 18px 45px rgba(24,44,78,0.17))!important;
   }
   .cell{border:1px solid rgba(148,163,184,.10);border-radius:var(--cj-r-md,16px)}
   .status{color:var(--fg);font-weight:700}
@@ -133,7 +134,7 @@
 </head>
 <body>
 <header class="cj-page-header">
-  <a class="cj-brand" href="/" aria-label="CJ Portal home"><img src="/tic-tac-toe/icon.png" alt="Tic-Tac-Toe"></a>
+  <a class="cj-brand" href="/" aria-label="CJ Portal home"><img src="/tic-tac-toe/icon.png?v=5" alt="Tic-Tac-Toe"></a>
   <h1>Tic-Tac-Toe</h1>
 </header>
 
@@ -158,7 +159,7 @@
 </div>
 
 <div id="cj-share"></div>
-<script src="/assets/share-widget.js" defer></script>
+<script src="/assets/share-widget.js?v=5" defer></script>
 
 <script>
   let board = Array(9).fill("");

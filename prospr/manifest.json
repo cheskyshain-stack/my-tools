@@ -5,11 +5,11 @@
   "start_url": "/prospr/",
   "scope": "/prospr/",
   "display": "standalone",
-  "background_color": "#050A18",
-  "theme_color": "#050A18",
+  "background_color": "#f4f6fb",
+  "theme_color": "#f4f6fb",
   "icons": [
     {
-      "src": "/prospr/icon.png",
+      "src": "/prospr/icon.png?v=5",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"

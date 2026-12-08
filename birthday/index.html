@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-<meta name="theme-color" content="#080b12">
+<meta name="theme-color" content="#f4f6fb">
 <meta name="description" content="Save multiple birthday countdowns using English or Hebrew dates. See days remaining and the next birthday date automatically.">
 <title>Birthday Countdowns | CJ Portal</title>
-<link rel="manifest" href="/birthday/manifest.json">
-<link rel="icon" type="image/png" href="/birthday/icon.png?v=1">
-<link rel="apple-touch-icon" href="/birthday/icon.png?v=1">
+<link rel="manifest" href="/birthday/manifest.json?v=5">
+<link rel="icon" type="image/png" href="/birthday/icon.png?v=5">
+<link rel="apple-touch-icon" href="/birthday/icon.png?v=5">
 <style>
  *,*::before,*::after{box-sizing:border-box}
  [hidden]{display:none!important}
@@ -38,8 +38,8 @@
  .age{color:var(--cj-text)}
  .adjustment{font-size:11px;margin-top:9px}
  .card-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:15px;border-top:1px solid var(--cj-line);padding-top:10px}
- .small-button{min-height:40px;padding:8px 13px;background:rgba(255,255,255,.04);border:1px solid var(--cj-line);border-radius:10px;font:600 12px var(--cj-body,system-ui);color:var(--cj-muted);cursor:pointer}
- .small-button:hover{color:var(--cj-text);background:rgba(255,255,255,.08)}
+ .small-button{min-height:40px;padding:8px 13px;background:rgba(30,57,95,.04);border:1px solid var(--cj-line);border-radius:10px;font:600 12px var(--cj-body,system-ui);color:var(--cj-muted);cursor:pointer}
+ .small-button:hover{color:var(--cj-text);background:rgba(30,57,95,.08)}
  .empty{border:1px dashed rgba(147,163,199,.3);border-radius:20px;padding:24px;text-align:center;color:var(--cj-muted);font-size:13px;margin:0 0 18px}
  .empty strong{display:block;font:600 22px var(--cj-display,Georgia,serif);color:var(--cj-text);margin-bottom:6px}
  .editor{border:1px solid var(--cj-line);border-radius:var(--cj-r-lg);padding:20px;background:var(--cj-card);margin-top:22px}
@@ -57,7 +57,7 @@
  .settings-content .editor{margin-top:16px}
  .field{margin-top:14px;min-width:0}
  label,legend{display:block;font-size:12px;font-weight:700;margin-bottom:6px}
- input,select{display:block;min-width:0;width:100%;min-height:45px;border:1px solid var(--cj-line);border-radius:11px;background:#0c1529;color:var(--cj-text);font:16px var(--cj-body,system-ui);padding:10px 11px;color-scheme:dark}
+ input,select{display:block;min-width:0;width:100%;min-height:45px;border:1px solid var(--cj-line);border-radius:11px;background:#f7faff;color:var(--cj-text);font:16px var(--cj-body,system-ui);padding:10px 11px;color-scheme:light}
  input::placeholder{color:var(--cj-dim)}
  .calendar-choice{display:flex;gap:8px;border:0;padding:0;margin:16px 0 0;min-width:0}
  .calendar-choice legend{margin-bottom:8px}
@@ -69,7 +69,7 @@
  .hint{color:var(--cj-muted);font-size:12px;line-height:1.5;margin:8px 0 0;overflow-wrap:anywhere}
  .form-actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
  .form-actions .cj-btn{min-height:45px}
- .error{color:#ffb4b4;font-size:13px;margin:12px 0 0}
+ .error{color:#a12a3e;font-size:13px;margin:12px 0 0}
  .notice{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--cj-line);border-radius:12px;margin:0 0 14px;font-size:12px;color:var(--cj-muted)}
  .notice span{overflow-wrap:anywhere}
  .help{margin-top:20px;color:var(--cj-muted);font-size:12px}
@@ -92,7 +92,7 @@
  .delete-confirm{padding:12px;margin-top:10px;border:1px solid rgba(239,68,68,.35);border-radius:11px;background:rgba(239,68,68,.06);overflow-wrap:anywhere}
  .delete-confirm p{color:var(--cj-text);margin:0 0 10px}
  .delete-confirm-actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
- .confirm-delete{color:#ffb4b4;border-color:rgba(239,68,68,.45);background:rgba(239,68,68,.12)}
+ .confirm-delete{color:#a12a3e;border-color:rgba(239,68,68,.45);background:rgba(239,68,68,.12)}
  .small-button:disabled{opacity:.5;cursor:default}
  .countdown-row{display:flex;justify-content:space-between;align-items:center;gap:7px;min-height:30px;margin:2px 0}
  body .count{display:flex;flex-direction:column;gap:2px;margin:0;min-width:0}
@@ -117,10 +117,10 @@
  @media(max-width:650px){.countdowns{grid-template-columns:1fr}.birthday{padding:17px}.editor{padding:16px}.settings-content{padding:13px}.settings-content .editor{padding:13px}.settings-top{padding:13px}}
  @media(max-width:380px){.date-fields{gap:7px}.date-fields input,.date-fields select{padding:10px 7px;font-size:14px}.calendar-choice label{padding:10px 8px}}
 </style>
-<link rel="stylesheet" href="/assets/cj.css">
+<link rel="stylesheet" href="/assets/cj.css?v=5">
 </head>
 <body>
-<header class="cj-page-header"><div class="cj-brand"><img src="/birthday/icon.png?v=1" alt="Birthday Countdowns"></div><h1>Birthdays</h1><button type="button" id="addAnother" class="small-button" aria-haspopup="dialog" aria-controls="settings">Set up</button></header>
+<header class="cj-page-header"><div class="cj-brand"><img src="/birthday/icon.png?v=5" alt="Birthday Countdowns"></div><h1>Birthdays</h1><button type="button" id="addAnother" class="small-button" aria-haspopup="dialog" aria-controls="settings">Set up</button></header>
 <main>
  <button id="sunsetPlace" class="sunset-place" type="button" hidden></button>
  <button id="reviewDates" type="button" class="review-link" hidden></button>
@@ -161,7 +161,7 @@
  <div id="cj-share"></div><a href="/" class="back">Back to CJ Portal</a>
 </main>
 <noscript><p class="empty">Turn on JavaScript to add birthdays and see countdowns.</p></noscript>
-<script src="/assets/share-widget.js" defer></script>
+<script src="/assets/share-widget.js?v=5" defer></script>
 <script src="/assets/cj-refresh.js" defer></script>
 <script src="/birthday/vendor/tz-lookup.js"></script>
 <script>

@@ -10,7 +10,7 @@
   "theme_color": "#faf7f2",
   "icons": [
     {
-      "src": "/catering/icon.png?v=2",
+      "src": "/catering/icon.png?v=5",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"

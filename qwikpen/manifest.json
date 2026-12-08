@@ -5,9 +5,9 @@
   "start_url": "/qwikpen/",
   "scope": "/qwikpen/",
   "display": "standalone",
-  "background_color": "#0f766e",
-  "theme_color": "#0f766e",
+  "background_color": "#f4f6fb",
+  "theme_color": "#f4f6fb",
   "icons": [
-    { "src": "/qwikpen/icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+    { "src": "/qwikpen/icon.png?v=5", "sizes": "512x512", "type": "image/png", "purpose": "any" }
   ]
 }

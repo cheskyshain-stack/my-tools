@@ -6,10 +6,10 @@
   "scope": "/simcha-king/",
   "display": "standalone",
   "background_color": "#FFF8E9",
-  "theme_color": "#080b12",
+  "theme_color": "#fff8e9",
   "icons": [
     {
-      "src": "/simcha-king/icon.png?v=1",
+      "src": "/simcha-king/icon.png?v=5",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"

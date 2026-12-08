@@ -5,9 +5,9 @@
   "start_url": "/admin/",
   "scope": "/admin/",
   "display": "standalone",
-  "background_color": "#080b12",
-  "theme_color": "#080b12",
+  "background_color": "#f4f6fb",
+  "theme_color": "#f4f6fb",
   "icons": [
-    { "src": "/music/logo.png", "sizes": "395x399", "type": "image/png", "purpose": "any" }
+    { "src": "/music/logo.png?v=5", "sizes": "512x512", "type": "image/png", "purpose": "any" }
   ]
 }

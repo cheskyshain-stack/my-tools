@@ -3,6 +3,7 @@
    is built mobile-first, since most people who use this will pull it up on a phone. */
 
 :root {
+  color-scheme: light;
   --bg: #f6f5f1;
   --surface: #ffffff;
   --surface-2: #fbfaf7;
@@ -27,33 +28,6 @@
   --max: 30rem;
   font-size: 16px;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #14181a;
-    --surface: #1d2225;
-    --surface-2: #20262a;
-    --ink: #eef0ee;
-    --ink-soft: #a8b0ac;
-    --border: #2c3336;
-    --border-strong: #3a4245;
-    --accent: #4fa88f;
-    --accent-dark: #7ecdb6;
-    --accent-soft: #1c2f2b;
-    --ahead: #4fbf82;
-    --ahead-soft: #163425;
-    --remaining: #e0a94a;
-    --remaining-soft: #332711;
-    --danger: #e8776e;
-    --danger-soft: #34201e;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #14181a; --surface: #1d2225; --surface-2: #20262a; --ink: #eef0ee; --ink-soft: #a8b0ac;
-  --border: #2c3336; --border-strong: #3a4245; --accent: #4fa88f; --accent-dark: #7ecdb6;
-  --accent-soft: #1c2f2b; --ahead: #4fbf82; --ahead-soft: #163425; --remaining: #e0a94a;
-  --remaining-soft: #332711; --danger: #e8776e; --danger-soft: #34201e;
-}
-
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
 body {

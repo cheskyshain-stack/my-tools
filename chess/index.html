@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Chess">
-<meta name="theme-color" content="#080b12">
+<meta name="theme-color" content="#f5f5fa">
 <title>Chess</title>
-<link rel="manifest" href="/chess/manifest.json">
-<link rel="apple-touch-icon" href="/chess/icon.png">
+<link rel="manifest" href="/chess/manifest.json?v=5">
+<link rel="apple-touch-icon" href="/chess/icon.png?v=5">
 <style>
 :root {
   --safe-top: env(safe-area-inset-top, 0px);
@@ -27,6 +27,7 @@
 }
 
 [data-app-theme="dark"] {
+  color-scheme: dark;
   --bg: #080b12;
   --bg-elevated: #101622;
   --bg-panel: #141c2a;
@@ -39,6 +40,7 @@
 }
 
 [data-app-theme="light"] {
+  color-scheme: light;
   --bg: #f5f5fa;
   --bg-elevated: #ffffff;
   --bg-panel: #ffffff;
@@ -427,7 +429,7 @@ button:disabled:active { transform: none; }
 }
 </style>
 
-<link rel="stylesheet" href="/assets/cj.css">
+<link rel="stylesheet" href="/assets/cj.css?v=5">
 <style>
   /* Chess keeps its own theme engine - don't let the shared background win */
   html,body{background:var(--bg)!important}
@@ -437,7 +439,7 @@ button:disabled:active { transform: none; }
   .clock.active{box-shadow:0 0 0 2px rgba(0,200,255,.5),0 0 18px rgba(0,200,255,.35)}
 </style>
 </head>
-<body data-app-theme="dark" data-board-theme="walnut" data-colorblind="false">
+<body data-app-theme="light" data-board-theme="walnut" data-colorblind="false">
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
   <defs>
     <!-- Chess pieces - flat minimal set, colored via currentColor/CSS -->
@@ -492,7 +494,7 @@ button:disabled:active { transform: none; }
     <symbol id="cji-more" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></g></symbol>
   </defs>
 </svg>
-<a class="cj-float" href="/" aria-label="CJ Portal home" title="CJ Portal Home"><img src="/chess/icon.png" alt="Chess"></a>
+<a class="cj-float" href="/" aria-label="CJ Portal home" title="CJ Portal Home"><img src="/chess/icon.png?v=5" alt="Chess"></a>
 <div id="app">
 
   <!-- ===================== START SCREEN ===================== -->
@@ -571,7 +573,7 @@ button:disabled:active { transform: none; }
     <button class="start-btn" id="btnStartGame">Start Game</button>
 
     <div id="cj-share"></div>
-    <script src="/assets/share-widget.js" defer></script>
+    <script src="/assets/share-widget.js?v=5" defer></script>
 
     <div style="height:12px;"></div>
   </section>
@@ -1443,7 +1445,8 @@ const SETTINGS_KEY = 'chess_settings_v1';
 const SAVE_KEY = 'chess_savedgame_v1';
 
 const DEFAULT_SETTINGS = {
-  appTheme: 'dark',
+  appTheme: 'light',
+  themeRevision: 1,
   boardTheme: 'walnut',
   sound: true,
   timerSound: true,
@@ -1461,7 +1464,13 @@ const DEFAULT_SETTINGS = {
 function loadSettings() {
   try {
     const raw = localStorage.getItem(SETTINGS_KEY);
-    if (raw) return Object.assign({}, DEFAULT_SETTINGS, JSON.parse(raw));
+    if (raw) {
+      const saved = JSON.parse(raw);
+      return Object.assign({}, DEFAULT_SETTINGS, saved, {
+        appTheme: saved.themeRevision === 1 && saved.appTheme === 'dark' ? 'dark' : 'light',
+        themeRevision: 1,
+      });
+    }
   } catch (e) {}
   return Object.assign({}, DEFAULT_SETTINGS);
 }

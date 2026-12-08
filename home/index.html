@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#f4f6fb">
 <meta name="description" content="Find CJ Portal apps by category, search, and pin your favorites.">
 <title>CJ Portal</title>
-<link rel="manifest" href="/home/manifest.json?v=2">
-<link rel="icon" type="image/png" href="/logo.png">
-<link rel="apple-touch-icon" href="/logo.png">
+<link rel="manifest" href="/home/manifest.json?v=5">
+<link rel="icon" type="image/png" href="/logo.png?v=5">
+<link rel="apple-touch-icon" href="/logo.png?v=5">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="CJ Portal">
@@ -34,8 +34,8 @@ button{cursor:pointer}
 .text-button,.back{border:0;background:transparent;padding:0 6px}
 .text-button:hover,.back:hover{text-decoration:underline}
 main{padding:27px 0 36px}
-.hero{position:relative;overflow:hidden;border-radius:22px;padding:25px 29px 27px;background:radial-gradient(ellipse at 99% 14%,#3d5aa1 0,transparent 61%),linear-gradient(125deg,#152746,#213866);color:#fff;isolation:isolate}
-.hero::after{content:"";position:absolute;z-index:-1;right:-47px;top:-135px;width:440px;height:440px;border-radius:50%;background:repeating-radial-gradient(circle at center,transparent 0 22px,#b5cbfa4d 23px 24px,transparent 25px 37px);mask-image:linear-gradient(100deg,transparent 0%,black 36%)}
+.hero{position:relative;overflow:hidden;border-radius:22px;padding:25px 29px 27px;background:radial-gradient(ellipse at 99% 14%,#cfdffe 0,transparent 61%),linear-gradient(125deg,#f9fcff,#e8f0fd);color:var(--ink);border:1px solid #d6e2f5;isolation:isolate}
+.hero::after{content:"";position:absolute;z-index:-1;right:-47px;top:-135px;width:440px;height:440px;border-radius:50%;background:repeating-radial-gradient(circle at center,transparent 0 22px,#6e92ce32 23px 24px,transparent 25px 37px);mask-image:linear-gradient(100deg,transparent 0%,black 36%)}
 .hero h1{font:600 clamp(2.15rem,5vw,3.3rem)/1 var(--display);letter-spacing:-.035em;margin-bottom:19px}
 .search{display:flex;align-items:center;gap:12px;width:min(100%,600px);min-height:53px;padding:0 13px 0 16px;border:1px solid #c9d7f2;border-radius:12px;background:#fff;color:var(--ink)}
 .magnifier{position:relative;width:17px;height:17px;border:2px solid #54709a;border-radius:50%;flex:none;margin-right:4px}
@@ -54,7 +54,7 @@ h2{font-size:1.15rem;letter-spacing:-.02em;font-weight:800}
 .pin,.category{transition:background .14s,border-color .14s,transform .14s}
 .pin:hover,.category:hover{border-color:#a3b7da;background:#fbfcff;transform:translateY(-1px)}
 .pin{display:flex;gap:11px;align-items:center;padding:12px;min-height:67px;font-weight:800;font-size:.885rem}
-.pin img{width:39px;height:39px;flex:none;border-radius:11px;object-fit:cover;background:#0d1629}
+.pin img{width:39px;height:39px;flex:none;border-radius:11px;object-fit:cover;background:#edf3fc}
 .pin b,.app-row h3,.category h3{min-width:0;overflow-wrap:anywhere}
 .categories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .category{display:flex;align-items:center;gap:13px;padding:14px;min-height:81px}
@@ -71,7 +71,7 @@ h2{font-size:1.15rem;letter-spacing:-.02em;font-weight:800}
 .app-row{padding:11px;display:flex;align-items:center;gap:8px}
 .app-row>a{display:flex;align-items:center;gap:11px;flex:1;min-width:0;min-height:45px}
 .app-row>a:hover h3{text-decoration:underline}
-.app-row .app-icon{width:41px;height:41px;border-radius:10px;object-fit:cover;flex:none;background:#0d1728}
+.app-row .app-icon{width:41px;height:41px;border-radius:10px;object-fit:cover;flex:none;background:#edf3fc}
 .app-row .category-icon{width:41px;height:41px;border-radius:10px}
 .app-row .category-icon img{width:36px;height:36px}
 .app-row h3{font-size:.92rem;font-weight:800}
@@ -123,7 +123,7 @@ dialog::backdrop{background:#1526407a}
 <header class="site-header">
   <div class="wrap">
     <div class="brand">
-      <button id="secretLogo" type="button" aria-label="CJ Portal logo"><img src="/logo.png" alt=""></button>
+      <button id="secretLogo" type="button" aria-label="CJ Portal logo"><img src="/logo.png?v=5" alt=""></button>
       <a href="#" id="brand-home">CJ Portal</a>
     </div>
   </div>
@@ -167,42 +167,42 @@ dialog::backdrop{background:#1526407a}
 'use strict';
 const catalog = [
   {id:"everyday", name:"Everyday", desc:"Lists, QR codes, and quick utilities", color:"blue", apps:[
-    {"href":"/groceries/","hidden":false,"name":"Shopping List","desc":"Create and manage grocery lists.","id":"groceries","icon":"/groceries/icon.png?v=2","alt":"Shopping List"},
-    {"href":"/qr-code/","hidden":false,"name":"QR Code Creator","desc":"Make QR codes for links, email, phone, and Wi-Fi.","id":"qr-code","icon":"/qr-code/icon.png?v=2","alt":"QR Code Creator"},
-    {"href":"/stopwatch/","hidden":false,"name":"Stopwatch","desc":"A ten second dial that sweeps round and round.","id":"stopwatch","icon":"/stopwatch/icon.png?v=2","alt":"Stopwatch"},
-    {"href":"/braille/","hidden":false,"name":"Braille Translator","desc":"Translate English or Hebrew text into Braille.","id":"braille","icon":"/braille/icon.png?v=2","alt":"Braille Translator"}
+    {"href":"/groceries/","hidden":false,"name":"Shopping List","desc":"Create and manage grocery lists.","id":"groceries","icon":"/groceries/icon.png?v=5","alt":"Shopping List"},
+    {"href":"/qr-code/","hidden":false,"name":"QR Code Creator","desc":"Make QR codes for links, email, phone, and Wi-Fi.","id":"qr-code","icon":"/qr-code/icon.png?v=5","alt":"QR Code Creator"},
+    {"href":"/stopwatch/","hidden":false,"name":"Stopwatch","desc":"A ten second dial that sweeps round and round.","id":"stopwatch","icon":"/stopwatch/icon.png?v=5","alt":"Stopwatch"},
+    {"href":"/braille/","hidden":false,"name":"Braille Translator","desc":"Translate English or Hebrew text into Braille.","id":"braille","icon":"/braille/icon.png?v=5","alt":"Braille Translator"}
   ]},
   {id:"money", name:"Money & Property", desc:"Budgets, investments, and rentals", color:"green", apps:[
-    {"href":"/rental-cash-flow/","hidden":true,"name":"Rental Cash Flow","desc":"Track rent, mortgages, and projected bank balances.","id":"rental-cash-flow","icon":"/rental-cash-flow/icon.png?v=1","alt":""},
+    {"href":"/rental-cash-flow/","hidden":true,"name":"Rental Cash Flow","desc":"Track rent, mortgages, and projected bank balances.","id":"rental-cash-flow","icon":"/rental-cash-flow/icon.png?v=5","alt":""},
     {"href":"/finances/","hidden":true,"name":"Money Flow","desc":"Income splits, tax savings, and the 10% charity goal.","id":"finances","icon":"/finances/icon.png?v=4","alt":"Money Flow, Cole Healt Consulting LLC"},
-    {"href":"/budget/","hidden":true,"name":"Budget Planner","desc":"Plan income, expenses, and savings.","id":"budget","icon":"/budget/icon.png?v=2","alt":"Budget Planner"},
-    {"href":"/prospr/","hidden":false,"name":"PROSPR Plan","desc":"Open the full financial workbook as a private dashboard.","id":"prospr","icon":"/prospr/icon.png?v=1","alt":"PROSPR Plan"},
-    {"href":"/market-edge/","hidden":false,"name":"Market Edge Lab","desc":"Test an AI investment strategy against the S&P 500.","id":"market-edge"}
+    {"href":"/budget/","hidden":true,"name":"Budget Planner","desc":"Plan income, expenses, and savings.","id":"budget","icon":"/budget/icon.png?v=5","alt":"Budget Planner"},
+    {"href":"/prospr/","hidden":false,"name":"PROSPR Plan","desc":"Open the full financial workbook as a private dashboard.","id":"prospr","icon":"/prospr/icon.png?v=5","alt":"PROSPR Plan"},
+    {"href":"/market-edge/","hidden":false,"name":"Market Edge Lab","desc":"Test an AI investment strategy against the S&P 500.","id":"market-edge","icon":"/market-edge/icon.png?v=5","alt":"Market Edge Lab"}
   ]},
   {id:"family", name:"Family & Health", desc:"School, birthdays, and care", color:"berry", apps:[
-    {"href":"/birthday/","hidden":false,"name":"Birthday Countdowns","desc":"Count down to English or Hebrew birthdays, every year.","id":"birthday","icon":"/birthday/icon.png?v=1","alt":"Birthday Countdowns"},
-    {"href":"/school/","hidden":true,"name":"School Calendar","desc":"Yeshiva K’tana and Miriam’s kindergarten, 2026 to 2027.","id":"school","icon":"/school/icon.png?v=2","alt":"School Calendar"},
-    {"href":"/rewards/","hidden":true,"name":"Page Rewards","desc":"Track pages, bonus packs, dollars and the balance.","id":"rewards","icon":"/rewards/icon.png?v=1","alt":"Page Rewards"},
-    {"href":"/care-log/","hidden":true,"name":"Care Log","desc":"Each child’s medicine times, symptoms and saved timing plan.","id":"care-log","icon":"/care-log/icon.png?v=1","alt":"Care Log"},
-    {"href":"/qwikpen/","hidden":true,"name":"QwikPen Click Calculator","desc":"Calculate clicks for a selected dose.","id":"qwikpen","icon":"/qwikpen/icon.png?v=2","alt":"QwikPen Click Calculator"}
+    {"href":"/birthday/","hidden":false,"name":"Birthday Countdowns","desc":"Count down to English or Hebrew birthdays, every year.","id":"birthday","icon":"/birthday/icon.png?v=5","alt":"Birthday Countdowns"},
+    {"href":"/school/","hidden":true,"name":"School Calendar","desc":"Yeshiva K’tana and Miriam’s kindergarten, 2026 to 2027.","id":"school","icon":"/school/icon.png?v=5","alt":"School Calendar"},
+    {"href":"/rewards/","hidden":true,"name":"Page Rewards","desc":"Track pages, bonus packs, dollars and the balance.","id":"rewards","icon":"/rewards/icon.png?v=5","alt":"Page Rewards"},
+    {"href":"/care-log/","hidden":true,"name":"Care Log","desc":"Each child’s medicine times, symptoms and saved timing plan.","id":"care-log","icon":"/care-log/icon.png?v=5","alt":"Care Log"},
+    {"href":"/qwikpen/","hidden":true,"name":"QwikPen Click Calculator","desc":"Calculate clicks for a selected dose.","id":"qwikpen","icon":"/qwikpen/icon.png?v=5","alt":"QwikPen Click Calculator"}
   ]},
   {id:"work", name:"Work & Events", desc:"Hours, printing, and planning", color:"gold", apps:[
-    {"href":"/hours/","hidden":false,"name":"Hours & Total","desc":"Paste daily hours, set a rate and copy the grand total.","id":"hours","icon":"/hours/icon.png?v=1","alt":"Hours and Total"},
-    {"href":"/label-cropper/","hidden":false,"name":"PDF Label Cropper","desc":"Crop PDF labels for sharp 4×6 or 6×4 printing.","id":"label-cropper","icon":"/label-cropper/icon.png?v=1","alt":"PDF Label Cropper"},
-    {"href":"/simcha-king/","hidden":false,"name":"Simcha King","desc":"Preview service and package requests for your simcha.","id":"simcha-king","icon":"/simcha-king/icon.png?v=1","alt":"Simcha King"},
-    {"href":"/catering/","hidden":true,"name":"Simcha King Planner","desc":"Catering bookings, inventory and combined shopping lists.","id":"catering","icon":"/catering/icon.png?v=2","alt":"Simcha King Planner"}
+    {"href":"/hours/","hidden":false,"name":"Hours & Total","desc":"Paste daily hours, set a rate and copy the grand total.","id":"hours","icon":"/hours/icon.png?v=5","alt":"Hours and Total"},
+    {"href":"/label-cropper/","hidden":false,"name":"PDF Label Cropper","desc":"Crop PDF labels for sharp 4×6 or 6×4 printing.","id":"label-cropper","icon":"/label-cropper/icon.png?v=5","alt":"PDF Label Cropper"},
+    {"href":"/simcha-king/","hidden":false,"name":"Simcha King","desc":"Preview service and package requests for your simcha.","id":"simcha-king","icon":"/simcha-king/icon.png?v=5","alt":"Simcha King"},
+    {"href":"/catering/","hidden":true,"name":"Simcha King Planner","desc":"Catering bookings, inventory and combined shopping lists.","id":"catering","icon":"/catering/icon.png?v=5","alt":"Simcha King Planner"}
   ]},
   {id:"jewish", name:"Jewish Life", desc:"Zmanim, sunset, and Torah", color:"violet", apps:[
-    {"href":"/horizon/","hidden":false,"name":"Netz & Shkiya","desc":"Sunrise and sunset anywhere, against the real skyline.","id":"horizon","icon":"/horizon/icon.png?v=3","alt":"Netz and Shkiya"},
-    {"href":"/sunset-weather/","hidden":false,"name":"Sunrise & Sunset Weather","desc":"Netz and sunset using weather layers along each light path.","id":"sunset-weather","icon":"/sunset-weather/icon.png?v=2","alt":"Sunrise and Sunset Weather"},
-    {"href":"/torah-codes/","hidden":false,"name":"Torah Codes","desc":"Explore equal-interval Hebrew letter patterns in the Torah.","id":"torah-codes","icon":"/torah-codes/icon.png?v=1","alt":"Torah Codes"}
+    {"href":"/horizon/","hidden":false,"name":"Netz & Shkiya","desc":"Sunrise and sunset anywhere, against the real skyline.","id":"horizon","icon":"/horizon/icon.png?v=5","alt":"Netz and Shkiya"},
+    {"href":"/sunset-weather/","hidden":false,"name":"Sunrise & Sunset Weather","desc":"Netz and sunset using weather layers along each light path.","id":"sunset-weather","icon":"/sunset-weather/icon.png?v=5","alt":"Sunrise and Sunset Weather"},
+    {"href":"/torah-codes/","hidden":false,"name":"Torah Codes","desc":"Explore equal-interval Hebrew letter patterns in the Torah.","id":"torah-codes","icon":"/torah-codes/icon.png?v=5","alt":"Torah Codes"}
   ]},
   {id:"play", name:"Music & Games", desc:"Music, chess, and puzzles", color:"teal", apps:[
-    {"href":"/music/","hidden":false,"name":"CJ Music","desc":"Browse and play the full catalog.","id":"music","icon":"/music/logo.png?v=2","alt":"CJ Music"},
-    {"href":"https://suno.com/@cjaffa","hidden":false,"name":"Suno Music","desc":"Listen to my music on Suno.","id":"suno","icon":"/home/suno-icon.png?v=2","alt":"Suno Music"},
-    {"href":"/chess/","hidden":false,"name":"Chess","desc":"Play the computer or pass and play.","id":"chess","icon":"/chess/icon.png?v=2","alt":"Chess"},
-    {"href":"/sudoku/","hidden":false,"name":"Sudoku","desc":"Generate, solve, check, save, and print puzzles.","id":"sudoku","icon":"/sudoku/icon.png?v=2","alt":"Sudoku"},
-    {"href":"/tic-tac-toe/","hidden":false,"name":"Tic-Tac-Toe","desc":"Two players, or play against your phone.","id":"tic-tac-toe","icon":"/tic-tac-toe/icon.png?v=2","alt":"Tic-Tac-Toe"}
+    {"href":"/music/","hidden":false,"name":"CJ Music","desc":"Browse and play the full catalog.","id":"music","icon":"/music/logo.png?v=5","alt":"CJ Music"},
+    {"href":"https://suno.com/@cjaffa","hidden":false,"name":"Suno Music","desc":"Listen to my music on Suno.","id":"suno","icon":"/home/suno-icon.png?v=5","alt":"Suno Music"},
+    {"href":"/chess/","hidden":false,"name":"Chess","desc":"Play the computer or pass and play.","id":"chess","icon":"/chess/icon.png?v=5","alt":"Chess"},
+    {"href":"/sudoku/","hidden":false,"name":"Sudoku","desc":"Generate, solve, check, save, and print puzzles.","id":"sudoku","icon":"/sudoku/icon.png?v=5","alt":"Sudoku"},
+    {"href":"/tic-tac-toe/","hidden":false,"name":"Tic-Tac-Toe","desc":"Two players, or play against your phone.","id":"tic-tac-toe","icon":"/tic-tac-toe/icon.png?v=5","alt":"Tic-Tac-Toe"}
   ]}
 ];
 const $ = id => document.getElementById(id);
@@ -339,7 +339,7 @@ window.addEventListener('storage',event => {
 $('year').textContent = new Date().getFullYear();
 render();
 </script>
-<script src="/assets/share-widget.js" defer></script>
+<script src="/assets/share-widget.js?v=5" defer></script>
 <script src="/assets/cj-refresh.js" defer></script>
 </body>
 </html>
