@@ -122,9 +122,34 @@ try {
   await rent.getByRole('button',{name:'Close remainder'}).click();
   await rent.getByRole('button',{name:'Reopen'}).waitFor();
   await amount(page,'projected-balance','-$400.00');
+  await page.locator('#outlook-deposit').click();
+  await page.getByRole('heading',{name:'Add personal deposit'}).waitFor();
+  assert.equal(await page.getByLabel('Type',{exact:true}).inputValue(),'deposit');
+  assert.equal(await page.getByLabel('Apply to planned item').isVisible(),false);
+  assert.equal(await page.getByLabel('Property',{exact:true}).isVisible(),false);
+  await page.getByLabel('Actual amount ($)').fill('250');
+  await finish(page,'Save transaction');
+  const deposit = page.locator('#actual-list .actual-row').filter({hasText:'Personal deposit'});
+  assert.match(await deposit.innerText(),/Dec 8, 2026[\s\S]*\+\$250\.00/);
+  assert.match(await page.locator('#actual-summary').innerText(),/Income received\s+\$700\.00[\s\S]*Personal deposits\s+\$250\.00/);
+  await navigate(page,'Dashboard');
+  await amount(page,'actual-balance','$1,850.00');
+  await amount(page,'projected-balance','-$150.00');
+  await amount(page,'needed-balance','$150.00');
+  await navigate(page,'Transactions');
+  await deposit.getByRole('button',{name:'Edit transaction'}).click();
+  await page.getByLabel('Actual amount ($)').fill('300');
+  await finish(page,'Save transaction');
+  await page.getByRole('button',{name:'Record transaction',exact:true}).click();
+  await page.getByLabel('Type',{exact:true}).selectOption('deposit');
+  assert.equal(await page.getByLabel('Apply to planned item').isVisible(),false);
+  assert.equal(await page.getByLabel('Description').inputValue(),'Personal deposit');
+  await finish(page,'Cancel');
+  await navigate(page,'Dashboard');
+  await amount(page,'actual-balance','$1,900.00');
   await rent.getByRole('button',{name:'Reopen'}).click();
   await rent.getByRole('button',{name:'Close remainder'}).waitFor();
-  await amount(page,'projected-balance','$1,500.00');
+  await amount(page,'projected-balance','$1,800.00');
 
   await navigate(page,'Setup');
   await page.getByRole('button',{name:'Add planned item'}).click();
@@ -133,7 +158,7 @@ try {
   await page.getByLabel('Due / expected date').fill('2026-12-22');
   await finish(page,'Save plan');
   await navigate(page,'Dashboard');
-  await amount(page,'projected-balance','$1,200.00');
+  await amount(page,'projected-balance','$1,500.00');
 
   await month(page,'2027-02');
   await navigate(page,'Setup');
@@ -142,8 +167,8 @@ try {
   assert.match(await page.locator('#expected-list').innerText(),/Due Feb 28, 2027 · Pay by Feb 28, 2027/);
   await month(page,'2026-12');
   await page.reload();
-  await amount(page,'actual-balance','$1,600.00');
-  await amount(page,'projected-balance','$1,200.00');
+  await amount(page,'actual-balance','$1,900.00');
+  await amount(page,'projected-balance','$1,500.00');
 
   await page.getByRole('button',{name:'Backup',exact:true}).click();
   const pendingDownload = page.waitForEvent('download');
@@ -160,9 +185,17 @@ try {
   page.once('dialog',confirmation => confirmation.accept());
   await finish(page,'Restore backup');
   await month(page,'2026-12');
+  await amount(page,'actual-balance','$1,900.00');
+  await amount(page,'projected-balance','$1,500.00');
+
+  await navigate(page,'Transactions');
+  assert.match(await page.locator('#actual-summary').innerText(),/Personal deposits\s+\$300\.00/);
+  await deposit.getByRole('button',{name:'Edit transaction'}).click();
+  page.once('dialog',confirmation => confirmation.accept());
+  await finish(page,'Delete transaction');
+  await navigate(page,'Dashboard');
   await amount(page,'actual-balance','$1,600.00');
   await amount(page,'projected-balance','$1,200.00');
-
   await verifyWidth(page);
   for (const [width,height] of [[375,667],[393,760],[412,839]]) {
     await page.setViewportSize({width,height});
@@ -171,6 +204,9 @@ try {
       await verifyWidth(page);
     }
     await page.locator('#add-button').click();
+    await verifyWidth(page);
+    await page.getByRole('button',{name:'Close',exact:true}).click();
+    await page.locator('#actual-deposit').click();
     await verifyWidth(page);
     await page.getByRole('button',{name:'Close',exact:true}).click();
     await navigate(page,'Setup');
@@ -220,7 +256,7 @@ try {
   await portal.evaluate(() => history.back());
   await frame.getByRole('heading',{name:'Expected rent and bills'}).waitFor();
   assert.deepEqual(errors,[]);
-  console.log('Recurring schedules, deadlines, actual ledger, legacy data, backups, and mobile navigation verified.');
+  console.log('Recurring schedules, deadlines, personal deposits, actual ledger, legacy data, backups, and mobile navigation verified.');
 } finally {
   await browser.close();
 }

@@ -69,6 +69,7 @@
   input::-webkit-calendar-picker-indicator{opacity:.82}
   input[type=checkbox]{width:20px;min-height:20px;accent-color:var(--accent)}
   .summary{padding:0 17px 13px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}
+  #actual-summary{grid-template-columns:repeat(3,minmax(0,1fr))}
   .summary>div{padding:10px 11px;border-radius:10px;background:var(--tinted)}
   .summary dt{font-size:.84rem;color:var(--soft);margin-bottom:3px}
   .summary dd{font-size:.95rem;margin:0;font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
@@ -158,6 +159,9 @@
     .metric output{margin-top:6px}
     .section-head,.filters,.transaction{padding-left:12px;padding-right:12px}
     .summary{padding-left:12px;padding-right:12px}
+    #actual-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+    #actual-summary>div:last-child{grid-column:1/-1}
+    #standalone-fields.is-deposit .actual-type{grid-column:1/-1}
     .ledger-top{display:none}
     .transaction{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:7px}
     .transaction.actual-row{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -241,6 +245,7 @@
             <h2 id="forecast-heading">Cash outlook</h2>
             <p class="subtle">All properties and other transactions</p>
           </div>
+          <button type="button" class="btn" id="outlook-deposit">Add personal deposit</button>
         </div>
         <dl class="forecast-breakdown" id="forecast-breakdown"></dl>
         <ul class="forecast-table" id="forecast-dates"></ul>
@@ -256,6 +261,7 @@
           <h2 id="actual-heading">Actual transactions</h2>
           <p class="subtle">Receipts and payments by the date they happened.</p>
         </div>
+        <button type="button" class="btn" id="actual-deposit">Add personal deposit</button>
       </div>
       <div class="filters"><select id="actual-filter" aria-label="Filter actual transactions by property"><option value="all">All properties</option></select></div>
       <dl class="summary" id="actual-summary"></dl>
@@ -311,7 +317,7 @@
 <script>
 'use strict';
 const STORAGE_KEY = 'cjRentalCashFlowV1';
-const KINDS = {rent:'Rent', mortgage:'Mortgage', income:'Other income', expense:'Other expense'};
+const KINDS = {rent:'Rent', mortgage:'Mortgage', income:'Other income', expense:'Other expense', deposit:'Personal deposit'};
 const currency = new Intl.NumberFormat('en-US', {style:'currency', currency:'USD'});
 const calendar = new Intl.DateTimeFormat('en-US', {month:'short', day:'numeric', year:'numeric', timeZone:'UTC'});
 const monthFormat = new Intl.DateTimeFormat('en-US', {month:'long', year:'numeric', timeZone:'UTC'});
@@ -411,6 +417,7 @@ function checkData(data) {
   for (const row of data.rows) {
     if (!row || !isId(row.id) || rowIds.has(row.id) || !Object.hasOwn(KINDS,row.kind) ||
         (row.property !== '' && !propertyIds.has(row.property)) || !isText(row.name,120) ||
+        (row.kind === 'deposit' && (row.property || row.expected || row.series)) ||
         !validDate(row.due) || !isMoney(row.expected) || row.expected < 0 || !isText(row.note,500,true) ||
         (row.closed !== null && (!validDate(row.closed) || row.closed > today())) || !Array.isArray(row.payments)) {
       throw new Error('The backup has an invalid transaction.');
@@ -586,8 +593,8 @@ function monthLabel(value) {
 function numeric(cents) {
   return (cents / 100).toFixed(2);
 }
-function isIncome(row) {
-  return row.kind === 'rent' || row.kind === 'income';
+function isInflow(row) {
+  return row.kind === 'rent' || row.kind === 'income' || row.kind === 'deposit';
 }
 function postedThrough(row, date) {
   return row.payments.reduce((total,p) => total + (p.date <= date ? p.amount : 0), 0);
@@ -602,7 +609,7 @@ function forecast(data, month, now) {
   const hasOpening = data.opening !== null && data.opening.date <= cutoff;
   const balance = hasOpening ? data.rows.reduce((sum,row) => {
     const included = row.payments.filter(p => p.date >= data.opening.date && p.date <= cutoff);
-    return included.reduce((value,p) => value + (isIncome(row) ? p.amount : -p.amount), sum);
+    return included.reduce((value,p) => value + (isInflow(row) ? p.amount : -p.amount), sum);
   }, data.opening.amount) : null;
 
   const pending = new Map();
@@ -616,7 +623,7 @@ function forecast(data, month, now) {
     const date = expectedDate < cutoff ? cutoff : expectedDate;
     if (!pending.has(date)) pending.set(date, {date, inflow:0, outflow:0});
     const entry = pending.get(date);
-    if (isIncome(row)) {
+    if (isInflow(row)) {
       entry.inflow += amount;
       incoming += amount;
     } else {
@@ -715,7 +722,7 @@ function renderExpected(row, cutoff) {
   const info = [propertyName(row.property),row.series ? 'Monthly' : '',itemDates(row)].filter(Boolean).join(' · ');
   const key = esc(planReference(row));
   const record = remaining
-    ? '<button type="button" class="btn" data-action="record" data-id="'+key+'">Record '+(isIncome(row) ? 'receipt' : 'payment')+'</button>'
+    ? '<button type="button" class="btn" data-action="record" data-id="'+key+'">Record '+(isInflow(row) ? 'receipt' : 'payment')+'</button>'
     : '';
   const settle = remaining
     ? '<button type="button" class="btn" data-action="close-remaining" data-id="'+key+'">Close remainder</button>'
@@ -723,7 +730,7 @@ function renderExpected(row, cutoff) {
   return '<article class="transaction">'+
     '<div><h3 class="transaction-title">'+esc(row.name)+'</h3><p class="transaction-meta">'+esc(info)+'</p></div>'+
     '<div class="amount"><span class="mobile-label">Expected</span>'+dollars(row.expected)+'</div>'+
-    '<div class="amount'+(actual && isIncome(row) ? ' positive' : '')+'"><span class="mobile-label">Received / paid</span>'+dollars(actual)+'</div>'+
+    '<div class="amount'+(actual && isInflow(row) ? ' positive' : '')+'"><span class="mobile-label">Received / paid</span>'+dollars(actual)+'</div>'+
     '<div><span class="mobile-label">Status</span><span class="state '+badge+'">'+status+'</span>'+
     (remaining && (actual || status === 'Overdue') ? '<p class="transaction-meta">'+dollars(remaining)+' open</p>' : '')+'</div>'+
     (record || settle ? '<div class="actions">'+record+settle+'</div>' : '')+'</article>';
@@ -756,19 +763,20 @@ function renderActual(rows) {
   const scope = rows.filter(propertyScope('actual-filter'));
   const actual = scope.flatMap(row => row.payments.filter(p => contains(p.date)).map(payment => ({row,payment})))
     .sort((a,b) => b.payment.date.localeCompare(a.payment.date) || a.row.name.localeCompare(b.row.name));
-  let income = 0, expenses = 0;
+  let income = 0, expenses = 0, deposits = 0;
   for (const {row,payment} of actual) {
-    if (isIncome(row)) income += payment.amount;
+    if (row.kind === 'deposit') deposits += payment.amount;
+    else if (isInflow(row)) income += payment.amount;
     else expenses += payment.amount;
   }
-  $('actual-summary').innerHTML = breakdown('Income received',income)+breakdown('Expenses paid',expenses);
+  $('actual-summary').innerHTML = breakdown('Income received',income)+breakdown('Expenses paid',expenses)+breakdown('Personal deposits',deposits);
   $('actual-list').innerHTML = actual.length ? actual.map(({row,payment}) => {
-    const info = [KINDS[row.kind],propertyName(row.property),row.expected || row.series ? 'Applied to '+monthLabel(row.due.slice(0,7)) : '',payment.note]
+    const info = [row.name === KINDS[row.kind] ? '' : KINDS[row.kind],propertyName(row.property),row.expected || row.series ? 'Applied to '+monthLabel(row.due.slice(0,7)) : '',payment.note]
       .filter(Boolean).join(' · ');
     return '<article class="transaction actual-row"><div><h3 class="transaction-title">'+esc(row.name)+'</h3><p class="transaction-meta">'+esc(info)+'</p></div>'+
       '<div class="amount"><span class="mobile-label">Date</span>'+dateLabel(payment.date)+'</div>'+
-      '<div class="amount'+(isIncome(row) ? ' positive' : '')+'"><span class="mobile-label">Amount</span>'+
-      (isIncome(row) ? '+' : '−')+dollars(payment.amount)+'</div><div class="actions"><button type="button" class="btn" data-action="edit-actual" data-id="'+
+      '<div class="amount'+(isInflow(row) ? ' positive' : '')+'"><span class="mobile-label">Amount</span>'+
+      (isInflow(row) ? '+' : '−')+dollars(payment.amount)+'</div><div class="actions"><button type="button" class="btn" data-action="edit-actual" data-id="'+
       esc(row.id)+'" data-payment="'+esc(payment.id)+'">Edit transaction</button></div></article>';
   }).join('') : '<p class="empty">No actual transactions recorded for '+monthLabel(selectedMonth)+'.</p>';
 }
@@ -846,7 +854,8 @@ function showDialog(title, html, submit, click) {
   submitForm = submit;
   dialogClick = click;
   if (!editor.open) editor.showModal();
-  const field = form.querySelector('input:not([type=checkbox]):not([type=file]), select, textarea');
+  const field = [...form.querySelectorAll('input:not([type=checkbox]):not([type=file]), select, textarea')]
+    .find(input => input.getClientRects().length && !input.matches(':disabled'));
   if (field && field.getBoundingClientRect().top < innerHeight * .75) {
     if (!matchMedia('(pointer:coarse)').matches) field.focus();
   } else {
@@ -896,8 +905,8 @@ function openOpening() {
       announce('Opening balance saved.');
     });
 }
-function kindOptions(key) {
-  return Object.entries(KINDS).map(([id,label]) =>
+function kindOptions(key, allowDeposit = false) {
+  return Object.entries(KINDS).filter(([kind]) => allowDeposit || kind !== 'deposit').map(([id,label]) =>
     '<option value="'+id+'"'+(id === key ? ' selected' : '')+'>'+label+'</option>'
   ).join('');
 }
@@ -999,7 +1008,7 @@ function openOneTime(row) {
       }
       const current = findRow(draft,row.id);
       if (JSON.stringify(current) !== JSON.stringify(row)) throw new Error('This plan changed in another tab. Reopen it.');
-      if (current.payments.length && isIncome(current) !== isIncome(details)) throw new Error('Move the recorded amounts before changing between income and expense.');
+      if (current.payments.length && isInflow(current) !== isInflow(details)) throw new Error('Move the recorded amounts before changing between income and expense.');
       Object.assign(current,details);
     });
     selectedMonth = details.due.slice(0,7);
@@ -1039,18 +1048,23 @@ function plannedOptions(date, chosen, previous) {
     return '<option value="'+esc(key)+'"'+(key === chosen ? ' selected' : '')+'>'+esc(label)+'</option>';
   }).join('');
 }
-function openActual(row, payment) {
+function openActual(row, payment, preset = 'expense') {
   const chosen = isPlanned(row) ? planReference(row) : '';
   const initialDate = payment?.date || today();
   const initialAmount = payment?.amount ?? (chosen ? openAmount(row,today()) : 0);
-  showDialog(payment ? 'Edit actual transaction' : 'Record actual transaction',fields(
+  const kind = row?.kind || preset;
+  const deposit = kind === 'deposit';
+  const title = payment ? 'Edit actual transaction' : deposit ? 'Add personal deposit' : 'Record actual transaction';
+  showDialog(title,fields(
+    '<fieldset id="plan-link-fields" class="form-grid wide"'+(deposit ? ' hidden disabled' : '')+'>'+
     '<label class="wide">Apply to planned item<select id="actual-link" name="link" aria-label="Apply to planned item">'+
     plannedOptions(initialDate,chosen,row)+'</select></label>'+
-    '<p class="form-help wide">Link rent or a bill to reduce its remaining expected amount.</p>'+
-    '<fieldset id="standalone-fields" class="form-grid wide"><label class="wide">Description<input name="description" maxlength="120" required value="'+
-    esc(row?.name)+'"></label>'+
-    '<label>Type<select name="kind" aria-label="Type">'+kindOptions(row?.kind || 'expense')+'</select></label>'+
-    '<label>Property<select name="property" aria-label="Property">'+propertyOptions(row?.property || '')+'</select></label></fieldset>'+
+    '<p class="form-help wide">Link rent or a bill to reduce its remaining expected amount.</p></fieldset>'+
+    '<fieldset id="standalone-fields" class="form-grid wide'+(deposit ? ' is-deposit' : '')+'"'+(chosen ? ' hidden disabled' : '')+'>'+
+    '<label class="wide">Description<input name="description" maxlength="120" required value="'+esc(row?.name || (deposit ? KINDS.deposit : ''))+'"></label>'+
+    '<label class="actual-type">Type<select name="kind" aria-label="Type">'+kindOptions(kind,true)+'</select></label>'+
+    '<label id="actual-property"'+(deposit ? ' hidden' : '')+'>Property<select name="property" aria-label="Property"'+(deposit ? ' disabled' : '')+'>'+
+    propertyOptions(row?.property || '')+'</select></label></fieldset>'+
     '<label>Actual amount ($)<input name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" required value="'+
     (initialAmount ? numeric(initialAmount) : '')+'"></label>'+
     '<label>Date happened<input name="date" type="date" min="1900-01-01" max="'+today()+'" required value="'+initialDate+'"></label>'+
@@ -1071,7 +1085,8 @@ function openActual(row, payment) {
         if (!isPlanned(selected)) throw new Error('This plan is no longer available. Reopen the form.');
         target = storePlanned(draft,selected);
       } else {
-        const detail = {name:value(data,'description'),kind:value(data,'kind'),property:value(data,'property'),due:date};
+        const type = value(data,'kind');
+        const detail = {name:value(data,'description'),kind:type,property:type === 'deposit' ? '' : value(data,'property'),due:date};
         if (!detail.name) throw new Error('Enter a description.');
         if (previous && !isPlanned(previous) && previous.payments.length === 1) {
           target = Object.assign(previous,detail);
@@ -1107,10 +1122,19 @@ function openActual(row, payment) {
   const link = $('actual-link');
   const syncFields = () => {
     const linked = Boolean(link.value);
-    $('standalone-fields').hidden = linked;
-    $('standalone-fields').disabled = linked;
+    const personal = !linked && form.elements.kind.value === 'deposit';
+    const standalone = $('standalone-fields');
+    standalone.hidden = linked;
+    standalone.disabled = linked;
+    standalone.classList.toggle('is-deposit',personal);
+    $('plan-link-fields').hidden = personal;
+    $('plan-link-fields').disabled = personal;
+    $('actual-property').hidden = personal;
+    form.elements.property.disabled = personal;
+    if (personal && !form.elements.description.value.trim()) form.elements.description.value = KINDS.deposit;
   };
   link.addEventListener('change',syncFields);
+  form.elements.kind.addEventListener('change',syncFields);
   form.elements.date.addEventListener('change',event => {
     if (validDate(event.target.value)) {
       link.innerHTML = plannedOptions(event.target.value,link.value,row);
@@ -1200,6 +1224,12 @@ $('add-button').addEventListener('click',() => {
   goTo('transactions');
   openActual(null,null);
 });
+function addPersonalDeposit() {
+  goTo('transactions');
+  openActual(null,null,'deposit');
+}
+$('outlook-deposit').addEventListener('click',addPersonalDeposit);
+$('actual-deposit').addEventListener('click',addPersonalDeposit);
 $('opening-button').addEventListener('click',openOpening);
 $('add-property').addEventListener('click',() => openProperty(null));
 $('add-planned').addEventListener('click',() => openOneTime(null));
