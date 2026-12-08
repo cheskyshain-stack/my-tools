@@ -8,45 +8,39 @@ const now = new Date('2026-12-08T12:00:00Z');
 const errors = [];
 const context = await browser.newContext({ timezoneId:'UTC', viewport:{width:1360,height:920} });
 
-function watch(page) {
+async function open(page, path) {
   page.setDefaultTimeout(8000);
   page.on('pageerror', error => errors.push(error.message));
   page.on('console', message => {
     if (message.type() === 'error') errors.push(message.text());
   });
-}
-async function amount(page, id, expected) {
-  assert.equal(await page.locator('#'+id).textContent(), expected, id);
-}
-async function open(page, path) {
-  watch(page);
   await page.clock.setFixedTime(now);
   await page.goto(BASE+path);
 }
-async function setOpening(page, balance, date) {
-  await page.locator('#opening-button').click();
-  await page.locator('input[name="amount"]').fill(balance);
-  await page.locator('input[name="date"]').fill(date);
-  await page.getByRole('button',{name:'Save balance'}).click();
-  await page.locator('dialog').waitFor({state:'hidden'});
+async function amount(page, id, expected) {
+  assert.equal(await page.locator('#'+id).textContent(),expected,id);
 }
-async function add(page, title, kind, expected, due, actual, property) {
-  await page.locator('#add-button').click();
-  await page.getByLabel('Description').fill(title);
-  await page.getByLabel('Type',{exact:true}).selectOption(kind);
-  if (property) await page.getByLabel('Property',{exact:true}).selectOption({label:property});
-  if (expected) await page.getByLabel('Expected amount ($)').fill(expected);
-  await page.getByLabel('Due / expected date').fill(due);
-  if (actual) await page.getByLabel('Actual amount ($)').fill(actual);
-  await page.getByRole('button',{name:'Save transaction'}).click();
+async function navigate(page, section) {
+  await page.getByRole('navigation',{name:'Rental Cash Flow'}).getByRole('link',{name:section,exact:true}).click();
+  await page.locator('#view-'+section.toLowerCase()).waitFor();
+}
+async function finish(page, name) {
+  await page.getByRole('button',{name,exact:true}).click();
   await page.locator('dialog').waitFor({state:'hidden'});
 }
 async function month(page, value) {
   await page.locator('#month').fill(value);
   await page.locator('#month').dispatchEvent('change');
 }
+async function setPlan(page, button, payment, due, deadline) {
+  await page.getByRole('button',{name:button,exact:true}).click();
+  await page.getByLabel('Monthly amount ($)').fill(payment);
+  await page.locator('input[name=day]').fill(due);
+  if (deadline) await page.getByLabel('Pay by day (optional)').fill(deadline);
+  await finish(page,'Save monthly plan');
+}
 async function verifyWidth(page) {
-  const widths = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
+  const widths = await page.evaluate(() => [document.documentElement.scrollWidth,innerWidth]);
   assert.ok(widths[0] <= widths[1], 'horizontal overflow: '+widths.join(' > '));
   const spills = await page.locator('main section, .metric, dialog[open]').evaluateAll(elements =>
     elements.filter(el => el.getBoundingClientRect().right > innerWidth+1).length
@@ -58,67 +52,98 @@ try {
   const page = await context.newPage();
   await open(page,route);
   assert.equal(await page.title(),'Rental Cash Flow | CJ Portal');
-  await setOpening(page,'1000','2026-12-01');
-  await page.getByRole('button',{name:'Manage',exact:true}).click();
-  await page.getByLabel('New property name').fill('Oak Street');
-  await page.getByRole('button',{name:'Add property'}).click();
-  await page.getByRole('button',{name:'Edit',exact:true}).waitFor();
-  await page.getByRole('button',{name:'Close',exact:true}).click();
+  await navigate(page,'Setup');
+  await page.locator('#opening-button').click();
+  await page.getByLabel('Opening balance ($)').fill('1000');
+  await page.getByLabel('Starting date').fill('2026-12-01');
+  await finish(page,'Save balance');
+  await page.getByRole('button',{name:'Add property',exact:true}).click();
+  await page.getByLabel('Property name').fill('Oak Street');
+  await page.getByLabel('Mortgage servicer (optional)').fill('Example Bank');
+  await finish(page,'Save property');
+  await setPlan(page,'Set rent','2600','10');
+  await page.getByRole('button',{name:'Set mortgage',exact:true}).click();
+  assert.equal(await page.getByLabel('Due day of month').inputValue(),'1');
+  await page.getByLabel('Monthly amount ($)').fill('2000');
+  await page.getByLabel('Pay by day (optional)').fill('15');
+  await finish(page,'Save monthly plan');
 
-  await add(page,'Monthly mortgage','mortgage','2000','2026-12-10',null,'Oak Street');
-  await add(page,'Monthly rent','rent','2600','2026-12-15',null,'Oak Street');
+  await navigate(page,'Dashboard');
   await amount(page,'actual-balance','$1,000.00');
   await amount(page,'projected-balance','$1,600.00');
-  await amount(page,'needed-balance','$1,000.00');
-  assert.match(await page.locator('#forecast-dates').innerText(), /-\$1,000\.00/);
+  await amount(page,'needed-balance','$0.00');
+  assert.match(await page.locator('#needed-actual').textContent(),/\$1,000\.00/);
+  assert.match(await page.locator('#expected-list').innerText(),/Due Dec 1, 2026 · Pay by Dec 15, 2026/);
+  assert.match(await page.locator('#forecast-dates').innerText(),/Dec 15, 2026[\s\S]*\$2,000\.00/);
 
-  const rent = page.locator('.transaction').filter({hasText:'Monthly rent'});
+  const rent = page.locator('#expected-list .transaction').filter({hasText:'Rent'});
   await rent.getByRole('button',{name:'Record receipt'}).click();
+  await page.locator('#view-transactions').waitFor();
+  assert.match(await page.getByLabel('Apply to planned item').inputValue(),/^monthly:/);
   await page.getByLabel('Actual amount ($)').fill('600');
-  await page.getByRole('button',{name:'Save receipt'}).click();
-  await page.locator('dialog').waitFor({state:'hidden'});
-  await amount(page,'actual-balance','$1,600.00');
-  await amount(page,'projected-balance','$1,600.00');
-  await amount(page,'needed-balance','$400.00');
-  assert.match(await rent.innerText(), /\$2,000\.00 open/);
+  await finish(page,'Save transaction');
+  assert.match(await page.locator('#actual-list').innerText(),/Dec 8, 2026[\s\S]*\$600\.00/);
+  assert.equal(await page.locator('#actual-list .actual-row').count(),1);
 
-  await add(page,'Repair','expense',null,'2026-12-08','100');
+  await page.getByRole('button',{name:'Record transaction',exact:true}).click();
+  await page.getByLabel('Description').fill('Repair');
+  await page.getByLabel('Actual amount ($)').fill('100');
+  await finish(page,'Save transaction');
+  await navigate(page,'Dashboard');
   await amount(page,'actual-balance','$1,500.00');
   await amount(page,'projected-balance','$1,500.00');
+  assert.match(await rent.innerText(),/\$2,000\.00 open/);
+
   await month(page,'2027-01');
-  await page.getByRole('button',{name:'Copy prior rent & mortgages'}).click();
-  await page.getByRole('button',{name:'Copy plan'}).click();
-  await page.locator('dialog').waitFor({state:'hidden'});
-  await amount(page,'actual-balance','$1,500.00');
+  const januaryMortgage = page.locator('#expected-list .transaction').filter({hasText:'Due Jan 1, 2027'});
+  assert.match(await januaryMortgage.innerText(),/Pay by Jan 15, 2027/);
   await amount(page,'projected-balance','$2,100.00');
-  await page.getByRole('button',{name:'Copy prior rent & mortgages'}).click();
-  await page.getByRole('button',{name:'Copy plan'}).click();
-  await page.locator('dialog').waitFor({state:'hidden'});
-  assert.equal(await page.evaluate(key => JSON.parse(localStorage.getItem(key)).rows.length,store),5);
+  await navigate(page,'Transactions');
+  assert.equal(await page.locator('#actual-list .actual-row').count(),0);
+
+  await navigate(page,'Setup');
+  await setPlan(page,'Edit mortgage','2100','1','15');
+  await navigate(page,'Dashboard');
+  assert.match(await januaryMortgage.innerText(),/\$2,100\.00/);
+  await amount(page,'projected-balance','$2,000.00');
   await month(page,'2026-12');
+  assert.match(await page.locator('#expected-list .transaction').filter({hasText:'Mortgage'}).innerText(),/\$2,000\.00/);
+  await amount(page,'projected-balance','$1,500.00');
 
-  const mortgage = page.locator('.transaction').filter({hasText:'Monthly mortgage'});
-  await mortgage.getByRole('button',{name:'Details'}).click();
-  await page.getByLabel('Expected amount ($)').fill('2100');
-  await page.getByRole('button',{name:'Save changes'}).click();
-  await page.locator('dialog').waitFor({state:'hidden'});
-  await amount(page,'projected-balance','$1,400.00');
-  await amount(page,'needed-balance','$600.00');
+  await navigate(page,'Transactions');
+  const actualRent = page.locator('#actual-list .actual-row').filter({hasText:'Rent'});
+  await actualRent.getByRole('button',{name:'Edit transaction'}).click();
+  await page.getByLabel('Actual amount ($)').fill('700');
+  await finish(page,'Save transaction');
+  await navigate(page,'Dashboard');
+  await amount(page,'actual-balance','$1,600.00');
+  assert.match(await rent.innerText(),/\$1,900\.00 open/);
+  page.once('dialog',confirmation => confirmation.accept());
+  await rent.getByRole('button',{name:'Close remainder'}).click();
+  await rent.getByRole('button',{name:'Reopen'}).waitFor();
+  await amount(page,'projected-balance','-$400.00');
+  await rent.getByRole('button',{name:'Reopen'}).click();
+  await rent.getByRole('button',{name:'Close remainder'}).waitFor();
+  await amount(page,'projected-balance','$1,500.00');
 
-  await rent.getByRole('button',{name:'Details'}).click();
-  await page.getByLabel('Close any remaining balance').check();
-  await page.getByRole('button',{name:'Save changes'}).click();
-  await page.locator('dialog').waitFor({state:'hidden'});
-  await amount(page,'projected-balance','-$600.00');
+  await navigate(page,'Setup');
+  await page.getByRole('button',{name:'Add planned item'}).click();
+  await page.getByLabel('Description').fill('Property tax');
+  await page.getByLabel('Expected amount ($)').fill('300');
+  await page.getByLabel('Due / expected date').fill('2026-12-22');
+  await finish(page,'Save plan');
+  await navigate(page,'Dashboard');
+  await amount(page,'projected-balance','$1,200.00');
+
+  await month(page,'2027-02');
+  await navigate(page,'Setup');
+  await setPlan(page,'Edit mortgage','2100','31','31');
+  await navigate(page,'Dashboard');
+  assert.match(await page.locator('#expected-list').innerText(),/Due Feb 28, 2027 · Pay by Feb 28, 2027/);
+  await month(page,'2026-12');
   await page.reload();
-  await amount(page,'actual-balance','$1,500.00');
-  await amount(page,'projected-balance','-$600.00');
-
-  await page.getByRole('combobox',{name:'Filter by property'}).selectOption({label:'Oak Street'});
-  assert.equal(await page.locator('.transaction').count(),2);
-  await amount(page,'actual-balance','$1,500.00');
-  await page.getByRole('combobox',{name:'Filter by transaction status'}).selectOption('open');
-  assert.equal(await page.locator('.transaction').count(),1);
+  await amount(page,'actual-balance','$1,600.00');
+  await amount(page,'projected-balance','$1,200.00');
 
   await page.getByRole('button',{name:'Backup',exact:true}).click();
   const pendingDownload = page.waitForEvent('download');
@@ -133,19 +158,51 @@ try {
   await page.getByRole('button',{name:'Backup',exact:true}).click();
   await page.getByLabel('Backup file to restore').setInputFiles(backupPath);
   page.once('dialog',confirmation => confirmation.accept());
-  await page.getByRole('button',{name:'Restore backup'}).click();
-  await page.locator('dialog').waitFor({state:'hidden'});
+  await finish(page,'Restore backup');
   await month(page,'2026-12');
-  await amount(page,'actual-balance','$1,500.00');
+  await amount(page,'actual-balance','$1,600.00');
+  await amount(page,'projected-balance','$1,200.00');
 
   await verifyWidth(page);
   for (const [width,height] of [[375,667],[393,760],[412,839]]) {
     await page.setViewportSize({width,height});
-    await verifyWidth(page);
+    for (const section of ['Setup','Dashboard','Transactions']) {
+      await navigate(page,section);
+      await verifyWidth(page);
+    }
     await page.locator('#add-button').click();
     await verifyWidth(page);
     await page.getByRole('button',{name:'Close',exact:true}).click();
+    await navigate(page,'Setup');
+    await page.getByRole('button',{name:'Edit mortgage',exact:true}).click();
+    await verifyWidth(page);
+    await page.getByRole('button',{name:'Close',exact:true}).click();
   }
+
+  const legacy = {version:1,opening:{date:'2026-12-01',amount:100000},properties:[{id:'birch',name:'Birch Street'}],rows:[
+    {id:'legacy-rent',property:'birch',kind:'rent',name:'Birch rent',due:'2026-12-13',expected:180000,note:'',closed:null,source:null,
+      payments:[{id:'receipt',date:'2026-12-05',amount:120000,note:''}]},
+    {id:'legacy-mortgage',property:'birch',kind:'mortgage',name:'Birch mortgage',due:'2026-12-13',expected:160000,note:'',closed:null,source:null,payments:[]}
+  ]};
+  await page.evaluate(({key,data}) => localStorage.setItem(key,JSON.stringify(data)),{key:store,data:legacy});
+  await page.goto(BASE+route);
+  await amount(page,'actual-balance','$2,200.00');
+  assert.match(await page.locator('#expected-list').innerText(),/Due Dec 13, 2026/);
+  await month(page,'2027-01');
+  assert.match(await page.locator('#expected-list').innerText(),/Due Jan 1, 2027/);
+  assert.equal(await page.locator('#expected-list .transaction').count(),4);
+  await month(page,'2026-12');
+  await navigate(page,'Transactions');
+  assert.equal(await page.locator('#actual-list .actual-row').count(),1);
+  assert.match(await page.locator('#actual-list').innerText(),/Dec 5, 2026[\s\S]*\$1,200\.00/);
+  await navigate(page,'Setup');
+  await page.getByRole('button',{name:'Edit mortgage',exact:true}).click();
+  await page.getByLabel('Applies from').fill('2026-12');
+  await page.getByLabel('Pay by day (optional)').fill('15');
+  await finish(page,'Save monthly plan');
+  await navigate(page,'Dashboard');
+  assert.equal(await page.locator('#expected-list .transaction').count(),2);
+  assert.match(await page.locator('#expected-list').innerText(),/Due Dec 1, 2026 · Pay by Dec 15, 2026/);
 
   const portal = await context.newPage();
   await open(portal,'/');
@@ -158,8 +215,12 @@ try {
   await card.click();
   await frame.getByRole('heading',{name:'Rental Cash Flow',exact:true}).waitFor();
   await portal.waitForURL('**'+route);
+  await frame.getByRole('link',{name:'Setup',exact:true}).click();
+  await frame.getByRole('heading',{name:'Properties and monthly plans'}).waitFor();
+  await portal.evaluate(() => history.back());
+  await frame.getByRole('heading',{name:'Expected rent and bills'}).waitFor();
   assert.deepEqual(errors,[]);
-  console.log('Rental cash flow calculations, editing, backup, mobile widths, and portal verified.');
+  console.log('Recurring schedules, deadlines, actual ledger, legacy data, backups, and mobile navigation verified.');
 } finally {
   await browser.close();
 }
