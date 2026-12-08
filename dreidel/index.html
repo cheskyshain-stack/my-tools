@@ -55,8 +55,6 @@
     mask-image: radial-gradient(circle, #000 22%, transparent 68%);
   }
   .shadow { position: absolute; z-index: -1; left: 50%; top: calc(49% + 85px); width: 150px; height: 24px; transform: translateX(-42%); border-radius: 50%; background: radial-gradient(ellipse, #5039135c, transparent 72%); filter: blur(4px); }
-  .stage.spinning .shadow { animation: shadow-pulse .24s linear infinite alternate; }
-  @keyframes shadow-pulse { to { transform: translateX(-49%) scaleX(.84); opacity: .68; } }
   .model {
     --rim: #d35c0e; --reflect: #ffbd62; --lit: #fa9a32; --base: #e87414; --shade: #b94c0a;
     --letter: #733006; --line: #94440555;
@@ -106,7 +104,7 @@
   }
   .stage[data-color="wood"] .model {
     --rim: #a47653; --reflect: #e5c19a; --lit: #cf9f75; --base: #b9845a; --shade: #92623f;
-    --grain: repeating-linear-gradient(94deg, #633d2424 0 .8px, transparent .8px 2.4px, #f6dbb633 2.4px 3.5px, transparent 3.5px 7.8px, #68412314 7.8px 9px, transparent 9px 14.3px);
+    --grain: repeating-linear-gradient(94deg, #633d2418 0 1.5px, transparent 1.5px 4px, #f6dbb626 4px 6px, transparent 6px 10px, #68412314 10px 12px, transparent 12px 19px);
     --wood-tone: linear-gradient(98deg, #68442824, transparent 24% 38%, #f9d6ab2d 46%, transparent 53% 64%, #96653d29 69%, transparent 82% 92%, #6a452a1a);
   }
   .stage[data-color="wood"] .side {
@@ -119,7 +117,7 @@
   }
   .stage[data-color="wood"] .side::before, .stage[data-color="wood"] .face-name { display: none; }
   .stage[data-color="wood"] .face-letter {
-    color: #a46f4d66; -webkit-text-stroke: 1px #503523;
+    color: #68442e; -webkit-text-stroke: .6px #4d301f;
     font: 700 59px/1 "Times New Roman", serif;
     text-shadow: 0 1px 1px #f4d0a8a6;
   }
@@ -133,13 +131,16 @@
     box-shadow: inset 0 2px 6px #fff4;
   }
   .stage[data-color="wood"] .stem, .stage[data-color="wood"] .stem-top { display: none; }
-  .wood-stem { display: none; }
-  .stage[data-color="wood"] .wood-stem {
-    display: block; position: absolute; top: -49px; left: 41px; width: 26px; height: 52px;
-    transform: translateZ(4px);
-    clip-path: polygon(25% 1%, 41% 0, 59% 0, 75% 1%, 89% 5%, 97% 11%, 100% 17%, 100% 24%, 96% 27%, 89% 29%, 98% 34%, 98% 47%, 94% 51%, 80% 54%, 77% 65%, 84% 77%, 88% 83%, 96% 86%, 96% 97%, 88% 100%, 12% 100%, 4% 97%, 4% 86%, 12% 83%, 16% 77%, 23% 65%, 20% 54%, 6% 51%, 2% 47%, 2% 34%, 11% 29%, 4% 27%, 0 24%, 0 17%, 3% 11%, 11% 5%);
-    background: linear-gradient(180deg, #f3cda145, transparent 13% 23%, #57341a6b 28%, #f3cda136 33%, transparent 38% 46%, #57341a55 53%, transparent 59% 81%, #57341a30 87%, transparent 95%),
-      linear-gradient(90deg, var(--rim), var(--reflect) 36%, var(--base) 66%, var(--shade));
+  .wood-stem { display: none; position: absolute; inset: 0; transform-style: preserve-3d; }
+  .stage[data-color="wood"] .wood-stem { display: block; }
+  .wood-stem-panel {
+    position: absolute; left: 50%; transform-origin: 50% 0; backface-visibility: hidden;
+  }
+  .wood-stem-top {
+    position: absolute; left: calc(50% - 7px); top: -57px; width: 14px; height: 14px;
+    transform: rotateX(90deg); backface-visibility: hidden;
+    clip-path: polygon(15% 15%, 50% 0, 85% 15%, 100% 50%, 85% 85%, 50% 100%, 15% 85%, 0 50%);
+    background: #c89d78;
   }
   .control { display: grid; gap: 12px; padding: 16px 18px 18px; align-items: center; }
   .status { display: flex; align-items: center; gap: 10px; min-height: 41px; }
@@ -192,9 +193,6 @@
     .face-list .letter { width: 31px; height: 33px; font-size: 21px; }
     .face-list small { font-size: 11px; }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .stage.spinning .shadow { animation: none; }
-  }
 </style>
 <link rel="stylesheet" href="/assets/cj.css?v=5">
 <style>
@@ -239,8 +237,8 @@
               <div class="stem" style="--face:0deg"></div><div class="stem" style="--face:90deg"></div>
               <div class="stem" style="--face:180deg"></div><div class="stem" style="--face:270deg"></div>
               <div class="stem-top"></div>
+              <div class="wood-stem"><div class="wood-stem-top"></div></div>
             </div>
-            <div class="wood-stem"></div>
           </div>
         </div>
         <div class="control">
@@ -297,6 +295,48 @@ let mode = 'quick';
 let game = null;
 let spinning = false;
 let angle = -23;
+
+function buildWoodStem() {
+  // Each ring describes its height, radius, and wood lightness along the stem.
+  const rings = [
+    [-50, 7, 70], [-47, 11.5, 67], [-42, 13, 63], [-36, 13, 57],
+    [-34, 10, 44], [-32, 12.5, 64], [-24, 12.5, 58], [-22, 9.5, 48],
+    [-11, 9.5, 63], [-4, 12, 57], [2, 12, 48]
+  ];
+  const facets = 8;
+  const halfStep = Math.PI / facets;
+  const edgeOverlap = .45;
+  const panels = document.createDocumentFragment();
+  for (let index = 0; index < rings.length - 1; index += 1) {
+    const [top, topRadius, topLight] = rings[index];
+    const [bottom, bottomRadius, bottomLight] = rings[index + 1];
+    const topWidth = 2 * topRadius * Math.sin(halfStep);
+    const bottomWidth = 2 * bottomRadius * Math.sin(halfStep);
+    const width = Math.max(topWidth, bottomWidth) + edgeOverlap;
+    const depth = topRadius * Math.cos(halfStep);
+    const flare = bottomRadius * Math.cos(halfStep) - depth;
+    const slope = Math.atan2(flare, bottom - top);
+    const topInset = (width - topWidth - edgeOverlap) / 2;
+    const bottomInset = (width - bottomWidth - edgeOverlap) / 2;
+
+    for (let facet = 0; facet < facets; facet += 1) {
+      const yaw = facet * 360 / facets;
+      const shade = Math.cos(facet * 2 * halfStep + .6) * 6;
+      const panel = document.createElement('div');
+      panel.className = 'wood-stem-panel';
+      Object.assign(panel.style, {
+        top: top + 'px',
+        width: width + 'px',
+        height: Math.hypot(bottom - top, flare) + .3 + 'px',
+        transform: `translateX(-50%) rotateY(${yaw}deg) translateZ(${depth}px) rotateX(${slope}rad)`,
+        clipPath: `polygon(${topInset}px 0, calc(100% - ${topInset}px) 0, calc(100% - ${bottomInset}px) 100%, ${bottomInset}px 100%)`,
+        background: `linear-gradient(hsl(29 43% ${topLight + shade}%), hsl(29 43% ${bottomLight + shade}%))`
+      });
+      panels.append(panel);
+    }
+  }
+  rotor.querySelector('.wood-stem').append(panels);
+}
 
 function showResult(face, title, detail) {
   $('result-letter').hidden = !face;
@@ -392,15 +432,18 @@ async function spin() {
   const faceIndex = crypto.getRandomValues(new Uint8Array(1))[0] % faces.length;
   const face = faces[faceIndex];
   const target = -faceIndex * 90 - 14;
+  let motion;
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const finish = target + 360 * (Math.ceil((angle - target) / 360) + 5);
-    await rotor.animate([
+    const finish = target + 360 * (Math.ceil((angle - target) / 360) + 2);
+    motion = rotor.animate([
       { transform: 'rotateY(' + angle + 'deg)' },
       { transform: 'rotateY(' + finish + 'deg)' }
-    ], { duration: 1650, easing: 'cubic-bezier(.14,.43,.18,1)' }).finished;
+    ], { duration: 2050, easing: 'cubic-bezier(.18,.37,.32,1)', fill: 'forwards' });
+    await motion.finished;
   }
   angle = target;
   rotor.style.transform = 'rotateY(' + angle + 'deg)';
+  motion?.cancel();
   spinning = false;
   stage.classList.remove('spinning');
   const hadSpinFocus = document.activeElement === $('spin');
@@ -409,6 +452,7 @@ async function spin() {
   if (mode === 'game' && game.over && hadSpinFocus) $('new-game').focus();
 }
 
+buildWoodStem();
 for (const button of modes) {
   button.addEventListener('click', () => {
     if (spinning || mode === button.dataset.mode) return;
