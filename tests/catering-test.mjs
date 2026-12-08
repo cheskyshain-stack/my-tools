@@ -189,7 +189,7 @@ try{
   check(p.url()===BASE+'/catering/'&&await p.locator('#feedback-form').isVisible(),`${width}px: tapping the header icon keeps the current planner screen open.`);
  }
  await go(p,'bookings');
- await p.goto(BASE+'/');await p.frameLocator('#shellFrame').locator('.tab[data-page="1"]').click();
+ await p.goto(BASE+'/');await p.frameLocator('#shellFrame').locator('.category[href="#work"]').click();
  const home=p.frameLocator('#shellFrame');
  check(await home.locator('.hidden-tool:visible').count()===0,'Personal tools remain hidden by default.');
  await home.locator('#secretLogo').click({clickCount:3});

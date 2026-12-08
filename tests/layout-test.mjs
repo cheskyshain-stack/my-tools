@@ -79,8 +79,8 @@ try {
     // The portal's card must open this same page inside its iframe.
     await page.goto(`${BASE}/`, { waitUntil: "domcontentloaded" });
     const home = page.frameLocator("#shellFrame");
-    // Tools are the second tab on the portal.
-    await home.locator('.tab[data-page="1"]').click();
+    // The horizon calculator is in Jewish Life.
+    await home.locator('.category[href="#jewish"]').click();
     assert.equal(await home.locator(".hidden-tool:visible").count(), 0); checks++;
     await home.locator('a.tool[href="/horizon/"]').click();
     await page.waitForURL(`${BASE}/horizon/`);

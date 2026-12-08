@@ -8,8 +8,7 @@ const pg=await ctx.newPage();
 const bad=[]; // 304 means the browser already had it, which is a hit, not a failure
 pg.on("response",r=>{const c=r.status();if(r.url().includes("icon.png")&&!(c<300||c===304))bad.push(r.url()+" "+c);});
 await pg.goto(`${BASE}/home/`,{waitUntil:"networkidle"});
-await pg.evaluate(()=>{try{localStorage.setItem("cjAppsHiddenToolsVisible","1")}catch(e){}});
-await pg.reload({waitUntil:"networkidle"});
+await pg.locator('.category[href="#jewish"]').click();
 await pg.waitForTimeout(600);
 const r=await pg.evaluate(()=>{
   const a=[...document.querySelectorAll('a.tool')].find(x=>x.getAttribute("href")==="/horizon/");

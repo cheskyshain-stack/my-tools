@@ -172,7 +172,7 @@ try {
   }
   await page.setViewportSize({width:393,height:852});
   await page.goto(`${BASE}/`,{waitUntil:"domcontentloaded"});
-  const home=page.frameLocator("#shellFrame"); await home.locator('.tab[data-page="1"]').click();
+  const home=page.frameLocator("#shellFrame"); await home.locator('.category[href="#jewish"]').click();
   eq(await home.locator(".hidden-tool:visible").count(),0);
   await home.locator('a.tool[href="/sunset-weather/"]').click(); await page.waitForURL(`${BASE}/sunset-weather/`);
   const frame=page.frames().find(f=>f!==page.mainFrame()&&/\/sunset-weather\//.test(f.url())); ok(frame);

@@ -211,7 +211,7 @@ try {
   const card = frame.locator('a[href="'+route+'"]');
   assert.equal(await card.isVisible(),false);
   await frame.locator('#secretLogo').click({clickCount:3});
-  await frame.locator('.tab[data-page="1"]').click();
+  await frame.locator('.category[href="#money"]').click();
   await card.click();
   await frame.getByRole('heading',{name:'Rental Cash Flow',exact:true}).waitFor();
   await portal.waitForURL('**'+route);

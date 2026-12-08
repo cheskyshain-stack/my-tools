@@ -83,7 +83,7 @@ try{
   }
  }
  eq(sent,[]);eq(errors,[]);
- await page.setViewportSize({width:375,height:667});await page.goto(`${BASE}/`,{waitUntil:'networkidle'});const home=page.frameLocator('#shellFrame');await home.locator('.tab[data-page="1"]').click();eq(await home.locator('.hidden-tool:visible').count(),0);await home.locator('a.tool[href="/label-cropper/"]').click();await page.waitForURL(`${BASE}/label-cropper/`);const tool=page.frameLocator('#shellFrame');eq(await tool.locator('#file').isVisible(),true);eq(await tool.locator('body').evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth),0);
+ await page.setViewportSize({width:375,height:667});await page.goto(`${BASE}/`,{waitUntil:'networkidle'});const home=page.frameLocator('#shellFrame');await home.locator('.category[href="#work"]').click();eq(await home.locator('.hidden-tool:visible').count(),0);await home.locator('a.tool[href="/label-cropper/"]').click();await page.waitForURL(`${BASE}/label-cropper/`);const tool=page.frameLocator('#shellFrame');eq(await tool.locator('#file').isVisible(),true);eq(await tool.locator('body').evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth),0);
  await page.goBack();await page.waitForURL(`${BASE}/`);await page.goForward();await page.waitForURL(`${BASE}/label-cropper/`);eq(await page.locator('#shellFrame').count(),1);eq(errors,[]);
  console.log(`${checks} PDF crop, original-image preservation, page/rotation/crop-box, touch, mobile and portal checks passed.`);
 }finally{fs.rmSync(scratch,{recursive:true,force:true});await context.close();await browser.close();}

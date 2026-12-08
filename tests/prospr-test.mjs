@@ -76,7 +76,7 @@ try {
 
   await page.goto(`${BASE}/`, { waitUntil: "domcontentloaded" });
   const home = page.frameLocator("#shellFrame");
-  await home.locator('.tab[data-page="1"]').click();
+  await home.locator('.category[href="#money"]').click();
   eq(await home.locator('a.tool[href="/prospr/"]').isVisible(), true);
   await home.locator('a.tool[href="/prospr/"]').click();
   await page.waitForURL(`${BASE}/prospr/`);

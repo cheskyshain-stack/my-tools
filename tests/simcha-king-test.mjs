@@ -110,7 +110,7 @@ try {
 
     await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
     let home = page.frameLocator("#shellFrame");
-    await home.locator('.tab[data-page="1"]').click();
+    await home.locator('.category[href="#work"]').click();
     check(await home.locator(".hidden-tool:visible").count() === 0, "Existing hidden tools stay hidden.");
     check(await home.locator('a.tool[href="/simcha-king/"]').count() === 1, "There is one Simcha King card.");
     await home.locator('a.tool[href="/simcha-king/"]').click();
@@ -127,7 +127,7 @@ try {
 
     await page.goBack();
     await page.waitForURL(`${BASE}/`);
-    check(await page.frameLocator("#shellFrame").locator('.tab[data-page="1"]').isVisible(), "Back returns to the portal home.");
+    check(await page.frameLocator("#shellFrame").locator('a.tool[href="/simcha-king/"]').isVisible(), "Back returns to the portal home.");
     await page.goForward();
     await page.waitForURL(`${BASE}/simcha-king/`);
     frame = page.frames().find(frame => frame !== page.mainFrame() && /\/simcha-king\//.test(frame.url()));

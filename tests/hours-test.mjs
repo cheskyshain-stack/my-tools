@@ -104,7 +104,7 @@ try {
   eq(await page.locator("#grandTotal").evaluate(n => n.scrollWidth > n.clientWidth + 1), false);
   await paste(EXAMPLE); await page.fill("#rate", "20");
   await page.goto(`${BASE}/`, {waitUntil:"domcontentloaded"});
-  const home=page.frameLocator("#shellFrame"); await home.locator('.tab[data-page="1"]').click();
+  const home=page.frameLocator("#shellFrame"); await home.locator('.category[href="#work"]').click();
   eq(await home.locator(".hidden-tool:visible").count(), 0);
   await home.locator('a.tool[href="/hours/"]').click(); await page.waitForURL(`${BASE}/hours/`);
   const frame=page.frames().find(f=>f!==page.mainFrame()&&/\/hours\//.test(f.url())); ok(frame);

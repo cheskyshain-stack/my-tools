@@ -121,7 +121,7 @@ try{
  await page.unroute('**/sunset-weather/history/',handler);
  await page.setViewportSize({width:375,height:667});
  await page.goto(`${BASE}/`,{waitUntil:'networkidle'});
- const home=page.frameLocator('#shellFrame');await home.locator('.tab[data-page="1"]').click();
+ const home=page.frameLocator('#shellFrame');await home.locator('.category[href="#jewish"]').click();
  await home.locator('a.tool[href="/sunset-weather/"]').click();await page.waitForURL(`${BASE}/sunset-weather/`);
  const calculator=page.frameLocator('#shellFrame');
  await calculator.locator('a[href="/sunset-weather/history/"]').click();await page.waitForURL(`${BASE}/sunset-weather/history/`);

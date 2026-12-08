@@ -1,277 +1,356 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#080b12">
-  <meta name="description" content="CJ Portal - smart tools and games. Shopping list, budget planner, QR codes, Braille, stopwatch, chess, sudoku and more.">
-  <title>CJ Portal</title>
-  <link rel="manifest" href="/home/manifest.json">
-  <link rel="icon" type="image/png" href="/logo.png">
-  <link rel="apple-touch-icon" href="/logo.png">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="CJ Portal">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root{--bg:#050A18;--card:#121D38;--card-hover:#182747;--text:#EDF2FF;--muted:#93A3C7;--line:rgba(255,255,255,.08);--shadow:0 10px 28px rgba(0,0,0,.4);--accent:#2583F7;--accent-deep:#1763CF;--cyan:#00C8FF;--miniheader-h:60px}
-    *{box-sizing:border-box}
-    html,body{margin:0;min-height:100%;overscroll-behavior-y:none;font-family:"Plus Jakarta Sans",ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(1100px 620px at 12% -8%,rgba(37,131,247,.20),transparent 62%),radial-gradient(900px 520px at 92% 4%,rgba(0,200,255,.10),transparent 60%),var(--bg);color:var(--text)}
-    body{padding:24px 0 48px}
-    .container{width:min(720px,100%);margin:0 auto;padding-inline:16px}
-    header{display:flex;justify-content:center;margin-bottom:22px;text-align:center}
-    .site-logo{width:min(260px,68vw);height:auto;display:block;border-radius:20px;box-shadow:0 14px 36px rgba(0,0,0,.28);user-select:none;-webkit-user-drag:none;cursor:default}
-
-    .mini-header{position:fixed;top:0;left:0;right:0;z-index:100;height:var(--miniheader-h);display:flex;align-items:center;gap:10px;padding:0 16px;background:rgba(8,11,18,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);opacity:0;transform:translateY(-100%);pointer-events:none;transition:opacity .25s ease,transform .25s ease}
-    .mini-header.show{opacity:1;transform:translateY(0);pointer-events:auto}
-    .mini-brand{display:flex;align-items:center;gap:10px;width:min(720px,100%);margin:0 auto;background:none;border:none;padding:0;cursor:pointer;color:inherit;font:inherit}
-    .mini-logo{width:40px;height:40px;border-radius:10px;box-shadow:0 6px 16px rgba(0,0,0,.3);display:block}
-    .mini-title{font-size:15px;font-weight:800}
-
-    /* ===== Tab bar ===== */
-    .tabbar-wrap{position:sticky;top:var(--miniheader-h);z-index:90;background:linear-gradient(180deg,var(--bg) 70%,transparent);padding-bottom:10px;margin-bottom:6px}
-    .tabbar{position:relative;width:min(720px,100%);margin:0 auto;padding:16px 16px 0;display:flex;gap:0;background:transparent}
-    .tabbar-inner{position:relative;display:flex;width:100%;padding:4px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
-    .tab-indicator{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:12px;background:linear-gradient(140deg,#2583F7,#1763CF);box-shadow:0 6px 16px rgba(37,131,247,.35);transition:transform .32s cubic-bezier(.22,.9,.28,1);will-change:transform}
-    .tab{position:relative;z-index:1;flex:1;display:flex;align-items:center;justify-content:center;gap:7px;height:44px;border:0;background:transparent;color:var(--muted);font-weight:700;font-size:13.5px;border-radius:12px;transition:color .2s ease}
-    .tab.on{color:#1A1000}
-    .tab .emoji{font-size:15px}
-
-    /* ===== Swiper ===== */
-    .swiper{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;cursor:grab;user-select:none}
-    .swiper::-webkit-scrollbar{display:none}
-    .swiper.dragging{cursor:grabbing;scroll-snap-type:none}
-    .swipe-page{flex:0 0 100%;width:100%;min-width:100%;scroll-snap-align:start;padding:2px 16px 6px}
-
-    .section-label{margin:0 0 10px 4px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#64748b}
-    .tools{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-    .tool{display:flex;flex-direction:column;align-items:center;gap:9px;padding:14px 10px 12px;border:1px solid var(--line);border-radius:20px;background:var(--card);box-shadow:var(--shadow);color:var(--text);text-decoration:none;text-align:center;transition:background-color .14s ease,border-color .14s ease}
-    .tool:hover{background:var(--card-hover);border-color:#334155}
-    .icon{width:100%;aspect-ratio:1;display:grid;place-items:center;border-radius:18px;color:#fff;font-size:21px;font-weight:900}
-    .tool-copy{min-width:0;width:100%}.tool-name{font-size:13.5px;font-weight:800;line-height:1.25}.tool-desc{display:none}.arrow{display:none}
-    .hidden-tool{display:none}.hidden-tool.show{display:flex}
-
-    footer{margin-top:28px;padding-top:18px;border-top:1px solid var(--line);color:#64748b;font-size:12px;text-align:center}
-
-    @media(min-width:640px){
-      .tools{grid-template-columns:repeat(3,1fr)}
-    }
-
-    /* ===== Desktop =====
-       Everything above is sized off the viewport, which on a phone is the
-       point and on a monitor made 460px cards and pushed half the tools below
-       the fold. On a wide screen the swiper and the tab bar share one centred
-       column instead, the grid gets a fourth column, and there is finally room
-       to show each tool's description. */
-    @media(min-width:900px){
-      body{padding:30px 0 40px}
-      .tabbar,.swiper{width:min(1000px,100%);margin-inline:auto}
-      .swipe-page{padding-inline:16px}
-      .tools{grid-template-columns:repeat(auto-fit,210px);justify-content:center;gap:18px}
-      .tool{padding:16px 14px 15px;transition:background-color .14s ease,border-color .14s ease,transform .14s ease}
-      .tool:hover{transform:translateY(-3px)}
-      .tool-name{font-size:14.5px}
-      .tool-desc{display:block;margin-top:5px;font-size:12px;line-height:1.35;color:var(--muted);font-weight:500}
-      footer{margin-top:22px}
-    }
-    @media(max-width:560px){
-      body{padding-top:18px}
-      .site-logo{width:min(220px,72vw);border-radius:16px}
-      .tool-name{font-size:12.5px}
-      .tab{font-size:12.5px;gap:5px}
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f6fb">
+<meta name="description" content="Find CJ Portal apps by category, search, and pin your favorites.">
+<title>CJ Portal</title>
+<link rel="manifest" href="/home/manifest.json?v=2">
+<link rel="icon" type="image/png" href="/logo.png">
+<link rel="apple-touch-icon" href="/logo.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="CJ Portal">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+:root{color-scheme:light;--surface:#fff;--back:#f4f6fb;--ink:#152640;--muted:#50617b;--border:#dce4f0;--blue:#204f9a;--round:18px;--body:"Plus Jakarta Sans",system-ui,sans-serif;--display:"Fraunces",Georgia,serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--back);color:var(--ink);font:400 1rem/1.45 var(--body)}
+html,body{overscroll-behavior-y:none}
+h1,h2,h3,p{margin:0}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #376fd0;outline-offset:3px}
+.wrap{width:min(1100px,calc(100% - 40px));margin-inline:auto}
+.site-header{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--border)}
+.site-header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:70px}
+.brand{display:inline-flex;align-items:center;gap:10px;border:0;background:transparent;color:var(--ink);font-weight:800;padding:0}
+.brand button{display:grid;place-items:center;background:transparent;border:0;padding:3px;min-width:44px;min-height:44px}
+.brand img{width:38px;height:38px;border-radius:10px}
+.text-button,.back{min-height:42px;display:inline-flex;place-items:center;gap:8px;font-size:.88rem;font-weight:800;color:var(--blue)}
+.text-button,.back{border:0;background:transparent;padding:0 6px}
+.text-button:hover,.back:hover{text-decoration:underline}
+main{padding:27px 0 36px}
+.hero{position:relative;overflow:hidden;border-radius:22px;padding:25px 29px 27px;background:radial-gradient(ellipse at 99% 14%,#3d5aa1 0,transparent 61%),linear-gradient(125deg,#152746,#213866);color:#fff;isolation:isolate}
+.hero::after{content:"";position:absolute;z-index:-1;right:-47px;top:-135px;width:440px;height:440px;border-radius:50%;background:repeating-radial-gradient(circle at center,transparent 0 22px,#b5cbfa4d 23px 24px,transparent 25px 37px);mask-image:linear-gradient(100deg,transparent 0%,black 36%)}
+.hero h1{font:600 clamp(2.15rem,5vw,3.3rem)/1 var(--display);letter-spacing:-.035em;margin-bottom:19px}
+.search{display:flex;align-items:center;gap:12px;width:min(100%,600px);min-height:53px;padding:0 13px 0 16px;border:1px solid #c9d7f2;border-radius:12px;background:#fff;color:var(--ink)}
+.magnifier{position:relative;width:17px;height:17px;border:2px solid #54709a;border-radius:50%;flex:none;margin-right:4px}
+.magnifier::after{content:"";position:absolute;width:8px;height:2px;border-radius:1px;background:#54709a;transform:rotate(46deg);right:-6px;bottom:-3px}
+.search input{width:100%;min-width:0;padding:13px 0;border:0;color:inherit;background:transparent}
+.search input:focus{outline:none}
+.search:focus-within{outline:3px solid #a6c5ff;outline-offset:2px}
+.search input::placeholder{color:#526587;opacity:1}
+.search input::-webkit-search-cancel-button{display:none}
+.clear{border:0;border-radius:6px;min-width:37px;min-height:36px;background:#edf2fa;font-weight:700;color:var(--blue)}
+.block{margin-top:23px}
+.block-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;min-height:33px}
+h2{font-size:1.15rem;letter-spacing:-.02em;font-weight:800}
+.pins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.pin,.category,.app-row{border:1px solid var(--border);background:var(--surface);border-radius:var(--round);box-shadow:0 2px 5px #172e6010;min-width:0}
+.pin,.category{transition:background .14s,border-color .14s,transform .14s}
+.pin:hover,.category:hover{border-color:#a3b7da;background:#fbfcff;transform:translateY(-1px)}
+.pin{display:flex;gap:11px;align-items:center;padding:12px;min-height:67px;font-weight:800;font-size:.885rem}
+.pin img{width:39px;height:39px;flex:none;border-radius:11px;object-fit:cover;background:#0d1629}
+.pin b,.app-row h3,.category h3{min-width:0;overflow-wrap:anywhere}
+.categories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.category{display:flex;align-items:center;gap:13px;padding:14px;min-height:81px}
+.category h3{font-size:.98rem;font-weight:800;line-height:1.25}
+.category p{font-size:.82rem;margin-top:4px;color:var(--muted)}
+.category-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:13px;flex:none;background:var(--tone,#edf1fd)}
+.category-icon img{width:43px;height:43px;object-fit:contain}
+.blue{--tone:#eaf0ff}.green{--tone:#e3f3ec}.berry{--tone:#faeaf1}.gold{--tone:#fff0dd}.violet{--tone:#f0ecfc}.teal{--tone:#e5f5f7}
+.results-head{display:flex;align-items:baseline;gap:13px;flex-wrap:wrap;margin-bottom:11px}
+.results-head .back{padding-inline:0}
+.results-head .back::before{content:"‹";font-size:1.4rem;line-height:1}
+.results-head h2{font-size:1.35rem}
+.apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.app-row{padding:11px;display:flex;align-items:center;gap:8px}
+.app-row>a{display:flex;align-items:center;gap:11px;flex:1;min-width:0;min-height:45px}
+.app-row>a:hover h3{text-decoration:underline}
+.app-row .app-icon{width:41px;height:41px;border-radius:10px;object-fit:cover;flex:none;background:#0d1728}
+.app-row .category-icon{width:41px;height:41px;border-radius:10px}
+.app-row .category-icon img{width:36px;height:36px}
+.app-row h3{font-size:.92rem;font-weight:800}
+.app-row p{font-size:.81rem;color:var(--muted);margin-top:2px}
+.star{display:inline-grid;place-items:center;width:42px;height:42px;flex:none;border:1px solid var(--border);border-radius:10px;background:#f6f8fc;color:var(--blue);font-size:1.15rem}
+.star[aria-pressed=true]{background:#e4edff;border-color:#a7bee9;color:#194a98}
+.empty{padding:18px;border:1px dashed #b3c3dc;border-radius:var(--round);color:var(--muted);background:#fff}
+.foot{margin-top:24px;border-top:1px solid var(--border);padding-top:13px;color:var(--muted);font-size:.78rem;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.foot #cj-share{width:auto;margin:0;padding:0;--cj-line:var(--border);--cj-muted:var(--muted);--cj-text:var(--ink);--cj-cyan:var(--blue);--cj-card:var(--surface);--cj-shadow:0 10px 32px #15264035}
+.foot #cj-share .cj-share-panel{left:auto;right:0;transform:translateY(6px)}
+.foot #cj-share.open .cj-share-panel{transform:translateY(0)}
+#results-heading{scroll-margin-top:80px}
+dialog{width:min(560px,calc(100% - 24px));max-height:calc(100dvh - 24px);margin:auto;padding:0;border:1px solid var(--border);border-radius:19px;background:#fff;color:var(--ink);box-shadow:0 18px 56px #0e275743;overflow:auto}
+dialog::backdrop{background:#1526407a}
+.dialog-head{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;background:#fff;border-bottom:1px solid var(--border);padding:13px 15px}
+.dialog-head p{color:var(--muted);font-size:.85rem;margin-top:2px}
+.dialog-body{padding:12px 15px 16px}
+.dialog-body .apps{grid-template-columns:minmax(0,1fr);gap:8px}
+.dialog-body .app-row{box-shadow:none;padding:7px 9px}
+.feedback{font-size:.85rem;color:#87490f;margin:0}
+.feedback:not(:empty){padding-top:6px}
+@media(max-width:750px){
+  .pins,.categories{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .apps{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:480px){
+  .wrap{width:calc(100% - 28px)}
+  .site-header .wrap{min-height:57px}
+  .brand img{width:34px;height:34px}
+  main{padding-top:15px}
+  .hero{padding:18px;border-radius:17px}
+  .hero h1{margin-bottom:12px}
+  .hero::after{right:-179px;top:-161px}
+  .search{gap:10px;min-height:48px;padding-inline:13px}
+  .search input{padding-block:10px}
+  .block{margin-top:15px}
+  .block-head{margin-bottom:7px}
+  .pins,.categories{gap:8px}
+  .pin{padding:8px;gap:8px;min-height:54px;border-radius:13px}
+  .pin img{width:34px;height:34px;border-radius:8px}
+  .category{display:block;padding:10px;border-radius:14px;min-height:104px}
+  .category-icon{width:34px;height:34px;border-radius:9px;margin-bottom:6px}
+  .category-icon img{width:31px;height:31px}
+  .category p{font-size:.77rem;margin-top:3px}
+  .app-row .category-icon{margin:0}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
 </head>
 <body>
-  <div class="mini-header" id="miniHeader">
-    <button class="mini-brand" id="miniBrand" aria-label="Back to top">
-      <img src="/logo.png" alt="CJ Portal" class="mini-logo">
-      <span class="mini-title">CJ Portal</span>
-    </button>
-  </div>
-  <main class="container">
-    <header><img id="secretLogo" src="/logo.png" alt="CJ Portal" class="site-logo"></header>
-  </main>
-
-  <div class="tabbar-wrap">
-    <div class="tabbar">
-      <div class="tabbar-inner">
-        <span class="tab-indicator" id="tabIndicator"></span>
-        <button class="tab on" data-page="0"><span class="emoji">🎵</span>Music</button>
-        <button class="tab" data-page="1"><span class="emoji">🛠️</span>Tools</button>
-        <button class="tab" data-page="2"><span class="emoji">🎮</span>Games</button>
-      </div>
+<header class="site-header">
+  <div class="wrap">
+    <div class="brand">
+      <button id="secretLogo" type="button" aria-label="CJ Portal logo"><img src="/logo.png" alt=""></button>
+      <a href="#" id="brand-home">CJ Portal</a>
     </div>
   </div>
-
-  <div class="swiper" id="swiper">
-    <!-- ===== Music ===== -->
-    <section class="swipe-page" data-page="0" aria-label="Music">
-      <div class="tools">
-        <a class="tool" href="/music/"><div class="icon" style="background:#000;padding:0;overflow:hidden"><img src="/music/logo.png?v=2" alt="CJ Music" style="width:100%;height:100%;object-fit:cover"></div><div class="tool-copy"><div class="tool-name">CJ Music</div><div class="tool-desc">Browse and play the full catalog.</div></div><div class="arrow">›</div></a>
-        <a class="tool" href="https://suno.com/@cjaffa" target="_blank" rel="noopener"><div class="icon" style="background:#000;padding:0;overflow:hidden"><img src="/home/suno-icon.png?v=2" alt="Suno Music" style="width:100%;height:100%;object-fit:cover"></div><div class="tool-copy"><div class="tool-name">Suno Music</div><div class="tool-desc">Listen to my music on Suno.</div></div><div class="arrow">↗</div></a>
-      </div>
+</header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="root-heading">
+    <h1 id="root-heading">Find an app</h1>
+    <div class="search" role="search">
+      <span class="magnifier" aria-hidden="true"></span>
+      <input type="search" id="query" aria-label="Search apps" placeholder="Search apps, tasks, or categories" autocomplete="off">
+      <button class="clear" type="button" id="clear-query" aria-label="Clear search" hidden>×</button>
+    </div>
+  </section>
+  <div id="directory">
+    <section class="block" aria-labelledby="pinned-heading">
+      <div class="block-head"><h2 id="pinned-heading">Pinned</h2><button class="text-button" id="edit-pins" type="button">Edit pins</button></div>
+      <div class="pins" id="pins"></div>
     </section>
-
-    <!-- ===== Tools ===== -->
-    <section class="swipe-page" data-page="1" aria-label="Tools">
-      <div class="tools">
-        <a class="tool" href="/groceries/"><div class="icon" style="background:#000;padding:0;overflow:hidden"><img src="/groceries/icon.png?v=2" alt="Shopping List" style="width:100%;height:100%;object-fit:cover"></div><div class="tool-copy"><div class="tool-name">Shopping List</div><div class="tool-desc">Create and manage grocery lists.</div></div><div class="arrow">›</div></a>
-        <a class="tool" href="/qr-code/"><div class="icon" style="background:#000;padding:0;overflow:hidden"><img src="/qr-code/icon.png?v=2" alt="QR Code Creator" style="width:100%;height:100%;object-fit:cover"></div><div class="tool-copy"><div class="tool-name">QR Code Creator</div><div class="tool-desc">Make QR codes for links, email, phone, and Wi-Fi.</div></div><div class="arrow">›</div></a>
-        <a class="tool" href="/label-cropper/"><div class="icon" style="background:#000;padding:0;overflow:hidden"><img src="/label-cropper/icon.png?v=1" alt="PDF Label Cropper" style="width:100%;height:100%;object-fit:cover"></div><div class="tool-copy"><div class="tool-name">PDF Label Cropper</div><div class="tool-desc">Crop PDF labels for sharp 4×6 or 6×4 printing.</div></div><div class="arrow">›</div></a>
-        <a class="tool" href="/braille/"><div class="icon" style="background:#000;padding:0;overflow:hidden"><img src="/braille/icon.png?v=2" alt="Braille Translator" style="width:100%;height:100%;object-fit:cover"></div><div class="tool-copy"><div class="tool-name">Braille Translator</div><div class="tool-desc">Translate English or Hebrew text into Braille.</div></div><div class="arrow">›</div></a>
-        <a class="tool" href="/torah-codes/"><div class="icon" style="background:#000;padding:0;overflow:hidden"><img src="/torah-codes/icon.png?v=1" alt="Torah Codes" style="width:100%;height:100%;object-fit:cover"></div><div class="tool-copy"><div class="tool-name">Torah Codes</div><div class="tool-desc">Explore equal-interval Hebrew letter patterns in the Torah.</div></div><div class="arrow">›</div></a>
-        <a class="tool" href="/stopwatch/"><div class="icon" style="background:#000;padding:0;overflow:hidden"><img src="/stopwatch/icon.png?v=2" alt="Stopwatch" style="width:100%;height:100%;object-fit:cover"></div><div class="tool-copy"><div class="tool-name">Stopwatch</div><div class="tool-desc">A ten second dial that sweeps round and round.</div></div><div class="arrow">›</div></a>
-        <a class="tool" href="/hours/"><div class="icon" style="background:#000;padding:0;overflow:hidden"><img src="/hours/icon.png?v=1" alt="Hours and Total" style="width:100%;height:100%;object-fit:cover"></div><div class="tool-copy"><div class="tool-name">Hours &amp; Total</div><div class="tool-desc">Paste daily hours, set a rate and copy the grand total.</div></div><div class="arrow">›</div></a>
-        <a class="tool" href="/birthday/"><div class="icon" style="background:#000;padding:0;overflow:hidden"><img src="/birthday/icon.png?v=1" alt="Birthday Countdowns" style="width:100%;height:100%;object-fit:cover"></div><div class="tool-copy"><div class="tool-name">Birthday Countdowns</div><div class="tool-desc">Count down to English or Hebrew birthdays, every year.</div></div><div class="arrow">›</div></a>
-        <a class="tool" href="/horizon/"><div class="icon" style="background:#000;padding:0;overflow:hidden"><img src="/horizon/icon.png?v=3" alt="Netz and Shkiya" style="width:100%;height:100%;object-fit:cover"></div><div class="tool-copy"><div class="tool-name">Netz &amp; Shkiya</div><div class="tool-desc">Sunrise and sunset anywhere, against the real skyline.</div></div><div class="arrow">›</div></a>
-        <a class="tool" href="/sunset-weather/"><div class="icon" style="background:#000;padding:0;overflow:hidden"><img src="/sunset-weather/icon.png?v=2" alt="Sunrise and Sunset Weather" style="width:100%;height:100%;object-fit:cover"></div><div class="tool-copy"><div class="tool-name">Sunrise &amp; Sunset Weather</div><div class="tool-desc">Netz and sunset using weather layers along each light path.</div></div><div class="arrow">›</div></a>
-        <a class="tool" href="/simcha-king/"><div class="icon" style="background:#000;padding:0;overflow:hidden"><img src="/simcha-king/icon.png?v=1" alt="Simcha King" style="width:100%;height:100%;object-fit:cover"></div><div class="tool-copy"><div class="tool-name">Simcha King</div><div class="tool-desc">Preview service and package requests for your simcha.</div></div><div class="arrow">›</div></a>
-        <a class="tool" href="/market-edge/"><div class="icon" style="background:#10283b;padding:0;overflow:hidden"><svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true"><path d="M12 12v40h40" fill="none" stroke="#8ba8bd" stroke-width="3" stroke-linecap="round"/><path d="M17 43l11-13 9 5 15-18" fill="none" stroke="#81e1c6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M43 17h9v9" fill="none" stroke="#81e1c6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="tool-copy"><div class="tool-name">Market Edge Lab</div><div class="tool-desc">Test an AI investment strategy against the S&amp;P 500.</div></div><div class="arrow">›</div></a>
-        <a class="tool hidden-tool" href="/catering/"><div class="icon" style="background:#000;padding:0;overflow:hidden"><img src="/catering/icon.png?v=2" alt="Simcha King Planner" style="width:100%;height:100%;object-fit:cover"></div><div class="tool-copy"><div class="tool-name">Simcha King Planner</div><div class="tool-desc">Catering bookings, inventory and combined shopping lists.</div></div><div class="arrow">›</div></a>
-        <a class="tool hidden-tool" href="/rewards/"><div class="icon" style="background:#000;padding:0;overflow:hidden"><img src="/rewards/icon.png?v=1" alt="Page Rewards" style="width:100%;height:100%;object-fit:cover"></div><div class="tool-copy"><div class="tool-name">Page Rewards</div><div class="tool-desc">Track pages, bonus packs, dollars and the balance.</div></div><div class="arrow">›</div></a>
-        <a class="tool hidden-tool" href="/budget/"><div class="icon" style="background:#000;padding:0;overflow:hidden"><img src="/budget/icon.png?v=2" alt="Budget Planner" style="width:100%;height:100%;object-fit:cover"></div><div class="tool-copy"><div class="tool-name">Budget Planner</div><div class="tool-desc">Plan income, expenses, and savings.</div></div><div class="arrow">›</div></a>
-        <a class="tool hidden-tool" href="/care-log/"><div class="icon" style="background:#000;padding:0;overflow:hidden"><img src="/care-log/icon.png?v=1" alt="Care Log" style="width:100%;height:100%;object-fit:cover"></div><div class="tool-copy"><div class="tool-name">Care Log</div><div class="tool-desc">Each child’s medicine times, symptoms and saved timing plan.</div></div><div class="arrow">›</div></a>
-        <a class="tool hidden-tool" href="/qwikpen/"><div class="icon" style="background:#000;padding:0;overflow:hidden"><img src="/qwikpen/icon.png?v=2" alt="QwikPen Click Calculator" style="width:100%;height:100%;object-fit:cover"></div><div class="tool-copy"><div class="tool-name">QwikPen Click Calculator</div><div class="tool-desc">Calculate clicks for a selected dose.</div></div><div class="arrow">›</div></a>
-        <a class="tool hidden-tool" href="/finances/"><div class="icon" style="background:#fff;padding:0;overflow:hidden"><img src="/finances/icon.png?v=4" alt="Money Flow, Cole Healt Consulting LLC" style="width:100%;height:100%;object-fit:cover"></div><div class="tool-copy"><div class="tool-name">Money Flow</div><div class="tool-desc">Income splits, tax savings, and the 10% charity goal.</div></div><div class="arrow">›</div></a>
-        <a class="tool hidden-tool" href="/rental-cash-flow/"><div class="icon" style="background:#000;padding:0;overflow:hidden"><img src="/rental-cash-flow/icon.png?v=1" alt="" style="width:100%;height:100%;object-fit:cover"></div><div class="tool-copy"><div class="tool-name">Rental Cash Flow</div><div class="tool-desc">Track rent, mortgages, and projected bank balances.</div></div><div class="arrow">›</div></a>
-        <a class="tool" href="/prospr/"><div class="icon" style="background:#000;padding:0;overflow:hidden"><img src="/prospr/icon.png?v=1" alt="PROSPR Plan" style="width:100%;height:100%;object-fit:cover"></div><div class="tool-copy"><div class="tool-name">PROSPR Plan</div><div class="tool-desc">Open the full financial workbook as a private dashboard.</div></div><div class="arrow">›</div></a>
-        <a class="tool hidden-tool" href="/school/"><div class="icon" style="background:#000;padding:0;overflow:hidden"><img src="/school/icon.png?v=2" alt="School Calendar" style="width:100%;height:100%;object-fit:cover"></div><div class="tool-copy"><div class="tool-name">School Calendar</div><div class="tool-desc">Yeshiva K&rsquo;tana and Miriam&rsquo;s kindergarten, 2026 to 2027.</div></div><div class="arrow">›</div></a>
-      </div>
-    </section>
-
-    <!-- ===== Games ===== -->
-    <section class="swipe-page" data-page="2" aria-label="Games">
-      <div class="tools">
-        <a class="tool" href="/chess/"><div class="icon" style="background:#000;padding:0;overflow:hidden"><img src="/chess/icon.png?v=2" alt="Chess" style="width:100%;height:100%;object-fit:cover"></div><div class="tool-copy"><div class="tool-name">Chess</div><div class="tool-desc">Play the computer or pass and play.</div></div><div class="arrow">›</div></a>
-        <a class="tool" href="/sudoku/"><div class="icon" style="background:#000;padding:0;overflow:hidden"><img src="/sudoku/icon.png?v=2" alt="Sudoku" style="width:100%;height:100%;object-fit:cover"></div><div class="tool-copy"><div class="tool-name">Sudoku</div><div class="tool-desc">Generate, solve, check, save, and print puzzles.</div></div><div class="arrow">›</div></a>
-        <a class="tool" href="/tic-tac-toe/"><div class="icon" style="background:#000;padding:0;overflow:hidden"><img src="/tic-tac-toe/icon.png?v=2" alt="Tic-Tac-Toe" style="width:100%;height:100%;object-fit:cover"></div><div class="tool-copy"><div class="tool-name">Tic-Tac-Toe</div><div class="tool-desc">Two players, or play against your phone.</div></div><div class="arrow">›</div></a>
-      </div>
+    <section class="block" aria-labelledby="categories-heading">
+      <div class="block-head"><h2 id="categories-heading">Browse by category</h2></div>
+      <div class="categories" id="categories"></div>
     </section>
   </div>
-
-  <div id="cj-share"></div>
-  <script src="/assets/share-widget.js" defer></script>
-
-  <div class="container">
-    <footer>© <span id="year"></span> CJ Portal</footer>
+  <section class="block" id="results" aria-labelledby="results-heading" hidden>
+    <div class="results-head">
+      <a class="back" href="#" id="back-home" aria-label="Home">Home</a>
+      <h2 id="results-heading" tabindex="-1"></h2>
+    </div>
+    <div class="apps" id="result-apps"></div>
+  </section>
+  <footer class="foot"><span>© <time id="year"></time> CJ Portal</span><div id="cj-share"></div></footer>
+</main>
+<dialog id="pin-dialog" aria-labelledby="pin-dialog-heading">
+  <div class="dialog-head">
+    <div><h2 id="pin-dialog-heading">Edit pins</h2><p id="pin-count"></p><div class="feedback" id="feedback" role="status"></div></div>
+    <form method="dialog"><button class="text-button" type="submit">Done</button></form>
   </div>
+  <div class="dialog-body"><div class="apps" id="pin-options"></div></div>
+</dialog>
+<script>
+'use strict';
+const catalog = [
+  {id:"everyday", name:"Everyday", desc:"Lists, QR codes, and quick utilities", color:"blue", apps:[
+    {"href":"/groceries/","hidden":false,"name":"Shopping List","desc":"Create and manage grocery lists.","id":"groceries","icon":"/groceries/icon.png?v=2","alt":"Shopping List"},
+    {"href":"/qr-code/","hidden":false,"name":"QR Code Creator","desc":"Make QR codes for links, email, phone, and Wi-Fi.","id":"qr-code","icon":"/qr-code/icon.png?v=2","alt":"QR Code Creator"},
+    {"href":"/stopwatch/","hidden":false,"name":"Stopwatch","desc":"A ten second dial that sweeps round and round.","id":"stopwatch","icon":"/stopwatch/icon.png?v=2","alt":"Stopwatch"},
+    {"href":"/braille/","hidden":false,"name":"Braille Translator","desc":"Translate English or Hebrew text into Braille.","id":"braille","icon":"/braille/icon.png?v=2","alt":"Braille Translator"}
+  ]},
+  {id:"money", name:"Money & Property", desc:"Budgets, investments, and rentals", color:"green", apps:[
+    {"href":"/rental-cash-flow/","hidden":true,"name":"Rental Cash Flow","desc":"Track rent, mortgages, and projected bank balances.","id":"rental-cash-flow","icon":"/rental-cash-flow/icon.png?v=1","alt":""},
+    {"href":"/finances/","hidden":true,"name":"Money Flow","desc":"Income splits, tax savings, and the 10% charity goal.","id":"finances","icon":"/finances/icon.png?v=4","alt":"Money Flow, Cole Healt Consulting LLC"},
+    {"href":"/budget/","hidden":true,"name":"Budget Planner","desc":"Plan income, expenses, and savings.","id":"budget","icon":"/budget/icon.png?v=2","alt":"Budget Planner"},
+    {"href":"/prospr/","hidden":false,"name":"PROSPR Plan","desc":"Open the full financial workbook as a private dashboard.","id":"prospr","icon":"/prospr/icon.png?v=1","alt":"PROSPR Plan"},
+    {"href":"/market-edge/","hidden":false,"name":"Market Edge Lab","desc":"Test an AI investment strategy against the S&P 500.","id":"market-edge"}
+  ]},
+  {id:"family", name:"Family & Health", desc:"School, birthdays, and care", color:"berry", apps:[
+    {"href":"/birthday/","hidden":false,"name":"Birthday Countdowns","desc":"Count down to English or Hebrew birthdays, every year.","id":"birthday","icon":"/birthday/icon.png?v=1","alt":"Birthday Countdowns"},
+    {"href":"/school/","hidden":true,"name":"School Calendar","desc":"Yeshiva K’tana and Miriam’s kindergarten, 2026 to 2027.","id":"school","icon":"/school/icon.png?v=2","alt":"School Calendar"},
+    {"href":"/rewards/","hidden":true,"name":"Page Rewards","desc":"Track pages, bonus packs, dollars and the balance.","id":"rewards","icon":"/rewards/icon.png?v=1","alt":"Page Rewards"},
+    {"href":"/care-log/","hidden":true,"name":"Care Log","desc":"Each child’s medicine times, symptoms and saved timing plan.","id":"care-log","icon":"/care-log/icon.png?v=1","alt":"Care Log"},
+    {"href":"/qwikpen/","hidden":true,"name":"QwikPen Click Calculator","desc":"Calculate clicks for a selected dose.","id":"qwikpen","icon":"/qwikpen/icon.png?v=2","alt":"QwikPen Click Calculator"}
+  ]},
+  {id:"work", name:"Work & Events", desc:"Hours, printing, and planning", color:"gold", apps:[
+    {"href":"/hours/","hidden":false,"name":"Hours & Total","desc":"Paste daily hours, set a rate and copy the grand total.","id":"hours","icon":"/hours/icon.png?v=1","alt":"Hours and Total"},
+    {"href":"/label-cropper/","hidden":false,"name":"PDF Label Cropper","desc":"Crop PDF labels for sharp 4×6 or 6×4 printing.","id":"label-cropper","icon":"/label-cropper/icon.png?v=1","alt":"PDF Label Cropper"},
+    {"href":"/simcha-king/","hidden":false,"name":"Simcha King","desc":"Preview service and package requests for your simcha.","id":"simcha-king","icon":"/simcha-king/icon.png?v=1","alt":"Simcha King"},
+    {"href":"/catering/","hidden":true,"name":"Simcha King Planner","desc":"Catering bookings, inventory and combined shopping lists.","id":"catering","icon":"/catering/icon.png?v=2","alt":"Simcha King Planner"}
+  ]},
+  {id:"jewish", name:"Jewish Life", desc:"Zmanim, sunset, and Torah", color:"violet", apps:[
+    {"href":"/horizon/","hidden":false,"name":"Netz & Shkiya","desc":"Sunrise and sunset anywhere, against the real skyline.","id":"horizon","icon":"/horizon/icon.png?v=3","alt":"Netz and Shkiya"},
+    {"href":"/sunset-weather/","hidden":false,"name":"Sunrise & Sunset Weather","desc":"Netz and sunset using weather layers along each light path.","id":"sunset-weather","icon":"/sunset-weather/icon.png?v=2","alt":"Sunrise and Sunset Weather"},
+    {"href":"/torah-codes/","hidden":false,"name":"Torah Codes","desc":"Explore equal-interval Hebrew letter patterns in the Torah.","id":"torah-codes","icon":"/torah-codes/icon.png?v=1","alt":"Torah Codes"}
+  ]},
+  {id:"play", name:"Music & Games", desc:"Music, chess, and puzzles", color:"teal", apps:[
+    {"href":"/music/","hidden":false,"name":"CJ Music","desc":"Browse and play the full catalog.","id":"music","icon":"/music/logo.png?v=2","alt":"CJ Music"},
+    {"href":"https://suno.com/@cjaffa","hidden":false,"name":"Suno Music","desc":"Listen to my music on Suno.","id":"suno","icon":"/home/suno-icon.png?v=2","alt":"Suno Music"},
+    {"href":"/chess/","hidden":false,"name":"Chess","desc":"Play the computer or pass and play.","id":"chess","icon":"/chess/icon.png?v=2","alt":"Chess"},
+    {"href":"/sudoku/","hidden":false,"name":"Sudoku","desc":"Generate, solve, check, save, and print puzzles.","id":"sudoku","icon":"/sudoku/icon.png?v=2","alt":"Sudoku"},
+    {"href":"/tic-tac-toe/","hidden":false,"name":"Tic-Tac-Toe","desc":"Two players, or play against your phone.","id":"tic-tac-toe","icon":"/tic-tac-toe/icon.png?v=2","alt":"Tic-Tac-Toe"}
+  ]}
+];
+const $ = id => document.getElementById(id);
+const all = catalog.flatMap(group => group.apps.map(app => ({...app,group})));
+const defaults = ['groceries','horizon','hours','qr-code'];
+const pinKey = 'cjPortalHomePinsV1';
+const hiddenKey = 'cjAppsHiddenToolsVisible';
+const limit = 4;
+const query = $('query');
+const dialog = $('pin-dialog');
 
-  <script>
-    const secretLogo=document.getElementById("secretLogo");
-    const hiddenTools=[...document.querySelectorAll(".hidden-tool")];
-    let clicks=0,clickTimer;
-    function setHiddenToolsVisible(show){hiddenTools.forEach(tool=>tool.classList.toggle("show",show));localStorage.setItem("cjAppsHiddenToolsVisible",show?"yes":"no")}
-    setHiddenToolsVisible(localStorage.getItem("cjAppsHiddenToolsVisible")==="yes");
-    secretLogo.addEventListener("click",()=>{clicks++;clearTimeout(clickTimer);if(clicks>=3){const showing=hiddenTools.some(tool=>tool.classList.contains("show"));setHiddenToolsVisible(!showing);clicks=0;return}clickTimer=setTimeout(()=>{clicks=0},1200)});
-    document.getElementById("year").textContent=new Date().getFullYear();
+function load(key, fallback) {
+  try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
+  catch { return fallback; }
+}
+function save(key, value) {
+  try { localStorage.setItem(key,JSON.stringify(value)); }
+  catch {}
+}
+function readPins() {
+  const stored = load(pinKey,defaults);
+  return Array.isArray(stored) ? [...new Set(stored.filter(id => all.some(app => app.id === id)))].slice(0,limit) : defaults;
+}
+let pins = readPins();
+function readHidden() {
+  try { return localStorage.getItem(hiddenKey) === 'yes'; }
+  catch { return false; }
+}
+let showHidden = readHidden();
+let logoTaps = 0;
+let logoTimer;
 
-    const miniHeader=document.getElementById("miniHeader");
-    function updateMiniHeader(){
-      miniHeader.classList.toggle("show", secretLogo.getBoundingClientRect().bottom<0);
-    }
-    window.addEventListener("scroll",updateMiniHeader,{passive:true});
-    window.addEventListener("resize",updateMiniHeader);
-    updateMiniHeader();
-    document.getElementById("miniBrand").addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
-
-    /* ===== Swipeable tab pages ===== */
-    const swiper = document.getElementById("swiper");
-    const tabs = [...document.querySelectorAll(".tab")];
-    const indicator = document.getElementById("tabIndicator");
-    const PAGES = tabs.length;
-
-    function applyFromRatio(ratio){
-      indicator.style.transform = `translateX(${ratio*100}%)`;
-      const nearest = Math.round(ratio);
-      tabs.forEach((t,i)=>t.classList.toggle("on", i===nearest));
-    }
-    function currentRatio(){
-      const max = swiper.scrollWidth - swiper.clientWidth;
-      if (max <= 0) return 0;
-      return (swiper.scrollLeft / swiper.clientWidth);
-    }
-    function onSwiperScroll(){ applyFromRatio(currentRatio()); }
-    swiper.addEventListener("scroll", onSwiperScroll, {passive:true});
-    window.addEventListener("resize", onSwiperScroll);
-
-    tabs.forEach(btn=>{
-      btn.addEventListener("click", ()=>{
-        const i = parseInt(btn.dataset.page, 10);
-        swiper.scrollTo({ left: i * swiper.clientWidth, behavior: "smooth" });
-      });
-    });
-
-    /* Mouse drag-to-swipe (desktop) */
-    let isDown=false, startX=0, startScroll=0, dragged=false;
-    swiper.addEventListener("mousedown", e=>{
-      isDown=true; dragged=false; startX=e.pageX; startScroll=swiper.scrollLeft;
-      swiper.classList.add("dragging");
-    });
-    window.addEventListener("mousemove", e=>{
-      if(!isDown) return;
-      const dx = e.pageX - startX;
-      if(Math.abs(dx) > 4) dragged = true;
-      swiper.scrollLeft = startScroll - dx;
-    });
-    window.addEventListener("mouseup", ()=>{
-      if(!isDown) return;
-      isDown=false;
-      swiper.classList.remove("dragging");
-      if(dragged){
-        const i = Math.round(currentRatio());
-        swiper.scrollTo({ left: i * swiper.clientWidth, behavior: "smooth" });
-      }
-    });
-    swiper.addEventListener("click", e=>{
-      if(dragged){ e.preventDefault(); e.stopPropagation(); dragged=false; }
-    }, true);
-
-    /* ===== Remember scroll + tab position (e.g. after Back from an outbound link) ===== */
-    const STATE_KEY = "cjHomeState";
-    let saveTimer;
-    function saveState(){
-      clearTimeout(saveTimer);
-      saveTimer = setTimeout(()=>{
-        try{
-          sessionStorage.setItem(STATE_KEY, JSON.stringify({
-            page: Math.round(currentRatio()),
-            scrollY: window.scrollY
-          }));
-        }catch(e){}
-      }, 120);
-    }
-    window.addEventListener("scroll", saveState, {passive:true});
-    swiper.addEventListener("scroll", saveState, {passive:true});
-    window.addEventListener("pagehide", ()=>{
-      try{
-        sessionStorage.setItem(STATE_KEY, JSON.stringify({ page: Math.round(currentRatio()), scrollY: window.scrollY }));
-      }catch(e){}
-    });
-
-    function readSavedState(){
-      try{ return JSON.parse(sessionStorage.getItem(STATE_KEY)); }catch(e){ return null; }
-    }
-    // Restore the tab/page immediately - doesn't depend on images/fonts finishing.
-    const savedState = readSavedState();
-    if(savedState && Number.isInteger(savedState.page)){
-      swiper.scrollLeft = savedState.page * swiper.clientWidth;
-      applyFromRatio(savedState.page);
-    }
-    // Restore vertical scroll only once everything (incl. the logo image) has
-    // finished loading, so a late layout shift doesn't undo/clamp it.
-    function restoreScrollY(){
-      const st = readSavedState();
-      if(st && Number.isFinite(st.scrollY)) window.scrollTo(0, st.scrollY);
-      updateMiniHeader();
-    }
-    if(document.readyState === "complete") restoreScrollY();
-    else window.addEventListener("load", restoreScrollY, { once: true });
-
-    onSwiperScroll();
-  </script>
+function esc(value) {
+  return String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+}
+function shown() {
+  return all.filter(app => showHidden || !app.hidden);
+}
+function appLink(app) {
+  return 'href="'+esc(app.href)+'"'+(app.href.startsWith('/') ? '' : ' target="_blank" rel="noopener"');
+}
+function icon(group) {
+  return '<span class="category-icon '+esc(group.color)+'"><img src="/home/categories/'+esc(group.id)+'.png?v=1" alt=""></span>';
+}
+function pinCard(app) {
+  return '<a class="pin" '+appLink(app)+'>'+
+    (app.icon ? '<img src="'+esc(app.icon)+'" alt="">' : icon(app.group))+'<b>'+esc(app.name)+'</b></a>';
+}
+function toolCard(app) {
+  const pinned = pins.includes(app.id);
+  return '<article class="app-row"><a class="tool'+(app.hidden ? ' hidden-tool' : '')+'" '+appLink(app)+'>'+
+    (app.icon ? '<img class="app-icon" src="'+esc(app.icon)+'" alt="'+esc(app.alt || '')+'">' : icon(app.group))+
+    '<div><h3 class="tool-name">'+esc(app.name)+'</h3><p>'+esc(app.desc)+'</p></div></a>'+
+    '<button class="star" type="button" data-pin="'+esc(app.id)+'" aria-label="Pin '+esc(app.name)+'" aria-pressed="'+pinned+'">'+(pinned ? '★' : '☆')+'</button></article>';
+}
+function render() {
+  const visible = shown();
+  const current = catalog.find(group => '#'+group.id === location.hash);
+  const terms = query.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const searching = terms.length > 0;
+  $('directory').hidden = Boolean(current || searching);
+  $('results').hidden = !(current || searching);
+  $('clear-query').hidden = !query.value;
+  if (current || searching) {
+    $('pins').replaceChildren();
+    $('categories').replaceChildren();
+    const matches = visible.filter(app => searching
+      ? terms.every(term => [app.name,app.desc,app.group.name].join(' ').toLowerCase().includes(term))
+      : app.group.id === current.id);
+    $('results-heading').textContent = searching ? 'Search results' : current.name;
+    $('result-apps').innerHTML = matches.length ? matches.map(toolCard).join('') : '<p class="empty">No apps found.</p>';
+  } else {
+    $('result-apps').replaceChildren();
+    $('pins').innerHTML = pins.map(id => visible.find(app => app.id === id)).filter(Boolean).map(pinCard).join('') ||
+      '<p class="empty">Use Edit pins to add shortcuts.</p>';
+    $('categories').innerHTML = catalog.map(group => '<a class="category" href="#'+group.id+'">'+icon(group)+
+      '<div><h3>'+esc(group.name)+'</h3><p>'+esc(group.desc)+'</p></div></a>').join('');
+  }
+  if (dialog.open) {
+    $('pin-count').textContent = pins.length+' of '+limit+' pinned';
+    $('pin-options').innerHTML = visible.map(toolCard).join('');
+  }
+}
+function home() {
+  query.value = '';
+  if (location.hash) history.pushState(null,'',location.pathname+location.search);
+  else history.replaceState(null,'');
+  render();
+  window.scrollTo(0,0);
+}
+function togglePin(id, container) {
+  if (!shown().some(app => app.id === id)) return;
+  if (pins.includes(id)) pins = pins.filter(item => item !== id);
+  else if (pins.length < limit) pins = [...pins,id];
+  else {
+    if (!dialog.open) dialog.showModal();
+    render();
+    $('feedback').textContent = 'Unpin an app to make room for another.';
+    return;
+  }
+  save(pinKey,pins);
+  $('feedback').textContent = '';
+  render();
+  container.querySelector('[data-pin="'+id+'"]')?.focus();
+}
+function saveSearch() {
+  history.replaceState({query:query.value},'');
+  render();
+}
+query.value = history.state?.query || '';
+query.addEventListener('input',saveSearch);
+$('clear-query').addEventListener('click',() => {query.value='';saveSearch();query.focus();});
+$('back-home').addEventListener('click',event => {event.preventDefault();home();$('categories').querySelector('a').focus();});
+dialog.addEventListener('close',() => $('pin-options').replaceChildren());
+$('edit-pins').addEventListener('click',() => {dialog.showModal();$('feedback').textContent='';render();});
+$('brand-home').addEventListener('click',event => {event.preventDefault();home();});
+$('secretLogo').addEventListener('click',() => {
+  clearTimeout(logoTimer);
+  if (++logoTaps === 3) {
+    showHidden = !showHidden;
+    try { localStorage.setItem(hiddenKey,showHidden ? 'yes' : 'no'); } catch {}
+    logoTaps = 0;
+    render();
+  } else logoTimer = setTimeout(() => {logoTaps=0;},1200);
+});
+for (const container of [$('result-apps'),$('pin-options')]) {
+  container.addEventListener('click',event => {
+    const button = event.target.closest('[data-pin]');
+    if (button) togglePin(button.dataset.pin,container);
+  });
+}
+window.addEventListener('popstate',() => {query.value = history.state?.query || '';render();});
+window.addEventListener('hashchange',() => {
+  render();
+  if (!$('results').hidden) $('results-heading').focus();
+});
+window.addEventListener('storage',event => {
+  if (event.key === hiddenKey || event.key === null) showHidden = readHidden();
+  if (event.key === pinKey || event.key === null) pins = readPins();
+  if (event.key !== hiddenKey && event.key !== pinKey && event.key !== null) return;
+  render();
+});
+$('year').textContent = new Date().getFullYear();
+render();
+</script>
+<script src="/assets/share-widget.js" defer></script>
 <script src="/assets/cj-refresh.js" defer></script>
 </body>
 </html>
