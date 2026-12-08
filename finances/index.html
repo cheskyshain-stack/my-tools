@@ -305,7 +305,8 @@
     <img class="lock-logo" src="/finances/icon.png?v=4" alt="Cole Healt Consulting LLC logo">
     <div class="lock-title">Money Flow</div>
     <div class="lock-company">Cole Healt Consulting LLC</div>
-    <div class="lock-sub" id="lockSub">Enter your PIN</div>
+    <div class="lock-sub" id="lockSub" role="status" aria-live="polite">Enter your PIN</div>
+    <p class="hint" style="font-size:11px;margin-top:7px">A correct PIN is remembered here for 7 days.</p>
     <div class="dots" id="pinDots"><span></span><span></span><span></span><span></span></div>
     <div class="keypad" id="keypad">
       <button type="button" data-key="1">1</button>
@@ -768,6 +769,13 @@
   </div>
 
   <div class="card">
+    <h2>PIN access</h2>
+    <p class="hint">A correct PIN keeps this browser open for 7 days. Reopening does not restart the week. Lock now if you want the PIN sooner.</p>
+    <p class="hint" id="pinSessionStatus" style="margin-top:10px"></p>
+    <div class="btnrow" style="margin-top:14px"><button class="btn ghost" id="lockNow" type="button">Lock now</button></div>
+  </div>
+
+  <div class="card">
     <h2>Automatic weekly backup</h2>
     <p class="hint">Once a week the page saves a copy to your downloads by itself. A browser will not let a page start a
       download before you have touched it, so it waits for your first tap on the page and saves the file then.</p>
@@ -822,6 +830,104 @@
   var entry = "";
   var locked = document.body.classList.contains("locked");
 
+  var PIN_SESSION_KEY = "cjFinancesPinSessionV1";
+  var PIN_WEEK = 7 * 24 * 60 * 60 * 1000;
+  var pinSession = null;
+  var pinPersistent = false;
+  var pinExpiryTimer = null;
+  var pinCheckTimer = null;
+  var pinBusy = false;
+
+  function validPinSession(record) {
+    return !!record && record.version === 1 && record.pinHash === PIN_HASH &&
+      Number.isSafeInteger(record.verifiedAt) && record.verifiedAt <= Date.now() &&
+      Date.now() - record.verifiedAt < PIN_WEEK;
+  }
+
+  function readPinSession() {
+    try {
+      var record = JSON.parse(localStorage.getItem(PIN_SESSION_KEY));
+      return validPinSession(record) ? record : null;
+    } catch (err) { return null; }
+  }
+
+  function rememberPin() {
+    pinSession = { version: 1, pinHash: PIN_HASH, verifiedAt: Date.now() };
+    pinPersistent = false;
+    try {
+      localStorage.setItem(PIN_SESSION_KEY, JSON.stringify(pinSession));
+      pinPersistent = true;
+    } catch (err) { /* A correct PIN still opens this tab when storage is blocked. */ }
+  }
+
+  function lockScreen(message) {
+    clearTimeout(pinExpiryTimer);
+    clearTimeout(pinCheckTimer);
+    pinBusy = false;
+    entry = "";
+    locked = true;
+    pinSession = null;
+    pinPersistent = false;
+    document.body.classList.add("locked");
+    var sub = document.getElementById("lockSub");
+    sub.textContent = message || "Enter your PIN";
+    sub.classList.remove("bad");
+    document.getElementById("lock").classList.remove("shake");
+    paintDots();
+    clearTimeout(syncTimer);
+    dataKey = null;
+    disarmBackup();
+    if (document.activeElement && !document.activeElement.closest("#lock")) {
+      document.activeElement.blur();
+    }
+  }
+
+  function checkPinSession() {
+    if (locked) { return false; }
+    var current = pinSession;
+    if (pinPersistent) {
+      try { current = JSON.parse(localStorage.getItem(PIN_SESSION_KEY)); }
+      catch (err) { /* Keep the already verified in-memory session until it expires. */ }
+    }
+    if (!validPinSession(current)) {
+      lockScreen("Enter your PIN to continue");
+      return false;
+    }
+    pinSession = current;
+    clearTimeout(pinExpiryTimer);
+    pinExpiryTimer = setTimeout(checkPinSession, pinSession.verifiedAt + PIN_WEEK - Date.now());
+    return true;
+  }
+
+  function renderPinAccess() {
+    var status = document.getElementById("pinSessionStatus");
+    if (locked || !validPinSession(pinSession)) { status.textContent = "Enter your PIN to open Money Flow."; }
+    else if (!pinPersistent) { status.textContent = "PIN accepted for this tab. Browser storage could not remember it for reopening."; }
+    else { status.textContent = "PIN needed again on " + new Date(pinSession.verifiedAt + PIN_WEEK).toLocaleString(undefined, {month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZoneName:"short"}) + "."; }
+  }
+
+  function guardPinSession(e) {
+    var wasLocked = locked;
+    if (!locked) { checkPinSession(); }
+    if (locked && !(e.target && e.target.closest && e.target.closest("#lock"))) {
+      if (wasLocked && e.type === "keydown") { return; }
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    }
+  }
+  ["pointerdown", "click", "keydown"].forEach(function (type) {
+    document.addEventListener(type, guardPinSession, true);
+  });
+  window.addEventListener("pageshow", function () { if (!locked) { checkPinSession(); } });
+  window.addEventListener("storage", function (e) {
+    if (e.key !== PIN_SESSION_KEY && e.key !== null) { return; }
+    if (!locked) { checkPinSession(); }
+  });
+  document.getElementById("lockNow").addEventListener("click", function () {
+    try { localStorage.removeItem(PIN_SESSION_KEY); } catch (err) { /* Lock this view even if storage is blocked. */ }
+    lockScreen();
+  });
+
   function hashPin(str) {
     var h = 0x811c9dc5;
     for (var i = 0; i < str.length; i++) {
@@ -839,33 +945,38 @@
   }
 
   function wrongPin() {
-    var lock = document.getElementById("lock");
-    var sub = document.getElementById("lockSub");
-    sub.textContent = "Not that one. Try again.";
-    sub.classList.add("bad");
-    lock.classList.add("shake");
-    setTimeout(function () { lock.classList.remove("shake"); }, 420);
     entry = "";
     paintDots();
+    // In the portal, return to its home document without nesting another shell.
+    location.replace(window === window.top ? "/" : "/home/");
   }
 
-  function unlock() {
+  function unlock(verified) {
+    if (verified) { rememberPin(); }
+    if (!validPinSession(pinSession)) { return; }
     locked = false;
+    entry = "";
+    pinBusy = false;
+    paintDots();
     document.body.classList.remove("locked");
-    wakeKey().then(function (ok) { if (ok) { syncNow(true); } });
+    checkPinSession();
+    if (locked) { return; }
+    wakeKey().then(function (ok) { if (ok && !locked) { syncNow(true); } });
     renderAll();
   }
 
   function pinKey(k) {
-    if (!locked) { return; }
+    if (!locked || pinBusy) { return; }
     if (k === "back") { entry = entry.slice(0, -1); paintDots(); return; }
     if (!/^[0-9]$/.test(k) || entry.length >= 4) { return; }
     entry += k;
     paintDots();
     if (entry.length === 4) {
       var typed = entry;
-      setTimeout(function () {
-        if (hashPin(typed) === PIN_HASH) { unlock(); } else { wrongPin(); }
+      pinBusy = true;
+      pinCheckTimer = setTimeout(function () {
+        pinBusy = false;
+        if (hashPin(typed) === PIN_HASH) { unlock(true); } else { wrongPin(); }
       }, 90);
     }
   }
@@ -877,7 +988,7 @@
   document.addEventListener("keydown", function (e) {
     if (!locked) { return; }
     if (e.key === "Backspace") { e.preventDefault(); pinKey("back"); }
-    else if (/^[0-9]$/.test(e.key)) { pinKey(e.key); }
+    else if (/^[0-9]$/.test(e.key)) { e.preventDefault(); pinKey(e.key); }
   });
 
   /* ===================== The shape of things ====================== */
@@ -1057,7 +1168,8 @@
   // opened from the portal has no such touch yet. So when a backup is due, the
   // first tap anywhere other than the banner is what actually writes the file.
   function firstTouch(e) {
-    if (e.target && e.target.closest && e.target.closest("#backupBanner")) { return; }
+    if (locked) { disarmBackup(); return; }
+    if (e.target && e.target.closest && e.target.closest("#backupBanner, #lockNow")) { return; }
     disarmBackup();
     if (backupDue()) { writeBackup(true); }
   }
@@ -1429,7 +1541,7 @@
   // repeat. Twice is plenty for one person with two devices.
   function syncNow(quiet) {
     var sync = sy();
-    if (!sync.on || !dataKey) { return Promise.resolve(false); }
+    if (locked || !sync.on || !dataKey) { return Promise.resolve(false); }
     if (syncing) { return Promise.resolve(false); }
     syncing = true;
     setNote("Syncing");
@@ -1616,6 +1728,7 @@
     var sync = sy();
     if (!sync.on || !sync.keyRaw || !haveCrypto()) { return Promise.resolve(false); }
     return importDataKey(unb64(sync.keyRaw)).then(function (k) {
+      if (locked) { return false; }
       dataKey = k;
       return true;
     }).catch(function () { return false; });
@@ -2368,6 +2481,7 @@
   }
 
   function renderData() {
+    renderPinAccess();
     txt("dataWhere", sy().on
       ? "This browser holds it, and a sealed copy sits on the sync server for your other devices. Clearing your " +
         "browser data would take the copy here with it, so keep exporting now and then: an export is plain and " +
@@ -2683,7 +2797,11 @@
 
   // Left open for days, a tab should still notice when the week is up.
   document.addEventListener("visibilitychange", function () {
-    if (document.visibilityState === "visible") { renderBackup(); syncNow(true); }
+    if (document.visibilityState === "visible") {
+      if (!locked) { checkPinSession(); }
+      renderBackup();
+      syncNow(true);
+    }
     else { clearTimeout(syncTimer); syncNow(true); }
   });
   /* ------------------------- the Tiller inbox ------------------------ */
@@ -2918,9 +3036,10 @@
   setupDates();
   el("tillerFrom").value = latestTxnDate();
   renderAll();
-  // Pick the key back up and see what the other device has been doing. Behind
-  // the lock nothing happens: no key is loaded until the PIN is accepted.
-  if (!locked) { wakeKey().then(function (ok) { if (ok) { syncNow(true); } }); }
+  // Restore only a still-valid week from this browser. Opening the app never
+  // renews it. Keep the ledger hidden until the record has been checked.
+  pinSession = readPinSession();
+  if (pinSession) { pinPersistent = true; unlock(false); }
 })();
 </script>
 <script src="/assets/cj-refresh.js" defer></script>

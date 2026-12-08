@@ -14,7 +14,7 @@
     "test:catering": "node catering-test.mjs && node catering-operations-test.mjs && node catering-database-test.mjs && node catering-cloud-test.mjs && node catering-invite-test.mjs && node catering-shopping-test.mjs && node catering-supplier-orders-test.mjs && node catering-pricing-test.mjs && node catering-finance-test.mjs && node catering-quick-payment-test.mjs && node catering-sms-test.mjs",
     "test:prospr": "node prospr-test.mjs",
     "test:rewards": "node rewards-test.mjs",
-    "test:money-flow": "node money-flow-light-test.mjs",
+    "test:money-flow": "node money-flow-light-test.mjs && node money-flow-pin-test.mjs",
     "test:school": "node school-test.mjs && node school-call-test.mjs",
     "test:qwikpen": "node qwikpen-test.mjs",
     "test:care-log": "node care-log-engine-test.mjs && node care-log-test.mjs && node care-log-timeline-test.mjs && node care-log-browse-test.mjs && node care-log-courses-engine-test.mjs && node care-log-courses-test.mjs",

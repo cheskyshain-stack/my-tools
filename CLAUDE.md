@@ -86,8 +86,17 @@ failed deploy. When a card icon changes, bump the stamp on its `src` in
 
 Money Flow opens on a PIN screen. The body ships with `class="locked"`, CSS hides
 everything but the lock, and the class comes off only when the four digits hash to the
-constant in the script, so nothing is painted before it is unlocked. It relocks on every
-load, and the weekly backup does not arm while it is up. Be honest with the user about
+constant in the script, so nothing is painted before it is unlocked. A correct PIN is
+remembered for exactly seven elapsed days in this browser, with the original verification
+time in `cjFinancesPinSessionV1`, separate from the ledger. Opening/reloading never renews
+that timestamp. Missing, malformed, future, expired or different-PIN records keep it
+locked. Open tabs recheck at expiry, on resume/pageshow and before interaction. Data >
+Lock now clears the remembered week and relocks other open tabs. If browser storage is
+blocked, the correct PIN opens only the current tab. A wrong PIN quietly returns to the
+CJ Portal home page, using its existing home document inside the iframe, without an
+error or a flash of ledger content. The weekly backup does not arm while the PIN is up;
+locking also clears the in-memory sync key. Never put this browser's access record in
+financial backups or sync payloads. Be honest with the user about
 what this is: a screen lock for a phone in someone else's hand. The page is public and
 the ledger is in `localStorage` either way, so it is not privacy.
 

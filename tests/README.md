@@ -95,8 +95,13 @@ Serve the repository root on a fresh unused port, then run
 The suite measures the light PIN screen and all seven panels at four viewport sizes,
 checks readable text contrast, new logo assets and install metadata, hidden portal
 navigation, seeded ledger preservation, pending transfers, account balances, charity
-obligations, business-entry previews, backup export, reload locking and disabled sync.
+obligations, business-entry previews, backup export, remembered reload access and disabled sync.
 It uses isolated sample data and makes no sync-server requests.
+The PIN suite also verifies quiet wrong-PIN navigation, correct-PIN persistence
+across reload/new tab/browser restart, unchanged expiry during reuse, the exact
+seven-day boundary, open-tab/resume expiry, manual and cross-tab revocation,
+malformed/future/different-PIN tokens, blocked storage, absence of browser trust in
+financial backups, four screen sizes and correct portal iframe navigation.
 
 ## Page Rewards
 
