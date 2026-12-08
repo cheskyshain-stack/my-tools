@@ -491,6 +491,31 @@ so this is the only way to see it.
 sideways when loaded in the frame, though not when opened directly. Verified against the
 pre-change shell: identical. Separate job.
 
+## Shopping List deletion and recovery
+
+`groceries/` keeps the existing `shain_flux_elite` object with `main`, `got` and
+`no` arrays. Loading/rendering must not rewrite that saved list. Deletion uses
+an opaque, contrasting 44px trash button and a separate confirmation dialog,
+with Cancel initially focused. Got/Missing remain moves, with a visible Back.
+Reset also confirms and archives every item instead of permanently clearing it.
+
+`cjGroceriesDeletedV1` holds `{version:1, entries:[{id,item,from,deletedAt}]}`.
+Save this recovery copy before removing the active item. Restore the active copy
+before removing the recovery entry. If either write fails, keep at least one
+copy and show a visible error; retrying restore must not duplicate the quantity.
+Recently deleted persists across reloads. Undo restores only the latest deleted
+batch, not an old snapshot, so later additions survive. Preserve quantities,
+original buckets and IDs, allocating a fresh ID on a collision. Do not silently
+purge archive entries or claim to recover deletions made by the old app, which
+kept no recovery history. These records stay in this browser, not on a server.
+
+Read latest saved data before a change; stale confirmations must not delete a
+different item after another tab moves the target. Storage updates and startup
+must preserve a focused composer, including text typed before the iframe's script
+finished loading. Render item names as text. The composer stays in normal flow
+under the tabs. Read `groceries/README.md` and run `npm run test:groceries` from
+`tests/` on a fresh port before changing this behavior.
+
 ## An input the keyboard cannot reach
 
 Android does not shrink the layout viewport when the keyboard opens, so

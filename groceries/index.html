@@ -4,9 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#f4f6fb">
-<title> MyGroceries</title>
+<title>Shopping List | CJ Portal</title>
 <link rel="manifest" href="/groceries/manifest.json?v=5">
 <link rel="apple-touch-icon" href="/groceries/icon.png?v=5">
+<link rel="icon" href="/groceries/icon.png?v=5">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Shopping List">
@@ -206,6 +207,25 @@ nav button.active{background:linear-gradient(140deg,#205bb0,#194783);border-colo
 }
 </style>
 
+<style id="groceries-recovery-style">
+
+/* Keep all row controls legible on the light cards. */
+.actions button{min-width:40px;min-height:44px;height:44px;padding-inline:9px}
+.actions .btn-del{min-width:44px;color:#a3223c;background:#fff0f3;border:1px solid #e4b9c3;border-radius:9px}
+.actions .btn-del svg{width:20px;height:20px}
+.actions .btn-back{color:#194894;background:#e4edf7}
+.qty-btn{width:30px;height:36px;flex:none}
+.qty-area{min-width:0;flex:none}.item-name{min-width:0}.item{gap:7px}
+.recovery-tools{flex:none;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;width:min(100%,650px);padding:0 12px 8px;margin:auto}
+.recovery-button{min-height:44px;padding:9px 12px;border-radius:10px;border:1px solid #c6d5e9;background:#edf3fc;color:#194894;font:700 12px/1.4 "Plus Jakarta Sans",system-ui;cursor:pointer}
+.recovery-button.danger{background:#af233c;color:#fff;border-color:#af233c}
+.list-status{flex:none;width:min(100%,650px);margin:0 auto;padding:0 14px 8px;font-size:12px;line-height:1.5;overflow-wrap:anywhere;color:var(--text-dim)}
+.list-status:empty{display:none}.list-status.error,.dialog-hint.error{color:#9d1932}
+dialog{width:min(490px,calc(100% - 24px));max-height:85dvh;overflow-y:auto;border:1px solid #d5dfed;border-radius:18px;background:#fff;color:var(--text);padding:18px;box-shadow:0 15px 60px #15264035;font-family:inherit}
+dialog::backdrop{background:#15264070}.dialog-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.dialog-heading h2{font:600 21px/1.4 "Fraunces",Georgia,serif;margin:0;min-width:0;overflow-wrap:anywhere}.dialog-heading button{flex:none}
+#deleteDescription{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;font-weight:600}.dialog-hint{font-size:12px;line-height:1.6;color:var(--text-dim);overflow-wrap:anywhere}.dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.dialog-actions button{min-width:90px}.deleted-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #e5ecf5}.deleted-row strong{overflow-wrap:anywhere}.deleted-row p{font-size:11px;line-height:1.5;color:var(--text-dim);margin:3px 0}.recovery-empty{color:var(--text-dim);font-size:13px}.recovery-tools[hidden],button[hidden]{display:none!important}
+@media(max-width:380px){.item{padding-inline:9px;gap:5px}.actions{gap:3px}.actions button{padding-inline:7px}.qty-area{gap:3px}}
+</style>
 </head>
 <body>
 
@@ -230,133 +250,250 @@ nav button.active{background:linear-gradient(140deg,#205bb0,#194783);border-colo
   </div>
 </div>
 
+<div id="recoveryTools" class="recovery-tools" hidden><button id="undoDelete" class="recovery-button" type="button" hidden>Undo delete</button><button id="deletedButton" class="recovery-button" type="button">Recently deleted</button></div>
+<p id="listStatus" class="list-status" role="status" aria-live="polite"></p>
+
 <div id="list-main" class="list"></div>
 <div id="list-got" class="list" style="display:none"></div>
 <div id="list-no" class="list" style="display:none"></div>
+
+<dialog id="deleteDialog" aria-labelledby="deleteTitle" aria-describedby="deleteDescription deleteHelp"><div class="dialog-heading"><h2 id="deleteTitle">Delete this item?</h2></div><p id="deleteDescription" dir="auto"></p><p id="deleteHelp" class="dialog-hint">Deleted items are saved in Recently deleted so you can restore them.</p><p id="deleteError" class="dialog-hint error" role="alert"></p><div class="dialog-actions"><button id="cancelDelete" class="recovery-button" type="button">Cancel</button><button id="confirmDelete" class="recovery-button danger" type="button">Delete item</button></div></dialog>
+<dialog id="deletedDialog" aria-labelledby="deletedTitle"><div class="dialog-heading"><h2 id="deletedTitle">Recently deleted</h2><button id="closeDeleted" class="recovery-button" type="button">Done</button></div><p class="dialog-hint">Restore an item with its saved quantity to List, Got or Missing. These copies stay in this browser until restored. Items deleted before this feature was added have no saved recovery copy.</p><p id="deletedStatus" class="dialog-hint" role="status" aria-live="polite"></p><div id="deletedItems"></div></dialog>
 
 <div id="cj-share"></div>
 <script src="/assets/share-widget.js?v=5" defer></script>
 
 <script>
-let store = { main: [], got: [], no: [] };
+const STORE_KEY = 'shain_flux_elite';
+const DELETED_KEY = 'cjGroceriesDeletedV1';
+const TABS = ['main', 'got', 'no'];
+const TAB_NAMES = {main:'List', got:'Got', no:'Missing'};
+let store = {main:[], got:[], no:[]};
+let deleted = [];
 let counter = Date.now();
-
+let lastDeletedIds = [];
+let pendingDelete = null;
 const itemInput = document.getElementById('itemInput');
 const addBtn = document.getElementById('addBtn');
-
-function vibe(ms = 10) {
-  if (navigator.vibrate) navigator.vibrate(ms);
+const deleteDialog = document.getElementById('deleteDialog');
+const deletedDialog = document.getElementById('deletedDialog');
+function vibe(ms=10) { if (navigator.vibrate) navigator.vibrate(ms); }
+function node(tag, attrs={}, text='') {
+  const n=document.createElement(tag);
+  for(const [key,value] of Object.entries(attrs)) n.setAttribute(key,value);
+  n.textContent=text;
+  return n;
 }
-
-// Auto-expand textarea logic
-itemInput.addEventListener('input', function() {
-  this.style.height = 'auto';
-  this.style.height = (this.scrollHeight) + 'px';
-  addBtn.disabled = !this.value.trim();
-});
-
-function switchTab(tab) {
-  vibe(5);
-  document.querySelectorAll('.list').forEach(l => l.style.display = 'none');
-  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
-  document.getElementById(`list-${tab}`).style.display = 'block';
-  document.getElementById(`btn-${tab}`).classList.add('active');
+function status(text='', error=false) {
+  const box=document.getElementById('listStatus');
+  box.textContent=text;
+  box.classList.toggle('error',error);
 }
-
-const EMPTY_STATE = {
-  main: { icon: '🛒', text: 'Your list is empty. Type an item below and tap Add to get started.' },
-  got:  { icon: '✅', text: 'Nothing marked as Got yet. Items you\'ve picked up while shopping will show up here.' },
-  no:   { icon: '❌', text: 'Nothing marked as Missing yet. Items you couldn\'t find will show up here.' }
-};
-
-function render() {
-  ['main', 'got', 'no'].forEach(key => {
-    const box = document.getElementById(`list-${key}`);
-    box.innerHTML = '';
-    store[key].sort((a,b) => a.id - b.id);
-
-    if (!store[key].length) {
-      const e = EMPTY_STATE[key];
-      box.innerHTML = `<div class="empty-state"><div class="big">${e.icon}</div><p>${e.text}</p></div>`;
-      return;
-    }
-
-    store[key].forEach((item, idx) => {
-      const el = document.createElement('div');
-      el.className = 'item';
-      el.innerHTML = `
-        <span class="item-name">${item.name}</span>
-        <div class="qty-area">
-          ${item.qty > 1 ? `<button class="qty-btn" onclick="changeQty('${key}', ${idx}, -1)"></button>` : ''}
-          ${item.qty > 1 ? `<span class="qty-val">${item.qty}</span>` : ''}
-          <button class="qty-btn" onclick="changeQty('${key}', ${idx}, 1)">+</button>
-        </div>
-        <div class="actions">
-          ${key === 'main' ? `
-            <button class="btn-got" onclick="move('${key}', 'got', ${idx})">GOT</button>
-            <button class="btn-no" onclick="move('${key}', 'no', ${idx})">NO</button>
-          ` : `
-            <button class="btn-back" onclick="move('${key}', 'main', ${idx})">BACK</button>
-          `}
-          <button class="btn-del" onclick="remove('${key}', ${idx})">
-            <svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
-          </button>
-        </div>
-      `;
-      box.appendChild(el);
-    });
-  });
-  localStorage.setItem('shain_flux_elite', JSON.stringify(store));
+function validItem(item) {
+  return item && Number.isSafeInteger(item.id) && typeof item.name==='string' && Number.isSafeInteger(item.qty) && item.qty>=0;
 }
-
-function addItem() {
-  const inputVal = itemInput.value.trim();
-  if(!inputVal) return;
-
-  const lines = inputVal.split(/[\r\n,]+/);
-  
-  if (lines.length > 1) vibe(25); else vibe(15);
-
-  lines.forEach(line => {
-    const trimmed = line.trim();
-    if (!trimmed) return;
-
-    let q = 1, n = trimmed;
-    const m = trimmed.match(/^(\d+)\s*[xX]?\s*(.*)$/);
-    if(m) { q = parseInt(m[1]); n = m[2].trim(); }
-    
-    const existing = store.main.find(i => i.name.toLowerCase() === n.toLowerCase());
-    if(existing) {
-        existing.qty += q;
-    } else {
-        store.main.push({ id: counter++, name: n, qty: q });
-    }
-  });
-
-  itemInput.value = '';
-  itemInput.style.height = '42px'; // Reset height
-  addBtn.disabled = true;
+function readStore() {
+  const raw=localStorage.getItem(STORE_KEY);
+  if(raw===null) return {main:[],got:[],no:[]};
+  const s=JSON.parse(raw);
+  if(!s || TABS.some(key=>!Array.isArray(s[key]) || s[key].some(item=>!validItem(item)))) throw Error('The saved list could not be read. Your saved data has been kept.');
+  return s;
+}
+function readDeleted() {
+  const raw=localStorage.getItem(DELETED_KEY);
+  if(raw===null) return [];
+  const s=JSON.parse(raw);
+  const ids=new Set();
+  if(!s || s.version!==1 || !Array.isArray(s.entries)) throw Error('Recently deleted could not be read. The saved copy has been kept.');
+  for(const row of s.entries) {
+    if(!row || typeof row.id!=='string' || !row.id || ids.has(row.id) || !TABS.includes(row.from) || !validItem(row.item) || typeof row.deletedAt!=='string' || !Number.isFinite(Date.parse(row.deletedAt))) throw Error('Recently deleted could not be read. The saved copy has been kept.');
+    ids.add(row.id);
+  }
+  return s.entries;
+}
+function loadLatest() {
+  const s=readStore(); store=s;
+  const archive=readDeleted(); deleted=archive;
+  for(const item of [...TABS.flatMap(key=>store[key]), ...deleted.map(row=>row.item)]) counter=Math.max(counter,item.id+1);
+}
+function saveDeleted(rows) { localStorage.setItem(DELETED_KEY, JSON.stringify({version:1,entries:rows})); }
+function failure(error) {
+  try { loadLatest(); } catch {}
   render();
+  status(error.name==='QuotaExceededError' || error.name==='SecurityError'?'Could not save this change. The item was kept. Browser storage may be full or unavailable.':error instanceof SyntaxError?'Saved data could not be read. It has been kept without overwriting it.':error.message,true);
 }
-
-// Enter now simply inserts a line break (default textarea behavior).
-// Add is triggered only via the ADD button.
-
-window.changeQty = (l, i, d) => { vibe(10); store[l][i].qty = Math.max(1, store[l][i].qty + d); render(); };
-window.move = (f, t, i) => { vibe(15); const item = store[f].splice(i, 1)[0]; store[t].push(item); render(); };
-window.remove = (l, i) => { vibe([30, 20, 30]); store[l].splice(i, 1); render(); };
-
-function clearAll() { 
-  if(confirm("Clear Everything?")) { 
-    vibe(50);
-    store={main:[], got:[], no:[]}; 
-    render(); 
-  } 
+function changeStore(change) {
+  try {
+    loadLatest();
+    const next=structuredClone(store);
+    change(next);
+    localStorage.setItem(STORE_KEY,JSON.stringify(next));
+    store=next;
+    render();
+    status();
+    return true;
+  } catch(error) { failure(error); return false; }
 }
-
-const saved = localStorage.getItem('shain_flux_elite');
-if(saved) store = JSON.parse(saved);
-render();
+itemInput.addEventListener('input',function() {
+  this.style.height='auto'; this.style.height=this.scrollHeight+'px';
+  addBtn.disabled=!this.value.trim();
+});
+// Keep text entered while the iframe was still loading.
+itemInput.dispatchEvent(new Event('input'));
+function switchTab(tab) {
+  if(!TABS.includes(tab)) return;
+  vibe(5);
+  for(const key of TABS) {
+    document.getElementById('list-'+key).style.display=key===tab?'block':'none';
+    document.getElementById('btn-'+key).classList.toggle('active',key===tab);
+  }
+}
+const EMPTY_STATE = {
+  main:{icon:'🛒',text:'Your list is empty. Type or paste items above and tap Add.'},
+  got:{icon:'✅',text:'Items you have picked up appear here. Tap BACK to return one to your list.'},
+  no:{icon:'❌',text:'Items you could not find appear here. Tap BACK to return one to your list.'}
+};
+function button(className,label,action,aria=label) {
+  const b=node('button',{class:className,type:'button','aria-label':aria},label);
+  b.onclick=action;
+  return b;
+}
+function render() {
+  for(const key of TABS) {
+    const box=document.getElementById('list-'+key); box.replaceChildren();
+    const items=store[key].slice().sort((a,b)=>a.id-b.id);
+    if(!items.length) {
+      const empty=node('div',{class:'empty-state'});
+      empty.append(node('div',{class:'big','aria-hidden':'true'},EMPTY_STATE[key].icon),node('p',{},EMPTY_STATE[key].text));
+      box.append(empty); continue;
+    }
+    for(const item of items) {
+      const row=node('div',{class:'item','data-id':item.id}),name=item.name||'Unnamed item';
+      row.append(node('span',{class:'item-name',dir:'auto'},name));
+      const qty=node('div',{class:'qty-area'});
+      if(item.qty>1) qty.append(button('qty-btn','−',()=>changeQty(key,item.id,-1),'Decrease quantity of '+name),node('span',{class:'qty-val'},String(item.qty)));
+      qty.append(button('qty-btn','+',()=>changeQty(key,item.id,1),'Increase quantity of '+name));
+      const actions=node('div',{class:'actions'});
+      if(key==='main') actions.append(button('btn-got','GOT',()=>move(key,'got',item.id),'Mark '+name+' as Got'),button('btn-no','NO',()=>move(key,'no',item.id),'Mark '+name+' as Missing'));
+      else actions.append(button('btn-back','BACK',()=>move(key,'main',item.id),'Return '+name+' to List'));
+      const del=button('btn-del','',()=>remove(key,item.id),'Delete '+name);
+      del.title='Delete '+name;
+      const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');
+      const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d','M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z');svg.append(path);del.append(svg);
+      actions.append(del);row.append(qty,actions);box.append(row);
+    }
+  }
+  document.getElementById('recoveryTools').hidden=!deleted.length;
+  document.getElementById('deletedButton').textContent='Recently deleted ('+deleted.length+')';
+  document.getElementById('undoDelete').hidden=!lastDeletedIds.some(id=>deleted.some(row=>row.id===id));
+  if(deletedDialog.open) renderDeleted();
+}
+function addItem() {
+  const input=itemInput.value.trim(); if(!input) return;
+  const ok=changeStore(next=>{
+    for(const line of input.split(/[\r\n,]+/)) {
+      const trimmed=line.trim(); if(!trimmed) continue;
+      let qty=1,name=trimmed;
+      const m=trimmed.match(/^(\d+)\s*[xX]?\s*(.*)$/);
+      if(m && m[2].trim()) { qty=Math.max(1,Number(m[1])); name=m[2].trim(); }
+      if(!Number.isSafeInteger(qty)) throw Error('That quantity is too large. Use a smaller number.');
+      const existing=next.main.find(item=>item.name.toLowerCase()===name.toLowerCase());
+      if(existing) { if(!Number.isSafeInteger(existing.qty+qty)) throw Error('That quantity is too large.'); existing.qty+=qty; }
+      else next.main.push({id:counter++,name,qty});
+    }
+  });
+  if(ok) { vibe(15); itemInput.value=''; itemInput.style.height='42px'; addBtn.disabled=true; }
+}
+function changeQty(key,id,delta) {
+  changeStore(next=>{
+    const item=next[key].find(item=>item.id===id); if(!item) throw Error('This item changed in another tab. Check the list again.');
+    const qty=Math.max(1,item.qty+delta); if(!Number.isSafeInteger(qty)) throw Error('That quantity is too large.'); item.qty=qty;
+  }); vibe(10);
+}
+function move(from,to,id) {
+  changeStore(next=>{
+    const i=next[from].findIndex(item=>item.id===id); if(i<0) throw Error('This item changed in another tab. Check the list again.');
+    next[to].push(next[from].splice(i,1)[0]);
+  }); vibe(15);
+}
+function remove(from,id) {
+  try { loadLatest(); render(); } catch(error) { failure(error); return; }
+  const item=store[from].find(item=>item.id===id); if(!item) return;
+  pendingDelete={items:[{from,id,name:item.name}]};
+  document.getElementById('deleteTitle').textContent='Delete this item?';
+  document.getElementById('deleteDescription').textContent=(item.name||'Unnamed item')+(item.qty>1?' · Quantity '+item.qty:'');
+  document.getElementById('confirmDelete').textContent='Delete item';
+  document.getElementById('deleteError').textContent=''; deleteDialog.showModal(); document.getElementById('cancelDelete').focus();
+}
+function clearAll() {
+  try { loadLatest(); render(); } catch(error) { failure(error); return; }
+  const items=TABS.flatMap(from=>store[from].map(item=>({from,id:item.id,name:item.name})));
+  if(!items.length) { status('The shopping list is already empty.'); return; }
+  pendingDelete={items};
+  document.getElementById('deleteTitle').textContent='Reset the shopping list?';
+  document.getElementById('deleteDescription').textContent='Move '+items.length+' items from List, Got and Missing to Recently deleted.';
+  document.getElementById('confirmDelete').textContent='Reset list';
+  document.getElementById('deleteError').textContent=''; deleteDialog.showModal(); document.getElementById('cancelDelete').focus();
+}
+document.getElementById('confirmDelete').onclick=()=>{
+  if(!pendingDelete) return;
+  try {
+    loadLatest(); const next=structuredClone(store),removed=[];
+    for(const target of pendingDelete.items) {
+      const i=next[target.from].findIndex(item=>item.id===target.id && item.name===target.name);
+      if(i<0) throw Error('An item changed in another tab. Review the list before deleting.');
+      removed.push({id:globalThis.crypto?.randomUUID?.()||'deleted-'+Date.now()+'-'+Math.random().toString(36).slice(2),from:target.from,item:next[target.from].splice(i,1)[0],deletedAt:new Date().toISOString()});
+    }
+    // Save the recovery copy first. A failed write never removes the only copy.
+    saveDeleted([...deleted,...removed]);
+    localStorage.setItem(STORE_KEY,JSON.stringify(next));
+    store=next; deleted.push(...removed); lastDeletedIds=removed.map(row=>row.id);
+    pendingDelete=null; deleteDialog.close(); render(); vibe(25);
+    status(removed.length===1?'Deleted '+(removed[0].item.name||'item')+'. You can undo or restore it from Recently deleted.':'List reset. You can undo or restore items from Recently deleted.');
+  } catch(error) { failure(error); document.getElementById('deleteError').textContent=document.getElementById('listStatus').textContent; }
+};
+document.getElementById('cancelDelete').onclick=()=>{pendingDelete=null;deleteDialog.close();};
+deleteDialog.addEventListener('cancel',()=>{pendingDelete=null;});
+function restoreDeleted(ids) {
+  try {
+    loadLatest(); const rows=deleted.filter(row=>ids.includes(row.id)),next=structuredClone(store);
+    if(!rows.length) { render(); status('This item was already restored in another tab.'); return; }
+    for(const row of rows) {
+      const all=TABS.flatMap(key=>next[key]),same=all.find(item=>item.id===row.item.id && item.name===row.item.name && item.qty===row.item.qty);
+      if(same) continue;
+      const item=structuredClone(row.item);
+      if(all.some(current=>current.id===item.id)) item.id=counter++;
+      next[row.from].push(item);
+    }
+    // Restore the live copy before clearing the archive. Retrying is safe if the second write fails.
+    localStorage.setItem(STORE_KEY,JSON.stringify(next)); store=next;
+    const remaining=deleted.filter(row=>!ids.includes(row.id)); saveDeleted(remaining); deleted=remaining;
+    lastDeletedIds=lastDeletedIds.filter(id=>!ids.includes(id)); render();
+    if(rows.length===1) switchTab(rows[0].from);
+    const message=rows.length===1?'Restored '+(rows[0].item.name||'item')+' to '+TAB_NAMES[rows[0].from]+'.':'Restored '+rows.length+' items to their original lists.';
+    status(message); document.getElementById('deletedStatus').textContent=message;
+  } catch(error) { failure(error); document.getElementById('deletedStatus').textContent='The recovery copy has been kept. Check the message on the list and try again.'; }
+}
+function renderDeleted() {
+  const box=document.getElementById('deletedItems'); box.replaceChildren();
+  if(!deleted.length) { box.append(node('p',{class:'recovery-empty'},'No deleted items to restore.')); return; }
+  for(const row of deleted.slice().reverse()) {
+    const item=node('article',{class:'deleted-row','data-deleted-id':row.id}),body=node('div');
+    body.append(node('strong',{dir:'auto'},row.item.name||'Unnamed item'),node('p',{},'Quantity '+row.item.qty+' · From '+TAB_NAMES[row.from]),node('p',{},'Deleted '+new Date(row.deletedAt).toLocaleString(undefined,{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'})));
+    item.append(body,button('recovery-button','Restore',()=>restoreDeleted([row.id]),'Restore '+(row.item.name||'item')+' to '+TAB_NAMES[row.from])); box.append(item);
+  }
+}
+document.getElementById('undoDelete').onclick=()=>restoreDeleted(lastDeletedIds.slice());
+document.getElementById('deletedButton').onclick=()=>{
+  try { loadLatest(); render(); renderDeleted(); document.getElementById('deletedStatus').textContent=''; deletedDialog.showModal(); }
+  catch(error) { failure(error); }
+};
+document.getElementById('closeDeleted').onclick=()=>deletedDialog.close();
+window.addEventListener('storage',event=>{
+  if(![STORE_KEY,DELETED_KEY,null].includes(event.key)) return;
+  try { loadLatest(); render(); } catch(error) { failure(error); }
+});
+try { loadLatest(); render(); } catch(error) { failure(error); }
 </script>
 <script src="/assets/cj-refresh.js" defer></script>
 </body>

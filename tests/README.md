@@ -367,3 +367,16 @@ backup round trips. `care-log-courses-test.mjs` uses synthetic children to check
 phone setup, refrigeration labels, first/later doses, history and timeline,
 backdating/editing/deletion, course completion/stopping, backups, cross-tab forms,
 focused fields, child separation, four viewport widths and the portal iframe.
+
+
+## Shopping List
+
+Serve the repository root on a fresh unused port and run
+`CJ_BASE_URL=http://127.0.0.1:<port> npm run test:groceries` from `tests/`.
+The suite checks visible contrasting trash/Back/minus buttons, 44px deletion
+targets, cancelled/confirmed deletion, persistent Recently deleted, immediate
+Undo, original quantities and buckets, reset recovery without discarding later
+additions, list parsing and moves, raw text/long Hebrew names, failed storage
+writes, safe restore retries, unreadable-record preservation, stale confirmations,
+focused drafts across tabs, four viewport sizes and the current portal iframe.
+Only synthetic items are used. No list or deleted-item record is uploaded.
