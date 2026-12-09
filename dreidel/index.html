@@ -43,10 +43,13 @@
   .stage {
     position: relative; height: clamp(205px, 34vw, 330px); isolation: isolate; overflow: hidden;
     display: grid; place-items: center;
+    touch-action: pan-y pinch-zoom; user-select: none;
     background:
       radial-gradient(ellipse at 50% 30%, #fffdfa 0, #fbf2df99 47%, #f1e7d4 100%),
       #f8f0e1;
   }
+  .stage[data-ready="true"] { cursor: grab; }
+  .stage.charging { cursor: grabbing; }
   .stage::before {
     content: ""; position: absolute; z-index: -1; left: 50%; top: 54%; width: 390px; height: 390px;
     transform: translate(-50%, -28%) rotateX(65deg);
@@ -54,14 +57,23 @@
     background: repeating-radial-gradient(circle, transparent 0 29px, #83724926 30px 31px, transparent 32px 48px);
     mask-image: radial-gradient(circle, #000 22%, transparent 68%);
   }
-  .shadow { position: absolute; z-index: -1; left: 50%; top: calc(49% + 85px); width: 150px; height: 24px; transform: translateX(-42%); border-radius: 50%; background: radial-gradient(ellipse, #5039135c, transparent 72%); filter: blur(4px); }
+  .shadow { position: absolute; z-index: -1; left: 50%; top: calc(49% + var(--shadow-offset, 85px)); width: 150px; height: 24px; transform: translateX(-42%); border-radius: 50%; background: radial-gradient(ellipse, #5039135c, transparent 72%); filter: blur(4px); transition: transform .36s ease-out; }
+  .stage.fallen .shadow { transform: translateX(-41%) scale(1.42, 1.32); }
+  .stage.fallen.fall-left .shadow { transform: translateX(-59%) scale(1.42, 1.32); }
   .model {
     --rim: #d35c0e; --reflect: #ffbd62; --lit: #fa9a32; --base: #e87414; --shade: #b94c0a;
     --letter: #733006; --line: #94440555;
     position: absolute; left: 50%; top: 49%; width: 108px; height: 98px;
-    transform: translate(-50%, -50%) perspective(630px) rotateX(-14deg) rotateZ(-7deg);
+    transform: translate(-50%, -50%) translate(var(--fall-x, 0px), var(--fall-y, 0px))
+      perspective(630px) scale(var(--model-scale, 1)) rotateX(-14deg) rotateZ(var(--tilt, -7deg));
     transform-style: preserve-3d;
+    transition: transform .22s ease-out;
   }
+  .stage.fallen .model {
+    --fall-x: 15px; --fall-y: 31px; --tilt: 86deg;
+    transition: transform .44s cubic-bezier(.56, .05, .72, 1.16);
+  }
+  .stage.fallen.fall-left .model { --fall-x: -15px; --tilt: -86deg; }
   .stage[data-color="green"] .model {
     --rim: #4f8d39; --reflect: #d6efa0; --lit: #8ab850; --base: #589835; --shade: #295a2d;
     --letter: #17391b; --line: #244a2677;
@@ -143,13 +155,24 @@
     background: #c89d78;
   }
   .control { display: grid; gap: 12px; padding: 16px 18px 18px; align-items: center; }
+  .gesture-hint { margin: 0; text-align: center; font-size: 12px; color: #586759; }
+  .charge {
+    position: absolute; inset: auto auto 9px 50%; transform: translateX(-50%); pointer-events: none;
+    display: flex; align-items: center; gap: 8px; padding: 5px 10px; border: 1px solid #d5ddcb;
+    border-radius: 999px; background: #fffdf7; color: #234737; font-size: 12px; font-weight: 700;
+  }
+  .charge[hidden] { display: none; }
+  .charge-track { display: block; width: 84px; height: 7px; border-radius: 999px; overflow: hidden; background: #e2ebdf; }
+  .charge-track::before {
+    content: ""; display: block; width: 100%; height: 100%; background: #397459;
+    transform: scaleX(var(--power, 0)); transform-origin: left center;
+  }
   .status { display: flex; align-items: center; gap: 10px; min-height: 41px; }
   .status-letter { display: grid; place-items: center; width: 38px; height: 38px; flex: none; border-radius: 10px; background: #eff2e8; color: #315f4a; font-size: 23px; line-height: 1; }
   .status-letter[hidden] { display: none; }
-  .status strong, .status span { display: block; }
-  .status strong { font-size: 15px; color: #203e34; }
+  .status strong { display: block; font-size: 15px; color: #203e34; }
   .status small { display: block; font-size: 13px; color: #586759; margin-top: 3px; }
-  .spin { display: flex; justify-content: center; align-items: center; gap: 9px; width: 100%; padding: 11px 16px; min-height: 49px; border: 0; border-radius: 12px; color: #fff; background: #285a48; font-weight: 700; }
+  .spin { display: flex; justify-content: center; align-items: center; gap: 9px; width: 100%; padding: 11px 16px; min-height: 49px; border: 0; border-radius: 12px; color: #fff; background: #285a48; font-weight: 700; touch-action: pan-y pinch-zoom; user-select: none; }
   .spin[hidden] { display: none; }
   .spin:hover { background: #1c4738; }
   .spin[aria-disabled="true"] { opacity: .65; }
@@ -182,8 +205,9 @@
     .intro p { margin-top: 10px; font-size: 13px; }
     .game-layout { grid-template-columns: minmax(0, 1fr); gap: 14px; }
     .toolbar { padding: 10px 12px; }
-    .model { transform: translate(-50%, -50%) perspective(630px) scale(.88) rotateX(-14deg) rotateZ(-7deg); }
-    .shadow { top: calc(49% + 74px); }
+    .model { --model-scale: .88; }
+    .stage.fallen .model { --fall-y: 26px; }
+    .shadow { --shadow-offset: 74px; }
     .control { padding: 10px 13px 13px; gap: 7px; }
     .info { padding: 15px; }
     .info h2 { font-size: 22px; margin-bottom: 7px; }
@@ -192,6 +216,9 @@
     .face-list li:nth-child(2) { border-top: 0; }
     .face-list .letter { width: 31px; height: 33px; font-size: 21px; }
     .face-list small { font-size: 11px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stage .model, .stage.fallen .model, .stage .shadow { transition: none; }
   }
 </style>
 <link rel="stylesheet" href="/assets/cj.css?v=5">
@@ -223,7 +250,7 @@
             <button class="color" type="button" data-color="wood" aria-pressed="false" aria-label="Wooden" title="Wooden dreidel"></button>
           </div>
         </div>
-        <div class="stage" data-color="orange" aria-hidden="true">
+        <div class="stage" data-color="orange" data-ready="true" aria-hidden="true">
           <div class="shadow"></div>
           <div class="model">
             <div class="rotor">
@@ -240,13 +267,15 @@
               <div class="wood-stem"><div class="wood-stem-top"></div></div>
             </div>
           </div>
+          <div class="charge" id="charge" hidden><span>Power</span><span class="charge-track"></span></div>
         </div>
         <div class="control">
           <div class="status" role="status" aria-live="polite" aria-atomic="true">
             <span id="result-letter" class="status-letter" lang="he" aria-hidden="true" hidden></span>
-            <div><strong id="result">Ready to spin</strong><small id="detail">See which letter lands facing you.</small></div>
+            <div><strong id="result">Ready to spin</strong><small id="detail">See which letter lands face up.</small></div>
           </div>
-          <button class="spin" type="button" id="spin"><span class="spin-glyph" aria-hidden="true">⟳</span><span id="spin-label">Spin dreidel</span></button>
+          <button class="spin" type="button" id="spin" aria-describedby="gesture-hint"><span class="spin-glyph" aria-hidden="true">⟳</span><span id="spin-label">Spin dreidel</span></button>
+          <p class="gesture-hint" id="gesture-hint">Flick the dreidel, or hold and release to spin.</p>
         </div>
         <div class="game-panel" id="game-panel" hidden>
           <form class="game-setup" id="game-setup">
@@ -283,7 +312,10 @@
 'use strict';
 const $ = id => document.getElementById(id);
 const stage = document.querySelector('.stage');
+const model = stage.querySelector('.model');
 const rotor = document.querySelector('.rotor');
+const spinButton = $('spin');
+const meter = $('charge');
 const modes = document.querySelectorAll('.mode');
 const faces = [
   { letter: 'נ', name: 'Nun', detail: 'Nothing happens.' },
@@ -295,6 +327,9 @@ let mode = 'quick';
 let game = null;
 let spinning = false;
 let angle = -23;
+let charge = null;
+const holdDelay = 160;
+const defaultPower = .34;
 
 function buildWoodStem() {
   // Each ring describes its height, radius, and wood lightness along the stem.
@@ -349,13 +384,19 @@ function playerName(index) {
   return 'Player ' + (index + 1);
 }
 
+function canSpin() {
+  return !spinning && (mode === 'quick' || Boolean(game && !game.over));
+}
+
 function showControls() {
   const inGame = mode === 'game';
   $('game-panel').hidden = !inGame;
   $('game-setup').hidden = Boolean(game);
   $('scoreboard').hidden = !game;
-  $('spin').hidden = inGame && (!game || game.over);
-  $('spin').setAttribute('aria-disabled', String(spinning));
+  spinButton.hidden = inGame && (!game || game.over);
+  spinButton.setAttribute('aria-disabled', String(spinning));
+  $('gesture-hint').hidden = spinButton.hidden;
+  stage.dataset.ready = String(canSpin());
   $('spin-label').textContent = spinning ? 'Spinning…' : inGame && game ? 'Spin for ' + playerName(game.turn) : 'Spin dreidel';
   $('new-game').disabled = spinning;
   for (const button of modes) {
@@ -379,7 +420,9 @@ function showControls() {
 }
 
 function showReady() {
-  if (mode === 'quick') showResult(null, 'Ready to spin', 'See which letter lands facing you.');
+  cancelCharge();
+  stage.classList.remove('fallen');
+  if (mode === 'quick') showResult(null, 'Ready to spin', 'See which letter lands face up.');
   else if (!game) showResult(null, 'Set up your game', 'Choose the number of players below.');
   else if (game.over) showResult(null, playerName(game.turn) + ' wins!', 'Start a new game to play again.');
   else showResult(null, playerName(game.turn) + '’s turn', 'Pass the device to the next player.');
@@ -422,37 +465,141 @@ function settleTurn(faceIndex) {
   return action + refill + ' Next is ' + playerName(game.turn) + '.';
 }
 
-async function spin() {
-  if (spinning || (mode === 'game' && (!game || game.over))) return;
+async function spin(power = defaultPower, direction = 1) {
+  if (!canSpin()) return;
+  cancelCharge();
   spinning = true;
+  stage.classList.remove('fallen');
   stage.classList.add('spinning');
   showResult(null, 'Spinning…', mode === 'game' ? playerName(game.turn) + '’s turn' : '');
   showControls();
 
   const faceIndex = crypto.getRandomValues(new Uint8Array(1))[0] % faces.length;
   const face = faces[faceIndex];
-  const target = -faceIndex * 90 - 14;
+  const target = -faceIndex * 90 - 8;
   let motion;
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const finish = target + 360 * (Math.ceil((angle - target) / 360) + 2);
+    const alignment = ((direction * (target - angle)) % 360 + 360) % 360;
+    const distance = 360 * (1 + Math.round(4 * power)) + alignment;
+    const finish = angle + direction * distance;
     motion = rotor.animate([
       { transform: 'rotateY(' + angle + 'deg)' },
       { transform: 'rotateY(' + finish + 'deg)' }
-    ], { duration: 2050, easing: 'cubic-bezier(.18,.37,.32,1)', fill: 'forwards' });
+    ], { duration: distance / (.46 + .65 * power), easing: 'cubic-bezier(.18,.37,.32,1)', fill: 'forwards' });
     await motion.finished;
   }
   angle = target;
   rotor.style.transform = 'rotateY(' + angle + 'deg)';
   motion?.cancel();
+  stage.classList.toggle('fall-left', direction < 0);
+  stage.classList.add('fallen');
+  await Promise.allSettled(model.getAnimations().map(animation => animation.finished));
   spinning = false;
   stage.classList.remove('spinning');
-  const hadSpinFocus = document.activeElement === $('spin');
+  const hadSpinFocus = document.activeElement === spinButton;
   showResult(face, face.name, mode === 'game' ? settleTurn(faceIndex) : face.detail);
   showControls();
   if (mode === 'game' && game.over && hadSpinFocus) $('new-game').focus();
 }
 
+function holdPower(elapsed) {
+  return Math.min(1, defaultPower + Math.max(0, elapsed - holdDelay) / 1100);
+}
+
+function drawCharge() {
+  if (!charge || charge.moved) return;
+  const elapsed = performance.now() - charge.startedAt;
+  const power = holdPower(elapsed);
+  if (elapsed >= holdDelay) {
+    meter.hidden = false;
+    meter.style.setProperty('--power', power);
+  }
+  if (power < 1) charge.frame = requestAnimationFrame(drawCharge);
+}
+
+function beginCharge(target, pointerId, x = 0, y = 0) {
+  const time = performance.now();
+  charge = { target, pointerId, x, y, startedAt: time, samples: [{ x, time }] };
+  stage.classList.add('charging');
+  drawCharge();
+}
+
+function cancelCharge() {
+  if (!charge) return;
+  cancelAnimationFrame(charge.frame);
+  charge = null;
+  meter.hidden = true;
+  stage.classList.remove('charging');
+}
+
+function pointerDown(event) {
+  if (!event.isPrimary || event.button !== 0 || charge || !canSpin()) return;
+  const target = event.currentTarget;
+  target.setPointerCapture(event.pointerId);
+  beginCharge(target, event.pointerId, event.clientX, event.clientY);
+}
+
+function pointerMove(event) {
+  if (charge?.pointerId !== event.pointerId) return;
+  const time = performance.now();
+  charge.samples = charge.samples.filter(sample => time - sample.time <= 120);
+  charge.samples.push({ x: event.clientX, time });
+  if (Math.hypot(event.clientX - charge.x, event.clientY - charge.y) > 12) {
+    charge.moved = true;
+    meter.hidden = true;
+  }
+}
+
+function pointerUp(event) {
+  if (charge?.pointerId !== event.pointerId) return;
+  const { target, startedAt, x, y, samples, moved } = charge;
+  const time = performance.now();
+  cancelCharge();
+  const dx = event.clientX - x;
+  const dy = event.clientY - y;
+  if (target === stage && Math.abs(dx) >= 22 && Math.abs(dx) > Math.abs(dy)) {
+    const recent = samples.find(sample => time - sample.time <= 120) ?? samples.at(-1);
+    const speed = Math.abs(event.clientX - recent.x) / Math.max(24, time - recent.time);
+    const power = Math.min(1, .14 + speed * .56 + Math.min(.16, Math.abs(dx) / 800));
+    spin(power, Math.sign(dx));
+  } else if (!moved && Math.hypot(dx, dy) <= 12) {
+    const elapsed = time - startedAt;
+    spin(elapsed < holdDelay ? defaultPower : holdPower(elapsed));
+  }
+}
+
+function pointerCanceled(event) {
+  if (charge?.pointerId === event.pointerId) cancelCharge();
+}
+
 buildWoodStem();
+for (const target of [stage, spinButton]) {
+  target.addEventListener('pointerdown', pointerDown);
+  target.addEventListener('pointermove', pointerMove);
+  target.addEventListener('pointerup', pointerUp);
+  target.addEventListener('pointercancel', pointerCanceled);
+  target.addEventListener('lostpointercapture', pointerCanceled);
+  target.addEventListener('contextmenu', event => event.preventDefault());
+}
+spinButton.addEventListener('click', event => {
+  if (event.detail === 0) spin();
+});
+spinButton.addEventListener('keydown', event => {
+  if (event.key !== ' ') return;
+  event.preventDefault();
+  if (!event.repeat && !charge && canSpin()) beginCharge(spinButton, null);
+});
+spinButton.addEventListener('keyup', event => {
+  if (event.key !== ' ') return;
+  event.preventDefault();
+  if (charge?.pointerId !== null) return;
+  const elapsed = performance.now() - charge.startedAt;
+  spin(elapsed < holdDelay ? defaultPower : holdPower(elapsed));
+});
+spinButton.addEventListener('blur', () => {
+  if (charge?.pointerId === null) cancelCharge();
+});
+window.addEventListener('blur', cancelCharge);
 for (const button of modes) {
   button.addEventListener('click', () => {
     if (spinning || mode === button.dataset.mode) return;
@@ -466,13 +613,12 @@ for (const button of document.querySelectorAll('.color')) {
     for (const other of document.querySelectorAll('.color')) other.setAttribute('aria-pressed', String(other === button));
   });
 }
-$('spin').addEventListener('click', spin);
 $('game-setup').addEventListener('submit', event => {
   event.preventDefault();
   const count = Number($('players').value);
   game = { balances: Array(count).fill(9), pot: count, turn: 0, over: false };
   showReady();
-  $('spin').focus();
+  spinButton.focus();
 });
 $('new-game').addEventListener('click', () => {
   if (!game.over && !confirm('Start over and clear the current game?')) return;
