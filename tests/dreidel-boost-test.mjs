@@ -82,8 +82,39 @@ try {
     assert.ok(await spin.isVisible());
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
   }
+
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.setViewportSize({ width: 375, height: 667 });
+  const readPose = () => stage.evaluate(el => ({
+    x: parseFloat(el.style.getPropertyValue('--body-x')),
+    tilt: parseFloat(el.style.getPropertyValue('--tilt')),
+    falling: el.classList.contains('fallen')
+  }));
+  const fallSides = [];
+  for (const phase of [.07, .57]) {
+    await page.goto(BASE + '/dreidel/');
+    await page.evaluate(seed => { Math.random = () => seed; }, phase);
+    await tap();
+    const positions = [];
+    for (let sample = 0; sample < 20; sample += 1) {
+      await page.clock.runFor(70);
+      positions.push(await readPose());
+      if (positions.at(-1).falling) break;
+    }
+    const beforeFall = positions.at(-2);
+    assert.ok(positions.at(-1).falling);
+    assert.ok(Math.max(...positions.map(point => point.x)) - Math.min(...positions.map(point => point.x)) > 15);
+    await page.clock.runFor(450);
+    const landed = await readPose();
+    const side = Math.sign(beforeFall.tilt);
+    assert.equal(landed.tilt, 86 * side);
+    assert.equal(Math.sign(landed.x - positions.at(-1).x), side);
+    assert.equal(await page.locator('#result').textContent(), 'Shin');
+    fallSides.push(side);
+  }
+  assert.equal(new Set(fallSides).size, 2);
   assert.deepEqual(errors, []);
-  console.log('Verified repeated spin boosts, one scored turn, a visible Spin button, and a restart in reduced motion.');
+  console.log('Verified spin boosts, scoring, reduced motion, and a wandering spin that falls in the direction of its lean.');
 } finally {
   await browser.close();
 }

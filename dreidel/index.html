@@ -41,6 +41,7 @@
     background: repeating-linear-gradient(103deg, #704a2624 0 1px, transparent 1px 4px, #ffe5c155 4px 5px, transparent 5px 7px), linear-gradient(145deg, #e3b984, #a46e41);
   }
   .stage {
+    --model-scale: 1;
     position: relative; height: clamp(205px, 34vw, 330px); isolation: isolate; overflow: hidden;
     display: grid; place-items: center;
     touch-action: pan-y pinch-zoom; user-select: none;
@@ -57,23 +58,19 @@
     background: repeating-radial-gradient(circle, transparent 0 29px, #83724926 30px 31px, transparent 32px 48px);
     mask-image: radial-gradient(circle, #000 22%, transparent 68%);
   }
-  .shadow { position: absolute; z-index: -1; left: 50%; top: calc(49% + var(--shadow-offset, 85px)); width: 150px; height: 24px; transform: translateX(-42%); border-radius: 50%; background: radial-gradient(ellipse, #5039135c, transparent 72%); filter: blur(4px); transition: transform .36s ease-out; }
-  .stage.fallen .shadow { transform: translateX(-41%) scale(1.42, 1.32); }
-  .stage.fallen.fall-left .shadow { transform: translateX(-59%) scale(1.42, 1.32); }
+  .shadow {
+    position: absolute; z-index: -1; left: 50%; top: calc(49% + var(--shadow-offset, 85px)); width: 150px; height: 24px;
+    transform: translate(-50%, -15%) translate(var(--shadow-x, 0px), var(--table-y, 0px)) scaleX(var(--shadow-width, 1));
+    border-radius: 50%; background: radial-gradient(ellipse, #5039135c, transparent 72%); filter: blur(4px);
+  }
   .model {
     --rim: #d35c0e; --reflect: #ffbd62; --lit: #fa9a32; --base: #e87414; --shade: #b94c0a;
     --letter: #733006; --line: #94440555;
     position: absolute; left: 50%; top: 49%; width: 108px; height: 98px;
-    transform: translate(-50%, -50%) translate(var(--fall-x, 0px), var(--fall-y, 0px))
-      perspective(630px) scale(var(--model-scale, 1)) rotateX(-14deg) rotateZ(var(--tilt, -7deg));
+    transform: translate(-50%, -50%) translate(var(--body-x, 0px), var(--body-y, 0px))
+      perspective(630px) scale(var(--model-scale)) rotateX(-14deg) rotateZ(var(--tilt, 0deg));
     transform-style: preserve-3d;
-    transition: transform .22s ease-out;
   }
-  .stage.fallen .model {
-    --fall-x: 15px; --fall-y: 31px; --tilt: 86deg;
-    transition: transform .44s cubic-bezier(.56, .05, .72, 1.16);
-  }
-  .stage.fallen.fall-left .model { --fall-x: -15px; --tilt: -86deg; }
   .stage[data-color="green"] .model {
     --rim: #4f8d39; --reflect: #d6efa0; --lit: #8ab850; --base: #589835; --shade: #295a2d;
     --letter: #17391b; --line: #244a2677;
@@ -205,8 +202,7 @@
     .intro p { margin-top: 10px; font-size: 13px; }
     .game-layout { grid-template-columns: minmax(0, 1fr); gap: 14px; }
     .toolbar { padding: 10px 12px; }
-    .model { --model-scale: .88; }
-    .stage.fallen .model { --fall-y: 26px; }
+    .stage { --model-scale: .88; }
     .shadow { --shadow-offset: 74px; }
     .control { padding: 10px 13px 13px; gap: 7px; }
     .info { padding: 15px; }
@@ -216,9 +212,6 @@
     .face-list li:nth-child(2) { border-top: 0; }
     .face-list .letter { width: 31px; height: 33px; font-size: 21px; }
     .face-list small { font-size: 11px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .stage .model, .stage.fallen .model, .stage .shadow { transition: none; }
   }
 </style>
 <link rel="stylesheet" href="/assets/cj.css?v=5">
@@ -312,7 +305,6 @@
 'use strict';
 const $ = id => document.getElementById(id);
 const stage = document.querySelector('.stage');
-const model = stage.querySelector('.model');
 const rotor = document.querySelector('.rotor');
 const spinButton = $('spin');
 const meter = $('charge');
@@ -327,6 +319,7 @@ let mode = 'quick';
 let game = null;
 let activeRoll = null;
 let angle = -23;
+let pose = { x: 0, y: 0, tilt: 0 };
 let charge = null;
 const holdDelay = 160;
 const defaultPower = .34;
@@ -425,6 +418,7 @@ function showControls() {
 function showReady() {
   cancelCharge();
   stage.classList.remove('fallen');
+  drawPose({ x: 0, y: 0, tilt: 0 });
   if (mode === 'quick') showResult(null, 'Ready to spin', 'See which letter lands face up.');
   else if (!game) showResult(null, 'Set up your game', 'Choose the number of players below.');
   else if (game.over) showResult(null, playerName(game.turn) + ' wins!', 'Start a new game to play again.');
@@ -477,6 +471,19 @@ function drawAngle() {
   rotor.style.transform = 'rotateY(' + angle + 'deg)';
 }
 
+function drawPose(nextPose) {
+  pose = nextPose;
+  const tilt = pose.tilt * Math.PI / 180;
+  const lean = Math.sin(tilt);
+  const drop = 28 * (1 - Math.cos(tilt));
+  stage.style.setProperty('--tilt', pose.tilt + 'deg');
+  stage.style.setProperty('--body-x', (pose.x + 30 * lean) + 'px');
+  stage.style.setProperty('--body-y', (pose.y + drop) + 'px');
+  stage.style.setProperty('--table-y', pose.y + 'px');
+  stage.style.setProperty('--shadow-x', (pose.x + 24 * lean * Math.abs(lean)) + 'px');
+  stage.style.setProperty('--shadow-width', String(1 + .42 * Math.abs(lean)));
+}
+
 function planMotion(roll, speed, time) {
   const alignment = ((roll.direction * (roll.target - angle)) % 360 + 360) % 360;
   // Let friction slow the spin, then round the travel up to the chosen face.
@@ -492,27 +499,57 @@ function advanceMotion(roll, time) {
   return motion.speed * (1 - progress);
 }
 
-function spinFrame(time) {
-  const roll = activeRoll;
-  const speed = advanceMotion(roll, time);
-  if (speed > 0) {
-    drawAngle();
-    roll.frame = requestAnimationFrame(spinFrame);
-  } else {
-    roll.frame = null;
-    land(roll);
+function drawWobble(roll, speed, time) {
+  const elapsed = Math.max(0, time - roll.startedAt);
+  const phase = roll.phase + elapsed * .009;
+  const sway = Math.sin(phase) * (4 + 10 * Math.max(0, 1 - speed / 1.6));
+  if (roll.lean === null && speed <= .38) roll.lean = pose.tilt || sway;
+  const slowdown = Math.max(0, 1 - speed / .38);
+  const tilt = roll.lean === null ? sway : roll.lean * (1 - slowdown) + Math.sign(roll.lean) * 20 * slowdown;
+  const next = {
+    x: 18 * Math.sin(roll.phase + elapsed * .0035) + 4 * Math.sin(phase),
+    y: 4 + 3 * Math.sin(roll.phase + elapsed * .0045),
+    tilt
+  };
+  if (roll.lift) {
+    const lift = Math.min(1, Math.max(0, (time - roll.lift.startedAt) / 180));
+    const from = roll.lift.from;
+    next.x = from.x + (next.x - from.x) * lift;
+    next.y = from.y + (next.y - from.y) * lift;
+    next.tilt = from.tilt + (next.tilt - from.tilt) * lift;
+    if (lift === 1) roll.lift = null;
   }
+  drawPose(next);
 }
 
-async function land(roll) {
-  const motion = roll.motion;
+function spinFrame(time) {
+  const roll = activeRoll;
+  if (roll.fall) {
+    const progress = Math.min(1, (time - roll.fall.startedAt) / 420);
+    const from = roll.fall.from;
+    drawPose({ ...from, tilt: from.tilt + (roll.fall.tilt - from.tilt) * progress ** 1.85 });
+    if (progress === 1) {
+      finishRoll(roll);
+      return;
+    }
+  } else {
+    const speed = advanceMotion(roll, time);
+    drawAngle();
+    drawWobble(roll, speed, time);
+    if (speed === 0) beginFall(roll, time);
+  }
+  requestAnimationFrame(spinFrame);
+}
+
+function beginFall(roll, time) {
   angle = roll.target;
   drawAngle();
-  stage.classList.toggle('fall-left', roll.direction < 0);
+  const side = Math.sign(pose.tilt) || Math.sign(Math.sin(roll.phase)) || 1;
+  roll.fall = { from: pose, tilt: side * 86, startedAt: time };
   stage.classList.add('fallen');
-  await Promise.allSettled(model.getAnimations().map(animation => animation.finished));
-  if (roll.motion !== motion) return;
+}
 
+function finishRoll(roll) {
   activeRoll = null;
   cancelCharge();
   stage.classList.remove('spinning');
@@ -527,27 +564,35 @@ function spin(power = defaultPower, direction = 1) {
   const startingSpeed = .9 + 1.55 * power;
   if (activeRoll) {
     const roll = activeRoll;
-    const speed = roll.frame === null ? 0 : advanceMotion(roll, time);
+    const speed = roll.fall ? 0 : advanceMotion(roll, time);
     const boostedSpeed = Math.min(3.9, Math.max(startingSpeed, speed + .38 + .8 * power));
+    roll.lift = { from: pose, startedAt: time };
+    roll.lean = null;
+    roll.fall = null;
     planMotion(roll, boostedSpeed, time);
     stage.classList.remove('fallen');
-    if (roll.frame === null) roll.frame = requestAnimationFrame(spinFrame);
     return;
   }
 
   if (needsGame()) startGame();
   const faceIndex = crypto.getRandomValues(new Uint8Array(1))[0] % faces.length;
-  const roll = { faceIndex, target: -faceIndex * 90 - 8, direction, frame: null, motion: null };
+  const roll = {
+    faceIndex, target: -faceIndex * 90 - 8, direction, startedAt: time,
+    phase: Math.random() * 2 * Math.PI, lean: null, fall: null, lift: { from: pose, startedAt: time }
+  };
   activeRoll = roll;
   stage.classList.remove('fallen');
   stage.classList.add('spinning');
   showResult(null, 'Spinning…', mode === 'game' ? playerName(game.turn) + '’s turn' : '');
   showControls();
 
-  if (reducedMotion.matches) land(roll);
-  else {
+  if (reducedMotion.matches) {
+    beginFall(roll, time);
+    drawPose({ ...pose, tilt: roll.fall.tilt });
+    finishRoll(roll);
+  } else {
     planMotion(roll, startingSpeed, time);
-    roll.frame = requestAnimationFrame(spinFrame);
+    requestAnimationFrame(spinFrame);
   }
 }
 
