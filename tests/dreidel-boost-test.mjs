@@ -119,8 +119,24 @@ try {
   }
   assert.equal(new Set(fallSides).size, 2);
   assert.ok(Math.abs(lateTilts[0] - lateTilts[1]) > 2, 'Different spins should have different wobble');
+
+  // Repeat the same tap, starting angle, letter, and animation random input.
+  const spinTimes = [];
+  for (let turn = 0; turn < 2; turn += 1) {
+    await tap();
+    let elapsed = 0;
+    while (elapsed < 2000 && !(await readPose()).falling) {
+      await page.clock.runFor(40);
+      elapsed += 40;
+    }
+    assert.ok((await readPose()).falling);
+    await page.clock.runFor(450);
+    assert.equal(await page.locator('#result').textContent(), 'Shin');
+    spinTimes.push(elapsed);
+  }
+  assert.ok(Math.abs(spinTimes[0] - spinTimes[1]) >= 100, 'Repeated letters should take different amounts of time');
   assert.deepEqual(errors, []);
-  console.log('Verified spin boosts, scoring, reduced motion, and a varied wobble that grows as the spin slows.');
+  console.log('Verified spin boosts, scoring, reduced motion, and varied wobble and timing for spins that land on the same letter.');
 } finally {
   await browser.close();
 }
