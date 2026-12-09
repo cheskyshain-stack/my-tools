@@ -91,6 +91,7 @@ try {
     falling: el.classList.contains('fallen')
   }));
   const fallSides = [];
+  const lateTilts = [];
   for (const phase of [.07, .57]) {
     await page.goto(BASE + '/dreidel/');
     await page.evaluate(seed => { Math.random = () => seed; }, phase);
@@ -103,6 +104,9 @@ try {
     }
     const beforeFall = positions.at(-2);
     assert.ok(positions.at(-1).falling);
+    const fastTilt = Math.max(...positions.slice(0, 5).map(point => Math.abs(point.tilt)));
+    assert.ok(fastTilt < 3, 'A fast spin should stay nearly upright');
+    assert.ok(Math.abs(beforeFall.tilt) > fastTilt + 5, 'The wobble should grow as the spin slows');
     assert.ok(Math.max(...positions.map(point => point.x)) - Math.min(...positions.map(point => point.x)) > 15);
     await page.clock.runFor(450);
     const landed = await readPose();
@@ -111,10 +115,12 @@ try {
     assert.equal(Math.sign(landed.x - positions.at(-1).x), side);
     assert.equal(await page.locator('#result').textContent(), 'Shin');
     fallSides.push(side);
+    lateTilts.push(Math.abs(positions.at(-1).tilt));
   }
   assert.equal(new Set(fallSides).size, 2);
+  assert.ok(Math.abs(lateTilts[0] - lateTilts[1]) > 2, 'Different spins should have different wobble');
   assert.deepEqual(errors, []);
-  console.log('Verified spin boosts, scoring, reduced motion, and a wandering spin that falls in the direction of its lean.');
+  console.log('Verified spin boosts, scoring, reduced motion, and a varied wobble that grows as the spin slows.');
 } finally {
   await browser.close();
 }
