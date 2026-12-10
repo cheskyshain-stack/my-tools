@@ -1,23 +1,40 @@
 # Rental Cash Flow
 
-The main result is **rent actually received versus this month's scheduled
-mortgages**, for all properties or the selected property. It says **Rent is
-short by $…** or **Rent covers mortgages**. Expected rent never counts as money
-received. Opening bank balances, personal deposits and other income stay out of
-that comparison. Missing mortgage setup gets a clear incomplete-setup message,
-rather than an assurance there is enough rent.
+The main result is **the recorded account balance versus mortgages still unpaid**.
+It says **Account covers mortgages**, **Account is short by $…**, or that no
+mortgages remain to pay. It shows the account balance, unpaid mortgage amount,
+and money left after those payments. Carried-over money, recorded personal
+deposits and other actual income count toward the shared account, alongside
+rent. All recorded expenses and payments reduce it. Expected income does not.
 
-The comparison counts rent by its actual receipt date in the selected month,
-through today. It compares with mortgage plans due in that selected month,
-including bills later in the month. Mortgage payments already applied to those
-items are listed separately. A receipt applied to another rent month still
-counts as money received on the actual date. Future-dated actuals are rejected.
+Set the starting balance once, including money left from earlier months. Use
+the balance before any transactions on the starting date. The existing ledger
+adds all actual transactions from that date through the view's cutoff, across
+month boundaries; choosing a new month never resets the account to zero.
+This is a balance calculated from your records, not a live bank connection.
 
-**Rent covers mortgages** describes rental income compared with scheduled
-mortgage amounts. It does not establish that the rent remains unspent after
-other expenses. **Bank forecast and other details** retains the separate actual
-bank balance and projection. **Property balances and payment details** shows
-monthly expected amounts, posted amounts, unpaid balances and recording tools.
+The account check always covers **all properties in the shared account**. It
+compares cash with unpaid mortgage plans through the selected month's end,
+including older unpaid mortgages. Closed remainders and amounts already paid
+are excluded. Posting a mortgage payment reduces both cash and the remaining
+obligation, so the payment is never requested twice. Other unpaid bills remain
+in **Bank forecast and other details**, rather than being reserved by the
+mortgage-only account check.
+
+Missing starting balance, an opening date after the view cutoff, or missing
+mortgage setup stays explicitly unknown. A negative balance adds the overdraft
+to the amount needed. Current/future views use actual cash recorded through
+today; a past month shows the balance through that month's last day and labels
+that date. Future expected rent never funds the current balance.
+
+**Rent alone vs mortgages** remains separate below the account check. It counts
+rent by its actual receipt date in the selected month, through today, against
+that month's scheduled mortgage total. Starting money and other income stay
+out of the rent-only comparison. The account can therefore cover the mortgages
+while this month's rent alone is short. The page explains this distinction.
+The property filter applies to rent and property details, not to the shared
+account balance. **Property balances and payment details** and the full bank
+forecast remain expandable.
 
 ## Recording rent
 

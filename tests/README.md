@@ -398,3 +398,13 @@ odd-cent allocation order, group edits/deletions, filtered group shares,
 reopening/backups, invalid v3 groups, four viewport sizes and the phone iframe.
 Only fictional properties and payments are used. Zero page/console errors and
 no sideways overflow are required.
+
+
+The account-coverage suite in `npm run test:rental` checks visible balance and
+mortgage readiness with carried money even when rent is short. It verifies
+month-to-month actual cash, historical/future cutoffs, outstanding versus paid
+mortgages, overdue/closed items, non-rent spending and deposits, negative and
+unknown balances, missing mortgage setup, shared-account/property-filter scope,
+starting-balance edits, backups, split receipts, stale forms, first-screen phone
+geometry, four viewport sizes and the portal iframe. The old bank calculation
+is reused; no new record format or monthly balance reset is introduced.

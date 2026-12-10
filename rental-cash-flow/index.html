@@ -175,6 +175,10 @@
 .rent-coverage{border:1px solid #bbd6ce;border-radius:18px;padding:22px;margin-bottom:18px;background:linear-gradient(120deg,#edf8f2,#fff);min-width:0}.coverage-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.coverage-head h2{font-size:1.08rem;margin-bottom:3px}.coverage-head select{max-width:100%;min-width:0}.coverage-answer{font:600 clamp(1.8rem,5vw,2.7rem)/1.15 var(--cj-display,Georgia,serif);margin:18px 0;color:var(--accent);overflow-wrap:anywhere}.rent-coverage[data-status=short]{background:linear-gradient(120deg,#fff6eb,#fff);border-color:#e1c6a6}.rent-coverage[data-status=short] .coverage-answer{color:var(--warning)}.rent-coverage[data-status=unknown] .coverage-answer{color:var(--ink)}.coverage-numbers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:0 0 14px}.coverage-numbers dt{font-size:.82rem;color:var(--soft);margin-bottom:4px}.coverage-numbers dd{margin:0;font-size:1.15rem;font-weight:700;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}#coverage-progress{width:100%;height:8px;accent-color:var(--accent);margin:0 0 12px}.rent-coverage .actions{margin-top:16px}.coverage-method{font-size:.8rem;margin-top:12px;color:var(--soft)}.coverage-method>summary{cursor:pointer;min-height:32px;display:flex;align-items:center}.coverage-method>summary::before{content:'▸';margin-right:6px}.coverage-method[open]>summary::before{content:'▾'}.bank-details{margin-top:18px}.bank-details>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:700;color:var(--soft)}.bank-details>summary::before{content:'▸';margin-right:8px}.bank-details[open]>summary::before{content:'▾'}
 @media(max-width:600px){.rent-coverage{padding:16px 14px}.coverage-numbers{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.coverage-numbers>div:last-child{grid-column:1/-1}.coverage-head select{width:100%}.rent-coverage .actions .btn{flex:1}.coverage-answer{font-size:1.9rem}}
 
+
+.account-scope{font-size:.73rem;color:var(--soft);border:1px solid var(--stroke);border-radius:7px;padding:4px 7px;background:#fff}.account-coverage .coverage-head{align-items:start}.account-numbers>div:first-child dd{font-size:1.45rem}.account-coverage .coverage-numbers{margin-bottom:12px}#account-context{line-height:1.5}.account-coverage .coverage-answer{margin-block:16px}.account-coverage .account-scope{display:block;margin-top:3px}#rent-coverage .coverage-answer{font-size:clamp(1.35rem,3.8vw,1.9rem)}#coverage-account-context{margin:-5px 0 15px;line-height:1.5}#rent-coverage{background:#fff}#rent-coverage[data-status=short]{background:#fffaf4}
+@media(max-width:600px){.account-coverage .coverage-head{gap:6px}.account-coverage .coverage-answer{font-size:1.85rem}.account-scope{font-size:.69rem}.account-coverage .coverage-numbers dd{font-size:1.15rem}.account-numbers>div:first-child dd{font-size:1.4rem}}
+
 </style>
 <link rel="stylesheet" href="/assets/cj.css?v=5">
 </head>
@@ -209,13 +213,22 @@
   <div class="toast" role="status" id="toast" hidden></div>
 
   <div id="view-dashboard">
+    <section id="account-coverage" class="rent-coverage account-coverage" aria-labelledby="account-title">
+      <div class="coverage-head"><div><h2 id="account-title">Money in the account</h2><p id="account-period" class="subtle"></p></div><span class="account-scope">Shared account · All properties</span></div>
+      <p id="account-answer" class="coverage-answer" role="status" aria-live="polite"></p>
+      <dl class="coverage-numbers account-numbers"><div><dt>Account balance</dt><dd id="account-balance"></dd></div><div><dt>Mortgages left to pay</dt><dd id="account-mortgages"></dd></div><div id="account-after-row"><dt>Left after mortgage payments</dt><dd id="account-after"></dd></div></dl>
+      <p id="account-context" class="subtle"></p>
+      <div class="actions"><button id="coverage-record" type="button" class="btn primary">Record rent received</button><button id="account-opening" type="button" class="btn">Set starting balance</button></div>
+      <details class="coverage-method"><summary>How the account is calculated</summary><p id="account-note" class="form-help"></p></details>
+    </section>
     <section id="rent-coverage" class="rent-coverage" aria-labelledby="coverage-title">
-      <div class="coverage-head"><div><h2 id="coverage-title">Can rent cover the mortgages?</h2><p id="coverage-period" class="subtle"></p></div><select id="property-filter" aria-label="Filter dashboard by property"><option value="all">All properties</option></select></div>
+      <div class="coverage-head"><div><h2 id="coverage-title">Rent alone vs mortgages</h2><p id="coverage-period" class="subtle"></p></div><select id="property-filter" aria-label="Filter dashboard by property"><option value="all">All properties</option></select></div>
       <p id="coverage-answer" class="coverage-answer" role="status" aria-live="polite"></p>
+      <p id="coverage-account-context" class="subtle"></p>
       <dl class="coverage-numbers"><div><dt>Rent actually received</dt><dd id="coverage-rent"></dd></div><div><dt>Mortgages this month</dt><dd id="coverage-mortgages"></dd></div><div><dt id="coverage-balance-label">More rent needed</dt><dd id="coverage-balance"></dd></div></dl>
       <progress id="coverage-progress" aria-label="Rent received toward scheduled mortgages"></progress>
       <p id="coverage-paid" class="subtle"></p>
-      <div class="actions"><button id="coverage-record" type="button" class="btn primary">Record rent received</button><a class="btn" href="#setup">Rent &amp; mortgage setup</a></div>
+      <div class="actions"><a class="btn" href="#setup">Rent &amp; mortgage setup</a></div>
       <details class="coverage-method"><summary>How this is calculated</summary><p id="coverage-note" class="form-help"></p></details>
     </section>
     <details id="property-details" class="bank-details"><summary>Property balances and payment details</summary>
@@ -703,8 +716,36 @@ function sectionAmount(id, value, shortage = false) {
 function breakdown(label, amount) {
   return '<div><dt>'+label+'</dt><dd>'+dollars(amount)+'</dd></div>';
 }
+function accountMortgageCheck(data, rows, outlook) {
+  const mortgages=rows.filter(row=>row.kind==='mortgage' && row.expected>0 && (row.deadline||row.due)<=outlook.end);
+  const remaining=mortgages.reduce((sum,row)=>sum+openAmount(row,outlook.cutoff),0);
+  const earlier=mortgages.filter(row=>row.due.slice(0,7)<outlook.end.slice(0,7)).reduce((sum,row)=>sum+openAmount(row,outlook.cutoff),0);
+  const missing=data.properties.filter(p=>!data.plans.some(plan=>plan.property===p.id&&plan.kind==='mortgage') && !rows.some(row=>row.property===p.id&&row.kind==='mortgage'&&row.expected));
+  const known=Boolean(data.properties.length||rows.some(row=>row.kind==='mortgage'&&row.expected>0))&&!missing.length;
+  return {balance:outlook.balance,remaining,earlier,missing,known,after:outlook.balance===null?null:outlook.balance-remaining};
+}
+function renderAccount(rows,outlook) {
+  const result=accountMortgageCheck(state,rows,outlook),card=$('account-coverage');
+  const unknown=result.balance===null||!result.known,short=!unknown&&result.after<0;
+  card.dataset.status=unknown?'unknown':short?'short':'covered';
+  card.dataset.remaining=String(result.remaining);
+  $('account-period').textContent='Recorded through '+dateLabel(outlook.cutoff);
+  $('account-answer').textContent=result.balance===null?(state.opening?'Balance starts '+dateLabel(state.opening.date):'Set your starting balance'):!result.known?'Set mortgage amounts to check':short?(result.remaining?'Account is short by '+dollars(-result.after):'Account is overdrawn by '+dollars(-result.balance)):result.remaining?'Account covers mortgages':'No mortgages left to pay';
+  $('account-balance').textContent=dollars(result.balance);
+  $('account-balance').classList.toggle('negative',result.balance!==null&&result.balance<0);
+  $('account-mortgages').textContent=result.known?dollars(result.remaining):'Not yet set';
+  $('account-after').textContent=unknown?'Not yet known':dollars(result.after);
+  $('account-after-row').hidden=unknown||short;
+  $('account-context').textContent=result.balance===null?(state.opening?'The starting balance is after this view. Choose a later month or adjust the starting date.':'Include money left from last month. Enter the balance before your recorded transactions start.'):
+    !result.known?(result.missing.length?'Mortgage amount not set for '+result.missing.map(p=>p.name).join(', ')+'. Add it in Setup.':'Add your mortgage plans in Setup.'):
+    'Mortgages remaining through '+dateLabel(outlook.end)+'.'+(result.earlier?' Includes '+dollars(result.earlier)+' still unpaid from earlier months.':'')+' Carried-over money is included in the account balance.';
+  $('account-opening').textContent=state.opening?'Edit starting balance':'Set starting balance';
+  $('account-note').textContent='Account balance = your starting balance plus all recorded income and deposits, minus all recorded payments and expenses, through the date shown. It carries forward across months. Only the unpaid part of mortgage plans is compared with that balance. Expected rent is excluded. Other unpaid bills are included in the separate bank forecast.';
+}
+
 function renderForecast(rows) {
   const outlook = forecast({...state,rows},selectedMonth,today());
+  renderAccount(rows,outlook);
   sectionAmount('actual-balance',outlook.balance);
   sectionAmount('projected-balance',outlook.projected);
   sectionAmount('needed-balance',outlook.needed,true);
@@ -797,6 +838,7 @@ function renderCoverage(rows) {
   card.dataset.status=missing.length||!expected?'unknown':gap?'short':'covered';
   $('coverage-period').textContent=monthLabel(selectedMonth)+(filter==='all'?' · All properties':' · '+propertyName(filter));
   $('coverage-answer').textContent=!properties.length?'Add your properties to get started':missing.length?'Set mortgage amounts to check coverage':!expected?'No mortgages scheduled this month':gap?'Rent is short by '+dollars(gap):'Rent covers mortgages';
+  $('coverage-account-context').textContent=gap&&$('account-coverage').dataset.status==='covered'?Number($('account-coverage').dataset.remaining)>0?'Rent alone is short, but the shared account above covers the remaining mortgages.':'Rent alone is short, but no mortgage payments remain in the account check above.':'This compares rent alone. The shared account above also includes carried-over money and other recorded transactions.';
   $('coverage-rent').textContent=dollars(received);
   $('coverage-mortgages').textContent=dollars(expected);
   $('coverage-balance-label').textContent=gap?'More rent needed':'Rent above mortgage total';
@@ -978,7 +1020,7 @@ function openOpening() {
     '<label>Opening balance ($)<input name="amount" type="number" step="0.01" inputmode="decimal" placeholder="0.00" required value="'+
     (initial ? numeric(initial.amount) : '')+'"></label>'+
     '<label>Starting date<input name="date" type="date" required min="1900-01-01" max="'+today()+'" value="'+(initial?.date || (dueDefault() > today() ? today() : dueDefault()))+'"></label>'
-  )+'<p class="form-help">Use your balance before any transactions dated on the starting date. Actual entries from that date onward count toward the bank balance.</p>'+
+  )+'<p class="form-help">Include money left from earlier months. Use your balance before any transactions dated on the starting date. Recorded income and payments from that date onward update the account balance.</p>'+
     bar('Save balance'), async data => {
       const opening = {date:getDate(data,'date',today()), amount:getAmount(data,'amount')};
       await save(draft => {
@@ -1461,6 +1503,7 @@ function addPersonalDeposit() {
 $('outlook-deposit').addEventListener('click',addPersonalDeposit);
 $('actual-deposit').addEventListener('click',addPersonalDeposit);
 $('opening-button').addEventListener('click',openOpening);
+$('account-opening').addEventListener('click',openOpening);
 $('add-property').addEventListener('click',() => openProperty(null));
 $('add-planned').addEventListener('click',() => openOneTime(null));
 $('data-button').addEventListener('click',openBackup);

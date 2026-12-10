@@ -258,7 +258,7 @@ try {
   await frame.getByRole('link',{name:'Setup',exact:true}).click();
   await frame.getByRole('heading',{name:'Properties and monthly plans'}).waitFor();
   await portal.evaluate(() => history.back());
-  await frame.getByRole('heading',{name:'Can rent cover the mortgages?',exact:true}).waitFor();
+  await frame.getByRole('heading',{name:'Money in the account',exact:true}).waitFor();
   assert.deepEqual(errors,[]);
   console.log('Recurring schedules, deadlines, personal deposits, actual ledger, legacy data, backups, and mobile navigation verified.');
 } finally {

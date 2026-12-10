@@ -152,14 +152,24 @@ before changing this extension.
 
 ## Rental Cash Flow
 
-`rental-cash-flow/` puts recorded rent versus the selected month's scheduled
-mortgages first. Expected rent, starting bank balance, personal deposits and
-other income must never make that rent-coverage answer green. Property/month
-filters apply to the comparison. State explicitly when mortgage setup is
-missing. Mortgage amounts already paid are shown separately. Actual bank
-balance/forecast and property details live in disclosures; the primary action
-records rent. This is a monthly rent-funding comparison, not an assertion that
-rent has not been spent on other expenses.
+`rental-cash-flow/` leads with the shared account balance versus remaining
+mortgages. Reuse the original actual-bank calculation: starting balance plus
+all recorded income/deposits minus recorded payments/expenses since its start
+date. Carry money across months without resetting it. Compare that balance
+with unpaid mortgages through the selected month's end, including overdue
+plans, excluding closed/paid amounts. Posting a mortgage payment reduces both
+cash and the remaining obligation, never requesting that amount twice.
+Missing balance or mortgage setup stays unknown, not zero/covered. Historical
+views label their cutoff; future expected receipts are not current cash.
+
+Keep rent received versus scheduled mortgages as a separate rent-only result.
+Expected rent, bank carryover and personal deposits must never count as actual
+rent, although actual carryover/deposits do fund the account check. The account
+always covers all properties; the property filter applies to the rent-only
+comparison and detail rows. Explain when the account covers a rent shortage.
+Account balance/remaining loans are visible without opening details; the full
+bank forecast and property breakdowns remain in disclosures. Main-page starting
+balance setup reuses the original editor and must preserve transaction history.
 
 Actual receipts can be partial or over the expected amount. New amount fields
 start blank. Linking an actual receipt reduces only that planned item's unpaid
