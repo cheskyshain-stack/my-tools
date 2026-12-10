@@ -82,10 +82,23 @@ try {
   await rent.getByRole('button',{name:'Record receipt'}).click();
   await page.locator('#view-transactions').waitFor();
   assert.match(await page.getByLabel('Apply to planned item').inputValue(),/^monthly:/);
+  assert.equal(Number(await page.getByLabel('Actual amount ($)').inputValue()),2600);
   await page.getByLabel('Actual amount ($)').fill('600');
   await finish(page,'Save transaction');
   assert.match(await page.locator('#actual-list').innerText(),/Dec 8, 2026[\s\S]*\$600\.00/);
   assert.equal(await page.locator('#actual-list .actual-row').count(),1);
+
+  await page.getByRole('button',{name:'Other transaction',exact:true}).click();
+  const planSelector = page.getByLabel('Apply to planned item');
+  const rentOption = await planSelector.locator('option').filter({hasText:'December 2026 · Oak Street · Rent'}).getAttribute('value');
+  await planSelector.selectOption(rentOption);
+  assert.equal(Number(await page.getByLabel('Actual amount ($)').inputValue()),2000);
+  const mortgageOption = await planSelector.locator('option').filter({hasText:'December 2026 · Oak Street · Mortgage'}).getAttribute('value');
+  await planSelector.selectOption(mortgageOption);
+  assert.equal(Number(await page.getByLabel('Actual amount ($)').inputValue()),2000);
+  await planSelector.selectOption('');
+  assert.equal(await page.getByLabel('Actual amount ($)').inputValue(),'');
+  await finish(page,'Cancel');
 
   await page.getByRole('button',{name:'Other transaction',exact:true}).click();
   await page.getByLabel('Description').fill('Repair');
@@ -115,6 +128,7 @@ try {
   await navigate(page,'Transactions');
   const actualRent = page.locator('#actual-list .actual-row').filter({hasText:'Rent'});
   await actualRent.getByRole('button',{name:'Edit transaction'}).click();
+  assert.equal(Number(await page.getByLabel('Actual amount ($)').inputValue()),600);
   await page.getByLabel('Actual amount ($)').fill('700');
   await finish(page,'Save transaction');
   await navigate(page,'Dashboard');
