@@ -170,6 +170,11 @@
     .transaction .actions .btn{min-height:44px}
     .mobile-label{display:block;color:var(--soft);font-size:.77rem}
   }
+
+.split-choice{display:flex;gap:12px;flex-wrap:wrap;padding:12px;border:1px solid var(--stroke);border-radius:11px}.split-choice legend{font-size:.85rem;font-weight:700;padding:0 4px}.split-choice label{display:flex;align-items:center;gap:7px;font-size:.85rem}.split-choice input{min-height:20px;width:20px;accent-color:var(--accent);margin:0}.split-allocations{display:grid;gap:12px}.split-allocation{display:grid;gap:10px;border:1px solid var(--stroke);border-radius:12px;padding:12px;min-width:0}.split-allocation-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.split-allocation label{display:block}.split-allocation input,.split-allocation select{width:100%;min-width:0}.split-allocation input[readonly]{background:var(--tinted);color:var(--ink)}.split-summary{font-size:.85rem;font-weight:700;background:var(--tinted);padding:11px;border-radius:10px;overflow-wrap:anywhere}.split-summary.error{color:var(--danger)}.combined-shares{grid-column:1/-1;margin:0;padding:0;list-style:none}.combined-shares li{display:flex;justify-content:space-between;gap:14px;font-size:.85rem;padding:7px 0;border-top:1px solid var(--stroke)}.combined-shares span{min-width:0;overflow-wrap:anywhere}.combined-shares strong{flex:none;font-variant-numeric:tabular-nums}
+.rent-coverage{border:1px solid #bbd6ce;border-radius:18px;padding:22px;margin-bottom:18px;background:linear-gradient(120deg,#edf8f2,#fff);min-width:0}.coverage-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.coverage-head h2{font-size:1.08rem;margin-bottom:3px}.coverage-head select{max-width:100%;min-width:0}.coverage-answer{font:600 clamp(1.8rem,5vw,2.7rem)/1.15 var(--cj-display,Georgia,serif);margin:18px 0;color:var(--accent);overflow-wrap:anywhere}.rent-coverage[data-status=short]{background:linear-gradient(120deg,#fff6eb,#fff);border-color:#e1c6a6}.rent-coverage[data-status=short] .coverage-answer{color:var(--warning)}.rent-coverage[data-status=unknown] .coverage-answer{color:var(--ink)}.coverage-numbers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:0 0 14px}.coverage-numbers dt{font-size:.82rem;color:var(--soft);margin-bottom:4px}.coverage-numbers dd{margin:0;font-size:1.15rem;font-weight:700;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}#coverage-progress{width:100%;height:8px;accent-color:var(--accent);margin:0 0 12px}.rent-coverage .actions{margin-top:16px}.coverage-method{font-size:.8rem;margin-top:12px;color:var(--soft)}.coverage-method>summary{cursor:pointer;min-height:32px;display:flex;align-items:center}.coverage-method>summary::before{content:'▸';margin-right:6px}.coverage-method[open]>summary::before{content:'▾'}.bank-details{margin-top:18px}.bank-details>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:700;color:var(--soft)}.bank-details>summary::before{content:'▸';margin-right:8px}.bank-details[open]>summary::before{content:'▾'}
+@media(max-width:600px){.rent-coverage{padding:16px 14px}.coverage-numbers{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.coverage-numbers>div:last-child{grid-column:1/-1}.coverage-head select{width:100%}.rent-coverage .actions .btn{flex:1}.coverage-answer{font-size:1.9rem}}
+
 </style>
 <link rel="stylesheet" href="/assets/cj.css?v=5">
 </head>
@@ -179,7 +184,7 @@
     <a class="home-link" href="/" aria-label="CJ Portal"><img src="/logo.png?v=5" alt=""><span>CJ Portal</span></a>
     <div class="top-actions">
       <button type="button" class="btn" id="data-button">Backup</button>
-      <button type="button" class="btn primary" id="add-button"><span aria-hidden="true">+</span> Record transaction</button>
+      <button type="button" class="btn primary" id="add-button"><span aria-hidden="true">+</span> Record rent</button>
     </div>
   </div>
 </header>
@@ -204,6 +209,29 @@
   <div class="toast" role="status" id="toast" hidden></div>
 
   <div id="view-dashboard">
+    <section id="rent-coverage" class="rent-coverage" aria-labelledby="coverage-title">
+      <div class="coverage-head"><div><h2 id="coverage-title">Can rent cover the mortgages?</h2><p id="coverage-period" class="subtle"></p></div><select id="property-filter" aria-label="Filter dashboard by property"><option value="all">All properties</option></select></div>
+      <p id="coverage-answer" class="coverage-answer" role="status" aria-live="polite"></p>
+      <dl class="coverage-numbers"><div><dt>Rent actually received</dt><dd id="coverage-rent"></dd></div><div><dt>Mortgages this month</dt><dd id="coverage-mortgages"></dd></div><div><dt id="coverage-balance-label">More rent needed</dt><dd id="coverage-balance"></dd></div></dl>
+      <progress id="coverage-progress" aria-label="Rent received toward scheduled mortgages"></progress>
+      <p id="coverage-paid" class="subtle"></p>
+      <div class="actions"><button id="coverage-record" type="button" class="btn primary">Record rent received</button><a class="btn" href="#setup">Rent &amp; mortgage setup</a></div>
+      <details class="coverage-method"><summary>How this is calculated</summary><p id="coverage-note" class="form-help"></p></details>
+    </section>
+    <details id="property-details" class="bank-details"><summary>Property balances and payment details</summary>
+      <section class="panel" aria-labelledby="expected-heading">
+        <div class="section-head">
+          <div class="panel-header-copy">
+            <h2 id="expected-heading">Expected rent and bills</h2>
+            <p class="subtle" id="month-title"></p>
+          </div>
+        </div>
+        <dl class="summary" id="month-summary"></dl>
+        <div class="ledger-top" aria-hidden="true"><span>Planned item</span><span>Expected</span><span>Received / paid</span><span>Status</span></div>
+        <div id="expected-list"></div>
+      </section>
+    </details>
+    <details id="bank-details" class="bank-details"><summary>Bank forecast and other details</summary>
     <section class="metrics" aria-label="Balances across all properties">
       <article class="metric main-metric">
         <div class="metric-label">Actual bank balance</div>
@@ -226,19 +254,6 @@
       <p>Set the bank balance before the first transaction you want counted.</p>
       <a class="btn" href="#setup">Go to Setup</a>
     </div>
-    <div class="pair">
-      <section class="panel" aria-labelledby="expected-heading">
-        <div class="section-head">
-          <div class="panel-header-copy">
-            <h2 id="expected-heading">Expected rent and bills</h2>
-            <p class="subtle" id="month-title"></p>
-          </div>
-        </div>
-        <div class="filters"><select id="property-filter" aria-label="Filter dashboard by property"><option value="all">All properties</option></select></div>
-        <dl class="summary" id="month-summary"></dl>
-        <div class="ledger-top" aria-hidden="true"><span>Planned item</span><span>Expected</span><span>Received / paid</span><span>Status</span></div>
-        <div id="expected-list"></div>
-      </section>
       <section class="panel" aria-labelledby="forecast-heading">
         <div class="section-head">
           <div class="panel-header-copy">
@@ -251,7 +266,7 @@
         <ul class="forecast-table" id="forecast-dates"></ul>
         <p class="subtle foot" id="forecast-note"></p>
       </section>
-    </div>
+    </details>
   </div>
 
   <div id="view-transactions" hidden>
@@ -261,7 +276,7 @@
           <h2 id="actual-heading">Actual transactions</h2>
           <p class="subtle">Receipts and payments by the date they happened.</p>
         </div>
-        <button type="button" class="btn" id="actual-deposit">Add personal deposit</button>
+        <div class="actions"><button type="button" class="btn" id="actual-other">Other transaction</button><button type="button" class="btn" id="actual-deposit">Add personal deposit</button></div>
       </div>
       <div class="filters"><select id="actual-filter" aria-label="Filter actual transactions by property"><option value="all">All properties</option></select></div>
       <dl class="summary" id="actual-summary"></dl>
@@ -381,7 +396,7 @@ function planKind(kind) {
   return kind === 'rent' || kind === 'mortgage';
 }
 function checkData(data) {
-  if (!data || ![1,2].includes(data.version) || !Array.isArray(data.rows) || !Array.isArray(data.properties)) throw new Error('This file is not a Rental Cash Flow backup.');
+  if (!data || ![1,2,3].includes(data.version) || !Array.isArray(data.rows) || !Array.isArray(data.properties)) throw new Error('This file is not a Rental Cash Flow backup.');
   if (data.opening !== null && (!data.opening || !isMoney(data.opening.amount) || !validDate(data.opening.date) || data.opening.date > today())) {
     throw new Error('The backup has an invalid opening balance.');
   }
@@ -395,7 +410,7 @@ function checkData(data) {
   }
   const plans = new Map();
   const propertyKinds = new Set();
-  if (data.version === 2) {
+  if (data.version >= 2) {
     if (!Array.isArray(data.plans)) throw new Error('The backup is missing its monthly plans.');
     for (const plan of data.plans) {
       if (!plan || !isId(plan.id) || plans.has(plan.id) || !propertyIds.has(plan.property) || !planKind(plan.kind) ||
@@ -422,7 +437,7 @@ function checkData(data) {
         (row.closed !== null && (!validDate(row.closed) || row.closed > today())) || !Array.isArray(row.payments)) {
       throw new Error('The backup has an invalid transaction.');
     }
-    if (data.version === 2 && row.series) {
+    if (data.version >= 2 && row.series) {
       const plan = plans.get(row.series);
       const key = row.series+':'+row.period;
       if (!plan || plan.property !== row.property || plan.kind !== row.kind || !validMonth(row.period) || occurrences.has(key)) {
@@ -440,11 +455,43 @@ function checkData(data) {
       paymentIds.add(payment.id);
     }
   }
+  checkBundles(data);
   return data;
 }
+function bundleParts(data, key) {
+  return data.rows.flatMap(row=>row.payments.filter(payment=>payment.bundle?.id===key).map(payment=>({row,payment}))).sort((a,b)=>a.payment.bundle.position-b.payment.bundle.position);
+}
+function bundleStamp(data, key) {
+  return JSON.stringify(bundleParts(data,key).map(({row,payment})=>({row:row.id,property:row.property,kind:row.kind,payment})).sort((a,b)=>a.payment.id.localeCompare(b.payment.id)||a.row.localeCompare(b.row)));
+}
+function checkBundles(data) {
+  const groups=new Map();
+  for(const row of data.rows) for(const payment of row.payments) {
+    if(payment.bundle===undefined) continue;
+    const b=payment.bundle;
+    if(data.version!==3 || !b || !isId(b.id) || !isText(b.name,120) || !isMoney(b.total) || b.total<=0 || !['equal','custom'].includes(b.mode) || !Number.isInteger(b.position) || b.position<0 || !row.property || row.kind==='deposit') throw Error('The backup has an invalid combined transaction.');
+    if(!groups.has(b.id)) groups.set(b.id,[]);
+    groups.get(b.id).push({row,payment});
+  }
+  for(const parts of groups.values()) {
+    const first=parts[0],b=first.payment.bundle;
+    if(parts.length<2 || parts.length>10 || new Set(parts.map(p=>p.payment.bundle.position)).size!==parts.length || parts.some(p=>p.payment.bundle.position>=parts.length) || new Set(parts.map(p=>p.row.property)).size!==parts.length ||
+       parts.some(p=>p.row.kind!==first.row.kind || p.payment.date!==first.payment.date || p.payment.note!==first.payment.note || p.payment.bundle.name!==b.name || p.payment.bundle.total!==b.total || p.payment.bundle.mode!==b.mode) ||
+       parts.reduce((sum,p)=>sum+p.payment.amount,0)!==b.total) throw Error('The property shares must match the full combined transaction.');
+    if(b.mode==='equal') {
+      const expected=equalShares(b.total,parts.length);
+      if(parts.some(p=>p.payment.amount!==expected[p.payment.bundle.position])) throw Error('The equal split is inconsistent.');
+    }
+  }
+}
+function equalShares(total,count) {
+  const base=Math.floor(total/count),remainder=total%count;
+  return Array.from({length:count},(_,i)=>base+(i<remainder?1:0));
+}
+
 function upgrade(data) {
   checkData(data);
-  if (data.version === 2) return data;
+  if (data.version >= 2) return data;
   const rows = data.rows.map(row => ({
     id:row.id, property:row.property, kind:row.kind, name:row.name, due:row.due,
     expected:row.expected, note:row.note, closed:row.closed, payments:row.payments,
@@ -533,6 +580,7 @@ let selectedMonth = today().slice(0,7);
 let toastTimer;
 let submitForm;
 let dialogClick;
+let refreshDialog;
 let saving = false;
 
 function load() {
@@ -701,7 +749,7 @@ function propertyScope(id) {
 function datesForMonth() {
   const start = selectedMonth+'-01';
   const end = monthEnd(selectedMonth);
-  return {start,cutoff:today() < end ? today() : end,contains:date => date >= start && date <= end};
+  return {start,end,cutoff:today() < end ? today() : end,contains:date => date >= start && date <= end};
 }
 function expectedStatus(row, cutoff) {
   const actual = postedThrough(row,cutoff);
@@ -735,6 +783,33 @@ function renderExpected(row, cutoff) {
     (remaining && (actual || status === 'Overdue') ? '<p class="transaction-meta">'+dollars(remaining)+' open</p>' : '')+'</div>'+
     (record || settle ? '<div class="actions">'+record+settle+'</div>' : '')+'</article>';
 }
+function renderCoverage(rows) {
+  const {start,end,cutoff}=datesForMonth();
+  const filter=$('property-filter').value;
+  const scoped=rows.filter(row=>filter==='all'||row.property===filter);
+  const received=scoped.filter(row=>row.kind==='rent').reduce((sum,row)=>sum+row.payments.reduce((n,p)=>n+(p.date>=start&&p.date<=cutoff?p.amount:0),0),0);
+  const mortgages=scoped.filter(row=>row.kind==='mortgage'&&row.due>=start&&row.due<=end&&row.expected>0);
+  const expected=mortgages.reduce((sum,row)=>sum+row.expected,0);
+  const paid=mortgages.reduce((sum,row)=>sum+Math.min(row.expected,postedThrough(row,cutoff)),0);
+  const properties=state.properties.filter(p=>filter==='all'||p.id===filter);
+  const missing=properties.filter(p=>!state.plans.some(plan=>plan.property===p.id&&plan.kind==='mortgage')&&!scoped.some(row=>row.property===p.id&&row.kind==='mortgage'&&row.expected));
+  const gap=Math.max(0,expected-received),card=$('rent-coverage');
+  card.dataset.status=missing.length||!expected?'unknown':gap?'short':'covered';
+  $('coverage-period').textContent=monthLabel(selectedMonth)+(filter==='all'?' · All properties':' · '+propertyName(filter));
+  $('coverage-answer').textContent=!properties.length?'Add your properties to get started':missing.length?'Set mortgage amounts to check coverage':!expected?'No mortgages scheduled this month':gap?'Rent is short by '+dollars(gap):'Rent covers mortgages';
+  $('coverage-rent').textContent=dollars(received);
+  $('coverage-mortgages').textContent=dollars(expected);
+  $('coverage-balance-label').textContent=gap?'More rent needed':'Rent above mortgage total';
+  $('coverage-balance').parentElement.hidden=Boolean(gap)||Boolean(missing.length)||!expected;
+  $('coverage-paid').hidden=!paid;
+  $('coverage-balance').textContent=missing.length||!expected?'Not yet known':dollars(gap||Math.max(0,received-expected));
+  $('coverage-progress').max=Math.max(1,expected);$('coverage-progress').value=Math.min(received,expected);
+  $('coverage-progress').hidden=!expected;
+  $('coverage-paid').textContent=expected?'Mortgage payments recorded: '+dollars(paid)+' · Still unpaid: '+dollars(Math.max(0,expected-paid))+'.':'';
+  $('coverage-note').textContent=missing.length?'Mortgage amount not set for '+missing.map(p=>p.name).join(', ')+'. Add it in Setup.':
+    'Only rent recorded as received in this month counts here. The comparison uses this month’s scheduled mortgages; the bank forecast also includes other money and expenses.';
+}
+
 function renderDashboard(rows) {
   const {start,cutoff,contains} = datesForMonth();
   const scope = rows.filter(propertyScope('property-filter'));
@@ -750,6 +825,7 @@ function renderDashboard(rows) {
       mortgagePaid += posted;
     }
   }
+  renderCoverage(rows);
   $('month-summary').innerHTML = breakdown('Rent expected',rentExpected)+breakdown('Rent received',rentReceived)+
     breakdown('Mortgages scheduled',mortgageExpected)+breakdown('Mortgages paid',mortgagePaid);
   $('month-title').textContent = monthLabel(selectedMonth);
@@ -770,7 +846,14 @@ function renderActual(rows) {
     else expenses += payment.amount;
   }
   $('actual-summary').innerHTML = breakdown('Income received',income)+breakdown('Expenses paid',expenses)+breakdown('Personal deposits',deposits);
+  const shownGroups=new Set();
   $('actual-list').innerHTML = actual.length ? actual.map(({row,payment}) => {
+    if(payment.bundle){
+      const b=payment.bundle;if(shownGroups.has(b.id))return '';shownGroups.add(b.id);
+      const shares=actual.filter(p=>p.payment.bundle?.id===b.id).sort((a,b)=>a.payment.bundle.position-b.payment.bundle.position),visible=shares.reduce((sum,p)=>sum+p.payment.amount,0);
+      const parts=bundleParts(state,b.id);
+      return '<article class="transaction actual-row combined-row" data-combined="'+esc(b.id)+'"><div><h3 class="transaction-title">'+esc(b.name)+'</h3><p class="transaction-meta">Combined transaction'+(shares.length!==parts.length?' · '+dollars(b.total)+' full payment · showing this property’s share':' · '+parts.length+' properties')+'</p></div><div class="amount"><span class="mobile-label">Date</span>'+dateLabel(payment.date)+'</div><div class="amount'+(isInflow(row)?' positive':'')+'"><span class="mobile-label">'+(shares.length!==parts.length?'This view':'Total')+'</span>'+(isInflow(row)?'+':'−')+dollars(visible)+'</div><ul class="combined-shares">'+shares.map(p=>'<li><span>'+esc(propertyName(p.row.property))+' · '+esc(KINDS[p.row.kind])+(isPlanned(p.row)?' · '+esc(monthLabel(p.row.due.slice(0,7))):'')+'</span><strong>'+dollars(p.payment.amount)+'</strong></li>').join('')+'</ul>'+(payment.note?'<p class="wide transaction-meta">'+esc(payment.note)+'</p>':'')+'<div class="actions"><button type="button" class="btn" data-bundle="'+esc(b.id)+'">Edit combined transaction</button></div></article>';
+    }
     const info = [row.name === KINDS[row.kind] ? '' : KINDS[row.kind],propertyName(row.property),row.expected || row.series ? 'Applied to '+monthLabel(row.due.slice(0,7)) : '',payment.note]
       .filter(Boolean).join(' · ');
     return '<article class="transaction actual-row"><div><h3 class="transaction-title">'+esc(row.name)+'</h3><p class="transaction-meta">'+esc(info)+'</p></div>'+
@@ -849,6 +932,7 @@ function bar(saveLabel, extra = '') {
     '<button class="btn primary" type="submit">'+saveLabel+'</button></div></div>';
 }
 function showDialog(title, html, submit, click) {
+  refreshDialog=null;
   $('dialog-title').textContent = title;
   form.innerHTML = html;
   submitForm = submit;
@@ -865,7 +949,7 @@ function showDialog(title, html, submit, click) {
 function formError(error) {
   const message = $('form-error');
   if (message) {
-    message.textContent = error.message || 'Could not save. Try again.';
+    message.textContent = error.name==='QuotaExceededError'?'Could not save because browser storage is full. Your original records were kept. Download a backup before closing.':error.name==='SecurityError'?'This browser is blocking saved data. Your existing records were not overwritten.':error.message || 'Could not save. Try again.';
     message.hidden = false;
   }
 }
@@ -1049,13 +1133,15 @@ function plannedOptions(date, chosen, previous) {
   }).join('');
 }
 function openActual(row, payment, preset = 'expense') {
+  if(payment?.bundle) { openSplitActual(payment.bundle.id); return; }
   const chosen = isPlanned(row) ? planReference(row) : '';
   const initialDate = payment?.date || today();
-  const initialAmount = payment?.amount ?? (chosen ? openAmount(row,today()) : 0);
+  const initialAmount = payment?.amount ?? 0;
   const kind = row?.kind || preset;
   const deposit = kind === 'deposit';
   const title = payment ? 'Edit actual transaction' : deposit ? 'Add personal deposit' : 'Record actual transaction';
   showDialog(title,fields(
+    (!payment&&!deposit&&state.properties.length>1?'<div class="wide"><button type="button" class="btn" id="split-transaction">Split across properties</button></div>':'')+
     '<fieldset id="plan-link-fields" class="form-grid wide"'+(deposit ? ' hidden disabled' : '')+'>'+
     '<label class="wide">Apply to planned item<select id="actual-link" name="link" aria-label="Apply to planned item">'+
     plannedOptions(initialDate,chosen,row)+'</select></label>'+
@@ -1068,6 +1154,7 @@ function openActual(row, payment, preset = 'expense') {
     '<label>Actual amount ($)<input name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" required value="'+
     (initialAmount ? numeric(initialAmount) : '')+'"></label>'+
     '<label>Date happened<input name="date" type="date" min="1900-01-01" max="'+today()+'" required value="'+initialDate+'"></label>'+
+    '<p class="wide form-help" id="actual-amount-help">Enter the amount actually received or paid. Partial payments are allowed.</p>'+
     '<label class="wide">Notes<textarea name="note" maxlength="500" rows="2">'+esc(payment?.note)+'</textarea></label>'
   )+bar('Save transaction',payment ? action('Delete transaction','delete-actual','danger') : ''),async data => {
     const amount = getAmount(data,'amount');
@@ -1119,7 +1206,24 @@ function openActual(row, payment, preset = 'expense') {
     editor.close();
     announce('Actual transaction deleted.');
   });
+  const splitButton=$('split-transaction');
+  if(splitButton) splitButton.onclick=()=>{
+    const data=new FormData(form);let total=0;try{total=rounded(value(data,'amount'));}catch{}
+    const date=validDate(value(data,'date'))?value(data,'date'):today();
+    const linked=plannedThrough(state,targetMonth(date,row)).find(entry=>planReference(entry)===value(data,'link'));
+    openSplitActual(null,{total,date,kind:linked?.kind||value(data,'kind')||'rent',property:linked?.property||value(data,'property'),note:value(data,'note')});
+  };
   const link = $('actual-link');
+  function amountHelp(){
+    const selected=plannedThrough(state,targetMonth(form.elements.date.value||today(),row)).find(entry=>planReference(entry)===link.value);
+    const help=$('actual-amount-help');
+    if(!selected){help.textContent='Enter the amount actually received or paid. It does not have to match an expected amount.';return;}
+    const previous=postedThrough(selected,today())-(payment&&planReference(row)===planReference(selected)?payment.amount:0);
+    let amount=null;try{amount=rounded(form.elements.amount.value);}catch{}
+    help.textContent='Expected: '+dollars(selected.expected)+' · Already recorded: '+dollars(previous)+'. '+(amount!==null&&amount>0?dollars(Math.max(0,selected.expected-previous-amount))+' will remain open after this entry.':'Type what actually came in or was paid; the unpaid balance stays open.');
+  }
+  form.elements.amount.addEventListener('input',amountHelp);
+
   const syncFields = () => {
     const linked = Boolean(link.value);
     const personal = !linked && form.elements.kind.value === 'deposit';
@@ -1132,6 +1236,8 @@ function openActual(row, payment, preset = 'expense') {
     $('actual-property').hidden = personal;
     form.elements.property.disabled = personal;
     if (personal && !form.elements.description.value.trim()) form.elements.description.value = KINDS.deposit;
+    if(splitButton) splitButton.hidden=personal;
+    amountHelp();
   };
   link.addEventListener('change',syncFields);
   form.elements.kind.addEventListener('change',syncFields);
@@ -1143,6 +1249,127 @@ function openActual(row, payment, preset = 'expense') {
   });
   syncFields();
 }
+function splitPlanOptions(property,kind,date,chosen='') {
+  const bounds=targetMonth(date,null);
+  const rows=plannedThrough(state,bounds).filter(row=>row.property===property && row.kind===kind && isPlanned(row))
+    .sort((a,b)=>b.due.localeCompare(a.due));
+  return '<option value="">No plan (standalone)</option>'+rows.map(row=>{
+    const ref=planReference(row),label=monthLabel(row.due.slice(0,7))+' · '+row.name+' · '+dollars(row.expected)+' expected';
+    return '<option value="'+esc(ref)+'"'+(ref===chosen?' selected':'')+'>'+esc(label)+'</option>';
+  }).join('');
+}
+function defaultSplitPlan(property,kind,date) {
+  const period=validDate(date)?date.slice(0,7):selectedMonth;
+  return plannedThrough(state,[period,selectedMonth].sort().at(-1)).find(row=>row.property===property && row.kind===kind && isPlanned(row) && row.due.startsWith(period+'-'));
+}
+function openSplitActual(key=null, seed={}) {
+  const parts=key?bundleParts(state,key):[],first=parts[0],existing=first?.payment.bundle;
+  if(key&&!first) { announce('This combined transaction is no longer available.'); return; }
+  const originalStamp=key?bundleStamp(state,key):null;
+  const paymentDate=first?.payment.date||seed.date||today(),kind=first?.row.kind||seed.kind||'rent';
+  const hydrated=plannedThrough(state,[selectedMonth,paymentDate.slice(0,7)].sort().at(-1));
+  const allocation=parts.map(({row,payment})=>({property:row.property,link:isPlanned(hydrated.find(r=>r.id===row.id))?planReference(hydrated.find(r=>r.id===row.id)):'',amount:numeric(payment.amount)}));
+  if(!allocation.length) {
+    const properties=state.properties.slice();
+    if(seed.property) properties.sort((a,b)=>Number(b.id===seed.property)-Number(a.id===seed.property));
+    for(const p of properties.slice(0,2)) allocation.push({property:p.id,link:planReference(defaultSplitPlan(p.id,kind,paymentDate)||{id:''}),amount:''});
+  }
+  const initialTotal=existing?.total??seed.total??0;
+  showDialog(existing?'Edit combined transaction':'Split across properties',fields(
+    '<p class="wide form-help">Record one bank payment and divide it between properties. Each share reduces only its own linked rent or bill balance.</p>'+
+    '<label>Type<select name="kind" id="split-kind">'+kindOptions(kind)+'</select></label>'+
+    '<label>Date happened<input name="date" id="split-date" type="date" min="1900-01-01" max="'+today()+'" required value="'+paymentDate+'"></label>'+
+    '<label class="wide">Total actually received / paid ($)<input id="split-total" name="total" type="number" min="0.02" step="0.01" inputmode="decimal" required value="'+(initialTotal?numeric(initialTotal):'')+'"></label>'+
+    '<fieldset class="wide split-choice"><legend>How should it be split?</legend><label><input type="radio" name="splitMode" value="equal"'+(existing?.mode!=='custom'?' checked':'')+'> Split equally</label><label><input type="radio" name="splitMode" value="custom"'+(existing?.mode==='custom'?' checked':'')+'> Enter each amount</label></fieldset>'+
+    '<div class="wide split-allocations" id="split-allocations"></div>'+
+    '<div class="wide"><button class="btn" type="button" id="split-add">+ Add property</button></div>'+
+    '<p class="wide split-summary" id="split-summary" role="status" aria-live="polite"></p>'+
+    '<p class="wide form-help">For an odd cent, the first property gets the extra cent. You can switch to Enter each amount to change the shares.</p>'+
+    '<label class="wide">Description<input name="description" maxlength="120" required value="'+esc(existing?.name||seed.name||'Combined '+KINDS[kind].toLowerCase())+'"></label>'+
+    '<label class="wide">Notes<textarea name="note" maxlength="500" rows="2">'+esc(first?.payment.note||seed.note||'')+'</textarea></label>'
+  )+bar('Save transaction',existing?action('Delete combined transaction','delete-bundle','danger'):''),async data=>{
+    const total=getAmount(data,'total'),date=getDate(data,'date',today()),type=value(data,'kind'),mode=value(data,'splitMode'),name=value(data,'description'),note=value(data,'note');
+    const cards=[...$('split-allocations').children];
+    if(total<=0 || !name || cards.length<2 || cards.length>10) throw Error('Enter a total and select at least two properties.');
+    const equal=equalShares(total,cards.length);
+    const entries=cards.map((card,i)=>({property:card.querySelector('[data-property]').value,link:card.querySelector('[data-link]').value,amount:mode==='equal'?equal[i]:rounded(card.querySelector('[data-share]').value)}));
+    if(entries.some(e=>!e.property||e.amount<=0) || new Set(entries.map(e=>e.property)).size!==entries.length) throw Error('Choose a different property for each share and give each a positive amount.');
+    if(entries.reduce((sum,e)=>sum+e.amount,0)!==total) throw Error('The property amounts must add up to the total actually received or paid.');
+    const group=key||id();
+    await save(draft=>{
+      if(key && bundleStamp(draft,key)!==originalStamp) throw Error('This combined transaction changed in another tab. Reopen it.');
+      if(!Object.hasOwn(KINDS,type)||type==='deposit') throw Error('Choose a rent, mortgage, income or expense type.');
+      if(key) for(const {row,payment} of bundleParts(draft,key)) { row.payments=row.payments.filter(p=>p.id!==payment.id); discardEmptyActual(draft,row); }
+      for(const [position,entry] of entries.entries()) {
+        if(!draft.properties.some(p=>p.id===entry.property)) throw Error('A selected property was removed. Reopen the form.');
+        let target;
+        if(entry.link) {
+          const selected=plannedThrough(draft,targetMonth(date,null)).find(row=>planReference(row)===entry.link);
+          if(!isPlanned(selected)||selected.property!==entry.property||selected.kind!==type) throw Error('A linked plan changed. Check the property and type.');
+          target=storePlanned(draft,selected);
+        } else { target={id:id(),property:entry.property,kind:type,name:KINDS[type],due:date,expected:0,note:'',closed:null,payments:[]};draft.rows.push(target); }
+        target.payments.push({id:id(),date,amount:entry.amount,note,bundle:{id:group,total,name,mode,position}});
+      }
+      draft.version=3;
+    });
+    selectedMonth=date.slice(0,7);editor.close();render();announce('Combined transaction saved. Each property keeps its own share.');
+  },async command=>{
+    if(command!=='delete-bundle'||!confirm('Delete this combined transaction and all its property shares?')) return;
+    await save(draft=>{
+      if(bundleStamp(draft,key)!==originalStamp) throw Error('This combined transaction changed in another tab. Reopen it.');
+      for(const {row,payment} of bundleParts(draft,key)) {row.payments=row.payments.filter(p=>p.id!==payment.id);discardEmptyActual(draft,row);}
+    });editor.close();announce('Combined transaction deleted.');
+  });
+  function refreshPlans(card,chooseDefault=false) {
+    const property=card.querySelector('[data-property]').value,select=card.querySelector('[data-link]'),date=$('split-date').value,type=$('split-kind').value;
+    const wanted=chooseDefault?planReference(defaultSplitPlan(property,type,date)||{id:''}):select.value;
+    select.innerHTML=splitPlanOptions(property,type,date,wanted);
+    if([...select.options].some(option=>option.value===wanted)) select.value=wanted;
+    else select.value='';
+    updateSummary();
+  }
+  function appendAllocation(entry={property:'',link:'',amount:''}) {
+    const card=document.createElement('section');card.className='split-allocation';
+    card.innerHTML='<div class="split-allocation-head"><strong>Property share</strong><button class="btn" type="button" data-remove>Remove</button></div>'+
+      '<label>Property<select data-property required aria-label="Property for this share"><option value="">Choose property</option>'+state.properties.map(p=>'<option value="'+esc(p.id)+'"'+(p.id===entry.property?' selected':'')+'>'+esc(p.name)+'</option>').join('')+'</select></label>'+
+      '<label>Apply to planned item<select data-link aria-label="Plan for this property">'+splitPlanOptions(entry.property,$('split-kind').value,$('split-date').value,entry.link)+'</select></label>'+
+      '<label>This property’s amount ($)<input data-share type="number" min="0.01" step="0.01" inputmode="decimal" required value="'+esc(entry.amount)+'"></label>';
+    $('split-allocations').append(card);
+    card.querySelector('[data-property]').onchange=()=>refreshPlans(card,true);
+    card.querySelector('[data-link]').onchange=updateSummary;
+    card.querySelector('[data-share]').oninput=updateSummary;
+    card.querySelector('[data-remove]').onclick=()=>{card.remove();updateSummary();};
+  }
+  function updateSummary() {
+    const cards=[...$('split-allocations').children],equal=form.elements.splitMode.value==='equal';let total=null;
+    try {total=rounded($('split-total').value);} catch {}
+    const amounts=total!==null&&equal?equalShares(total,cards.length):null;
+    cards.forEach((card,i)=>{const input=card.querySelector('[data-share]');input.readOnly=equal;if(amounts) input.value=numeric(amounts[i]);card.querySelector('[data-remove]').disabled=cards.length<=2;});
+    let assigned=0,complete=true;
+    for(const card of cards) try {assigned+=rounded(card.querySelector('[data-share]').value);} catch {complete=false;}
+    const summary=$('split-summary');summary.classList.remove('error');
+    if(total===null) summary.textContent='Enter the total that actually reached or left the bank.';
+    else if(!complete) summary.textContent='Enter each property’s share. The shares must total '+dollars(total)+'.';
+    else if(assigned===total) summary.textContent=dollars(total)+' total · '+cards.length+' property shares · counted once in the bank balance.';
+    else {summary.textContent=assigned<total?dollars(total-assigned)+' left to assign.':dollars(assigned-total)+' too much assigned.';summary.classList.add('error');}
+    $('split-add').disabled=cards.length>=Math.min(10,state.properties.length);
+  }
+  for(const entry of allocation) appendAllocation(entry);
+  $('split-add').onclick=()=>{const used=[...$('split-allocations').querySelectorAll('[data-property]')].map(n=>n.value),p=state.properties.find(p=>!used.includes(p.id));appendAllocation({property:p?.id||'',link:p?planReference(defaultSplitPlan(p.id,$('split-kind').value,$('split-date').value)||{id:''}):'',amount:''});updateSummary();};
+  $('split-total').oninput=updateSummary;
+  for(const radio of form.querySelectorAll('[name=splitMode]')) radio.onchange=updateSummary;
+  let previousKind=kind;
+  $('split-kind').onchange=()=>{
+    const description=form.elements.description;
+    if(description.value==='Combined '+KINDS[previousKind].toLowerCase()&&document.activeElement!==description) description.value='Combined '+KINDS[$('split-kind').value].toLowerCase();
+    previousKind=$('split-kind').value;
+    for(const card of $('split-allocations').children) refreshPlans(card,true);
+  };
+  $('split-date').onchange=()=>{if(validDate($('split-date').value)) for(const card of $('split-allocations').children) refreshPlans(card,false);};
+  updateSummary();
+  refreshDialog=updateSummary;
+}
+
 function discardEmptyActual(data, row, destination) {
   if (row !== destination && !isPlanned(row) && !row.payments.length) {
     data.rows = data.rows.filter(entry => entry.id !== row.id);
@@ -1207,6 +1434,7 @@ async function runDialog(task) {
   finally {
     saving = false;
     for (const button of buttons) button.disabled = false;
+    if(refreshDialog) refreshDialog();
   }
 }
 form.addEventListener('submit',event => {
@@ -1220,10 +1448,12 @@ form.addEventListener('click',event => {
   else if (dialogClick) runDialog(() => dialogClick(button.dataset.action,button.dataset.id));
 });
 $('close-dialog').addEventListener('click',() => editor.close());
+$('coverage-record').addEventListener('click',()=>{goTo('transactions');openActual(null,null,'rent');});
 $('add-button').addEventListener('click',() => {
   goTo('transactions');
-  openActual(null,null);
+  openActual(null,null,'rent');
 });
+$('actual-other').addEventListener('click',()=>openActual(null,null,'expense'));
 function addPersonalDeposit() {
   goTo('transactions');
   openActual(null,null,'deposit');
@@ -1268,6 +1498,8 @@ $('expected-list').addEventListener('click',event => {
   if (button.dataset.action === 'reopen') settleRemaining(row,false);
 });
 $('actual-list').addEventListener('click',event => {
+  const combined=event.target.closest('button[data-bundle]');
+  if(combined){openSplitActual(combined.dataset.bundle);return;}
   const button = event.target.closest('button[data-payment]');
   if (!button) return;
   const row = plannedThrough(state,selectedMonth).find(r => r.id === button.dataset.id);

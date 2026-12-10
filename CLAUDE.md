@@ -150,6 +150,37 @@ silently discard them. Preserve v1 imports, all-child backups, original OTC timi
 rules and actual amount snapshots. Read the Care Log README and courses tests
 before changing this extension.
 
+## Rental Cash Flow
+
+`rental-cash-flow/` puts recorded rent versus the selected month's scheduled
+mortgages first. Expected rent, starting bank balance, personal deposits and
+other income must never make that rent-coverage answer green. Property/month
+filters apply to the comparison. State explicitly when mortgage setup is
+missing. Mortgage amounts already paid are shown separately. Actual bank
+balance/forecast and property details live in disclosures; the primary action
+records rent. This is a monthly rent-funding comparison, not an assertion that
+rent has not been spent on other expenses.
+
+Actual receipts can be partial or over the expected amount. New amount fields
+start blank. Linking an actual receipt reduces only that planned item's unpaid
+balance and never changes its monthly schedule. Keep the original forecast,
+opening balance, personal deposit and v1/v2 migration behavior intact.
+
+Combined payments keep property records separate. An actual total is allocated
+equally or with explicit per-property amounts. Save only the property shares,
+not an extra full-total payment. The shares must sum exactly in integer cents;
+all share one date/type/note. Odd cents go to the first selected property and
+the saved allocation order must survive note edits. Combined edits/deletions are
+atomic and check for stale forms. Filters show the chosen share, with the full
+bank total identified as context. The original Web Lock serializes writes.
+
+Adding a combined payment promotes `cjRentalCashFlowV1` to version 3; payment
+`bundle` metadata records group id, total, description, mode and position. Old
+clients reject v3 instead of stripping links. Validate references, all shares,
+totals and grouping on import, and preserve groups in complete JSON backups.
+Never put private property or payment data in public source or tests. Read
+`rental-cash-flow/README.md` and run `npm run test:rental` from `tests/`.
+
 ## QwikPen
 
 `qwikpen/` has two independent named calculation tracks, defaulting to Person 1

@@ -380,3 +380,21 @@ additions, list parsing and moves, raw text/long Hebrew names, failed storage
 writes, safe restore retries, unreadable-record preservation, stale confirmations,
 focused drafts across tabs, four viewport sizes and the current portal iframe.
 Only synthetic items are used. No list or deleted-item record is uploaded.
+
+
+## Rental Cash Flow
+
+Serve the repository on a fresh port and run
+`CJ_BASE_URL=http://127.0.0.1:<port> npm run test:rental` from `tests/`.
+The original regression suite verifies opening/actual/projected balances,
+monthly schedule changes, mortgage deadlines, personal deposits, partial
+receipts, closure/reopening, v1 migration, backup/restore and portal navigation.
+It expands the financial details intentionally for those checks.
+
+The rent-coverage suite verifies the main answer against recorded rent alone,
+missing mortgage setup, month/property filters, a blank actual-amount field,
+partial balance explanations, equal/custom combined payments, exact cent totals,
+odd-cent allocation order, group edits/deletions, filtered group shares,
+reopening/backups, invalid v3 groups, four viewport sizes and the phone iframe.
+Only fictional properties and payments are used. Zero page/console errors and
+no sideways overflow are required.

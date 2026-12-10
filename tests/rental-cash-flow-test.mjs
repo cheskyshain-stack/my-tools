@@ -23,6 +23,8 @@ async function amount(page, id, expected) {
 async function navigate(page, section) {
   await page.getByRole('navigation',{name:'Rental Cash Flow'}).getByRole('link',{name:section,exact:true}).click();
   await page.locator('#view-'+section.toLowerCase()).waitFor();
+  // These regression checks inspect the detailed bank forecast as well.
+  if(section==='Dashboard') await page.locator('#bank-details, #property-details').evaluateAll(nodes=>nodes.forEach(node=>node.open=true));
 }
 async function finish(page, name) {
   await page.getByRole('button',{name,exact:true}).click();
@@ -85,7 +87,7 @@ try {
   assert.match(await page.locator('#actual-list').innerText(),/Dec 8, 2026[\s\S]*\$600\.00/);
   assert.equal(await page.locator('#actual-list .actual-row').count(),1);
 
-  await page.getByRole('button',{name:'Record transaction',exact:true}).click();
+  await page.getByRole('button',{name:'Other transaction',exact:true}).click();
   await page.getByLabel('Description').fill('Repair');
   await page.getByLabel('Actual amount ($)').fill('100');
   await finish(page,'Save transaction');
@@ -122,6 +124,7 @@ try {
   await rent.getByRole('button',{name:'Close remainder'}).click();
   await rent.getByRole('button',{name:'Reopen'}).waitFor();
   await amount(page,'projected-balance','-$400.00');
+  await page.locator('#bank-details').evaluate(node=>node.open=true);
   await page.locator('#outlook-deposit').click();
   await page.getByRole('heading',{name:'Add personal deposit'}).waitFor();
   assert.equal(await page.getByLabel('Type',{exact:true}).inputValue(),'deposit');
@@ -140,7 +143,7 @@ try {
   await deposit.getByRole('button',{name:'Edit transaction'}).click();
   await page.getByLabel('Actual amount ($)').fill('300');
   await finish(page,'Save transaction');
-  await page.getByRole('button',{name:'Record transaction',exact:true}).click();
+  await page.getByRole('button',{name:'Other transaction',exact:true}).click();
   await page.getByLabel('Type',{exact:true}).selectOption('deposit');
   assert.equal(await page.getByLabel('Apply to planned item').isVisible(),false);
   assert.equal(await page.getByLabel('Description').inputValue(),'Personal deposit');
@@ -222,6 +225,7 @@ try {
   ]};
   await page.evaluate(({key,data}) => localStorage.setItem(key,JSON.stringify(data)),{key:store,data:legacy});
   await page.goto(BASE+route);
+  await page.locator('#bank-details, #property-details').evaluateAll(nodes=>nodes.forEach(node=>node.open=true));
   await amount(page,'actual-balance','$2,200.00');
   assert.match(await page.locator('#expected-list').innerText(),/Due Dec 13, 2026/);
   await month(page,'2027-01');
@@ -254,7 +258,7 @@ try {
   await frame.getByRole('link',{name:'Setup',exact:true}).click();
   await frame.getByRole('heading',{name:'Properties and monthly plans'}).waitFor();
   await portal.evaluate(() => history.back());
-  await frame.getByRole('heading',{name:'Expected rent and bills'}).waitFor();
+  await frame.getByRole('heading',{name:'Can rent cover the mortgages?',exact:true}).waitFor();
   assert.deepEqual(errors,[]);
   console.log('Recurring schedules, deadlines, personal deposits, actual ledger, legacy data, backups, and mobile navigation verified.');
 } finally {
