@@ -1256,8 +1256,23 @@ function openActual(row, payment, preset = 'expense') {
     openSplitActual(null,{total,date,kind:linked?.kind||value(data,'kind')||'rent',property:linked?.property||value(data,'property'),note:value(data,'note')});
   };
   const link = $('actual-link');
+  const amountInput = form.elements.amount;
+  const selectedPlan = () => plannedThrough(state,targetMonth(form.elements.date.value||today(),row)).find(entry=>planReference(entry)===link.value);
+  let lastSuggestion = null;
+  function suggestAmount(){
+    if(payment) return;
+    const selected = selectedPlan();
+    if(!selected){
+      if(lastSuggestion !== null && amountInput.value === lastSuggestion) amountInput.value = '';
+      lastSuggestion = null;
+      return;
+    }
+    const remaining = Math.max(0,selected.expected-postedThrough(selected,today()));
+    lastSuggestion = remaining > 0 ? numeric(remaining) : '';
+    amountInput.value = lastSuggestion;
+  }
   function amountHelp(){
-    const selected=plannedThrough(state,targetMonth(form.elements.date.value||today(),row)).find(entry=>planReference(entry)===link.value);
+    const selected=selectedPlan();
     const help=$('actual-amount-help');
     if(!selected){help.textContent='Enter the amount actually received or paid. It does not have to match an expected amount.';return;}
     const previous=postedThrough(selected,today())-(payment&&planReference(row)===planReference(selected)?payment.amount:0);
@@ -1281,14 +1296,17 @@ function openActual(row, payment, preset = 'expense') {
     if(splitButton) splitButton.hidden=personal;
     amountHelp();
   };
-  link.addEventListener('change',syncFields);
+  link.addEventListener('change',() => { suggestAmount(); syncFields(); });
   form.elements.kind.addEventListener('change',syncFields);
   form.elements.date.addEventListener('change',event => {
     if (validDate(event.target.value)) {
-      link.innerHTML = plannedOptions(event.target.value,link.value,row);
+      const previousLink = link.value;
+      link.innerHTML = plannedOptions(event.target.value,previousLink,row);
+      if(link.value !== previousLink) suggestAmount();
       syncFields();
     }
   });
+  suggestAmount();
   syncFields();
 }
 function splitPlanOptions(property,kind,date,chosen='') {
