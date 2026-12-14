@@ -5,7 +5,7 @@ const browser = await launch();
 const errors = [];
 const expected = {
   everyday:['/groceries/','/qr-code/','/stopwatch/','/braille/'],
-  money:['/rental-cash-flow/','/finances/','/budget/','/prospr/','/market-edge/'],
+  money:['/rental-cash-flow/','https://caretrace-ownership.cheskyshain.chatgpt.site/','/finances/','/budget/','/prospr/','/market-edge/'],
   family:['/birthday/','/school/','/rewards/','/care-log/','/qwikpen/'],
   work:['/hours/','/label-cropper/','/simcha-king/','/catering/'],
   jewish:['/horizon/','/sunset-weather/','/torah-codes/'],
@@ -43,6 +43,10 @@ try {
   assert.deepEqual(await appLinks(page),['/prospr/','/market-edge/']);
   await page.locator('#secretLogo').click({clickCount:3});
   assert.deepEqual(await appLinks(page),expected.money);
+  const careTrace = page.locator('#result-apps a.tool').filter({hasText:'CareTrace'});
+  assert.equal(await careTrace.getAttribute('target'),'_blank');
+  assert.match(await careTrace.getAttribute('rel'),/noopener/);
+  await careTrace.locator('img').evaluate(img => img.decode());
   assert.equal(await page.evaluate(() => localStorage.getItem('cjAppsHiddenToolsVisible')),'yes');
   await page.getByRole('link',{name:'Home',exact:true}).click();
 
@@ -52,11 +56,15 @@ try {
     assert.deepEqual(await appLinks(page),links);
     await page.getByRole('link',{name:'Home',exact:true}).click();
   }
-  assert.equal(new Set(Object.values(expected).flat()).size,27);
+  assert.equal(new Set(Object.values(expected).flat()).size,28);
 
   for (const [width,height] of [[375,667],[393,760],[412,839]]) {
     await page.setViewportSize({width,height});
     await noOverflow(page);
+    await category(page,'money').click();
+    await careTrace.waitFor();
+    await noOverflow(page);
+    await page.getByRole('link',{name:'Home',exact:true}).click();
     await category(page,'family').click();
     await page.getByRole('heading',{name:'Family & Health',exact:true}).waitFor();
     await noOverflow(page);
@@ -66,6 +74,8 @@ try {
   await search(page).fill('rent mortgage');
   assert.deepEqual(await appLinks(page),['/rental-cash-flow/']);
   await page.locator('#secretLogo').click({clickCount:3});
+  assert.deepEqual(await appLinks(page),[]);
+  await search(page).fill('CareTrace');
   assert.deepEqual(await appLinks(page),[]);
   await page.getByRole('button',{name:'Clear search'}).click();
   await page.getByRole('button',{name:'Edit pins'}).click();
@@ -86,10 +96,10 @@ try {
   const unpinned = editor.locator('button[data-pin][aria-pressed="false"]');
   const names = await unpinned.evaluateAll(buttons => buttons.map(button => button.getAttribute('aria-label')));
   for (const name of names) await editor.getByRole('button',{name,exact:true}).click();
-  assert.equal(await editor.locator('#pin-count').textContent(),'27 pinned');
+  assert.equal(await editor.locator('#pin-count').textContent(),'28 pinned');
   await editor.getByRole('button',{name:'Done',exact:true}).click();
   await page.reload();
-  assert.equal(await page.locator('.pin').count(),27);
+  assert.equal(await page.locator('.pin').count(),28);
   await page.setViewportSize({width:375,height:667});
   await noOverflow(page);
   await page.getByRole('button',{name:'Share',exact:true}).click();
