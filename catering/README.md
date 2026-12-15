@@ -368,6 +368,16 @@ open every company from the administration panel, including read-only inspection
 of suspended companies, and review paginated activity and server issues. Company
 admins and staff retain full business-record control inside their own company;
 website-wide approvals and diagnostics belong to the website owner.
+Company accounts may have alternate sign-in emails. In Company → Administration,
+choose Sign-in emails beside the approved user. Every address shares the same
+user ID, password, company memberships and device-cache identity. This is not a
+second employee login. Company aliases never grant website-owner rights. Only the
+website administrator can add or remove them; existing users and approved separate
+addresses cannot be combined accidentally. One private activation link sets the
+password for all names. Password resets apply to them together. Removing an email
+removes that sign-in name; it does not change the shared password or end existing
+sessions. The primary email remains the account name in the app and audit history.
+
 The older backend/ directory documents the previous PostgreSQL option and is not
 required for Cloudflare. Empty settings do not mean that online login is active.
 

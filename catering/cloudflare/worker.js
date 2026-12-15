@@ -96,6 +96,7 @@ export class SimchaApi {
   if(path==='prices/npgs/check'&&req.method==='POST'){const data=await body(req);company=data.companyId;return json(await this.npgsCheck(req,u,data));}
   if(path==='functions/v1/catering-invite'&&req.method==='POST')return json(await this.invite(u,await body(req)));
   if(path==='functions/v1/catering-sms-send'&&req.method==='POST')fail('Live texting is not connected. No text was sent.',503);
+  if(path==='admin/login-aliases')return json(await this.loginAliases(req,u,url));
   if(path==='admin/reset-requests'&&req.method==='GET'){this.owner(u);return json(await this.all('SELECT u.email AS user__email,r.requested_at FROM reset_requests r JOIN users u ON u.id=r.user_id ORDER BY r.requested_at'));}
   if(path==='admin/overview'&&req.method==='GET'){
    this.owner(u);const offset=Number(url.searchParams.get('offset')||0);if(!Number.isSafeInteger(offset)||offset<0||offset>1000000)fail('Invalid activity page.');
@@ -113,6 +114,34 @@ export class SimchaApi {
   // Never return SQL, tokens, credentials, or uploaded company data in diagnostics.
   return json({message:'The company server could not complete this request. Please try again.'},500);
  }}
+ async accountForEmail(address){return this.one('SELECT u.* FROM users u WHERE u.email=? OR EXISTS(SELECT 1 FROM login_aliases a WHERE a.email=? AND a.user_id=u.id)',address,address);}
+ async loginAliases(req,u,url){
+  this.owner(u);
+  if(req.method==='GET'){
+   const address=email(url.searchParams.get('email')),target=await this.accountForEmail(address),canonical=target?.email||address;
+   if(target?.is_owner)fail('Alternate sign-in emails are for company accounts.',403);
+   if(!await this.one("SELECT 1 FROM members WHERE email=? AND status='active'",canonical))fail('Approve this company user before managing sign-in emails.',403);
+   return {email:canonical,active:!!target?.active,aliases:target?await this.all('SELECT email,created_at FROM login_aliases WHERE user_id=? ORDER BY email',target.id):[]};
+  }
+  if(req.method!=='POST')fail('Method not allowed.',405);
+  const data=await body(req),requested=email(data.primaryEmail),alias=email(data.aliasEmail);let target=await this.accountForEmail(requested);const canonical=target?.email||requested;
+  if(target?.is_owner||alias===this.env.OWNER_EMAIL?.trim().toLowerCase())fail('Alternate sign-in emails are for company accounts.',403);
+  if(alias===canonical)fail('That is already the primary sign-in email.');
+  if(!['add','remove'].includes(data.action))fail('Choose whether to add or remove this sign-in email.');
+  const approved=await this.one("SELECT m.company_id FROM members m JOIN companies c ON c.id=m.company_id WHERE m.email=? AND m.status='active' AND c.status='active' LIMIT 1",canonical);
+  if(!approved)fail('Approve this user for an active company before changing sign-in emails.',403);
+  const existing=await this.accountForEmail(alias);
+  if(data.action==='remove'){
+   if(!target||!existing||existing.id!==target.id||existing.email===alias)fail('This alternate email is not attached to that account.',409);
+   await this.batch([this.sql('DELETE FROM login_aliases WHERE email=? AND user_id=?',alias,target.id),this.audit(u,'login.alias_removed',{email:canonical,alias},approved.company_id)]);return {ok:true};
+  }
+  if(existing){if(existing.id===target?.id&&existing.email!==alias)return {ok:true,idempotent:true};fail('That email already belongs to another login. No accounts were combined.',409);}
+  if(await this.one('SELECT 1 FROM members WHERE email=?',alias))fail('That address is already approved as a separate user. Resolve its separate approval before attaching it to this account.',409);
+  if(target&&(await this.one('SELECT count(*) AS n FROM login_aliases WHERE user_id=?',target.id)).n>=10)fail('This account already has ten alternate sign-in emails.');
+  const at=stamp(),userId=target?.id||uuid(),statements=[];
+  if(!target)statements.push(this.sql('INSERT INTO users(id,email,created_at) VALUES(?,?,?)',userId,canonical,at));
+  statements.push(this.sql('INSERT INTO login_aliases(email,user_id,created_at,created_by) VALUES(?,?,?,?)',alias,userId,at,u.id),this.audit(u,'login.alias_added',{email:canonical,alias},approved.company_id));await this.batch(statements);return {ok:true};
+ }
  async supportTicket(u,ticketId){
   const ticket=await this.one(`SELECT t.*,c.name AS company_name,a.email AS author_email FROM support_tickets t JOIN companies c ON c.id=t.company_id JOIN users a ON a.id=t.author_id WHERE t.id=?`,id(ticketId));
   if(!ticket)fail('Feedback was not found.',404);
@@ -197,16 +226,16 @@ export class SimchaApi {
   if(route==='signup'){
    const address=email(data.email),company=text(data.companyName,'a company name');await this.limit(req,'signup',address,3,3600);
    if(address!==this.env.OWNER_EMAIL?.trim().toLowerCase()){
-    const at=stamp(),userId=uuid();await this.run('INSERT INTO users(id,email,created_at) VALUES(?,?,?) ON CONFLICT(email) DO NOTHING',userId,address,at);
-    const u=await this.one('SELECT id,active FROM users WHERE email=?',address);
-    await this.run(`INSERT INTO access_requests(id,user_id,email,company_name,created_at,updated_at) VALUES(?,?,?,?,?,?) ON CONFLICT(user_id,company_name) DO UPDATE SET status=CASE WHEN status='approved' THEN status ELSE 'pending' END,updated_at=excluded.updated_at`,uuid(),u.id,address,company,at,at);
+    const at=stamp(),userId=uuid(),existing=await this.accountForEmail(address);if(!existing)await this.run('INSERT INTO users(id,email,created_at) VALUES(?,?,?) ON CONFLICT(email) DO NOTHING',userId,address,at);
+    const u=existing||await this.accountForEmail(address);
+    await this.run(`INSERT INTO access_requests(id,user_id,email,company_name,created_at,updated_at) VALUES(?,?,?,?,?,?) ON CONFLICT(user_id,company_name) DO UPDATE SET status=CASE WHEN status='approved' THEN status ELSE 'pending' END,updated_at=excluded.updated_at`,uuid(),u.id,u.email,company,at,at);
    }
    return json({message:'Your request was submitted for administrator approval. The administrator will share a private activation link.'});
   }
   if(route==='recover'){
    const address=email(data.email);await this.limit(req,'recover',address,3,3600);
-   const u=await this.one('SELECT id FROM users WHERE email=? AND active=1',address);
-   if(u)await this.run('INSERT INTO reset_requests(user_id,requested_at) VALUES(?,?) ON CONFLICT(user_id) DO UPDATE SET requested_at=excluded.requested_at',u.id,stamp());
+   const u=await this.accountForEmail(address);
+   if(u?.active)await this.run('INSERT INTO reset_requests(user_id,requested_at) VALUES(?,?) ON CONFLICT(user_id) DO UPDATE SET requested_at=excluded.requested_at',u.id,stamp());
    return json({message:'If this login exists, the administrator can create a private password reset link. Contact the administrator to receive it.'});
   }
   if(route==='token'&&url.searchParams.get('grant_type')==='refresh_token'){
@@ -216,8 +245,8 @@ export class SimchaApi {
   }
   if(route==='token'&&url.searchParams.get('grant_type')==='password'){
    const address=email(data.email);if(typeof data.password!=='string'||data.password.length>256)fail('Email or password is incorrect.',401);
-   await this.limit(req,'login',address,10,900);
-   const u=await this.one('SELECT * FROM users WHERE email=?',address),salt=u?.password_salt||'00'.repeat(32);
+   const u=await this.accountForEmail(address);await this.limit(req,'login',u?.email||address,10,900);
+   const salt=u?.password_salt||'00'.repeat(32);
    const check=await derive(data.password,salt);
    if(!u?.active||!u.password_hash||!equal(check,u.password_hash))fail('Email or password is incorrect.',401);
    return this.newSession(u);
@@ -254,7 +283,7 @@ export class SimchaApi {
   fail('Endpoint not found.',404);
  }
  async invite(u,data){
-  this.owner(u);const address=email(data.email);
+  this.owner(u);const requested=email(data.email),known=await this.accountForEmail(requested),address=known?.email||requested;
   if(!(address===u.email&&u.is_owner)){
    const c=id(data.companyId);const m=await this.one(`SELECT m.email FROM members m JOIN companies c ON c.id=m.company_id WHERE m.company_id=? AND m.email=? AND m.status='active' AND c.status='active'`,c,address);
    if(!m)fail('Approve this user for an active company before creating a link.',403);
@@ -283,9 +312,9 @@ export class SimchaApi {
   if(name==='catering_request_access')return this.accessRequest(u,text(p.p_company_name,'a company name'));
   if(name==='catering_commit')return this.commit(u,p);
   this.owner(u);
-  if(name==='catering_admin_create_company'){const companyId=uuid();await this.batch(this.companyStatements(u,companyId,text(p.p_name,'a company name'),p.p_owner_email?email(p.p_owner_email):''));return companyId;}
+  if(name==='catering_admin_create_company'){const companyId=uuid(),requested=p.p_owner_email?email(p.p_owner_email):'',address=requested?((await this.accountForEmail(requested))?.email||requested):'';await this.batch(this.companyStatements(u,companyId,text(p.p_name,'a company name'),address));return companyId;}
   if(name==='catering_admin_save_member'){
-   const company=id(p.p_company),address=email(p.p_email),role=choice(p.p_role,['admin','staff','viewer']),status=choice(p.p_status,['active','disabled']);
+   const company=id(p.p_company),requested=email(p.p_email),address=(await this.accountForEmail(requested))?.email||requested,role=choice(p.p_role,['admin','staff','viewer']),status=choice(p.p_status,['active','disabled']);
    if(!await this.one('SELECT id FROM companies WHERE id=?',company))fail('Company not found.',404);
    await this.batch([this.sql(`INSERT INTO members(company_id,email,user_id,role,status,created_at) VALUES(?,?,(SELECT id FROM users WHERE email=?),?,?,?) ON CONFLICT(company_id,email) DO UPDATE SET user_id=excluded.user_id,role=excluded.role,status=excluded.status`,company,address,address,role,status,stamp()),this.audit(u,'member.updated',{email:address,role,status},company)]);return null;
   }
@@ -342,7 +371,7 @@ export class SimchaApi {
    const rows=u.is_owner?await this.all('SELECT * FROM access_requests ORDER BY created_at'):await this.all('SELECT * FROM access_requests WHERE user_id=? ORDER BY created_at',u.id);
    return rows.filter(r=>!query.has('status')||query.get('status')==='eq.'+r.status);
   }
-  if(table==='catering_members')return u.is_owner?this.all('SELECT m.*,CASE WHEN u.active=1 THEN 1 ELSE 0 END AS login_ready FROM members m LEFT JOIN users u ON u.email=m.email ORDER BY m.email'):this.all('SELECT company_id,email,user_id,role,status,created_at FROM members WHERE email=?',u.email);
+  if(table==='catering_members')return u.is_owner?this.all('SELECT m.*,CASE WHEN u.active=1 THEN 1 ELSE 0 END AS login_ready,(SELECT count(*) FROM login_aliases a WHERE a.user_id=u.id) AS alternate_emails FROM members m LEFT JOIN users u ON u.email=m.email ORDER BY m.email'):this.all('SELECT company_id,email,user_id,role,status,created_at FROM members WHERE email=?',u.email);
   if(['catering_sms_channels','catering_sms_requests','catering_sms_outbox','catering_sms_messages'].includes(table)){
    // No provider or public webhook is active. The offline conversation preview
    // continues to work, but these endpoints never pretend to receive/send texts.

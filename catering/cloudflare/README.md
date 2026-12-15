@@ -223,3 +223,27 @@ idempotency, status revisions, company follow-ups and revocation. The real brows
 suite covers feature search, grouped navigation, replies, preserved reply drafts,
 offline close/reopen, explicit send review, dropped responses, sign-out warnings
 and four viewport widths. Local test messages never reach the production inbox.
+
+## Alternate company sign-in emails
+
+Apply `migrations/0004_login_aliases.sql` before deploying the alias-aware Worker.
+`login_aliases` maps owner-approved names to a canonical non-owner user. Database
+triggers prevent collisions between primary and alternate addresses. Only the
+website owner can manage the `/admin/login-aliases` endpoint. The target must have
+an active approved company membership; aliases cannot claim another existing user,
+a separate pending approval or the reserved website-owner email. Accounts are not
+merged and company roles are unchanged. Up to ten alternates may share a user.
+
+Password login, requests for access, recovery, private invitations and member
+approval resolve an alternate to its canonical account. Password attempt limits
+are shared across its names. Identity, cookies, memberships, support authorship,
+booking records, offline review and per-user caches keep the same user ID.
+A single activation or password reset applies to every name. Removing an alias
+blocks that name for future sign-ins; resetting the shared password is how to
+revoke its known password and existing sessions. Owner aliases are not supported.
+
+The local migration splitter preserves complete SQLite trigger bodies, including
+CASE expressions. Server tests cover both namespace directions, owner controls,
+reserved-address protection, inactive activation, shared identity/password/access,
+recovery, alias removal and password reset. Real-browser tests exercise owner
+management and alternate-email sign-in to the same company and cache identity.
