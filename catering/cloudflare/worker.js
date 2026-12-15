@@ -10,7 +10,7 @@ function text(value,label,max=200){if(typeof value!=='string'||!value.trim()||va
 function id(value){if(typeof value!=='string'||!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value))fail('Invalid record identifier.');return value;}
 function choice(value,values){if(!values.includes(value))fail('Invalid role or status.');return value;}
 function local(env){const u=new URL(env.APP_ORIGIN);return u.protocol==='http:'&&['127.0.0.1','localhost'].includes(u.hostname);}
-function names(env){return local(env)?{session:'sk_session',csrf:'sk_csrf'}:{session:'__Host-sk_session',csrf:'__Host-sk_csrf'};}
+function names(env){return local(env)?{session:'sk_session',csrf:'sk_csrf',registration:'sk_registration'}:{session:'__Host-sk_session',csrf:'__Host-sk_csrf',registration:'__Host-sk_registration'};}
 function cookie(req,name){return (req.headers.get('Cookie')||'').split(';').map(v=>v.trim()).find(v=>v.startsWith(name+'='))?.slice(name.length+1)||'';}
 function setCookie(env,name,value,seconds){return `${name}=${value}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${seconds}${local(env)?'':'; Secure'}`;}
 function json(value,status=200,cookies=[]){const headers=new Headers({'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','Referrer-Policy':'no-referrer','X-Content-Type-Options':'nosniff'});for(const c of cookies)headers.append('Set-Cookie',c);return new Response(JSON.stringify(value),{status,headers});}
@@ -76,7 +76,7 @@ export class SimchaApi {
  async newSession(u,purpose='login'){
   const raw=random(),expires=purpose==='setup'?SETUP_SECONDS:SESSION_SECONDS;
   await this.run('INSERT INTO sessions(token_hash,user_id,password_rev,purpose,expires_at,created_at) VALUES(?,?,?,?,?,?)',await digest(raw),u.id,u.password_rev,purpose,now()+expires,now());
-  return json(this.session(u,purpose),200,[setCookie(this.env,names(this.env).session,raw,expires)]);
+  return json(this.session(u,purpose),200,[setCookie(this.env,names(this.env).session,raw,expires),...(purpose==='login'?[setCookie(this.env,names(this.env).registration,'',0)]:[])]);
  }
  async handle(req){let actor=null,company=null,route='';try{
   const url=new URL(req.url),path=url.pathname.replace(/^\/api\/?/,'').replace(/\/$/,'');
@@ -128,12 +128,21 @@ export class SimchaApi {
    return json({token},200,[setCookie(this.env,names(this.env).csrf,token,SESSION_SECONDS)]);
   }
   if(route==='user'&&req.method==='GET')return json(this.identity(await this.user(req,true)));
+  if(route==='registration'&&req.method==='GET')return json(await this.registrationStatus(req));
   if(route==='logout'&&req.method==='POST'){
    const value=cookie(req,names(this.env).session);if(value)await this.run('DELETE FROM sessions WHERE token_hash=?',await digest(value));
    return json({},200,[setCookie(this.env,names(this.env).session,'',0)]);
   }
   if(req.method!=='POST'&&!(route==='user'&&req.method==='PUT'))fail('Method not allowed.',405);
   const data=await body(req);
+  if(route==='register')return this.register(req,data);
+  if(route==='registration-verify')return this.verifyRegistration(req,data);
+  if(route==='registration-resend')return this.resendRegistration(req);
+  if(route==='registration-cancel'){
+   const token=cookie(req,names(this.env).registration);
+   if(/^[a-f0-9]{64}$/.test(token))await this.run("UPDATE login_registrations SET status='cancelled',password_hash=NULL,password_salt=NULL,code_hash=NULL,verified_at=? WHERE token_hash=? AND status='pending'",stamp(),await digest(token));
+   return json({},200,[setCookie(this.env,names(this.env).registration,'',0)]);
+  }
   if(route==='signup'){
    const address=email(data.email),company=text(data.companyName,'a company name');await this.limit(req,'signup',address,3,3600);
    if(address!==this.env.OWNER_EMAIL?.trim().toLowerCase()){
@@ -141,7 +150,7 @@ export class SimchaApi {
     const u=await this.one('SELECT id,active FROM users WHERE email=?',address);
     await this.run(`INSERT INTO access_requests(id,user_id,email,company_name,created_at,updated_at) VALUES(?,?,?,?,?,?) ON CONFLICT(user_id,company_name) DO UPDATE SET status=CASE WHEN status='approved' THEN status ELSE 'pending' END,updated_at=excluded.updated_at`,uuid(),u.id,address,company,at,at);
    }
-   return json({message:'Your request was submitted for administrator approval. The administrator will share a private activation link.'});
+   return json({message:'Your request was submitted for administrator approval. Once your email is approved, use Create my login on the website to choose your password.'});
   }
   if(route==='recover'){
    const address=email(data.email);await this.limit(req,'recover',address,3,3600);
@@ -185,6 +194,7 @@ export class SimchaApi {
     this.sql('DELETE FROM sessions WHERE user_id=? AND token_hash<>? AND EXISTS(SELECT 1 FROM users WHERE id=? AND password_op=?)',u.id,sessionHash,u.id,operation),
     this.sql('DELETE FROM setup_tokens WHERE user_id=? AND EXISTS(SELECT 1 FROM users WHERE id=? AND password_op=?)',u.id,u.id,operation),
     this.sql('DELETE FROM reset_requests WHERE user_id=? AND EXISTS(SELECT 1 FROM users WHERE id=? AND password_op=?)',u.id,u.id,operation),
+    this.sql("UPDATE login_registrations SET status='cancelled',password_hash=NULL,password_salt=NULL,code_hash=NULL,verified_at=? WHERE user_id=? AND status='pending' AND EXISTS(SELECT 1 FROM users WHERE id=? AND password_op=?)",stamp(),u.id,u.id,operation),
     this.sql('UPDATE members SET user_id=? WHERE email=? AND EXISTS(SELECT 1 FROM users WHERE id=? AND password_op=?)',u.id,u.email,u.id,operation),
     this.audit(u,'password.updated')
    ]);
@@ -192,6 +202,72 @@ export class SimchaApi {
    return json(this.session(fresh),200,[setCookie(this.env,names(this.env).session,raw,SESSION_SECONDS)]);
   }
   fail('Endpoint not found.',404);
+ }
+ async registrationRow(req){
+  const token=cookie(req,names(this.env).registration);if(!/^[a-f0-9]{64}$/.test(token))return null;
+  return this.one('SELECT r.*,u.email,u.active,u.is_owner,u.password_rev AS current_rev FROM login_registrations r JOIN users u ON u.id=r.user_id WHERE r.token_hash=? AND r.expires_at>?',await digest(token),now());
+ }
+ async registrationStatus(req){
+  const row=await this.registrationRow(req);return row?{id:row.id,status:row.status,email:row.email,expiresAt:row.expires_at}:{status:'none'};
+ }
+ async registrationEligible(address){
+  if(address===this.env.OWNER_EMAIL?.trim().toLowerCase())return false;
+  const member=await this.one("SELECT m.email FROM members m JOIN companies c ON c.id=m.company_id WHERE m.email=? AND m.status='active' AND c.status='active'",address);
+  return !!member;
+ }
+ async sendRegistrationCode(address,code){
+  if(!this.env.EMAIL?.send||!this.env.EMAIL_FROM)fail('Email verification is not connected yet. Ask the website administrator to finish email setup, or use a private login invitation.',503,'email_unavailable');
+  try{
+   const result=await this.env.EMAIL.send({to:address,from:this.env.EMAIL_FROM,subject:'Your Simcha King verification code',text:'Your Simcha King verification code is '+code.slice(0,4)+'-'+code.slice(4)+'. Enter it on the website where you chose your password. This code expires in 15 minutes. If you did not request this login, ignore this email. Your password is never included in email.'});
+   if(!result?.messageId)fail('Email verification could not be sent. Try again or contact the website administrator.',503);
+  }catch{fail('Email verification could not be sent. Your login has not been activated. Try again or contact the website administrator.',503,'email_unavailable');}
+ }
+ async register(req,data){
+  const address=email(data.email);await this.limit(req,'register',address,5,3600);
+  if(typeof data.password!=='string'||data.password.length<12||data.password.length>256)fail('Choose a password between 12 and 256 characters.');
+  if(!await this.registrationEligible(address))fail('This email is not ready for first-time setup. Sign in if you already have a password, or ask the administrator to approve your email.',403);
+  if(!this.env.EMAIL?.send||!this.env.EMAIL_FROM)fail('Email verification is not connected yet. Ask the website administrator to finish email setup, or use a private login invitation.',503,'email_unavailable');
+  await this.run('INSERT INTO users(id,email,created_at) VALUES(?,?,?) ON CONFLICT(email) DO NOTHING',uuid(),address,stamp());
+  const target=await this.one('SELECT id,active,is_owner,password_rev FROM users WHERE email=?',address);
+  if(target.active||target.is_owner)fail('This email is not ready for first-time setup. Sign in if you already have a password, or request a password reset.',403);
+  await this.run('DELETE FROM login_registrations WHERE expires_at<=?',now());
+  await this.limit(req,'registration-email',address,5,3600);
+  const request=uuid(),salt=random(),hash=await derive(data.password,salt),token=random(),tokenHash=await digest(token),code=random().slice(0,8).toUpperCase(),at=stamp(),expires=now()+900;
+  await this.run('INSERT INTO login_registrations(id,user_id,token_hash,code_hash,password_hash,password_salt,password_rev,expires_at,created_at) VALUES(?,?,?,?,?,?,?,?,?)',request,target.id,tokenHash,await digest(tokenHash+':'+code),hash,salt,target.password_rev,expires,at);
+  try{await this.sendRegistrationCode(address,code);}catch(error){await this.run("UPDATE login_registrations SET status='cancelled',password_hash=NULL,password_salt=NULL,code_hash=NULL WHERE id=?",request);throw error;}
+  await this.run('INSERT INTO audit(actor_id,action,detail,created_at) VALUES(?,?,?,?)',target.id,'login.verification_requested',JSON.stringify({email:address}),at);
+  return json({id:request,status:'pending',email:address,expiresAt:expires},201,[setCookie(this.env,names(this.env).registration,token,900)]);
+ }
+ async resendRegistration(req){
+  const row=await this.registrationRow(req);if(!row||row.status!=='pending'||row.active||row.is_owner||!await this.registrationEligible(row.email))fail('Start first-time setup again to request a new code.',409);
+  await this.limit(req,'registration-resend',row.id,1,60);await this.limit(req,'registration-email',row.email,5,3600);
+  const code=random().slice(0,8).toUpperCase();
+  await this.run('UPDATE login_registrations SET code_hash=?,attempts=0 WHERE id=?',await digest(row.token_hash+':'+code),row.id);
+  try{await this.sendRegistrationCode(row.email,code);}catch(error){await this.run("UPDATE login_registrations SET status='cancelled',password_hash=NULL,password_salt=NULL,code_hash=NULL WHERE id=?",row.id);throw error;}
+  return json({message:'A new verification code was sent. Older codes no longer work.'});
+ }
+ async verifyRegistration(req,data){
+  const row=await this.registrationRow(req);
+  if(!row||row.status!=='pending'||row.active||row.is_owner||row.current_rev!==row.password_rev)fail('This setup is expired or already completed. Start again or sign in.',409);
+  await this.limit(req,'registration-verify',row.id,10,900);
+  const code=String(data.code||'').replace(/[\s-]/g,'').toUpperCase(),attempts=row.attempts+1;
+  await this.run('UPDATE login_registrations SET attempts=? WHERE id=?',attempts,row.id);
+  if(attempts>5||code.length!==8||!equal(await digest(row.token_hash+':'+code),row.code_hash)){
+   if(attempts>=5){await this.run("UPDATE login_registrations SET status='cancelled',password_hash=NULL,password_salt=NULL,code_hash=NULL WHERE id=?",row.id);fail('Too many incorrect codes. Start first-time setup again.',429);}
+   fail('The verification code is incorrect. Check the email and try again.');
+  }
+  if(!await this.registrationEligible(row.email))fail('Company access is no longer approved. Contact the administrator.',403);
+  const operation=uuid(),at=stamp();
+  await this.batch([
+   this.sql('UPDATE users SET password_hash=?,password_salt=?,password_rev=password_rev+1,password_op=?,active=1,verified_at=COALESCE(verified_at,?) WHERE id=? AND active=0 AND is_owner=0 AND password_rev=?',row.password_hash,row.password_salt,operation,at,row.user_id,row.password_rev),
+   this.sql("UPDATE login_registrations SET status=CASE WHEN id=? THEN 'verified' ELSE 'cancelled' END,password_hash=NULL,password_salt=NULL,code_hash=NULL,verified_at=? WHERE user_id=? AND status='pending' AND EXISTS(SELECT 1 FROM users WHERE id=? AND password_op=?)",row.id,at,row.user_id,row.user_id,operation),
+   this.sql('DELETE FROM setup_tokens WHERE user_id=? AND EXISTS(SELECT 1 FROM users WHERE id=? AND password_op=?)',row.user_id,row.user_id,operation),
+   this.sql('DELETE FROM sessions WHERE user_id=? AND EXISTS(SELECT 1 FROM users WHERE id=? AND password_op=?)',row.user_id,row.user_id,operation),
+   this.sql('UPDATE members SET user_id=? WHERE email=? AND EXISTS(SELECT 1 FROM users WHERE id=? AND password_op=?)',row.user_id,row.email,row.user_id,operation),
+   this.sql("INSERT INTO audit(actor_id,action,detail,created_at) SELECT id,'login.email_verified',?,? FROM users WHERE id=? AND password_op=?",JSON.stringify({email:row.email}),at,row.user_id,operation)
+  ]);
+  const fresh=await this.one('SELECT * FROM users WHERE id=? AND password_op=?',row.user_id,operation);if(!fresh)fail('This login changed. Sign in or restart setup.',409);
+  return this.newSession(fresh);
  }
  async invite(u,data){
   this.owner(u);const address=email(data.email);
@@ -223,6 +299,10 @@ export class SimchaApi {
   if(name==='catering_request_access')return this.accessRequest(u,text(p.p_company_name,'a company name'));
   if(name==='catering_commit')return this.commit(u,p);
   this.owner(u);
+  if(name==='catering_admin_allow_email'){
+   const company=id(p.p_company),address=email(p.p_email),c=await this.one("SELECT id,name FROM companies WHERE id=? AND status='active'",company);if(!c)fail('Select an active company.');
+   await this.batch([this.sql("INSERT INTO members(company_id,email,user_id,role,status,created_at) VALUES(?,?,(SELECT id FROM users WHERE email=?),'staff','active',?) ON CONFLICT(company_id,email) DO UPDATE SET user_id=excluded.user_id,status='active'",company,address,address,stamp()),this.sql("UPDATE access_requests SET status='approved',company_id=?,updated_at=? WHERE email=? AND company_name=? AND status='pending'",company,stamp(),address,c.name),this.audit(u,'member.email_approved',{email:address},company)]);return null;
+  }
   if(name==='catering_admin_create_company'){const companyId=uuid();await this.batch(this.companyStatements(u,companyId,text(p.p_name,'a company name'),p.p_owner_email?email(p.p_owner_email):''));return companyId;}
   if(name==='catering_admin_save_member'){
    const company=id(p.p_company),address=email(p.p_email),role=choice(p.p_role,['admin','staff','viewer']),status=choice(p.p_status,['active','disabled']);

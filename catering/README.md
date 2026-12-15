@@ -247,6 +247,16 @@ open every company from the administration panel, including read-only inspection
 of suspended companies, and review paginated activity and server issues. Company
 admins and staff retain full business-record control inside their own company;
 website-wide approvals and diagnostics belong to the website owner.
+The website owner has an Approved company emails form near the top of Company &
+sync. Add an email once for the selected company. An approved person uses Create
+my login on the sign-in page, chooses a password and verifies the code emailed to
+that inbox. No further administrator approval is needed. The code is not returned
+by the public API, expires in 15 minutes and is limited to five wrong attempts.
+Pending setup survives reopening the browser and never stores the password or a
+session credential in browser storage. Existing passwords and website-owner
+access cannot be claimed through this form. Email verification uses Cloudflare
+Email Service and requires sender activation; provider errors leave the account
+inactive. New company access still requires Request a login and owner approval.
 The older backend/ directory documents the previous PostgreSQL option and is not
 required for Cloudflare. Empty settings do not mean that online login is active.
 

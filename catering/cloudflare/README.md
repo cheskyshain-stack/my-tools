@@ -92,9 +92,48 @@ and server issues. It never exposes credentials, raw request bodies or SQL.
 Migration 0002 adds the diagnostics table, with the most recent 2,000 issue IDs
 retained; ordinary business/audit history remains separate. Company users cannot
 read the global overview. Offline failures are visible to the administrator only
-when the device reaches the service. Request a login submits an approval request without creating a usable
-password or signed-in session. The owner shares the one-time activation link
-directly with the approved person, who chooses their own password.
+when the device reaches the service. The owner adds approved company emails in
+Company & sync. New emails receive staff access to the selected company; adding
+an existing email preserves its assigned role. Only the website owner can add
+approved emails. An approved person uses Create my login on the public app,
+chooses a password and enters the verification code emailed to that inbox. This
+activates the login without another administrator approval. Unknown emails,
+active passwords and the reserved website owner cannot be claimed through this
+form. New company access can still be requested through Request a login.
+
+Migration 0003 stores pending first-login requests. The private request cookie is
+HttpOnly, Secure and host-only, with no session or password in browser storage.
+Only salted password hashes and request-bound code digests are saved. Codes expire
+in 15 minutes; wrong attempts, registrations and resends are limited. Verification
+rechecks current company approval, closes competing attempts, invalidates older
+invitations and discards temporary hashes. A sending failure never activates the
+account or pretends an email was sent. Private login invitations remain available.
+
+### Activate automatic verification email
+
+Use Cloudflare Email Service with an isolated sending subdomain, for example
+`simcha-mail.cjaffa.com`. Configure only its sending records, and preserve the
+portal's DNS and all existing inbound mail settings. Sending to arbitrary company
+inboxes requires Workers Paid, whose base price starts at $5 per month. Email
+Sending includes 3,000 emails per month, then $0.35 per 1,000, with normal Workers
+usage charges also applicable. Obtain explicit billing approval before upgrading.
+Workers Free sends only to addresses separately verified as Cloudflare destination
+addresses, which requires extra setup for each new recipient.
+
+Existing Wrangler OAuth needs the additional `email_sending:write` scope to manage
+Email Sending. The owner must authorize that sign-in themselves. Onboard the
+sending subdomain, verify its DNS, then add a `send_email` binding named `EMAIL`
+to the saved private deployment configuration and set `EMAIL_FROM` to
+`login@simcha-mail.cjaffa.com`. Restrict the binding's allowed sender addresses to
+that address. Apply migration 0003 before deploying the updated Worker. Configure
+only actual supported email bindings; do not store Cloudflare account credentials
+inside the application. The app reports an unconnected email service explicitly
+until sender setup is complete. Existing login and private invitations continue
+to work while email activation is pending.
+
+The tests use Cloudflare's actual local email simulator, capture its saved email
+files and send nothing. They verify successful signup, code privacy, expiry,
+resending, failed delivery, attempt limits and unchanged company permissions.
 
 Forgot password submits a request for the owner's dashboard. It does not send
 email. Reset login produces a new private link. Setting the replacement password
