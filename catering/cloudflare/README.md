@@ -124,6 +124,13 @@ and audit entry together. Repeated operations are idempotent; stale revisions
 return the current data for the frontend's existing three-way merge and explicit
 conflict review. Accepted stock and financial histories remain permanent.
 
+The optional `mainItem` boolean on supply snapshots identifies configurable main
+items in the shared item-setup UI. It uses the existing links and quantity engine,
+requires no database migration, and is validated in the generated validator.
+Location preferences stay outside business documents in per-account/company local
+storage. The global owner route is separate, and ordinary sync status is quiet;
+offline review and security checks remain enforced.
+
 Server validation is generated from the actual planner functions, not a second
 hand-written inventory/finance implementation. Run `npm run generate` after
 changing those functions. `npm test` detects stale generated code. D1's 2 MB row

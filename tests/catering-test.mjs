@@ -52,7 +52,7 @@ try{
  check((await supply(p,'7-inch plates').locator('.buy-cell').innerText()).includes('5 packs × 40'),'180 plates round up to five packs of 40.');
  check((await supply(p,'Cups').locator('.buy-cell').innerText()).includes('9 packs × 20'),'180 cups require nine packs.');
  await row.locator('input[type=checkbox]').check();
- await p.reload();await p.locator(`[data-action=open-event][data-id="${first}"]`).click();
+ await p.reload();await p.locator('.supply-table').waitFor();check(await p.evaluate(id=>selected===id,first),'Reload returns to the open booking.');
  check(await supply(p,'Forks').locator('input').isChecked(),'Packing survives a reload.');
 
  await go(p,'templates');

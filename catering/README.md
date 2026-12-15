@@ -31,12 +31,33 @@ focus into the content with preventScroll. Shorter destinations fill the remaini
 visible content area so the browser does not clamp the scroll upward. This minimum
 height is removed for printing.
 
+Refresh and reopening restore the last screen, the open booking/quote/supplier
+order, booking detail tab, Bris/Kiddush choice, item-setup group, search/filter and
+scroll position. Location preferences are device-local and separate per approved
+user/company. Owner Administration and Company feedback have a separate website
+location. Account changes and deliberate sign-out reset the route; inaccessible
+screens and deleted records fall back safely. UI preferences never enter the
+synchronized business document. A separate **Home** button returns to the current
+company's booking overview. The header logo remains decorative.
+
+Routine synchronization runs quietly. Clean, checking and offline-ready states
+have no sync banner or changing status text in the company bar. Pending offline
+edits, original device records, conflicts and errors still expose review actions.
+Company & sync retains the manual Sync now control and detailed sync status.
+
+For the website owner, the header distinguishes **Website administration** from a
+**Company workspace**. Booking and quote forms name the target company. Bookings
+belong only to that company; the global administrator area has no separate booking
+records. The owner can open approved companies to inspect and edit, with suspended
+companies remaining read only. No company membership or records are moved by this
+UI change.
+
 ## Navigation and finding a feature
 
 | Work area | Screens |
 | --- | --- |
 | Bookings | Bookings, Quotes, Customers, Text requests, Neighborhoods, Event notes |
-| Supplies | Shopping list, Inventory, Supplier orders, Suppliers, Supply rules, Price checks |
+| Supplies | Shopping list, Inventory, Supplier orders, Suppliers, Item setup, Supply rules, Price checks |
 | Money | Payments & profit |
 | Help | Find a feature, Feedback & requests |
 | Company | Company & sync, Saved offline, Backups, plus owner-only Administration and Company feedback |
@@ -88,6 +109,32 @@ warns about queued feedback in any cached company before clearing that user’s
 business copies and feedback caches. Review saved feedback offers a separate device
 copy download; ordinary business JSON backups do not contain the website inbox or
 its pending outbox. Unreadable queued bytes are preserved for recovery.
+
+## Main items and sub-items
+
+Supplies → **Item setup** creates named main items, promotes existing supplies,
+and attaches existing or new sub-items. Each attachment uses explicit parent and
+child quantities, such as 12 plates for every 2 kugels. Cards show the hierarchy,
+including nested sub-items and shared supplies. The Tables, stations & guests
+group applies the same per-X setup to existing table/guest bases, including round
+and rectangular tables. Existing tablecloth-shape behavior remains in bookings.
+
+Main items are ordinary priced supplies with an optional boolean `mainItem`
+marker. There is no second quantity engine or separate stock for a main-item
+category. Linked requirements use the existing additive ratios, chains, explicit
+whole-unit rounding, overrides and whole-pack rounding. A table/guest rule
+replaces a supply's item-based links; item links replace its independent rate.
+One supply can follow multiple main items. Cycles and malformed main-item markers
+are rejected by both client and generated server validation.
+
+New main items default to zero per event, with quantities entered on each booking
+or quote. Leaving a main quantity blank uses its saved automatic rule. The booking
+and quote forms accept main quantities before saving, including food-only work
+with no tables or guests. Existing bookings keep their quantity/price snapshots.
+Use current links deliberately imports current attachments and main-item choices
+into an upcoming booking. No setup action records stock movements or payments.
+New sub-items reuse or create matching inventory; ratios use stock units before
+purchase packs. Stale setup forms refuse a changed workspace or template.
 
 ## Records and supplies
 

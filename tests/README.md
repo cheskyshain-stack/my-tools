@@ -422,6 +422,16 @@ starting-balance edits, backups, split receipts, stale forms, first-screen phone
 geometry, four viewport sizes and the portal iframe. The old bank calculation
 is reused; no new record format or monthly balance reset is introduced.
 
+`npm run test:catering:setup` starts its own fresh server and exercises main-item
+creation, existing and new sub-items, additive shared supplies, per-X table rules,
+booking inputs and edits, pack rounding, nested ratios, snapshot preservation,
+server main-item validation, cyclic/stale setup refusal, exact booking/tab/scroll
+refresh, Bris/Kiddush reopening, offline close/reopen, Home and four viewport
+widths. The Cloudflare browser group additionally verifies per-account/company
+resume, a separate owner administration route, same-record two-device metadata
+sync, fresh-login reset and quiet routine sync while pending reviews remain visible.
+All records and accounts are synthetic.
+
 `npm run test:catering:scroll` starts its own fresh local server and runs the
 navigation-scroll regression in real Chromium. With a large original-device-records
 banner and with a normal synced header, it taps Inventory, Shopping list and the
