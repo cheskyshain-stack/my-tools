@@ -24,6 +24,13 @@ inside this app. Keep the shared stylesheet after the inline styles; do not chan
 other tools to restyle Simcha King. The manifest and browser theme colors match
 the cream canvas. Bump the scoped service-worker cache when changing the palette.
 
+Navigation keeps visible tabs and their scroll position stable when switching
+screens. It updates active styles without replacing the controls, and pointer
+taps do not focus the content or reset to the page top. Keyboard activation moves
+focus into the content with preventScroll. Shorter destinations fill the remaining
+visible content area so the browser does not clamp the scroll upward. This minimum
+height is removed for printing.
+
 ## Navigation and finding a feature
 
 | Work area | Screens |

@@ -413,3 +413,12 @@ unknown balances, missing mortgage setup, shared-account/property-filter scope,
 starting-balance edits, backups, split receipts, stale forms, first-screen phone
 geometry, four viewport sizes and the portal iframe. The old bank calculation
 is reused; no new record format or monthly balance reset is introduced.
+
+`npm run test:catering:scroll` starts its own fresh local server and runs the
+navigation-scroll regression in real Chromium. With a large original-device-records
+banner and with a normal synced header, it taps Inventory, Shopping list and the
+other Supplies tabs, then switches the five work areas. It compares scroll offsets
+and tab coordinates at 375/393/412/1280px, checks keyboard focus without scrolling,
+unchanged background renders, the portal iframe, overflow and zero business writes.
+The original regression reset a 408px phone scroll to 0 after a Shopping list tap.
+Test profiles and records are local fixtures; no production account is used.
