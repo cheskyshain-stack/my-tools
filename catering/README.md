@@ -287,6 +287,18 @@ overreceiving purchases. Unconfirmed movements can be
 reviewed; accepted history is permanent. Offline booking/notes edits queue until approved, while shared stock
 confirmations require a connection and successful synchronization first.
 
+Offline & sync is a prominent panel above every company section, with a count of
+pending record changes and a Review & upload action. While disconnected it says
+Saved on this device and offers See saved changes. A clean workspace offers
+Check & sync, which checks the current device without creating another business
+revision. Earlier local-only records are detected before sign-in and offered for
+review when an approved company opens or reconnects. The original copy is never
+uploaded automatically. A previous import marker cannot hide a newly saved original
+copy. Copies arriving from another browser tab also update the panel. Unreadable
+original bytes can be downloaded separately for recovery without replacing company
+records. Detection inspects the original unassigned planner copy and the signed-in
+user's current company only; it does not expose another user's company cache.
+
 The service worker controls /catering/ only. It precaches the app and PUBLIC cloud
 configuration, plus shared appearance assets. It never caches private API data.
 Fonts are optional offline. Bump its cache version when app resources change.

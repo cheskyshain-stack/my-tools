@@ -231,6 +231,8 @@ html[data-theme="light"]{
   .auth-gated .app{padding-bottom:35px}
  }
 }
+.device-sync{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:16px;align-items:center;margin:20px 0 24px;padding:20px 22px;border:1px solid #e1d3db;border-radius:20px;background:#fff;box-shadow:0 5px 18px rgba(85,49,66,.04)}.device-sync.needs-upload{border:2px solid #c59b57;background:linear-gradient(115deg,#fff9eb,#fffdfa)}.device-sync.is-offline{background:#f7f0f4;border-color:#d7bdcb}.device-sync .sync-mark{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:#f3e7ed;color:var(--cj-accent)}.device-sync .sync-mark svg{width:27px;height:27px}.device-sync .sync-copy{min-width:0}.device-sync .sync-label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--cj-accent);margin:0 0 3px}.device-sync h2{font:650 20px/1.3 system-ui,sans-serif;letter-spacing:-.4px;margin:0 0 5px;overflow-wrap:anywhere}.device-sync p{font-size:13px;line-height:1.5;margin:0;color:var(--cj-muted);overflow-wrap:anywhere}.device-sync .sync-actions{display:flex;flex-direction:column;gap:8px;min-width:155px}.device-sync .sync-actions .btn{min-height:48px;font-size:14px}.device-sync .sync-earlier{grid-column:2/-1;border-top:1px solid #e8d9c1;padding-top:14px;display:flex;align-items:center;justify-content:space-between;gap:14px}.device-sync .sync-earlier strong{display:block;color:var(--cj-text);font-size:14px}.device-sync .sync-earlier .btn{flex-shrink:0}.device-sync .sync-state{color:var(--cj-text)}
+@media(max-width:600px){.device-sync{grid-template-columns:38px minmax(0,1fr);gap:10px 12px;margin:16px 0 22px;padding:17px 16px;border-radius:18px}.device-sync .sync-mark{width:38px;height:38px;border-radius:12px;align-self:start}.device-sync .sync-mark svg{width:23px;height:23px}.device-sync h2{font-size:19px}.device-sync .sync-actions{grid-column:1/-1;min-width:0}.device-sync .sync-actions .btn{width:100%}.device-sync .sync-earlier{grid-column:1/-1;display:block}.device-sync .sync-earlier .btn{width:100%;margin-top:12px}}
 </style>
 <link rel="stylesheet" href="/assets/cj.css?v=5">
 </head>
@@ -242,6 +244,7 @@ html[data-theme="light"]{
     <div class="status" role="status"><span class="dot" id="connection-dot"></span><span class="status-text" id="connection-status">Preparing offline access</span></div>
   </header>
   <div id="company-bar" class="company-bar no-print"></div>
+  <section id="device-sync" class="device-sync no-print" aria-label="Offline records and synchronization" hidden></section>
   <nav class="navigation" aria-label="Planner sections" aria-description="On phones, choose More to see all sections.">
    <div class="navigation-links">
     <button type="button" data-view="bookings" class="active"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 11h18M8 15h2M14 15h2"/></svg><span>Bookings</span></button>
@@ -993,13 +996,45 @@ function syncMetaKey(){return KEY+':sync';}
 function saveCloudMeta(){if(!cloud.company||!cloud.profile)return;localStorage.setItem(syncMetaKey(),JSON.stringify({base:cloud.base,revision:cloud.revision,lastSync:cloud.lastSync,pending:cloud.pending,company:cloud.company,profile:cloud.profile}));}
 function saveCloudState(next){const data=validState(next);const raw=JSON.stringify(data);localStorage.setItem(KEY,raw);state=data;lastRaw=raw;readError=false;recovered=false;}
 function unsynced(){return !!cloud.company&&(!cloud.base||!sameValue(cloudData(state),cloud.base)||cloud.pending);}
+function originalDeviceRecords(){
+ try{const raw=localStorage.getItem(LEGACY_KEY);if(!raw)return null;try{const source=validState(JSON.parse(raw)),count=(n,word)=>num(n)+' '+word+(n===1?'':'s');return {summary:count(source.events.length,'booking')+' · '+count(source.customers.length,'customer')+' · '+count(source.templates.bris.length+source.templates.kiddush.length,'supply rule')};}catch{return {unreadable:true};}}catch{return null;}
+}
+function renderDeviceSync(){
+ const panel=$('#device-sync');if(!panel)return;
+ const source=originalDeviceRecords();if(!cloudConfigured()||(!cloud.company&&!source)){panel.hidden=true;return;}
+ const pending=cloud.company?offlinePending():null,offline=!navigator.onLine;
+ let title='',copy='',controls='',attention=false;
+ if(!cloud.company){title='Earlier records found on this device';copy=source.unreadable?'Your original device copy needs a recovery review. Keep this browser’s saved data.':source.summary+'. '+(cloud.profile?'Open an approved company to review and upload them.':'Sign in to your company to review and upload them.');controls=action('cloud-device-account',cloud.profile?'Choose company':'Sign in to upload','',true);attention=true;}
+ else if(cloud.busy&&cloud.offlineApproval&&!offline){title='Uploading reviewed changes';copy='Your approved changes are being saved online. The device copy stays here until the upload is confirmed.';controls='<button type="button" class="btn primary" disabled>Uploading…</button>';}
+ else if(pending){const changes=offlineChanges(cloud.base||cloudData(validState(fresh())),cloudData(state));title=offline?'Saved on this device':(changes.length?num(changes.length)+' '+(changes.length===1?'change':'changes')+' waiting to upload':'Offline changes ready for review');copy=offline?(changes.length?num(changes.length)+' '+(changes.length===1?'change is':'changes are')+' waiting. ':'')+'Connect to review, check duplicates and upload.':'Review your saved edits and possible duplicates before adding them online.';controls=action('cloud-review-offline',offline?'See saved changes':'Review & upload','',true);attention=true;}
+ else if(source){title=source.unreadable?'Earlier records need attention':'Earlier records found on this device';copy=source.unreadable?'The original copy could not be read. Download it for recovery; it has not been removed.':source.summary+'. Review them before adding them to '+cloud.company.name+'.';controls=source.unreadable?action('cloud-legacy-recovery','Download original copy','',true):cloudCanWrite()?action('cloud-migrate','Review & upload','',true):'<p>Company editing access is needed to upload these records.</p>';attention=true;}
+ else if(cloud.busy&&!offline){title='Checking online records';copy='Your saved device copy stays available while synchronization finishes.';controls='<button type="button" class="btn" disabled>Syncing…</button>';}
+ else if(offline){title='Offline, ready to work';copy='Your company’s saved copy is on this device. New edits wait here for your approval before uploading.';controls=action('cloud-device-sync','Check saved records');}
+ else if(cloud.conflicts.length){title='Choose which edits to keep';copy='Some records changed on more than one device. Review the conflicting edits before saving.';controls=action('cloud-conflicts','Review conflicting edits','',true);attention=true;}
+ else if(cloud.error){title='Sync needs attention';copy=cloud.error;controls=action('cloud-device-sync','Check & sync','',true);attention=true;}
+ else if(unsynced()){title='Changes saved on this device';copy='Checking the connection to save your latest changes online.';controls=action('cloud-device-sync','Check & sync','',true);attention=true;}
+ else{title='Everything is synced';copy='This device matches your online company. Offline work will appear here when it needs uploading.';controls=action('cloud-device-sync','Check & sync');}
+ const earlier=pending&&source&&!pending.legacyImport?`<div class="sync-earlier"><div><strong>Earlier device records also found</strong><p>${esc(source.unreadable?'The original copy needs recovery.':source.summary)}</p></div>${source.unreadable?action('cloud-legacy-recovery','Download original copy'):cloudCanWrite()?action('cloud-migrate','Review earlier records'):''}</div>`:'';
+ const html=`<div class="sync-mark"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 8a8 8 0 0 0-14-3L3 8m0-5v5h5M4 16a8 8 0 0 0 14 3l3-3m0 5v-5h-5"/></svg></div><div class="sync-copy"><p class="sync-label">Offline &amp; sync</p><h2 class="sync-state" role="status">${esc(title)}</h2><p>${esc(copy)}</p></div><div class="sync-actions">${controls}</div>${earlier}`;
+ panel.hidden=false;panel.classList.toggle('needs-upload',attention);panel.classList.toggle('is-offline',offline);if(panel.innerHTML!==html)panel.innerHTML=html;
+}
+async function checkDeviceSync(){
+ if(cloud.loading||cloud.busy){notify('Synchronization is already in progress.');return;}
+ if(!cloud.company){view='account';render();return;}
+ if(offlinePending()){cloud.offlineDismissed=false;await prepareOfflineReview(true);return;}
+ if(migrationAvailable()){migrationDialog();return;}
+ if(unsynced()){markOfflineChanges(state,true);renderCloudBar();await prepareOfflineReview(true);return;}
+ if(!navigator.onLine){renderCloudBar();notify('Your saved company copy is available offline. New edits will wait here for review.');return;}
+ cloud.blocked=false;await syncCompany({force:true});if(!cloud.error&&!offlinePending()&&!cloud.conflicts.length)notify('Checked this device. No offline changes are waiting to upload.');
+}
+function offerOriginalDeviceRecords(){if(cloud.loading||cloud.busy||!migrationAvailable()||offlinePending()||$('#editor').open||feedbackDirty||$('#feedback-form')||cloud.legacyPrompted===KEY||originalDeviceRecords()?.unreadable)return;cloud.legacyPrompted=KEY;migrationDialog();}
 function renderCloudBar(){
- const bar=$('#company-bar');if(!bar)return;const footer=$('.footer-note');if(footer)footer.textContent=cloudConfigured()&&cloud.company?'Saved on this device and synchronized with your approved company account. Keep downloaded backups too.':'Saved on this device, in this browser. Download a backup to keep a separate copy.';
+ const bar=$('#company-bar');if(!bar)return;renderDeviceSync();const source=originalDeviceRecords(),footer=$('.footer-note');if(footer)footer.textContent=cloudConfigured()&&cloud.company?(offlinePending()||unsynced()||source?'Saved on this device. Check Offline & sync for records waiting to upload. Keep downloaded backups too.':'Saved on this device and synchronized with your approved company account. Keep downloaded backups too.'):'Saved on this device, in this browser. Download a backup to keep a separate copy.';
  if(!cloudConfigured()){document.body.classList.remove('auth-gated');bar.innerHTML=`<span><strong>${esc(state.settings.companyName)}</strong> · This device only</span><div class="row">${action('company-settings','Company details')}<button type="button" class="btn small" data-view="account">Company & sync</button></div>`;return;}
  if(!cloud.company){document.body.classList.add('auth-gated');bar.innerHTML=`<span>${cloud.profile?esc(cloud.profile.email):'Company sign-in required'}</span>${cloud.auth?action('cloud-signout','Sign out'):''}`;return;}
  document.body.classList.remove('auth-gated');
- const status=cloud.busy?'Syncing…':cloud.conflicts.length?'Review conflicting edits':cloud.error?'Sync needs attention':!navigator.onLine?(unsynced()?'Offline · Changes queued':'Offline · Saved copy'):offlinePending()?'Offline changes need review':unsynced()?'Changes queued':'Synced';
- bar.innerHTML=`<span><strong>${esc(cloud.company.name)}</strong><br><span class="sync-dot ${status==='Synced'?'synced':''}"></span> ${esc(status)}${cloud.company.status==='suspended'?' · Suspended (read only)':cloud.company.role==='viewer'?' · Read only':''}</span><div class="row">${offlinePending()?action('cloud-review-offline','Review offline changes'):action('cloud-sync','Sync now')}<button type="button" class="btn small" data-view="account">Account</button></div>`;
+ const status=cloud.busy?'Syncing…':cloud.conflicts.length?'Review conflicting edits':cloud.error?'Sync needs attention':!navigator.onLine?(unsynced()?'Offline · Changes queued':'Offline · Saved copy'):offlinePending()?'Offline changes need review':source?'Earlier device records found':unsynced()?'Changes queued':'Synced';
+ bar.innerHTML=`<span><strong>${esc(cloud.company.name)}</strong><br><span class="sync-dot ${status==='Synced'?'synced':''}"></span> ${esc(status)}${cloud.company.status==='suspended'?' · Suspended (read only)':cloud.company.role==='viewer'?' · Read only':''}</span><div class="row"><button type="button" class="btn small" data-view="account">Company &amp; sync</button></div>`;
 }
 function cloudGate(){return cloudConfigured()&&!cloud.company;}
 async function loadCloudProfile(){cloud.profile=await rpc('catering_session');return cloud.profile;}
@@ -1013,7 +1048,7 @@ async function switchCompany(id,{initial=false}={}){
  cloud.base=meta?.base?validState(meta.base):null;cloud.revision=meta?.revision||0;cloud.lastSync=meta?.lastSync||null;cloud.pending=meta?.pending||null;cloud.migrating=!!offlinePending()?.legacyImport;cloud.legacySourceHash=offlinePending()?.legacySourceHash||null;
  if(lastRaw&&unsynced()&&!offlinePending())markOfflineChanges(state,true);
  localStorage.setItem('cjCateringSelectedCompanyV2',JSON.stringify({id,userId:cloud.profile.userId}));saveCloudMeta();
- render();await syncCompany({initial:!lastRaw});
+ render();await syncCompany({initial:!lastRaw});offerOriginalDeviceRecords();
 }
 async function initializeCloud(){
  if(!cloudConfigured())return;
@@ -1122,7 +1157,7 @@ async function signout(){
  cloud.generation++;saveAuth(null);cloud.csrfToken=null;cloud.profile=null;cloud.company=null;cloud.base=null;cloud.pending=null;cloud.conflicts=[];cloud.error='';cloud.loading=false;KEY=LEGACY_KEY;BACKUP_KEY='cjCateringLastGoodV1';lastRaw=localStorage.getItem(KEY);state=validState(fresh());selected=null;view='account';render();
 }
 function prepareSharedStock(open){if(!cloudConfigured()||!cloud.company){open();return;}if(!navigator.onLine){notify('Connect to confirm shared stock. Bookings and notes can still be edited offline.');return;}syncCompany({force:true}).then(()=>{if(cloud.error||cloud.conflicts.length||unsynced())throw Error('Finish synchronization before confirming shared stock. Open Company & sync for details.');open();}).catch(error=>notify(error.message));}
-function migrationAvailable(){return cloud.company&&cloudCanWrite()&&!localStorage.getItem('cjCateringLegacyMigratedV2')&&!!localStorage.getItem(LEGACY_KEY);}
+function migrationAvailable(){return cloud.company&&cloudCanWrite()&&!!originalDeviceRecords();}
 function starterWorkspace(s){const starter=cloudData(validState(fresh())),copy=cloudData(s);starter.settings=copy.settings;return sameValue(starter,copy);}
 function migrationDialog(){
  let legacy;try{legacy=validState(JSON.parse(localStorage.getItem(LEGACY_KEY)));}catch{notify('The original local records could not be read. Download a recovery copy before importing.');return;}
@@ -1155,6 +1190,9 @@ function cloudClick(b){
  case 'cloud-admin-open':run(()=>switchCompany(b.dataset.id));return true;
  case 'cloud-admin-activity':adminActivityOffset=Number(b.dataset.offset)||0;run(loadAdminPanel);return true;
  case 'cloud-review-offline':cloud.offlineDismissed=false;run(()=>prepareOfflineReview(true));return true;
+ case 'cloud-device-sync':run(checkDeviceSync);return true;
+ case 'cloud-device-account':{view='account';selected=null;render();const input=cloud.profile?$('#company-selector'):$('#cloud-login-form [name=email]');if(input){input.scrollIntoView({block:'center'});input.focus({preventScroll:true});}return true;}
+ case 'cloud-legacy-recovery':{const raw=localStorage.getItem(LEGACY_KEY);if(raw)download('simcha-king-original-device-copy-'+today()+'.txt',raw,'text/plain');else notify('No original device copy was found in this browser.');return true;}
  case 'cloud-offline-later':cloud.offlineDismissed=true;closeDialog();renderCloudBar();return true;
  case 'cloud-offline-conflicts':{const snap=cloud.offlineSnapshot;if(snap){cloud.conflicts=snap.conflicts;cloud.conflictRemote={data:snap.remote,revision:snap.revision};closeDialog(true);conflictDialog();}return true;}
  case 'cloud-signup':signupDialog();return true;
@@ -1198,8 +1236,8 @@ function cloudSubmit(form){
  Promise.resolve().then(handlers[form.id]).catch(error=>{const box=form.querySelector('.error');if(box)box.textContent=error.message;else notify(error.message);}).finally(()=>{if(submit)submit.disabled=false;});return true;
 }
 window.addEventListener('hashchange',()=>{if(selfHosted()&&new URLSearchParams(location.hash.slice(1)).has('setup_token'))initializeCloud();});
-window.addEventListener('online',()=>{if(cloudConfigured()&&cloud.company){cloud.offlineDismissed=false;syncCompany({force:true}).catch(()=>{});}});
-window.addEventListener('offline',()=>{if(cloudConfigured()&&cloud.company&&unsynced())markOfflineChanges(state,true);});
+window.addEventListener('online',()=>{if(cloudConfigured()&&cloud.company){cloud.offlineDismissed=false;cloud.legacyPrompted=null;syncCompany({force:true}).then(offerOriginalDeviceRecords).catch(()=>{});}renderCloudBar();});
+window.addEventListener('offline',()=>{if(cloudConfigured()&&cloud.company&&unsynced())markOfflineChanges(state,true);renderCloudBar();});
 window.addEventListener('focus',()=>{if(cloudConfigured()&&cloud.company)syncCompany().catch(()=>{});});
 
 let lastRaw=null,readError=false,recovered=false,state;
@@ -1399,7 +1437,7 @@ window.addEventListener('beforeunload',event=>{if(feedbackDirty){event.preventDe
 window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();deferredInstall=event;if($('#install-button'))$('#install-button').hidden=false;});
 function connection(){const offline=!navigator.onLine;$('#connection-dot').classList.toggle('offline',offline);$('#connection-status').textContent=offline?(offlineReady?'Working offline':'Offline'):(offlineReady?'Ready offline':'Online');}
 window.addEventListener('online',connection);window.addEventListener('offline',connection);
-window.addEventListener('storage',event=>{if(cloud.company&&event.key===offlineReviewKey()){cloud.offlineApproval=null;cloud.offlineSnapshot=null;cloud.offlineLocalHash=null;if($('#cloud-offline-review-form')&&$('#editor').open)closeDialog();renderCloudBar();if(view==='account'&&!$('#editor').open)renderAccount();return;}if(event.key===shoppingKey()){shoppingScope=null;if(view==='shopping'&&!editingCompanyRecord())renderShopping();return;}if(event.key!==KEY||!event.newValue)return;try{state=validState(JSON.parse(event.newValue));lastRaw=event.newValue;if(!$('#editor').open&&!$('#feedback-form'))render();notify('Records updated from another tab.');}catch{notify('Another tab wrote an unreadable record. Download a backup.');}});
+window.addEventListener('storage',event=>{if(event.key===LEGACY_KEY&&cloudConfigured()){renderCloudBar();if(view==='account'&&!$('#editor').open)renderAccount();if(cloud.company)return;}if(cloud.company&&event.key===offlineReviewKey()){cloud.offlineApproval=null;cloud.offlineSnapshot=null;cloud.offlineLocalHash=null;if($('#cloud-offline-review-form')&&$('#editor').open)closeDialog();renderCloudBar();if(view==='account'&&!$('#editor').open)renderAccount();return;}if(event.key===shoppingKey()){shoppingScope=null;if(view==='shopping'&&!editingCompanyRecord())renderShopping();return;}if(event.key!==KEY||!event.newValue)return;try{state=validState(JSON.parse(event.newValue));lastRaw=event.newValue;if(!$('#editor').open&&!$('#feedback-form'))render();notify('Records updated from another tab.');}catch{notify('Another tab wrote an unreadable record. Download a backup.');}});
 render();connection();if(typeof initializeCloud==='function')initializeCloud();
 if('serviceWorker' in navigator){navigator.serviceWorker.register('/catering/sw.js',{scope:'/catering/'}).then(()=>navigator.serviceWorker.ready).then(()=>{offlineReady=true;connection();}).catch(()=>{offlineReady=false;connection();$('#connection-status').textContent=navigator.onLine?'Online only':'Offline';});}
 </script>
