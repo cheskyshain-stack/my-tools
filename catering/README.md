@@ -39,7 +39,7 @@ height is removed for printing.
 | Supplies | Shopping list, Inventory, Supplier orders, Suppliers, Supply rules, Price checks |
 | Money | Payments & profit |
 | Help | Find a feature, Feedback & requests |
-| Company | Company & sync, Backups, plus owner-only Administration and Company feedback |
+| Company | Company & sync, Saved offline, Backups, plus owner-only Administration and Company feedback |
 
 The normal workflow is customer/quote/booking, supply planning and purchases,
 payments and profit, then event notes after the party. Existing records and
@@ -443,6 +443,35 @@ copy. Copies arriving from another browser tab also update the panel. Unreadable
 original bytes can be downloaded separately for recovery without replacing company
 records. Detection inspects the original unassigned planner copy and the signed-in
 user's current company only; it does not expose another user's company cache.
+
+**Manage offline items** in Offline & sync selects individual pending or earlier
+device records. **Save for later** removes the selected local changes from the
+next upload and keeps them under **Company → Saved offline**, without repeated
+upload reminders. For an edit to an existing shared record, the working device
+returns to the last shared value; the online record is not deleted. Related
+unconfirmed payments, stock movements, quote conversions and dependent records
+are grouped in the preview to keep the remaining document valid. Individual
+supply rules are selectable, including their linked-rule dependencies.
+
+**Discard offline changes** also leaves a recovery copy in **Discarded offline
+copies**, where it can be restored or explicitly deleted permanently. **Bring
+back to review** restores a saved copy to the pending upload review rather than
+uploading immediately. Missing required contacts/supplies can be restored from
+context; existing records keep their values and conflicting edits require a
+choice. Restoring the same saved identity again does not create a duplicate.
+Accepted online payment and stock history cannot be removed by setting aside a
+draft. Original-device import remainders are updated too, so skipped records do
+not reappear on the next import.
+
+Saved and discarded copies are local to the signed-in user/company in this
+browser. They are separate from the synchronized business document and its JSON
+backup. **Download saved copies** exports a company-tagged file; **Import saved
+copies** adds it to the same company's local library without uploading it. They
+must be downloaded before signing out or clearing browser data. The sign-out
+warning includes these copies in every cached company. Saving an archive copy
+precedes source removal; failed source writes leave a recovery copy labeled as an
+interrupted move and retain the working data. Stale selection/restore/delete
+confirmations refuse to replace newer device data.
 
 The service worker controls /catering/ only. It precaches the app and PUBLIC cloud
 configuration, plus shared appearance assets. It never caches private API data.

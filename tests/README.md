@@ -163,6 +163,14 @@ interrupted accepted responses, explicit conflicts, administrator diagnostics an
 suspended-company inspection. Device-only suites explicitly override public cloud
 settings, keeping real production accounts outside local regression tests.
 
+The Cloudflare browser group also exercises per-record offline save/discard,
+selective upload followed by reopen without another reminder, original-device
+remainders, saved-copy export/import, restore without duplicate identities,
+explicit conflicts, linked booking/customer/payment/stock groups, durable recovery
+and rollback after a storage failure, retry deduplication, stale selection refusal,
+permanent recovery-copy deletion, and 375/393/412/1280px manager/library/dialog
+layouts. It only uses synthetic company data against the local Worker and D1.
+
 The shopping suite checks inclusive date ranges, all or individual bookings,
 combined pack rounding, catalog prices, stock and incoming-order deductions,
 reusable overlap, independent shopping checkmarks, CSV, print and offline reopening.
