@@ -261,6 +261,13 @@ existing records and permanent stock history; a backup tagged for another compan
 is refused in the wrong workspace. Sign-out removes the user's cached company
 copies, warning before discarding unsynchronized changes.
 
+An expired online session returns to sign-in without deleting company caches or
+the original device copy. The last login email is remembered, never its password.
+An unverified session marker does not display a misleading Sign out button. A
+new login that cannot retain its cookie gives a direct-site link. The website
+owner has an Administration shortcut; company users do not. Explicit sign-out
+checks all of that user's cached companies for pending work before clearing them.
+
 Online edits save locally and sync approximately every five seconds while visible
 and after saves. Offline edits are held for explicit review. Reconnecting opens
 a review popup when no other editor is active. Review later keeps the batch on

@@ -42,6 +42,7 @@ try{
  await p.locator('.navigation [data-view=customers]').click();await button(p,'+ Add customer').click();await p.locator('#customer-form [name=name]').fill('Shared Cloudflare customer');await button(p,'Save customer').click();await synced(p);await q.evaluate(()=>syncCompany({force:true}));await synced(q);assert.ok(await q.evaluate(()=>state.customers.some(c=>c.name==='Shared Cloudflare customer')));
  const cookie=(await owner.cookies()).find(c=>c.name==='sk_session');assert.ok(cookie.httpOnly);assert.equal(cookie.sameSite,'Strict');assert.ok(!JSON.stringify(await p.evaluate(()=>({...localStorage}))).includes(cookie.value));
  for(const [width,height]of [[375,667],[393,852],[412,839],[1280,900]]){await q.setViewportSize({width,height});await q.locator('.navigation [data-view=account]').click();assert.equal(await q.evaluate(()=>document.documentElement.scrollWidth),width);}await q.setViewportSize({width:393,height:852});await q.screenshot({path:'/tmp/simcha-cloudflare-account.png',animations:'disabled'});await p.screenshot({path:'/tmp/simcha-cloudflare-admin.png',animations:'disabled'});
+ await button(p,'Administration').click();await p.getByRole('heading',{name:'Website administrator overview',exact:true}).waitFor();assert.equal(await button(q,'Administration').count(),0);
  // The main sync control is available outside the account settings.
  await q.locator('.navigation [data-view=bookings]').click();await synced(q);
  const cleanRevision=await q.evaluate(()=>cloud.revision);
@@ -102,6 +103,16 @@ try{
  assert.match(await p.locator('#device-sync').innerText(),/Earlier records need attention/);
  const recoveryDownload=p.waitForEvent('download');await p.locator('#device-sync [data-action=cloud-legacy-recovery]').click();const recovered=await recoveryDownload;
  assert.equal(readFileSync(await recovered.path(),'utf8'),'unreadable original bytes');assert.equal(await p.evaluate(()=>localStorage.getItem(LEGACY_KEY)),'unreadable original bytes');await p.evaluate(()=>{localStorage.removeItem(LEGACY_KEY);renderCloudBar();});
+ // An expired cookie must not erase phone records or pretend the user is signed in.
+ await staff.setOffline(true);await addCustomer(q,'Pending before expired sign-in');
+ const preserved=await q.evaluate(()=>{const original=validState(fresh());original.customers.push({id:'original-kept',name:'Original phone copy',phone:'',email:'',notes:''});const raw=JSON.stringify(original);localStorage.setItem(LEGACY_KEY,raw);return {key:KEY,data:localStorage.getItem(KEY),marker:localStorage.getItem(offlineReviewKey()),original:raw};});
+ await q.close();await staff.clearCookies();await staff.setOffline(false);q=await page(staff);await q.goto(base+'/catering/');await q.locator('#cloud-login-form').waitFor();await q.waitForFunction(()=>!cloud.loading&&!cloud.auth);
+ assert.equal(await button(q,'Sign out').count(),0);assert.equal(await q.locator('#cloud-login-form [name=email]').inputValue(),staffEmail);assert.match(await q.locator('#main .error').first().innerText(),/saved sign-in has expired/);
+ assert.deepEqual(await q.evaluate(k=>({key:k,data:localStorage.getItem(k),marker:localStorage.getItem(k+':offline-review'),original:localStorage.getItem(LEGACY_KEY)}),preserved.key),preserved);
+ await q.locator('#cloud-login-form [name=password]').fill('Tablecloths!Counted2026');await button(q,'Sign in').click();await approveReview(q);assert.ok(await q.evaluate(()=>state.customers.some(c=>c.name==='Pending before expired sign-in')));assert.equal(await q.evaluate(()=>localStorage.getItem(LEGACY_KEY)),preserved.original);await q.evaluate(()=>localStorage.removeItem(LEGACY_KEY));
+ // Signing out also checks other cached companies for pending work.
+ const otherCache=await q.evaluate(()=>{const key='cjCateringCompanyV2:'+cloud.profile.userId+':'+crypto.randomUUID();localStorage.setItem(key,JSON.stringify(validState(fresh())));return key;});
+ await q.locator('.navigation [data-view=account]').click();q.once('dialog',dialog=>dialog.dismiss());await button(q,'Sign out').click();assert.ok(await q.evaluate(()=>!!cloud.auth&&!!cloud.company));assert.ok(await q.evaluate(key=>localStorage.getItem(key),otherCache));await q.evaluate(key=>localStorage.removeItem(key),otherCache);
  // Offline sign-out must remain signed out when the HttpOnly cookie reconnects.
  await q.locator('.navigation [data-view=account]').click();await staff.setOffline(true);await button(q,'Sign out').click();await q.waitForFunction(()=>!cloud.auth&&!cloud.company);await staff.setOffline(false);await q.reload();await q.locator('#cloud-login-form').waitFor();assert.equal(await q.evaluate(()=>cloud.company),null);await q.locator('#cloud-login-form [name=email]').fill(staffEmail);await q.locator('#cloud-login-form [name=password]').fill('Tablecloths!Counted2026');await button(q,'Sign in').click();await synced(q);
  // Open a different user's invitation in the owner's already-loaded tab.
