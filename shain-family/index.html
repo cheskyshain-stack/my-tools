@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f6fb">
+<meta name="description" content="Explore the historical Shain and Ganeles family tree, with sources from Mogilev, Jerusalem, and New York.">
+<link rel="canonical" href="https://tools.cjaffa.com/shain-family/">
+<link rel="manifest" href="/shain-family/manifest.json">
+<link rel="icon" href="/shain-family/icon.png?v=1">
+<link rel="apple-touch-icon" href="/shain-family/icon.png?v=1">
+<title>Shain Family Tree | CJ Portal</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:clamp(14px,4vw,36px)}
+.cj-page-header{margin:0;padding:12px 0}
+.hero{border-radius:24px;border:1px solid #d8e2df;background:linear-gradient(125deg,#edf7f2,#fcfbf6 72%);padding:clamp(22px,5vw,52px);margin:12px 0 30px}
+.hero h1{font:600 clamp(2.3rem,6vw,4.4rem)/1.03 var(--cj-display);letter-spacing:-.04em;color:#203d35;margin:10px 0}
+.edition{font-weight:750;color:#285749;font-size:.88rem}
+.intro{margin:8px 0 0;max-width:560px;color:#435a51}
+.section-heading{font:600 clamp(1.65rem,4vw,2.5rem)/1.15 var(--cj-display);margin:0 0 10px}
+.section{margin:28px 0 42px;min-width:0}
+.section h2{color:var(--cj-text)}
+.controls{display:flex;align-items:end;gap:10px;flex-wrap:wrap}
+.controls label,.search label{font-weight:750;font-size:.9rem}
+.controls label{display:grid;gap:4px;min-width:0;max-width:100%}
+.controls select,.search input{border:1px solid #9dafbb;border-radius:9px;background:white;color:var(--cj-text);max-width:100%;font:inherit;padding:8px 10px}
+.controls button,.dialog-head button{font:inherit;font-weight:650;border:1px solid #93a9a1;border-radius:9px;background:white;color:#244438;padding:8px 12px;cursor:pointer}
+.controls button:first-of-type{background:#2b5e4c;border-color:#2b5e4c;color:white}
+a{color:#194d78}
+:is(a,button,select,input,[tabindex]):focus-visible{outline:3px solid #205bb0;outline-offset:3px}
+.search{margin:13px 0;max-width:420px}
+.search input{width:100%;margin-top:4px}
+.results{margin:4px 0 0;padding:7px;list-style:none;border:1px solid #d6e0ef;border-radius:10px;background:white;max-height:168px;overflow:auto}
+.results button{width:100%;background:white;border:0;border-radius:6px;text-align:left;color:#203d35;padding:5px 8px;font:inherit;cursor:pointer}
+.results button:hover,.results button:focus-visible{background:#edf7f2}
+.key{font-size:.87rem;color:#374f45;margin:14px 0 8px}
+.key::before{content:"";display:inline-block;vertical-align:middle;width:24px;border-top:2px dashed #628477;margin-right:8px}
+.viewport{overflow:auto;max-height:72vh;max-height:72dvh;background:#fcfaf4;border:1px solid #97aa9c;border-radius:12px}
+.frame{position:relative;overflow:hidden}
+.chart{position:absolute;top:0;left:0;transform-origin:top left;padding-bottom:12px;background:#fcfaf4}
+.connectors{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.generation{padding:12px 14px 30px;border-bottom:1px solid #bfcbc0}
+.generation:nth-of-type(odd){background:#eef3ec}
+.generation:last-child{border-bottom:0}
+.generation h3{position:relative;z-index:2;display:table;margin:0 0 12px;padding:3px 8px;border-radius:5px;color:white;background:#34584a;font:650 .86rem/1.3 system-ui,sans-serif}
+.family-row{display:grid;grid-template-columns:repeat(var(--columns),minmax(0,1fr));margin-inline:auto;max-width:calc(var(--columns)*185px);gap:10px;align-items:start}
+.household{position:relative;z-index:2;display:grid;border:1px solid #91aa97;border-radius:8px;min-width:0;overflow:hidden;background:#fffdf8}
+.household .person+.person{border-top:1px solid #c2cdbe}
+.person{border:0;background:#fffdf8;text-align:left;color:#203b33;min-width:0;padding:8px;min-height:45px;cursor:pointer}
+.person:hover,.person:focus-visible{background:#e6f4eb}
+.person:focus-visible{outline-offset:-3px}
+.person .name{display:block;font:600 1.05rem/1.16 var(--cj-display);overflow-wrap:anywhere}
+.person .hebrew{display:block;font:normal .86rem/1.35 system-ui,sans-serif;text-align:left;color:#486052;margin-top:3px}
+.source-bar{display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin:8px 0 14px}
+.source-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px}
+.source{background:#fff;border:1px solid #d6e0ef;border-radius:12px;padding:13px 15px;min-width:0}
+.source h3{font:600 1.24rem/1.16 var(--cj-display);margin:4px 0 8px;overflow-wrap:anywhere}
+.source p{font-size:.92rem;color:#43536a;margin:0 0 8px}
+.source a{display:inline-block;font-weight:650}
+.meta{font-size:.8rem;color:#456357;font-weight:700}
+dialog{width:min(92%,480px);max-height:85%;border:1px solid #90a79a;border-radius:14px;padding:18px;background:#fffdf8;color:#23362e}
+dialog::backdrop{background:#172d29aa}
+.dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.dialog-head h2{font:600 clamp(1.4rem,5vw,2.1rem)/1.1 var(--cj-display);margin:0;overflow-wrap:anywhere}
+.dialog-head button{padding:4px 10px}
+dialog p{margin:9px 0}
+dialog ul{padding-inline-start:21px;margin-bottom:0}
+[hidden]{display:none!important}
+@media(max-width:460px){
+  .hero{margin-bottom:22px;border-radius:16px}
+  .controls label{flex-basis:100%;width:min(100%,300px)}
+  .section{margin:24px 0 32px}
+  .generation h3{font-size:.91rem}
+}
+</style>
+<link rel="stylesheet" href="/assets/cj.css?v=5">
+</head>
+<body>
+<div class="wrap">
+<header class="cj-page-header">
+  <a class="cj-brand" href="/home/" aria-label="CJ Portal home"><img src="/logo.png?v=5" alt=""></a>
+  <span><a href="/home/">CJ Portal</a></span>
+  <a href="#sources">Sources</a>
+</header>
+<main>
+<section class="hero" aria-labelledby="title">
+  <span class="edition">Historical edition</span>
+  <h1 id="title">Shain Family Tree</h1>
+  <p class="intro">Explore the Shain and Ganeles families through generations in Mogilev, Jerusalem, and New York.</p>
+</section>
+<section class="section" aria-labelledby="tree-title">
+  <h2 id="tree-title" class="section-heading">Family tree</h2>
+  <div class="controls">
+    <label>Branch
+      <select id="branch">
+        <option value="all">Whole tree</option>
+        <option value="roots">Shain and Katz ancestors</option>
+        <option value="mogilev">Mogilev and Simkin</option>
+        <option value="jerusalem">Jerusalem</option>
+        <option value="ganeles">Ganeles</option>
+        <option value="new-york">Shimon and Genesha</option>
+      </select>
+    </label>
+    <button type="button" id="fit">Fit all</button>
+    <button type="button" id="reset">Actual size</button>
+  </div>
+  <div class="search">
+    <label for="person-query">Find a person</label>
+    <input id="person-query" type="search" placeholder="Search in English or Hebrew" autocomplete="off">
+    <ul id="person-results" class="results" aria-label="Matching people" hidden></ul>
+  </div>
+  <p id="chart-key" class="key">Dashed lines mark relationships that need more evidence.</p>
+  <div id="viewport" class="viewport" tabindex="0" role="region" aria-label="Family tree by generation" aria-describedby="chart-key">
+    <div id="frame" class="frame"><div id="chart" class="chart"></div></div>
+  </div>
+</section>
+<section id="sources" class="section" aria-labelledby="sources-title">
+  <h2 id="sources-title" class="section-heading">Historical sources</h2>
+  <div class="controls source-bar">
+    <label>Source type
+      <select id="source-type">
+        <option value="">All sources</option>
+        <option>Record</option>
+        <option>Memoir</option>
+        <option>Family history</option>
+      </select>
+    </label>
+  </div>
+  <div id="source-grid" class="source-grid"></div>
+</section>
+</main>
+</div>
+<dialog id="profile" aria-labelledby="profile-name">
+  <div class="dialog-head">
+    <h2 id="profile-name"></h2>
+    <form method="dialog"><button type="submit" autofocus>Close</button></form>
+  </div>
+  <p id="profile-hebrew" lang="he" dir="rtl"></p>
+  <p id="profile-note"></p>
+  <ul id="profile-sources"></ul>
+</dialog>
+<script>
+'use strict';
+const people = [["yosef","Yosef Shain","יוסף שיין","The older family chart places Yosef one generation before Shimon. A contemporary record for this link is still being sought.","older-chart"],["shimon-older","Shimon Shain","שמעון שיין","Named as Shmuel’s father in the 1838 birth register for Zalman. The family chart gives an estimated birth around 1785.","zalman-birth"],["eliyahu-katz","Eliyahu Katz","אליה כ״ץ","Named as Yuteh’s father in the 1838 Mogilev register.","zalman-birth"],["shmuel","Shmuel Shain","שמואל שיין","Named as Zalman’s father in the 1838 register and as Simon’s son in the 1858 Mogilev household transcription.","zalman-birth","mogilev-revision"],["yuteh","Yuteh Katz","יוטא כ״ץ","Named as Zalman’s mother in the 1838 register and identified as a daughter of Eliyahu Katz.","zalman-birth"],["zalman","Zalman Shain","זלמן שיין","Born in Mogilev in 1838 to Shmuel and Yuteh. The family chart also calls him Shneur Zalman. The 1878 marriage record names Zalman as Eliyahu’s father.","zalman-birth","mogilev-marriage"],["ber","Ber Drapkin","בער דראפקין","The 1878 marriage and 1880 birth records give Batya’s father’s name as Berko or Berka. Shimon’s 1908 marriage record gives her surname Drapkin.","mogilev-marriage","shimon-marriage"],["shlomo","Shlomo Zalman Ganeles","שלמה זלמן גאנעלעס","Raphael’s gravestone names Shlomo Zalman as his father. The Bronx death certificate records his father as Solomon Ganeles.","raphael-stone","raphael-death"],["sarah","Sarah Ganeles","שרה","Named as Raphael’s mother on his 1918 death certificate. Her maiden surname remains unknown.","raphael-death"],["baruch-pick","Baruch Mordechai Pick","ברוך מרדכי פיק","Named as Shifra Freida’s father on her 1927 Bronx death certificate.","shifra-death"],["dov-ber","Dov Ber Shain","דוב בער שיין","His published Mount of Olives inscription names Shmuel as his father. The 1875 Jerusalem register names Dov Ber as Yisrael Shimon’s father.","jerusalem-biography","jerusalem-register"],["chasyeh","Chasyeh Posner","חסיא פוזנר","Recorded as Berka’s wife in the 1858 Mogilev household transcription. The Jerusalem biography identifies her as Chasyeh Posner.","mogilev-revision","jerusalem-biography"],["eliyahu","Eliyahu Shain","אליהו שיין","The 1878 Mogilev marriage entry identifies him as Elya son of Zalman. His son Shimon’s birth register names the same father.","mogilev-marriage","shimon-birth"],["batya","Batya Drapkin","בתיה דראפקין","The Mogilev marriage calls her Basya daughter of Berko. Shimon’s Brooklyn marriage certificate gives her name as Bessie Drapkin.","mogilev-marriage","shimon-marriage"],["raphael","Raphael Ganeles","רפאל גאנעלעס","In 1912 Raphael reached New York on the Cedric with Shifra and Leah. The manifest records son Sam as his contact in the Bronx. Raphael died in 1918.","cedric","cedric-contact","raphael-death"],["shifra","Shifra Freida Pick","שפרה פריידע פיק","Listed as Schipe on the Cedric passenger manifest. Her 1927 death certificate names her father as Baruch Mordechai Pick.","cedric","shifra-death"],["yisrael-shimon","Yisrael Shimon Shain","ישראל שמעון שיין","The original 1875 Jerusalem register calls him Yisrael Shimon son of Dov Ber Shain, age 21, born in Starodub. He lived with Leah and their children.","jerusalem-register","jerusalem-second"],["leah-azulai","Leah Azulai","לאה אזולאי","The two original 1875 Jerusalem entries list Leah alongside Yisrael Shimon. The published biography identifies her as a daughter of Bechor Azulai.","jerusalem-register","jerusalem-second","jerusalem-biography"],["tsira","Tsira daughter of Zalman","צירא בת זלמן שיין","Named as Tsira Zalmanova Shain in two Mogilev birth entries for her sons. The family history connects these entries to Zalman’s branch.","simkin-births"],["avraham-simkin","Avraham Simkin","אברהם סימקין","Named as the father in the Mogilev birth entries for Shmuel and Dov Ber Simkin.","simkin-births"],["shmuel-1877","Shmuel son of Zalman","שמואל בן זלמן שיין","The 1903 Mogilev marriage translation records Smuil Zalmanov Shayn and Sonya Iofin.","shmuel-marriage"],["sonya","Sonya Iofin","סאניע","Named as the bride in the 1903 Mogilev marriage record.","shmuel-marriage"],["shimon","Shimon Shain","שמעון שיין","Born in Mogilev in 1880. The Potsdam lists a Simon Schein from Mogilev who arrived in New York in 1905. Shimon and Genesha married in Brooklyn in 1908.","shimon-birth","potsdam","shimon-marriage"],["genesha","Genesha Ganeles Shain","גנשה גאנעלעס","The Brooklyn marriage record calls her Gussie Ganylies. Genesha and Shimon’s daughter Basya wrote about their migration, marriage, and early life in New York.","shimon-marriage","basya-memoir"],["sania","Sania Ganelis","","The Cedric manifest names a brother as Raphael’s contact in the Russian Empire. His given name appears to read Sania. The identity of his parents remains open.","cedric"],["leah-rush","Leah Ganeles Rush","לאה גאנעלעס","Listed as Leje Ganelis, age 18, on the 1912 Cedric manifest. She is the likely Lillian Ganeles who married Harry Rush in the Bronx in 1917.","cedric","rush-marriage"],["shmuel-dov","Shmuel Dov Ganeles","שמואל דוב גאנעלעס","Raphael’s Cedric manifest names his son Sam in the Bronx. In her memoir, Basya remembers Shmuel Dov arranging the match between Shimon and Genesha.","cedric-contact","basya-memoir"],["wolf","Zev Wolf Ganeles","וואלף גאנעלעס","Appears as Vulf in a contemporary Mogilev family notice. His 1913 naturalization petition gives his wife’s name as Mollie Katz.","wolf-petition"],["mollie-katz","Mollie Katz Ganeles","","Named as Wolf’s wife in his naturalization petition.","wolf-petition"],["malka","Malka Ganeles Moritz","מלכה גאנעלעס","The 1916 Bronx marriage index pairs Mary Ganales with Charles Moritz. Burial and death indexes support the identification of Mary and Malka.","moritz-marriage"],["charles","Charles Moritz","","Named with Mary Ganales in the 1916 Bronx marriage record.","moritz-marriage"],["david","David Ganeles","דוד יצחק גאנעלעס","The 1919 Bronx marriage record pairs David Ganeles with Tillie Levy and names his parents as Raphael and Freeda Pick.","levy-marriage"],["tillie","Tillie Levy Ganeles","","Named with David Ganeles in the 1919 Bronx marriage record.","levy-marriage"],["shmuel-simkin","Shmuel Simkin","שמואל סימקין","A Mogilev birth entry names Avraham and Tsira as his parents. The family history gives his birth year as 1885.","simkin-births"],["dov-simkin","Dov Ber Simkin","דוב בער סימקין","A Mogilev birth entry names Avraham and Tsira as his parents. The family history gives his birth year as 1886.","simkin-births"],["yehuda-dov","Yehuda Dov Shain-Azulai","יהודה דוב שיין־אזולאי","Named as Yisrael Shimon and Leah’s son in the published Jerusalem family biography.","jerusalem-biography"],["bracha","Bracha Dansky","ברכה דאנסקי","The Jerusalem biography names her as Yehuda Dov’s wife and a daughter of Moshe Yosef Dansky.","jerusalem-biography"],["feiga","Feiga Bracha Shain Wilhelm","פייגא ברכה שיין","Named as Yisrael Shimon’s daughter in the Jerusalem biography. She married Nachman Yosef Wilhelm.","jerusalem-biography"],["nachman","Nachman Yosef Wilhelm","נחמן יוסף ווילהעלם","Named as Feiga Bracha’s husband in the family history.","jerusalem-biography"],["chasha","Chasha Ita Shain Kirshnboim","חשא איטא שיין","The Jerusalem biography names her as Yisrael Shimon’s daughter and the wife of Shmuel Kirshnboim.","jerusalem-biography"],["kirshnboim","Shmuel Kirshnboim","שמואל קירשנבוים","Named as Chasha Ita’s husband in the Jerusalem biography.","jerusalem-biography"],["moshe","Moshe Shain","משה שיין","Shimon’s eldest son was recorded as Morris in New York. The 1932 marriage index pairs him with Racoma Herman.","moshe-marriage","basya-memoir"],["ruchoma","Ruchoma Herman Shain","רוחמה הרמן שיין","Author of All for the Boss. The Manhattan marriage index records her marriage to Morris Shain on September 13, 1932.","moshe-marriage"],["basya","Basya Shain Gertner","בתיה שיין","Author of First Flames on American Ice, a Yiddish memoir of her family’s life in Mogilev and New York.","basya-memoir"],["gertner","Avraham Zanvil Gertner","אברהם זאנוויל גערטנער","Basya’s husband. His Hebrew name appears on the gravestone reproduced in her memoir.","gertner-stone"],["eli","Eliyahu Shain","אליהו שיין","Shimon and Genesha’s youngest son. The family memoir and early New York records identify him as Eliyahu, also recorded as Eli or Allie.","basya-memoir"]];
+const sources = [["older-chart","Family history","The older Shain family chart","The chart names Yosef as the father of Shimon in the oldest recorded generation. The link remains tentative."],["zalman-birth","Record","Zalman Shain’s birth in Mogilev, 1838","Mogilev Jewish birth register, male entry 99, folios 65v–66. It gives his parents as Shmuel son of Shimon and Yuteh daughter of Eliyahu Katz."],["mogilev-revision","Record","The Mogilev Shain household, 1858","National Historical Archives of Belarus, fond 2151, inventory 1, file 127, household 1282. The household transcription names Shmuel son of Simon and lists Berka among his sons."],["mogilev-marriage","Record","Eliyahu Shain and Batya Drapkin marry in 1878","Mogilev Jewish marriage register, entry 4, folios 444v–445. The register identifies Elya son of Zalman and Basya daughter of Berko."],["shimon-birth","Record","Shimon Shain’s birth in Mogilev, 1880","National Historical Archives of Belarus, fond 3362, inventory 1, file 10, entry M292. Born November 18, 1880, under the Gregorian calendar."],["potsdam","Record","Simon Schein on the Potsdam, 1905","U.S. National Archives T715, roll 605, list 26, line 20. The entry records a passenger from Mogilev arriving in New York on August 1, 1905.","https://archive.org/details/passengercrewlis0605unit/page/n530/mode/1up"],["shimon-marriage","Record","Shimon Shain and Gussie Ganylies marry in Brooklyn","NYC Municipal Archives, Kings County certificate 3907, May 19, 1908.","https://data.cityofnewyork.us/resource/j62e-7maa.json?county=KINGS&year=1908&number=3907"],["cedric","Record","The Ganeles family on the Cedric, 1912","U.S. National Archives T715, roll 1943, list 13, lines 12–14. The manifest lists Rafael, Schipe and Leje Ganelis, and names a brother whose given name appears to read Sania.","https://archive.org/details/passengercrewlis1943unit/page/n689/mode/1up"],["cedric-contact","Record","The Ganeles family’s arrival and Bronx contact","The continuation records arrival on September 28, 1912, and names son Sam Ganelis in the Bronx.","https://archive.org/details/passengercrewlis1943unit/page/n690/mode/1up"],["cedric-admission","Record","The Ganeles family’s admission in New York","U.S. National Archives T715, roll 1943, Cedric immigration inspection record, entry 11. Rafael, Schifre and Leje were admitted on September 29, 1912.","https://archive.org/details/passengercrewlis1943unit/page/n696/mode/1up"],["raphael-death","Record","Raphael Ganeles’s Bronx death record, 1918","NYC Municipal Archives, Bronx death certificate 3562. His parents are recorded as Solomon Ganeles and Sarah.","https://data.cityofnewyork.us/resource/797j-9xvg.json?county=bronx&year=1918&number=3562"],["shifra-death","Record","Shifra Freida Ganeles’s Bronx death record, 1927","NYC Municipal Archives, Bronx death certificate 3527. The certificate names Baruch Mordechai Pick as her father.","https://data.cityofnewyork.us/resource/797j-9xvg.json?county=bronx&year=1927&number=3527"],["raphael-stone","Record","Raphael Ganeles’s gravestone","The inscription reproduced in Basya’s memoir gives his father’s Hebrew name as Shlomo Zalman.","https://www.zikaron.tourolib.org/gertner2015/41"],["wolf-petition","Record","Wolf Ganeles’s naturalization petition, 1913","Petition 37288, p. 188, DGS 005411225. The petition names Mollie Katz as Wolf’s wife."],["moritz-marriage","Record","Mary Ganales and Charles Moritz marry in the Bronx","NYC Municipal Archives, Bronx certificate 1364, May 1, 1916.","https://data.cityofnewyork.us/resource/j62e-7maa.json?county=BRONX&year=1916&number=1364"],["rush-marriage","Record","Lillian Ganeles and Harry Rush marry in the Bronx","NYC Municipal Archives, Bronx certificate 3806, September 27, 1917.","https://data.cityofnewyork.us/resource/j62e-7maa.json?county=BRONX&year=1917&number=3806"],["levy-marriage","Record","David Ganeles and Tillie Levy marry in the Bronx","NYC Municipal Archives, Bronx certificate 1340, April 5, 1919.","https://data.cityofnewyork.us/resource/j62e-7maa.json?county=BRONX&year=1919&number=1340"],["jerusalem-register","Record","Yisrael Shimon son of Dov Ber Shain, 1875","Montefiore Endowment, Jerusalem Habad register, ID 3227, line 1. It gives his father’s name, birthplace Starodub and wife Leah.","https://www.montefioreendowment.org.uk/wp-content/uploads/scans/11960045.pdf"],["jerusalem-second","Record","Yisrael Shimon and Leah in Jerusalem, 1875","Montefiore Endowment, Jerusalem Habad register, ID 3168, line 16. This entry records the couple and their son and daughter.","https://www.montefioreendowment.org.uk/wp-content/uploads/scans/11960042.pdf"],["jerusalem-biography","Family history","The Shain family in Jerusalem","אי״ש האשכולות, printed pp. 5–22. The published biography traces the Dov Ber Shain family and its Jerusalem branches."],["simkin-births","Record","The Simkin births in Mogilev","Mogilev Jewish birth register, male entries 140 and 251, names Avram son of Hirsh and Tsira daughter of Zalman. The day and month agree with the printed family history. The original year headings need checking."],["shmuel-marriage","Record","Shmuel Shain and Sonya Iofin marry, 1903","National Historical Archives of Belarus, fond 3410, inventory 1, file 9, folios 564v–565, entry 10."],["moshe-marriage","Record","Morris Shain and Racoma Herman marry in Manhattan","NYC Municipal Archives, Manhattan certificate 19491, September 13, 1932.","https://data.cityofnewyork.us/resource/j62e-7maa.json?county=MANHATTAN&year=1932&number=19491"],["gertner-stone","Record","Avraham Zanvil Gertner’s gravestone","His Hebrew name appears on the gravestone reproduced in the family memoir.","https://www.zikaron.tourolib.org/gertner2015/384"],["basya-memoir","Memoir","First Flames on American Ice","Basya Shain Gertner’s Yiddish memoir recounts her parents’ early lives and lists their children. Published in 2015.","https://www.zikaron.tourolib.org/gertner2015/67"]];
+const families = [["roots",1,"yosef"],["roots",2,"shimon-older"],["roots",2,"eliyahu-katz"],["roots",3,"shmuel","yuteh"],["jerusalem",4,"dov-ber","chasyeh"],["roots",4,"zalman"],["roots",4,"ber"],["ganeles",4,"shlomo","sarah"],["ganeles",4,"baruch-pick"],["jerusalem",5,"yisrael-shimon","leah-azulai"],["mogilev",5,"tsira","avraham-simkin"],["mogilev",5,"shmuel-1877","sonya"],["roots",5,"eliyahu","batya"],["ganeles",5,"raphael","shifra"],["ganeles",5,"sania"],["jerusalem",6,"yehuda-dov","bracha"],["jerusalem",6,"feiga","nachman"],["jerusalem",6,"chasha","kirshnboim"],["mogilev",6,"shmuel-simkin"],["mogilev",6,"dov-simkin"],["new-york",6,"shimon","genesha"],["ganeles",6,"wolf","mollie-katz"],["ganeles",6,"shmuel-dov"],["ganeles",6,"malka","charles"],["ganeles",6,"leah-rush"],["ganeles",6,"david","tillie"],["new-york",7,"moshe","ruchoma"],["new-york",7,"basya","gertner"],["new-york",7,"eli"]];
+const relationships = [["yosef","shimon-older",true],["shimon-older","shmuel"],["eliyahu-katz","yuteh"],["shmuel","zalman"],["yuteh","zalman"],["shmuel","dov-ber"],["dov-ber","yisrael-shimon"],["zalman","eliyahu"],["ber","batya"],["zalman","tsira"],["zalman","shmuel-1877"],["shlomo","raphael"],["sarah","raphael"],["shlomo","sania",true],["baruch-pick","shifra"],["eliyahu","shimon"],["batya","shimon"],["raphael","genesha"],["shifra","genesha"],["raphael","wolf"],["raphael","shmuel-dov"],["raphael","malka"],["raphael","leah-rush"],["raphael","david"],["yisrael-shimon","yehuda-dov"],["yisrael-shimon","feiga"],["yisrael-shimon","chasha"],["tsira","shmuel-simkin"],["tsira","dov-simkin"],["shimon","moshe"],["shimon","basya"],["shimon","eli"]];
+const byId = id => document.getElementById(id);
+const peopleById = new Map(people.map(person => [person[0], person]));
+const sourcesById = new Map(sources.map(source => [source[0], source]));
+const branch = byId('branch');
+const chart = byId('chart');
+const frame = byId('frame');
+const viewport = byId('viewport');
+const dialog = byId('profile');
+const sourceType = byId('source-type');
+const buttons = new Map();
+let canvas;
+let zoom = 1;
+
+function el(tag, label, className) {
+  const node = document.createElement(tag);
+  if (label) node.textContent = label;
+  if (className) node.className = className;
+  return node;
+}
+
+function showProfile(person) {
+  const [, name, hebrew, note, ...references] = person;
+  byId('profile-name').textContent = name;
+  byId('profile-hebrew').textContent = hebrew;
+  byId('profile-hebrew').hidden = !hebrew;
+  byId('profile-note').textContent = note;
+  byId('profile-sources').replaceChildren(...references.map(id => {
+    const [, , title, , url] = sourcesById.get(id);
+    const row = el('li');
+    const link = el('a', title);
+    link.href = url || '#source-' + id;
+    if (url) {
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+    } else {
+      link.addEventListener('click', () => {
+        sourceType.value = '';
+        renderSources();
+        dialog.close();
+      });
+    }
+    row.append(link);
+    return row;
+  }));
+  dialog.showModal();
+}
+
+function personButton(id) {
+  const person = peopleById.get(id);
+  const button = el('button', '', 'person');
+  button.type = 'button';
+  button.dataset.person = id;
+  button.setAttribute('aria-haspopup', 'dialog');
+  button.append(el('span', person[1], 'name'));
+  if (person[2]) {
+    const hebrew = el('span', person[2], 'hebrew');
+    hebrew.lang = 'he';
+    hebrew.dir = 'rtl';
+    button.append(hebrew);
+  }
+  button.addEventListener('click', () => showProfile(person));
+  buttons.set(id, button);
+  return button;
+}
+
+function renderTree() {
+  zoom = 1;
+  buttons.clear();
+  canvas = el('canvas', '', 'connectors');
+  canvas.setAttribute('aria-hidden', 'true');
+  chart.replaceChildren(canvas);
+  const sharedRoots = branch.value !== 'ganeles';
+  const newYorkAncestors = ['shlomo','baruch-pick','raphael'];
+  const shown = families.filter(([familyBranch, , first]) =>
+    branch.value === 'all' || familyBranch === branch.value ||
+    (sharedRoots && familyBranch === 'roots') ||
+    (branch.value === 'new-york' && newYorkAncestors.includes(first)));
+  let widest = 0;
+  for (const generation of new Set(shown.map(group => group[1]))) {
+    const group = shown.filter(family => family[1] === generation);
+    widest = Math.max(group.length, widest);
+    const section = el('section', '', 'generation');
+    const row = el('div', '', 'family-row');
+    row.style.setProperty('--columns', group.length);
+    for (const [, , ...members] of group) {
+      const household = el('div', '', 'household');
+      household.append(...members.map(personButton));
+      row.append(household);
+    }
+    section.append(el('h3', 'Generation ' + generation), row);
+    chart.append(section);
+  }
+  chart.style.width = Math.max(viewport.clientWidth, widest * 145 + 28) + 'px';
+  drawTree();
+  viewport.scrollTo(0, 0);
+}
+
+function drawTree() {
+  frame.style.width = Math.ceil(chart.offsetWidth * zoom) + 'px';
+  frame.style.height = Math.ceil(chart.offsetHeight * zoom) + 'px';
+  chart.style.transform = 'scale(' + zoom + ')';
+  const bounds = chart.getBoundingClientRect();
+  if (!bounds.width || !bounds.height) return;
+  const resolution = Math.min(window.devicePixelRatio || 1, 3000 / Math.max(bounds.width, bounds.height));
+  canvas.width = Math.ceil(bounds.width * resolution);
+  canvas.height = Math.ceil(bounds.height * resolution);
+  const pen = canvas.getContext('2d');
+  if (!pen) return;
+  pen.scale(resolution, resolution);
+  pen.strokeStyle = '#628477';
+  pen.lineWidth = Math.max(0.7, 1.7 * zoom);
+  for (const [parent, child, tentative] of relationships) {
+    if (!buttons.has(parent) || !buttons.has(child)) continue;
+    const start = buttons.get(parent).getBoundingClientRect();
+    const end = buttons.get(child).getBoundingClientRect();
+    const x1 = start.left + start.width / 2 - bounds.left;
+    const x2 = end.left + end.width / 2 - bounds.left;
+    const y1 = start.bottom - bounds.top;
+    const y2 = end.top - bounds.top;
+    const middle = (y1 + y2) / 2;
+    pen.setLineDash(tentative ? [6 * zoom, 4 * zoom] : []);
+    pen.beginPath();
+    pen.moveTo(x1, y1);
+    pen.lineTo(x1, middle);
+    pen.lineTo(x2, middle);
+    pen.lineTo(x2, y2);
+    pen.stroke();
+  }
+}
+
+function setZoom(value) {
+  zoom = value;
+  drawTree();
+  viewport.scrollTo(0, 0);
+}
+
+function renderSources() {
+  const cards = sources.filter(([, type]) => !sourceType.value || type === sourceType.value)
+    .map(([id, type, title, description, url]) => {
+      const article = el('article', '', 'source');
+      article.id = 'source-' + id;
+      article.append(el('span', type, 'meta'), el('h3', title), el('p', description));
+      if (url) {
+        const link = el('a', 'Open source');
+        link.href = url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        article.append(link);
+      }
+      return article;
+    });
+  byId('source-grid').replaceChildren(...cards);
+}
+
+branch.addEventListener('change', renderTree);
+sourceType.addEventListener('change', renderSources);
+byId('fit').addEventListener('click', () => {
+  setZoom(Math.min(1, (viewport.clientWidth - 2) / chart.offsetWidth,
+    (window.innerHeight * 0.72 - 12) / chart.offsetHeight));
+});
+byId('reset').addEventListener('click', () => setZoom(1));
+const search = byId('person-query');
+const results = byId('person-results');
+search.addEventListener('input', () => {
+  const term = search.value.trim().toLocaleLowerCase();
+  results.hidden = !term;
+  if (!term) {
+    results.replaceChildren();
+    return;
+  }
+  const matches = people.filter(person => [person[1], person[2]].some(name =>
+    name.toLocaleLowerCase().includes(term))).slice(0, 12);
+  results.replaceChildren(...matches.map(person => {
+    const row = el('li');
+    const button = el('button', person[1]);
+    button.type = 'button';
+    button.addEventListener('click', () => showProfile(person));
+    row.append(button);
+    return row;
+  }));
+  if (!matches.length) results.append(el('li', 'No matching names.'));
+});
+renderTree();
+renderSources();
+new ResizeObserver(drawTree).observe(chart);
+</script>
+<script src="/assets/cj-refresh.js" defer></script>
+</body>
+</html>

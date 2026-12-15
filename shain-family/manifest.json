@@ -1,0 +1,18 @@
+{
+  "name": "Shain Family Tree",
+  "short_name": "Shain Family",
+  "description": "Historical Shain and Ganeles family tree and sources.",
+  "start_url": "/shain-family/",
+  "scope": "/shain-family/",
+  "display": "standalone",
+  "background_color": "#f4f6fb",
+  "theme_color": "#f4f6fb",
+  "icons": [
+    {
+      "src": "/shain-family/icon.png?v=1",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
