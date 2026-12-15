@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {launch,BASE} from './pw.mjs';
+import {launchCateringDeviceOnly as launch,BASE} from './pw.mjs';
 import {fixtureState,createDatabase,USERS,COMPANIES} from './catering-db.mjs';
 import {randomUUID} from 'node:crypto';
 

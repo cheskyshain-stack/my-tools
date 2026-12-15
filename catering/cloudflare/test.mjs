@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {readFileSync,mkdtempSync,rmSync} from 'node:fs';
+import {readFileSync,readdirSync,mkdtempSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {fileURLToPath} from 'node:url';
 import {join} from 'node:path';
@@ -16,7 +16,7 @@ const bundle=await build({entryPoints:[fileURLToPath(new URL('worker.js',import.
 const origin='https://tools.example.test',base='https://simcha-api.example.test/api';
 const mf=new Miniflare({modules:true,script:bundle.outputFiles[0].text,compatibilityDate:'2026-08-01',durableObjects:{API:{className:'SimchaApi',useSQLite:true}},d1Databases:['DB'],bindings:{APP_ORIGIN:origin,OWNER_EMAIL:'owner@example.test',OWNER_SETUP_KEY:'private-test-setup-key'},d1Persist:join(dir,'d1'),durableObjectsPersist:join(dir,'do')});
 const db=await mf.getD1Database('DB');
-const schema=readFileSync(new URL('migrations/0001_accounts.sql',import.meta.url),'utf8').replace(/--[^\n]*/g,'');
+const schema=readdirSync(new URL('migrations/',import.meta.url)).filter(n=>n.endsWith('.sql')).sort().map(n=>readFileSync(new URL('migrations/'+n,import.meta.url),'utf8')).join('\n').replace(/--[^\n]*/g,'');
 await db.batch(schema.split(';').map(s=>s.trim()).filter(Boolean).map(s=>db.prepare(s)));
 class Client{
  constructor(){this.jar=new Map();this.csrf='';}
@@ -34,7 +34,7 @@ class Client{
   r=await this.send('/auth/v1/user',{method:'PUT',data:{password}});assert.equal(r.status,200,JSON.stringify(r.data));return r;
  }
  async document(company){return this.send('/rest/v1/catering_documents?company_id=eq.'+company+'&select=revision,data,updated_at');}
- async commit(company,revision,data,operation=crypto.randomUUID()){return this.rpc('catering_commit',{p_company:company,p_expected_revision:revision,p_operation:operation,p_data:data});}
+ async commit(company,revision,data,operation=crypto.randomUUID()){return this.rpc('catering_commit',{p_company:company,p_expected_revision:revision,p_operation:operation,p_data:data,p_client_version:2});}
 }
 function fixture(){return {version:2,customers:[{id:'c1',name:'Customer',phone:'',email:'',notes:''}],neighborhoods:[],events:[{id:'e1',customerId:'c1',contact:{name:'Customer',phone:''},kind:'bris',date:'2026-12-05',time:'10:00',location:'Hall',neighborhood:'',notes:'',status:'booked',counts:{regular:4,kids:0,head:0,coffee:0,adults:40,children:0},quote:1000,paid:0,items:[{id:'supply1',name:'Cups',unit:'cups',category:'Paper goods',basis:'table',rate:10,packSize:50,price:2,inventoryId:'i1'}],overrides:{},packed:{},feedback:{notes:'',outcome:'',items:{}},createdAt:'',updatedAt:'',sourceLabel:'',fees:{service:0,waiterCount:0,waiterRate:0,waiterHours:1,waiterBasis:'event',waiterNames:''},returnDate:'2026-12-05',financials:{actualSupplyCost:null,waiterCost:null}}],lastExport:null,templates:{bris:[],kiddush:[]},suppliers:[],inventory:[{id:'i1',name:'Cups',sku:'',unit:'cups',packSize:50,price:2,supplierId:null,type:'consumable',reorderLevel:0,location:'',notes:'',active:true,counted:true}],movements:[{id:'m1',inventoryId:'i1',unit:'cups',type:'opening',quantity:100,date:'2026-08-01',notes:'',bookingId:null,orderId:null,lineId:null}],purchaseOrders:[],settings:{companyName:'Simcha King',companyEmail:'',companyPhone:'',deliveryAddress:''},shoppingPlans:[],financeEntries:[]};}
 try{
@@ -76,6 +76,7 @@ try{
  const second=(await owner.rpc('catering_admin_create_company',{p_name:'Second company'})).data;
  check((await staff.document(second)).status===403,'company logins cannot read another company');
  check((await staff.commit(second,0,fixture())).status===403,'company logins cannot write another company');
+ const oldClient=await staff.rpc('catering_commit',{p_company:company,p_expected_revision:0,p_operation:crypto.randomUUID(),p_data:fixture()});check(oldClient.status===426,'outdated clients cannot bypass the offline-review policy with a new upload');
  const data=fixture(),operation=crypto.randomUUID();r=await staff.commit(company,0,data,operation);assert.equal(r.status,200,JSON.stringify(r.data));check(r.data.revision===1,'first sync commits the complete document');
  r=await staff.commit(company,0,data,operation);check(r.data.idempotent&&r.data.revision===1,'repeating an acknowledged operation cannot duplicate it');
  const changed=structuredClone(data);changed.settings.companyName='Changed';check((await staff.commit(company,1,changed,operation)).status===409,'operation identifiers cannot be reused for different records');
@@ -104,6 +105,7 @@ try{
  check((await staff.document(company)).status===403&&(await staff.commit(company,4,large)).status===403,'disabling an approved user immediately blocks reads and queued saves');
  await owner.rpc('catering_admin_save_member',{p_company:company,p_email:'company@example.test',p_role:'admin',p_status:'active'});
  await owner.rpc('catering_admin_company_status',{p_company:company,p_status:'suspended'});
+ check((await owner.document(company)).status===200,'website owner can inspect suspended company records');check((await owner.commit(company,4,large)).status===403,'suspended company inspection remains read-only until reactivated');check((await staff.send('/admin/overview')).status===403,'company administrators cannot read the global activity and error dashboard');const overview=(await owner.send('/admin/overview')).data;check(overview.companies.some(c=>c.id===company&&c.status==='suspended')&&overview.issues.some(e=>e.status===403),'global owner sees all company statuses and operational issues');
  check((await staff.document(company)).status===403,'suspending a company blocks its data');
  await owner.rpc('catering_admin_company_status',{p_company:company,p_status:'active'});
  const secondDevice=new Client();r=await secondDevice.send('/auth/v1/token?grant_type=password',{method:'POST',data:{email:'company@example.test',password:'a sufficiently long test password'}});assert.equal(r.status,200,JSON.stringify(r.data));

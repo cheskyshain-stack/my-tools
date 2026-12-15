@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {launch,BASE} from './pw.mjs';
+import {launchCateringDeviceOnly as launch,BASE} from './pw.mjs';
 import {fixtureState} from './catering-db.mjs';
 const browser=await launch({headless:true,args:['--no-sandbox']});let checks=0;const errors=[];const check=(v,m)=>{assert.ok(v,m);checks++;};const button=(p,n)=>p.getByRole('button',{name:n,exact:true});const nav=(p,v)=>p.locator(`[data-view="${v}"]`).first().click();
 function seed(){const d=fixtureState('Simcha King');d.events[0].quote=500;d.events[0].paid=50;d.events[0].financials={actualSupplyCost:100,waiterCost:0};return d;}

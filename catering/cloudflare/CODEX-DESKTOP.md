@@ -80,7 +80,11 @@ After an update, preserve the public frontend URL
 `https://simcha-api.cjaffa.com/api` and `provider:'cloudflare'`. Bump only the
 catering service-worker cache when frontend resources change, publish through
 GitHub Pages and verify the actual live page. Keep all normal data and existing
-logins. The initial bootstrap secret is already removed and must stay removed.
+logins. The initial bootstrap secret is already removed and must stay removed. Client
+version 2 and the offline review hold are required for new writes. Preserve the
+reconnect/reopen approval popup, per-device review/history, duplicate checks,
+original-source preservation and website-owner-only diagnostics. Apply migration
+0002 before deploying a Worker that serves the administrator overview.
 
 All routine company approvals, membership management, invitations and password
 reset requests belong in Simcha King's Company & sync screen. No external auth or

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
-import {launch,BASE} from './pw.mjs';
+import {launchCateringDeviceOnly as launch,BASE} from './pw.mjs';
 import {fixtureState,createDatabase,USERS,COMPANIES} from './catering-db.mjs';
 import {randomUUID} from 'node:crypto';
 const browser=await launch({headless:true,args:['--no-sandbox']});let checks=0;const errors=[];

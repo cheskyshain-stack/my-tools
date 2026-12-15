@@ -85,9 +85,14 @@ updates use `wrangler deploy --config .wrangler/deployment/wrangler.json`.
 ## Managing accounts on the website
 
 The owner approves companies and users in Company & sync. Company administrators
-and staff edit their company's records; viewers read them. Only the website owner
-approves accounts, changes access, suspends companies and creates login/reset
-links. Request a login submits an approval request without creating a usable
+and staff edit their company's records; viewers read them. Only the website owner approves accounts, changes access, suspends companies
+and creates login/reset links. Their dashboard opens every company, including
+read-only inspection of suspended companies, and pages through company activity
+and server issues. It never exposes credentials, raw request bodies or SQL.
+Migration 0002 adds the diagnostics table, with the most recent 2,000 issue IDs
+retained; ordinary business/audit history remains separate. Company users cannot
+read the global overview. Offline failures are visible to the administrator only
+when the device reaches the service. Request a login submits an approval request without creating a usable
 password or signed-in session. The owner shares the one-time activation link
 directly with the approved person, who chooses their own password.
 
@@ -127,8 +132,19 @@ limit is handled with Unicode-safe chunks. A single sync request has an explicit
 or request volume; monitor actual Cloudflare quotas before onboarding at scale.
 
 Offline access uses the existing scoped service worker and separate user/company
-device caches. Reopening the installed app offline restores its approved cached
-workspace. Edits wait locally until reconnecting or Sync now; first login, a new
+device caches. Offline edits are marked before the local business save, then held
+until explicit approval in a reconnect popup or Company & sync. Pending edits can also be inspected offline. Initial device imports preserve
+customized setup in pristine companies and use the same review before upload; a
+source digest prevents deleting a copy changed in another tab. The marker and
+reviewed upload history are separate per-user/company device keys. Background
+polling, focus, reconnect, forced sync and other tabs honor the same hold. Review
+compares the latest server revision and rejects stale approval. Similar records
+are flagged, with contact reuse that updates references and explicit retention
+choices for bookings/payments/stock. Accepted identities and operation receipts
+prevent duplicate records on interrupted retries. Commit client version 2 is
+required for new writes; an older tab is asked to refresh without deleting its
+queued data. Reviewed batch counts are recorded in the shared audit entry. Reopening the installed app offline restores its approved cached
+workspace. Offline edits wait locally until the user approves their review; first login, a new
 device, approvals and shared stock confirmations require internet. Revocation
 blocks future API access; it cannot remotely erase a disconnected device's cached
 copy. Sign-out removes that user's local company caches after the existing

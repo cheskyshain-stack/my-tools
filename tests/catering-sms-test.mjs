@@ -7,7 +7,7 @@ import {smsSend} from '../catering/backend/functions/catering-sms-send/index.ts'
 import {validTwilioSignature,xmlMessage} from '../catering/backend/functions/_shared/sms-gateway.ts';
 import {startCloudServer} from './catering-cloud-server.mjs';
 import {USERS,COMPANIES,fixtureState} from './catering-db.mjs';
-import {launch,BASE} from './pw.mjs';
+import {launch,BASE,cateringDeviceOnly} from './pw.mjs';
 let checks=0;const check=(v,message)=>{assert.ok(v,message);checks++;};
 const flow=globalThis.CateringSms,ctx={today:'2026-11-25',businessName:'Simcha King',reference:'SK-TEST'};
 const html=await fs.readFile(new URL('../catering/index.html',import.meta.url),'utf8'),canonical=await fs.readFile(new URL('../catering/backend/functions/_shared/sms-flow.js',import.meta.url),'utf8');
@@ -77,7 +77,7 @@ try{
 async function browserChecks(req,server,date){
  const browser=await launch({headless:true,args:['--no-sandbox']});const errors=[];const button=(p,name)=>p.getByRole('button',{name,exact:true});
  try{
-  const local=await browser.newContext({viewport:{width:375,height:667}});await local.route('https://fonts.googleapis.com/**',r=>r.fulfill({contentType:'text/css',body:''}));let p=await local.newPage();p.on('pageerror',e=>errors.push(e.message));await p.goto(BASE+'/catering/');await p.locator('[data-view=sms]').click();check((await p.locator('#main').innerText()).includes('Texting number not connected yet'),'The unconfigured live app truthfully shows preview mode.');
+  const local=await browser.newContext({viewport:{width:375,height:667}});await cateringDeviceOnly(local);await local.route('https://fonts.googleapis.com/**',r=>r.fulfill({contentType:'text/css',body:''}));let p=await local.newPage();p.on('pageerror',e=>errors.push(e.message));await p.goto(BASE+'/catering/');await p.locator('[data-view=sms]').click();check((await p.locator('#main').innerText()).includes('Texting number not connected yet'),'The unconfigured live app truthfully shows preview mode.');
   let posted=0;p.on('request',r=>{if(r.method()==='POST')posted++;});for(const text of standard){await p.locator('#sms-preview-form [name=message]').fill(text);await button(p,'Send in preview').click();}check((await p.locator('#sms-preview-chat').innerText()).includes('4 round / 6 rectangular'),'The browser preview follows the actual conversation through review.');check(posted===0,'Trying the conversation makes no message-sending network requests.');
   for(const [width,height]of [[375,667],[393,852],[412,839],[1280,900]]){await p.setViewportSize({width,height});check(await p.evaluate(()=>document.documentElement.scrollWidth===innerWidth),width+'px text conversation fits without horizontal overflow.');if(width===375)await p.screenshot({path:'/tmp/simcha-sms-preview-mobile.png'});}await p.screenshot({path:'/tmp/simcha-sms-preview.png'});
   const xss=fixtureState();xss.events[0].serviceName='<img src=x onerror=alert(1)>';await p.evaluate(data=>{state=validState(data);view='bookings';selected=null;render();},xss);check(await p.locator('.booking-card img').count()===0&&(await p.locator('.booking-card').innerText()).includes('<img src=x'),'Custom service names render as plain text in booking cards.');

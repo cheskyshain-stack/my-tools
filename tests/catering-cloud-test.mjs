@@ -3,14 +3,15 @@ import {launch} from './pw.mjs';
 import {startCloudServer} from './catering-cloud-server.mjs';
 import {USERS,COMPANIES} from './catering-db.mjs';
 
+const fixtureClockOffset=Date.now()-Date.parse('2026-12-02T12:00:00Z');
 const server=await startCloudServer();
 const browser=await launch({headless:true,args:['--no-sandbox']});let checks=0;const errors=[];
 const check=(v,message)=>{assert.ok(v,message);checks++;};
 const button=(p,name)=>p.getByRole('button',{name,exact:true});
 const nav=(p,view)=>p.locator(`[data-view="${view}"]`).first().click();
-async function client(user,width=393){const c=await browser.newContext({viewport:{width,height:852}});await c.route('https://fonts.googleapis.com/**',r=>r.fulfill({contentType:'text/css',body:''}));const p=await c.newPage();p.on('pageerror',e=>errors.push(e.message));await p.goto(server.url+'/catering/');await p.locator('#cloud-login-form [name=email]').fill(user.email);await p.locator('#cloud-login-form [name=password]').fill('test-password');await button(p,'Sign in').click();if(user!==USERS.pending)await p.locator('.navigation').waitFor({state:'visible'});else await p.getByRole('heading',{name:'Request company access'}).waitFor();return {c,p};}
+async function client(user,width=393){const c=await browser.newContext({viewport:{width,height:852}});await c.route('https://fonts.googleapis.com/**',r=>r.fulfill({contentType:'text/css',body:''}));const p=await c.newPage();await p.clock.install({time:new Date(Date.now()-fixtureClockOffset)});p.on('pageerror',e=>errors.push(e.message));await p.goto(server.url+'/catering/');await p.locator('#cloud-login-form [name=email]').fill(user.email);await p.locator('#cloud-login-form [name=password]').fill('test-password');await button(p,'Sign in').click();if(user!==USERS.pending)await p.locator('.navigation').waitFor({state:'visible'});else await p.getByRole('heading',{name:'Request company access'}).waitFor();return {c,p};}
 async function synced(p){await p.waitForFunction(()=>cloud.company&&!cloud.busy&&!cloud.error&&!cloud.conflicts.length&&!unsynced(),{},{timeout:20000});}
-async function forceSync(p){await p.evaluate(()=>syncCompany({force:true}));await synced(p);}
+async function forceSync(p){await p.evaluate(()=>syncCompany({force:true}));if(await p.evaluate(()=>!!offlinePending())){await p.locator('#cloud-offline-review-form').waitFor();for(const select of await p.locator('#cloud-offline-review-form select').all())await select.selectOption('keep');await button(p,'Approve and upload').click();}await synced(p);}
 async function addCustomer(p,name){await nav(p,'customers');await button(p,'+ Add customer').click();await p.locator('#customer-form [name=name]').fill(name);await button(p,'Save customer').click();await p.locator('#editor').waitFor({state:'hidden'});}
 async function editCustomer(p,name,newName){const id=await p.evaluate(name=>state.customers.find(c=>c.name===name).id,name);await nav(p,'customers');await p.locator('#customer-search').fill(name);await p.locator(`[data-action=edit-customer][data-id="${id}"]`).click();await p.locator('#customer-form [name=name]').fill(newName);await button(p,'Save customer').click();await p.locator('#editor').waitFor({state:'hidden'});}
 async function financialEntry(p,type,amount,note){await nav(p,'bookings');await p.locator('[data-action=open-event][data-id="booking-test"]').click();await p.locator('.tabs [data-tab=finance]').click();await p.locator(`[data-action=new-finance-entry][data-type="${type==='payment'?'payment':'expense'}"]`).click();const quick=type==='payment',f=p.locator(quick?'#quick-payment-form':'#finance-entry-form');if(quick)await f.locator('summary').click();else await f.locator('[name=type]').selectOption(type);await f.locator('[name=amount]').fill(String(amount));await f.locator('[name=method]').selectOption('cash');await f.locator('[name=note]').fill(note);await button(p,quick?'Save payment':'Save financial entry').click();await p.locator('#editor').waitFor({state:'hidden'});}
@@ -60,10 +61,9 @@ try{
  await alice.c.setOffline(true);await editCustomer(alice.p,'Shared Family','Local Family');
  await editCustomer(owner.p,'Shared Family','Remote Family');await synced(owner.p);
  await alice.c.setOffline(false);await alice.p.evaluate(()=>syncCompany({force:true}));
- await alice.p.waitForFunction(()=>cloud.conflicts.length>0);
- await nav(alice.p,'account');await button(alice.p,'Review conflicting changes').click();
+ await alice.p.locator('#cloud-offline-review-form').waitFor();await button(alice.p,'Review conflicting edits').click();
  const radios=alice.p.locator('#cloud-conflict-form input[value=local]');for(let n=0;n<await radios.count();n++)await radios.nth(n).check();
- await button(alice.p,'Apply choices and sync').click();await synced(alice.p);await forceSync(owner.p);await nav(owner.p,'customers');await owner.p.locator('#customer-search').fill('Local Family');
+ await button(alice.p,'Apply choices and sync').click();await alice.p.locator('#cloud-offline-review-form').waitFor();await button(alice.p,'Approve and upload').click();await synced(alice.p);await forceSync(owner.p);await nav(owner.p,'customers');await owner.p.locator('#customer-search').fill('Local Family');
  check((await owner.p.locator('#customer-results').innerText()).includes('Local Family'),'Conflicting edits are resolved explicitly and shared.');
 
  await pending.p.locator('#cloud-access-form [name=companyName]').fill('Third Caterer');await button(pending.p,'Submit access request').click();

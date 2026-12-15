@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
-import {launch,BASE} from './pw.mjs';
+import {launchCateringDeviceOnly as launch,BASE} from './pw.mjs';
 import {fixtureState,move,createDatabase,USERS,COMPANIES} from './catering-db.mjs';
 import {randomUUID} from 'node:crypto';
 

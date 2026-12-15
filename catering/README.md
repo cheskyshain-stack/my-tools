@@ -242,26 +242,50 @@ The production backend runs in the owner's Cloudflare account. See
 activation links and deployment. The platform owner approves every company and
 user. Company admins and staff can edit; viewers can read. Server authorization
 enforces isolation independently of the interface. Company admins cannot approve
-users themselves. All routine company and user management stays in this app.
+users themselves. All routine company and user management stays in this app. The website owner can
+open every company from the administration panel, including read-only inspection
+of suspended companies, and review paginated activity and server issues. Company
+admins and staff retain full business-record control inside their own company;
+website-wide approvals and diagnostics belong to the website owner.
 The older backend/ directory documents the previous PostgreSQL option and is not
 required for Cloudflare. Empty settings do not mean that online login is active.
 
 Caches are separate per user and company. Existing local records migrate only
-after review and a downloaded backup. Original records are removed only after a
+after review and a downloaded backup. A company that still has untouched starter
+lists receives the device's original setup rather than keeping placeholder
+quantities/prices. Initial imports also use the offline-review and duplicate-check
+flow. The source digest is checked before removal; an original copy changed by
+another tab is retained for another review, even after a confirmed upload. Original records are removed only after a
 successful online save. Shared backup import adds missing records and retains
 existing records and permanent stock history; a backup tagged for another company
 is refused in the wrong workspace. Sign-out removes the user's cached company
 copies, warning before discarding unsynchronized changes.
 
-Edits save locally and sync approximately every five seconds while visible, after
-saves, and on reconnect/focus. A server revision check and idempotent operation
+Online edits save locally and sync approximately every five seconds while visible
+and after saves. Offline edits are held for explicit review. Reconnecting opens
+a review popup when no other editor is active. Review later keeps the batch on
+the device, with Review offline changes available in the company bar and Company
+& sync. The review survives closing the entire app and can be reopened later. Pending
+edits can also be inspected offline; the latest duplicate check and upload
+approval require a connection. It
+shows added, changed and removed records, checks the latest online revision and
+flags possible duplicates in contacts, bookings, inventory, supplier orders,
+payments and stock movements. Copies with the same saved identity merge by ID.
+Similar new customers/suppliers can reuse an existing record while retaining
+booking/order references; other possible duplicates require a deliberate choice
+to keep separate or correction before upload. Financial and stock histories are
+never silently discarded. A changed online revision requires a fresh review,
+and conflicting fields require explicit choices before upload approval. Recent
+reviewed edits remain in the device's upload history; the shared activity log
+records each reviewed batch summary. Older client versions must refresh before
+sending new writes, so an old tab cannot bypass the review requirement. A server revision check and idempotent operation
 receipt prevent lost or duplicated commits. Three-way merge keeps independent
 changes; conflicts in the same field require a choice. The Cloudflare server validates stock and finance before storing the revision,
 document chunks, operation receipt and audit together in one atomic D1 batch,
 preventing competing dispatches or receipts from overdrawing inventory or
 overreceiving purchases. Unconfirmed movements can be
-reviewed; accepted history is permanent. Offline booking/notes edits queue, while
-shared stock confirmations require a connection and synchronization first.
+reviewed; accepted history is permanent. Offline booking/notes edits queue until approved, while shared stock
+confirmations require a connection and successful synchronization first.
 
 The service worker controls /catering/ only. It precaches the app and PUBLIC cloud
 configuration, plus shared appearance assets. It never caches private API data.

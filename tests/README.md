@@ -157,6 +157,11 @@ legacy compatibility test. The current Cloudflare backend has separate actual
 Workerd/D1 account and Chromium tests in `catering/cloudflare/` with real hashing,
 cookie sessions, company approvals, revocation, chunked files and offline sync.
 Run `npm test` and `npm run test:browser` in that directory after `npm ci`.
+The Cloudflare browser group also checks withheld offline uploads, reconnect and
+reopen review, duplicate-customer reuse with booking references, stale approval,
+interrupted accepted responses, explicit conflicts, administrator diagnostics and
+suspended-company inspection. Device-only suites explicitly override public cloud
+settings, keeping real production accounts outside local regression tests.
 
 The shopping suite checks inclusive date ranges, all or individual bookings,
 combined pack rounding, catalog prices, stock and incoming-order deductions,

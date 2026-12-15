@@ -66,7 +66,7 @@ export class SimchaApi {
  }
  owner(u){if(!u.is_owner)fail('Website administrator access required.',403);}
  async permission(u,company,write=false){
-  const c=await this.one('SELECT * FROM companies WHERE id=?',id(company));if(!c||c.status!=='active')fail('Company access is no longer approved, or the company is suspended.',403);
+  const c=await this.one('SELECT * FROM companies WHERE id=?',id(company));if(u.is_owner&&c&&!write)return c;if(!c||c.status!=='active')fail('Company access is no longer approved, or the company is suspended.',403);
   if(u.is_owner)return c;
   const m=await this.one('SELECT role FROM members WHERE company_id=? AND email=? AND status=\'active\'',company,u.email);
   if(!m||(write&&m.role==='viewer'))fail(write?'Company write access is not approved.':'Company access is not approved.',403);return c;
@@ -78,9 +78,10 @@ export class SimchaApi {
   await this.run('INSERT INTO sessions(token_hash,user_id,password_rev,purpose,expires_at,created_at) VALUES(?,?,?,?,?,?)',await digest(raw),u.id,u.password_rev,purpose,now()+expires,now());
   return json(this.session(u,purpose),200,[setCookie(this.env,names(this.env).session,raw,expires)]);
  }
- async handle(req){try{
+ async handle(req){let actor=null,company=null,route='';try{
   const url=new URL(req.url),path=url.pathname.replace(/^\/api\/?/,'').replace(/\/$/,'');
-  if(path==='health'&&req.method==='GET'){await this.one('SELECT 1 AS ready');return json({service:'Simcha King',ready:true});}
+  route=path.slice(0,160);
+  if(path==='health'&&req.method==='GET'){await this.one('SELECT 1 AS ready');return json({service:'Simcha King',ready:true,clientVersion:2});}
   if(path==='bootstrap'&&req.method==='POST')return await this.bootstrap(req);
   if(!['GET','POST','PUT'].includes(req.method))fail('Method not allowed.',405);
   if(req.method!=='GET'){
@@ -88,14 +89,23 @@ export class SimchaApi {
    if(req.headers.get('Origin')!==this.env.APP_ORIGIN||!/^[a-f0-9]{64}$/.test(value)||!equal(value,header))fail('Refresh this page and try again.',403,'csrf_failed');
   }
   if(path.startsWith('auth/v1/'))return await this.auth(req,path.slice(8),url);
-  const u=await this.user(req);
-  if(path.startsWith('rest/v1/rpc/')&&req.method==='POST')return json(await this.rpc(u,path.slice(12),await body(req)));
+  const u=await this.user(req);actor=u;
+  if(path.startsWith('rest/v1/rpc/')&&req.method==='POST'){const data=await body(req);company=typeof data.p_company==='string'&&/^[0-9a-f-]{36}$/i.test(data.p_company)?data.p_company:null;return json(await this.rpc(u,path.slice(12),data));}
   if(path==='functions/v1/catering-invite'&&req.method==='POST')return json(await this.invite(u,await body(req)));
   if(path==='functions/v1/catering-sms-send'&&req.method==='POST')fail('Live texting is not connected. No text was sent.',503);
   if(path==='admin/reset-requests'&&req.method==='GET'){this.owner(u);return json(await this.all('SELECT u.email AS user__email,r.requested_at FROM reset_requests r JOIN users u ON u.id=r.user_id ORDER BY r.requested_at'));}
+  if(path==='admin/overview'&&req.method==='GET'){
+   this.owner(u);const offset=Number(url.searchParams.get('offset')||0);if(!Number.isSafeInteger(offset)||offset<0||offset>1000000)fail('Invalid activity page.');
+   const companies=await this.all(`SELECT c.id,c.name,c.status,d.revision,d.updated_at,u.email AS updated_by,(SELECT count(*) FROM members m WHERE m.company_id=c.id AND m.status='active') AS members FROM companies c JOIN documents d ON d.company_id=c.id LEFT JOIN users u ON u.id=d.updated_by ORDER BY c.name`);
+   const activity=await this.all('SELECT a.id,a.company_id,c.name AS company_name,u.email AS actor_email,a.action,a.detail,a.created_at FROM audit a LEFT JOIN companies c ON c.id=a.company_id LEFT JOIN users u ON u.id=a.actor_id ORDER BY a.id DESC LIMIT 51 OFFSET ?',offset);
+   const issues=await this.all('SELECT d.id,d.company_id,c.name AS company_name,u.email AS actor_email,d.route,d.status,d.message,d.created_at FROM diagnostics d LEFT JOIN companies c ON c.id=d.company_id LEFT JOIN users u ON u.id=d.actor_id ORDER BY d.id DESC LIMIT 51 OFFSET ?',offset);
+   return json({companies,activity:activity.slice(0,50).map(a=>({...a,detail:JSON.parse(a.detail)})),issues:issues.slice(0,50),offset,more:activity.length>50||issues.length>50});
+  }
   if(path.startsWith('rest/v1/')&&req.method==='GET')return json(await this.rows(u,path.slice(8),url));
   fail('Endpoint not found.',404);
  }catch(error){
+  const status=error instanceof Problem?error.status:500;
+  if(actor||status>=500){try{await this.run('INSERT INTO diagnostics(company_id,actor_id,route,status,message,created_at) VALUES((SELECT id FROM companies WHERE id=?),?,?,?,?,?)',company,actor?.id||null,route,status,error instanceof Problem?error.message.slice(0,500):'The service could not complete this request.',stamp());await this.run('DELETE FROM diagnostics WHERE id<(SELECT max(id)-2000 FROM diagnostics)');}catch{ /* Reporting must not change the original response or expose internal errors. */ }}
   if(error instanceof Problem)return json({message:error.message,...(error.code?{code:error.code}:{})},error.status);
   // Never return SQL, tokens, credentials, or uploaded company data in diagnostics.
   return json({message:'The company server could not complete this request. Please try again.'},500);
@@ -244,6 +254,7 @@ export class SimchaApi {
   let serialized;try{serialized=stableJSON(p.p_data);}catch{fail('Invalid company document.');}
   const hash=await digest(serialized),previous=await this.one('SELECT revision,body_hash FROM commits WHERE company_id=? AND operation_id=?',company,operation);
   if(previous){if(previous.body_hash!==hash)fail('This operation identifier was used for different data.',409);return {revision:previous.revision,idempotent:true};}
+  if(p.p_client_version!==2)fail('Refresh Simcha King to review offline changes before saving. Your pending changes remain on this device.',426,'client_update_required');
   const current=await this.document(company);if(current.revision!==p.p_expected_revision)return {conflict:true,revision:current.revision,data:current.data};
   let clean;try{clean=validateDocument(p.p_data,current.data);}catch(error){fail(error.message);}
   if(clean.events.some(e=>e.sourceSmsRequestId))fail('Live text requests are not connected. A booking cannot link to an unverified request.');
@@ -254,7 +265,8 @@ export class SimchaApi {
    this.sql('UPDATE documents SET revision=?,has_data=1,last_operation=?,updated_at=?,updated_by=? WHERE company_id=? AND revision=? AND EXISTS(SELECT 1 FROM commits WHERE company_id=? AND operation_id=? AND body_hash=? AND revision=?)',revision,operation,at,u.id,company,current.revision,company,operation,hash,revision)
   ];
   for(let start=0;start<parts.length;start+=40){const slice=parts.slice(start,start+40),values=slice.map(()=>'(?,?)').join(',');statements.push(this.sql(`WITH pieces(n,part) AS(VALUES ${values}) INSERT INTO document_chunks(company_id,revision,n,part) SELECT ?,?,n,part FROM pieces WHERE EXISTS(SELECT 1 FROM documents WHERE company_id=? AND revision=? AND last_operation=?) ON CONFLICT DO NOTHING`,...slice.flatMap((part,i)=>[start+i,part]),company,revision,company,revision,operation));}
-  statements.push(this.sql('DELETE FROM document_chunks WHERE company_id=? AND revision<>? AND EXISTS(SELECT 1 FROM documents WHERE company_id=? AND revision=? AND last_operation=?)',company,revision,company,revision,operation),this.sql("INSERT INTO audit(company_id,actor_id,action,detail,created_at,operation_id) SELECT ?,?,'records.saved',?,?,? WHERE EXISTS(SELECT 1 FROM documents WHERE company_id=? AND revision=? AND last_operation=?) ON CONFLICT DO NOTHING",company,u.id,JSON.stringify({revision,operation}),at,operation,company,revision,operation));
+  let offlineReview=null;if(p.p_offline_review){const r=p.p_offline_review;if(!r||typeof r!=='object'||!Number.isInteger(r.changes)||r.changes<0||r.changes>200000||!Number.isInteger(r.possibleDuplicates)||r.possibleDuplicates<0||r.possibleDuplicates>200000||typeof r.createdAt!=='string'||r.createdAt.length>40)fail('Invalid offline review summary.');offlineReview={id:id(r.id),createdAt:r.createdAt,approvedAt:at,changes:r.changes,possibleDuplicates:r.possibleDuplicates};}
+  statements.push(this.sql('DELETE FROM document_chunks WHERE company_id=? AND revision<>? AND EXISTS(SELECT 1 FROM documents WHERE company_id=? AND revision=? AND last_operation=?)',company,revision,company,revision,operation),this.sql("INSERT INTO audit(company_id,actor_id,action,detail,created_at,operation_id) SELECT ?,?,'records.saved',?,?,? WHERE EXISTS(SELECT 1 FROM documents WHERE company_id=? AND revision=? AND last_operation=?) ON CONFLICT DO NOTHING",company,u.id,JSON.stringify({revision,operation,...(offlineReview?{offlineReview}:{})}),at,operation,company,revision,operation));
   await this.batch(statements);
   const receipt=await this.one('SELECT revision,body_hash FROM commits WHERE company_id=? AND operation_id=?',company,operation);
   if(!receipt){const fresh=await this.document(company);return {conflict:true,revision:fresh.revision,data:fresh.data};}
