@@ -16,7 +16,7 @@ function add(name){
  const code=definitions.get(name);if(!code){external.add(name);return;}
  selected.set(name,code);
  const tree=parse(code,{ecmaVersion:'latest'}),locals=new Set();
- full(tree,n=>{if(n.type==='VariableDeclarator')full(n.id,v=>{if(v.type==='Identifier')locals.add(v.name);});if(/Function/.test(n.type)){for(const p of n.params||[])full(p,v=>{if(v.type==='Identifier')locals.add(v.name);});}});
+ full(tree,n=>{if(n.type==='VariableDeclarator')full(n.id,v=>{if(v.type==='Identifier')locals.add(v.name);});if(/Function/.test(n.type)){if(n.id?.name)locals.add(n.id.name);for(const p of n.params||[])full(p,v=>{if(v.type==='Identifier')locals.add(v.name);});}});
  ancestor(tree,{Identifier(node,parents){
   const p=parents.at(-2);
   if(p?.type==='MemberExpression'&&p.property===node&&!p.computed)return;

@@ -172,13 +172,13 @@ try{
    const after=await p.locator('.nav-more').boundingBox();check(Math.abs(after.x-more.x)<1,`${width}px More stays in place when the shortcuts are scrolled.`);
    if(width===375){await go(p,'bookings');await p.screenshot({path:'/tmp/simcha-more-bar-mobile.png'});}
    await button(p,'More').click();await fits(p,`${width}px all sections menu`);
-   check(await p.locator('.section-menu [data-section]').count()===13&&await p.locator('.nav-more').getAttribute('aria-expanded')==='true',`${width}px More reveals all 13 labeled sections.`);
+   check(await p.locator('.section-menu [data-section]').count()===15&&await p.locator('.nav-more').getAttribute('aria-expanded')==='true',`${width}px More reveals all 15 labeled sections.`);
    if(width===375)await p.screenshot({path:'/tmp/simcha-more-menu-mobile.png'});
    await p.locator('.section-menu [data-section=suppliers]').click();
    check(await p.evaluate(()=>view==='suppliers'&&!document.querySelector('#editor').open)&&await p.locator('.nav-more').getAttribute('aria-expanded')==='false',`${width}px a More choice opens its section and closes the menu.`);
    await button(p,'More').click();await p.keyboard.press('Escape');await p.waitForFunction(()=>document.querySelector('.nav-more').getAttribute('aria-expanded')==='false'&&document.activeElement===document.querySelector('.nav-more'));
    check(await p.locator('.nav-more').getAttribute('aria-expanded')==='false'&&await p.locator('.nav-more').evaluate(e=>e===document.activeElement),`${width}px Escape dismisses the menu and restores focus to More.`);
-   if(width===375)for(const target of ['bookings','shopping','finance','inventory','sms','suppliers','purchases','account','customers','templates','neighborhoods','history','backups']){await button(p,'More').click();await p.locator(`.section-menu [data-section=${target}]`).click();check(await p.evaluate(target=>view===target&&!document.querySelector('#editor').open,target),'More can open '+target+' without swiping the shortcuts.');}
+   if(width===375)for(const target of ['bookings','shopping','finance','inventory','sms','suppliers','purchases','quotes','prices','account','customers','templates','neighborhoods','history','backups']){await button(p,'More').click();await p.locator(`.section-menu [data-section=${target}]`).click();check(await p.evaluate(target=>view===target&&!document.querySelector('#editor').open,target),'More can open '+target+' without swiping the shortcuts.');}
   }else check(await p.locator('.nav-more').isHidden(),'Desktop keeps the full navigation without the phone More button.');
   for(const v of ['bookings','customers','templates','neighborhoods','history','backups']){await go(p,v);await fits(p,`${width}px ${v}`);}
   await go(p,'templates');await button(p,'+ Add item').click();await fits(p,`${width}px item editor`);await button(p,'Cancel').click();

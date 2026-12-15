@@ -117,6 +117,68 @@ The scope choice applies to this edit only. Price updates work offline and use
 existing revision-controlled records without a new database migration. Direct
 booking adjustments and explicitly refreshing supplies remain separate actions.
 
+## Quotes
+
+Choose New quote on Bookings, or Quotes in More, to give a customer a price before
+confirming work. The editor reuses tables, tablecloth shapes, fees and saved supply
+snapshots. Set the offered amount and an optional customer note or validity date.
+Food quantities in the quote recalculate its linked supplies. Quotes stay out of
+shopping, reservations, dispatch, customer payments and booking profit reports.
+
+Print / Save PDF shows the customer details, offered total and customer note;
+internal cost estimates are hidden. Accept & create booking carries the saved
+price, quantities and fees into one confirmed booking. Converted quotes keep their
+original snapshot. A preallocated booking identifier prevents two offline devices
+from creating separate bookings from the same quote. Edit the booking afterward.
+Quotes participate in backups, offline review, duplicate checks and company sync.
+
+## Linked supplies
+
+In Supply templates choose Link supplies. Pick a parent item, select several
+children, and enter a ratio in each item's stock units. Optional whole-unit rounding
+applies to the sum of all parents, before normal purchase-pack rounding. A child
+can follow multiple parents and chains are supported. Circular, missing, repeated
+and self references are rejected by both browser and server.
+
+New bookings and quotes copy the rules. Existing bookings keep their snapshots;
+Use current links on an upcoming open booking is an explicit update that retains
+prices and clears linked-child quantity overrides. Food quantities updates parent
+overrides and all descendants. A child with its own manual adjustment stays fixed
+until Use automatic quantity. Changed quantities clear affected packing checks.
+Inventory, combined shopping, costs and stock-issue validation use the same resolver.
+Remove links before deleting a parent. No food ratios are assumed for the owner.
+
+## Experimental NPGS price checks
+
+Price checks in More, also linked from Inventory, maps an inventory item to its
+exact HTTPS gonpgs.com product URL and stock units per retailer package. Check
+website reads only that public page, on request, through the company's authenticated
+Cloudflare API. It never logs in to NPGS, calls the protected product API, adds to
+a cart or places orders. Turn off disables server requests while retaining history.
+
+As of December 2026, public NPGS product pages are JavaScript shells without a
+readable price. The product API rejected unauthenticated access. Automatic checks
+therefore report connection required, rather than inventing a price. An authorized
+retailer feed or connection is still needed for reliable automatic checking.
+Open NPGS product and Record checked price provide an explicit manual fallback.
+Manual checks are labeled and can include regular and sale prices, expiry, store
+and eligibility notes. No successful check timestamp is created on failure. A later
+failed attempt does not erase the last observation. Twenty observations are kept
+per mapping; changing the product or package starts a new history.
+
+Compare retailer and catalog prices using the confirmed package quantities. Use
+this price allows one upcoming booking line or one draft supplier order, or opens
+the existing catalog-price review with its future/all/selected-bookings scope.
+Completed and past booking snapshots, customer agreed charges, payments, receipts
+and stock movements are preserved. Sale conditions and the current product price
+must be reviewed before accepting. Cached history and manual price entry work
+offline; a live website check requires sign-in, internet and approved offline sync.
+
+The state remains version 2. Cloudflare write protocol 3 requires older clients to
+refresh before saving so they cannot overwrite quotes or linked rules. No database
+migration is needed. The legacy PostgreSQL reference backend does not implement
+linked-supply demand and must not receive these feature documents.
+
 ## Combined shopping and tablecloth shapes
 
 Shopping list combines any selected parties. Use the next three/seven days, the

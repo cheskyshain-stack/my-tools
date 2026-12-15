@@ -141,7 +141,7 @@ polling, focus, reconnect, forced sync and other tabs honor the same hold. Revie
 compares the latest server revision and rejects stale approval. Similar records
 are flagged, with contact reuse that updates references and explicit retention
 choices for bookings/payments/stock. Accepted identities and operation receipts
-prevent duplicate records on interrupted retries. Commit client version 2 is
+prevent duplicate records on interrupted retries. Commit client version 3 is
 required for new writes; an older tab is asked to refresh without deleting its
 queued data. Reviewed batch counts are recorded in the shared audit entry. Reopening the installed app offline restores its approved cached
 workspace. Offline edits wait locally until the user approves their review; first login, a new
@@ -174,3 +174,22 @@ owner setup, company approval, user requests/invitations, both devices, offline
 reopening and sync, and measures 375/393/412/1280px layouts with zero page errors.
 Only the existing optional font assets may use another service. These local tests
 do not replace production HTTPS/cookie verification after Cloudflare deployment.
+
+## Quotes, dependent supplies and retailer checks
+
+Client write protocol 3 protects the quote and linked-supply extensions. State
+version 2 and the existing D1 tables are retained; no migration or account reset
+is needed. `generate-validator.mjs` extracts the exact planner rules, including
+quote conversion, dependency cycles, derived inventory quantities and price-watch
+metadata. `npm run test:features` runs the focused real-browser and retailer-parser
+fixtures; `npm run test:browser` covers the actual account and two-device runtime.
+
+`POST /api/prices/npgs/check` requires an authenticated company writer, CSRF,
+an enabled company setting and a saved authoritative inventory product mapping.
+It accepts IDs and the expected mapped URL, never an arbitrary fetch target.
+Requests are limited per company and globally spaced at least four seconds apart.
+The only merchant fetch is the mapped public HTTPS product page, with redirects
+blocked, an eight-second timeout and a bounded response. Protected retailer APIs
+and carts are not used. Dynamic pages without a verifiable USD Product/Offer return
+connection-required and no observation. This currently applies to NPGS. Tests use
+local retailer fixtures and never make real retailer or account requests.

@@ -1,3 +1,4 @@
+import {checkNpgsPage,npgsProductURL} from './npgs.js';
 import {derive,digest,equal,random} from './crypto.js';
 import {stableJSON,validateDocument} from './validator.generated.js';
 
@@ -81,7 +82,7 @@ export class SimchaApi {
  async handle(req){let actor=null,company=null,route='';try{
   const url=new URL(req.url),path=url.pathname.replace(/^\/api\/?/,'').replace(/\/$/,'');
   route=path.slice(0,160);
-  if(path==='health'&&req.method==='GET'){await this.one('SELECT 1 AS ready');return json({service:'Simcha King',ready:true,clientVersion:2});}
+  if(path==='health'&&req.method==='GET'){await this.one('SELECT 1 AS ready');return json({service:'Simcha King',ready:true,clientVersion:3});}
   if(path==='bootstrap'&&req.method==='POST')return await this.bootstrap(req);
   if(!['GET','POST','PUT'].includes(req.method))fail('Method not allowed.',405);
   if(req.method!=='GET'){
@@ -91,6 +92,7 @@ export class SimchaApi {
   if(path.startsWith('auth/v1/'))return await this.auth(req,path.slice(8),url);
   const u=await this.user(req);actor=u;
   if(path.startsWith('rest/v1/rpc/')&&req.method==='POST'){const data=await body(req);company=typeof data.p_company==='string'&&/^[0-9a-f-]{36}$/i.test(data.p_company)?data.p_company:null;return json(await this.rpc(u,path.slice(12),data));}
+  if(path==='prices/npgs/check'&&req.method==='POST'){const data=await body(req);company=data.companyId;return json(await this.npgsCheck(req,u,data));}
   if(path==='functions/v1/catering-invite'&&req.method==='POST')return json(await this.invite(u,await body(req)));
   if(path==='functions/v1/catering-sms-send'&&req.method==='POST')fail('Live texting is not connected. No text was sent.',503);
   if(path==='admin/reset-requests'&&req.method==='GET'){this.owner(u);return json(await this.all('SELECT u.email AS user__email,r.requested_at FROM reset_requests r JOIN users u ON u.id=r.user_id ORDER BY r.requested_at'));}
@@ -110,6 +112,19 @@ export class SimchaApi {
   // Never return SQL, tokens, credentials, or uploaded company data in diagnostics.
   return json({message:'The company server could not complete this request. Please try again.'},500);
  }}
+ async npgsCheck(req,u,data){
+  const company=data.companyId;await this.permission(u,company,true);
+  const record=await this.document(company),item=record.data?.inventory?.find(i=>i.id===data.inventoryId);
+  if(record.data?.settings?.npgsEnabled===false)fail('NPGS website checking is turned off.',409);
+  if(!item?.active||!item.priceWatch||item.priceWatch.url!==data.url)fail('Save and sync the inventory product link before checking.',409);
+  let target;try{target=npgsProductURL(item.priceWatch.url);}catch{fail('Invalid NPGS product link.');}
+  await this.limit(req,'npgs-check',company,20,3600);
+  const previous=await this.one('SELECT expires_at FROM rate_limits WHERE key=?','merchant:npgs');
+  if(previous?.expires_at>now())fail('Wait at least four seconds between NPGS checks.',429);
+  // Whole-second storage adds one second to guarantee at least four elapsed seconds.
+  await this.run('INSERT INTO rate_limits(key,hits,expires_at) VALUES(?,1,?) ON CONFLICT(key) DO UPDATE SET hits=1,expires_at=excluded.expires_at','merchant:npgs',now()+5);
+  return checkNpgsPage(target);
+ }
  async bootstrap(req){
   if(!this.env.OWNER_SETUP_KEY||!equal(req.headers.get('X-Setup-Key'),this.env.OWNER_SETUP_KEY))fail('Setup is not available.',403);
   const ownerEmail=email(this.env.OWNER_EMAIL),existing=await this.one('SELECT user_id FROM bootstrap_guard WHERE id=1');
@@ -254,7 +269,7 @@ export class SimchaApi {
   let serialized;try{serialized=stableJSON(p.p_data);}catch{fail('Invalid company document.');}
   const hash=await digest(serialized),previous=await this.one('SELECT revision,body_hash FROM commits WHERE company_id=? AND operation_id=?',company,operation);
   if(previous){if(previous.body_hash!==hash)fail('This operation identifier was used for different data.',409);return {revision:previous.revision,idempotent:true};}
-  if(p.p_client_version!==2)fail('Refresh Simcha King to review offline changes before saving. Your pending changes remain on this device.',426,'client_update_required');
+  if(p.p_client_version!==3)fail('Refresh Simcha King to review offline changes before saving. Your pending changes remain on this device.',426,'client_update_required');
   const current=await this.document(company);if(current.revision!==p.p_expected_revision)return {conflict:true,revision:current.revision,data:current.data};
   let clean;try{clean=validateDocument(p.p_data,current.data);}catch(error){fail(error.message);}
   if(clean.events.some(e=>e.sourceSmsRequestId))fail('Live text requests are not connected. A booking cannot link to an unverified request.');

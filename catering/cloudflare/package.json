@@ -7,7 +7,8 @@
     "test": "node generate-validator.mjs --check && node test.mjs",
     "dev": "wrangler dev --port 9041",
     "deploy": "node deploy.mjs",
-    "test:browser": "node browser-test.mjs"
+    "test:browser": "node browser-test.mjs",
+    "test:features": "node features-test.mjs"
   },
   "dependencies": {
     "@noble/hashes": "^2.0.1"

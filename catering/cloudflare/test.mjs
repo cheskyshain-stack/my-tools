@@ -34,7 +34,7 @@ class Client{
   r=await this.send('/auth/v1/user',{method:'PUT',data:{password}});assert.equal(r.status,200,JSON.stringify(r.data));return r;
  }
  async document(company){return this.send('/rest/v1/catering_documents?company_id=eq.'+company+'&select=revision,data,updated_at');}
- async commit(company,revision,data,operation=crypto.randomUUID()){return this.rpc('catering_commit',{p_company:company,p_expected_revision:revision,p_operation:operation,p_data:data,p_client_version:2});}
+ async commit(company,revision,data,operation=crypto.randomUUID()){return this.rpc('catering_commit',{p_company:company,p_expected_revision:revision,p_operation:operation,p_data:data,p_client_version:3});}
 }
 function fixture(){return {version:2,customers:[{id:'c1',name:'Customer',phone:'',email:'',notes:''}],neighborhoods:[],events:[{id:'e1',customerId:'c1',contact:{name:'Customer',phone:''},kind:'bris',date:'2026-12-05',time:'10:00',location:'Hall',neighborhood:'',notes:'',status:'booked',counts:{regular:4,kids:0,head:0,coffee:0,adults:40,children:0},quote:1000,paid:0,items:[{id:'supply1',name:'Cups',unit:'cups',category:'Paper goods',basis:'table',rate:10,packSize:50,price:2,inventoryId:'i1'}],overrides:{},packed:{},feedback:{notes:'',outcome:'',items:{}},createdAt:'',updatedAt:'',sourceLabel:'',fees:{service:0,waiterCount:0,waiterRate:0,waiterHours:1,waiterBasis:'event',waiterNames:''},returnDate:'2026-12-05',financials:{actualSupplyCost:null,waiterCost:null}}],lastExport:null,templates:{bris:[],kiddush:[]},suppliers:[],inventory:[{id:'i1',name:'Cups',sku:'',unit:'cups',packSize:50,price:2,supplierId:null,type:'consumable',reorderLevel:0,location:'',notes:'',active:true,counted:true}],movements:[{id:'m1',inventoryId:'i1',unit:'cups',type:'opening',quantity:100,date:'2026-08-01',notes:'',bookingId:null,orderId:null,lineId:null}],purchaseOrders:[],settings:{companyName:'Simcha King',companyEmail:'',companyPhone:'',deliveryAddress:''},shoppingPlans:[],financeEntries:[]};}
 try{
@@ -77,7 +77,10 @@ try{
  check((await staff.document(second)).status===403,'company logins cannot read another company');
  check((await staff.commit(second,0,fixture())).status===403,'company logins cannot write another company');
  const oldClient=await staff.rpc('catering_commit',{p_company:company,p_expected_revision:0,p_operation:crypto.randomUUID(),p_data:fixture()});check(oldClient.status===426,'outdated clients cannot bypass the offline-review policy with a new upload');
- const data=fixture(),operation=crypto.randomUUID();r=await staff.commit(company,0,data,operation);assert.equal(r.status,200,JSON.stringify(r.data));check(r.data.revision===1,'first sync commits the complete document');
+ check((await staff.send('/prices/npgs/check',{method:'POST',data:{companyId:second,inventoryId:'i1',url:'https://www.gonpgs.com/?catalogProduct=123'}})).status===403,'price checks cannot access another company');
+ const legacyProtocol=await staff.rpc('catering_commit',{p_company:company,p_expected_revision:0,p_operation:crypto.randomUUID(),p_data:fixture(),p_client_version:2});check(legacyProtocol.status===426,'protocol 2 clients must refresh before writing linked supplies and quotes');
+ const data=fixture();data.settings.npgsEnabled=false;data.inventory[0].priceWatch={url:'https://www.gonpgs.com/?catalogProduct=123',unit:'cups',packSize:50,observations:[]};const operation=crypto.randomUUID();r=await staff.commit(company,0,data,operation);assert.equal(r.status,200,JSON.stringify(r.data));check(r.data.revision===1,'first sync commits the complete document');
+ check((await staff.send('/prices/npgs/check',{method:'POST',data:{companyId:company,inventoryId:'i1',url:data.inventory[0].priceWatch.url}})).status===409,'disabled website checking is enforced before any merchant request');
  r=await staff.commit(company,0,data,operation);check(r.data.idempotent&&r.data.revision===1,'repeating an acknowledged operation cannot duplicate it');
  const changed=structuredClone(data);changed.settings.companyName='Changed';check((await staff.commit(company,1,changed,operation)).status===409,'operation identifiers cannot be reused for different records');
  const two=structuredClone(data);two.settings.companyPhone='555-1212';const three=structuredClone(data);three.settings.companyPhone='555-3434';
@@ -101,6 +104,7 @@ try{
  const viewer=new Client();await owner.rpc('catering_admin_save_member',{p_company:company,p_email:'viewer@example.test',p_role:'viewer',p_status:'active'});
  r=await owner.send('/functions/v1/catering-invite',{method:'POST',data:{companyId:company,email:'viewer@example.test'}});await viewer.activate(r.data.link);
  check((await viewer.document(company)).status===200&&(await viewer.commit(company,4,large)).status===403,'viewers can read but cannot alter records');
+ check((await viewer.send('/prices/npgs/check',{method:'POST',data:{companyId:company,inventoryId:'i1',url:data.inventory[0].priceWatch.url}})).status===403,'viewers cannot trigger retailer requests');
  await owner.rpc('catering_admin_save_member',{p_company:company,p_email:'company@example.test',p_role:'admin',p_status:'disabled'});
  check((await staff.document(company)).status===403&&(await staff.commit(company,4,large)).status===403,'disabling an approved user immediately blocks reads and queued saves');
  await owner.rpc('catering_admin_save_member',{p_company:company,p_email:'company@example.test',p_role:'admin',p_status:'active'});
