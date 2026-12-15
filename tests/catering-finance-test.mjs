@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
-import {launchCateringDeviceOnly as launch,BASE} from './pw.mjs';
+import {launchCateringDeviceOnly as launch,BASE,openCateringSection} from './pw.mjs';
 import {fixtureState,createDatabase,USERS,COMPANIES} from './catering-db.mjs';
 import {randomUUID} from 'node:crypto';
 const browser=await launch({headless:true,args:['--no-sandbox']});let checks=0;const errors=[];
-const check=(v,m)=>{assert.ok(v,m);checks++;};const button=(p,name)=>p.getByRole('button',{name,exact:true});const nav=(p,v)=>p.locator(`[data-view="${v}"]`).first().click();
+const check=(v,m)=>{assert.ok(v,m);checks++;};const button=(p,name)=>p.getByRole('button',{name,exact:true});const nav=(p,v)=>openCateringSection(p,v);
 function seed(){const d=fixtureState('Simcha King');d.customers[0].name='=Finance Family';d.events[0].quote=500;d.events[0].paid=50;d.events[0].fees={service:50,waiterCount:2,waiterRate:30,waiterHours:1,waiterBasis:'event',waiterNames:'Avi and Moshe'};d.events.push({...structuredClone(d.events[0]),id:'cancelled-booking',status:'cancelled',paid:0});return d;}
 async function client(data){const c=await browser.newContext({viewport:{width:393,height:852}});await c.route('https://fonts.googleapis.com/**',r=>r.fulfill({contentType:'text/css',body:''}));if(data)await c.addInitScript(d=>{if(location.protocol==='http:'&&!localStorage.getItem('cjCateringV1'))localStorage.setItem('cjCateringV1',JSON.stringify(d));},data);c.on('page',p=>{p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/fonts\.(googleapis|gstatic)\.com/.test(m.location().url||''))errors.push(m.text());});});const p=await c.newPage();await p.goto(BASE+'/catering/');return {c,p};}
 async function open(p,id='booking-test'){await nav(p,'bookings');await p.locator(`[data-action=open-event][data-id="${id}"]`).click();await p.locator('.tabs [data-tab=finance]').click();}

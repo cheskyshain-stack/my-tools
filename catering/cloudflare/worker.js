@@ -92,6 +92,7 @@ export class SimchaApi {
   if(path.startsWith('auth/v1/'))return await this.auth(req,path.slice(8),url);
   const u=await this.user(req);actor=u;
   if(path.startsWith('rest/v1/rpc/')&&req.method==='POST'){const data=await body(req);company=typeof data.p_company==='string'&&/^[0-9a-f-]{36}$/i.test(data.p_company)?data.p_company:null;return json(await this.rpc(u,path.slice(12),data));}
+  if(path.startsWith('support/'))return json(await this.support(req,u,url,path));
   if(path==='prices/npgs/check'&&req.method==='POST'){const data=await body(req);company=data.companyId;return json(await this.npgsCheck(req,u,data));}
   if(path==='functions/v1/catering-invite'&&req.method==='POST')return json(await this.invite(u,await body(req)));
   if(path==='functions/v1/catering-sms-send'&&req.method==='POST')fail('Live texting is not connected. No text was sent.',503);
@@ -112,6 +113,50 @@ export class SimchaApi {
   // Never return SQL, tokens, credentials, or uploaded company data in diagnostics.
   return json({message:'The company server could not complete this request. Please try again.'},500);
  }}
+ async supportTicket(u,ticketId){
+  const ticket=await this.one(`SELECT t.*,c.name AS company_name,a.email AS author_email FROM support_tickets t JOIN companies c ON c.id=t.company_id JOIN users a ON a.id=t.author_id WHERE t.id=?`,id(ticketId));
+  if(!ticket)fail('Feedback was not found.',404);
+  if(!u.is_owner){const member=await this.one("SELECT 1 AS allowed FROM members m JOIN companies c ON c.id=m.company_id WHERE m.company_id=? AND m.email=? AND m.status='active' AND c.status='active'",ticket.company_id,u.email);if(!member)fail('Feedback was not found.',404);}
+  return ticket;
+ }
+ supportPublic(t){const {request_hash,...safe}=t;return safe;}
+ async support(req,u,url,path){
+  if(path==='support/summary'&&req.method==='GET'){this.owner(u);return {unread:Number((await this.one('SELECT count(*) AS count FROM support_tickets WHERE unread_by_admin=1')).count)};}
+  if(path==='support/tickets'&&req.method==='GET'){
+   const all=url.searchParams.get('scope')==='all',company=url.searchParams.get('companyId'),status=url.searchParams.get('status')||'',category=url.searchParams.get('category')||'',before=Number(url.searchParams.get('before')||0);
+   if(all)this.owner(u);if(!all||company)await this.permission(u,company,false);
+   if(status)choice(status,['new','reviewing','planned','resolved']);if(category)choice(category,['problem','suggestion','question','other']);if(!Number.isSafeInteger(before)||before<0)fail('Invalid feedback page.');
+   const clauses=[],args=[];if(company){clauses.push('t.company_id=?');args.push(company);}if(status){clauses.push('t.status=?');args.push(status);}if(category){clauses.push('t.category=?');args.push(category);}if(before){clauses.push('t.sequence<?');args.push(before);}
+   const rows=await this.all(`SELECT t.sequence,t.id,t.company_id,c.name AS company_name,t.author_id,a.email AS author_email,t.category,t.subject,t.page,t.status,t.unread_by_admin,t.revision,t.created_at,t.updated_at,(SELECT count(*) FROM support_replies r WHERE r.ticket_id=t.id) AS reply_count FROM support_tickets t JOIN companies c ON c.id=t.company_id JOIN users a ON a.id=t.author_id ${clauses.length?'WHERE '+clauses.join(' AND '):''} ORDER BY t.sequence DESC LIMIT 31`,...args);
+   return {tickets:rows.slice(0,30),next:rows.length>30?rows[29].sequence:null};
+  }
+  if(path==='support/tickets'&&req.method==='POST'){
+   const data=await body(req),company=id(data.companyId),ticketId=id(data.id);if(id(data.authorId)!==u.id)fail('Your sign-in changed. Sign in with the account that wrote this feedback.',409);await this.permission(u,company,false);
+   const category=choice(data.category,['problem','suggestion','question','other'])||data.category,subject=text(data.subject,'a short feedback title',200),message=text(data.message,'your feedback',10000),page=typeof data.page==='string'&&/^[a-z-]{0,50}$/.test(data.page)?data.page:fail('Invalid feedback section.');
+   const hash=await digest(stableJSON({company,category,subject,message,page})),previous=await this.one('SELECT * FROM support_tickets WHERE id=?',ticketId);
+   if(previous){if(previous.company_id!==company||previous.author_id!==u.id||previous.request_hash!==hash)fail('This feedback identifier is already in use. Refresh your feedback list.',409);return {ticket:this.supportPublic(await this.supportTicket(u,ticketId)),idempotent:true};}
+   await this.limit(req,'support-create',u.id,30,3600);const at=stamp();await this.batch([this.sql('INSERT INTO support_tickets(id,company_id,author_id,request_hash,category,subject,message,page,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?)',ticketId,company,u.id,hash,category,subject,message,page,at,at),this.audit(u,'feedback.created',{id:ticketId,category},company)]);
+   return {ticket:this.supportPublic(await this.supportTicket(u,ticketId))};
+  }
+  const match=path.match(/^support\/tickets\/([0-9a-f-]{36})(?:\/(reply|manage|read))?$/i);if(!match)fail('Feedback endpoint not found.',404);
+  const ticket=await this.supportTicket(u,match[1]),action=match[2];
+  if(!action&&req.method==='GET'){const replies=await this.all('SELECT r.id,r.author_role,r.message,r.created_at,u.email AS author_email FROM support_replies r JOIN users u ON u.id=r.author_id WHERE r.ticket_id=? ORDER BY r.sequence',ticket.id);return {ticket:this.supportPublic(ticket),replies};}
+  if(req.method!=='POST')fail('Method not allowed.',405);
+  const data=await body(req);
+  if(action==='read'){this.owner(u);await this.run('UPDATE support_tickets SET unread_by_admin=0 WHERE id=?',ticket.id);return {ok:true};}
+  if(action==='manage'){
+   this.owner(u);choice(data.status,['new','reviewing','planned','resolved']);if(!Number.isSafeInteger(data.revision)||data.revision!==ticket.revision)fail('This feedback changed. Refresh it before updating its status.',409);
+   await this.batch([this.sql('UPDATE support_tickets SET status=?,unread_by_admin=0,revision=revision+1,updated_at=? WHERE id=?',data.status,stamp(),ticket.id),this.audit(u,'feedback.status',{id:ticket.id,status:data.status},ticket.company_id)]);return {ticket:this.supportPublic(await this.supportTicket(u,ticket.id))};
+  }
+  if(action==='reply'){
+   if(id(data.authorId)!==u.id)fail('Your sign-in changed. Sign in with the account that wrote this reply.',409);
+   const replyId=id(data.id),message=text(data.message,'a reply',5000),previous=await this.one('SELECT * FROM support_replies WHERE id=?',replyId);
+   if(previous){if(previous.ticket_id!==ticket.id||previous.author_id!==u.id||previous.message!==message)fail('This reply identifier is already in use.',409);return {ok:true,idempotent:true};}
+   await this.limit(req,'support-reply',u.id,60,3600);if((await this.one('SELECT count(*) AS count FROM support_replies WHERE ticket_id=?',ticket.id)).count>=200)fail('This conversation is full. Send a new feedback request and mention this title.',409);
+   const at=stamp();await this.batch([this.sql('INSERT INTO support_replies(id,ticket_id,author_id,author_role,message,created_at) VALUES(?,?,?,?,?,?)',replyId,ticket.id,u.id,u.is_owner?'admin':'company',message,at),this.sql("UPDATE support_tickets SET revision=revision+1,updated_at=?,unread_by_admin=?,status=CASE WHEN ?=1 AND status='resolved' THEN 'new' ELSE status END WHERE id=?",at,u.is_owner?0:1,u.is_owner?0:1,ticket.id),this.audit(u,'feedback.replied',{id:ticket.id},ticket.company_id)]);return {ok:true};
+  }
+  fail('Feedback endpoint not found.',404);
+ }
  async npgsCheck(req,u,data){
   const company=data.companyId;await this.permission(u,company,true);
   const record=await this.document(company),item=record.data?.inventory?.find(i=>i.id===data.inventoryId);

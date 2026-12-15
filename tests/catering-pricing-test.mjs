@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
-import {launchCateringDeviceOnly as launch,BASE} from './pw.mjs';
+import {launchCateringDeviceOnly as launch,BASE,openCateringSection} from './pw.mjs';
 import {fixtureState,createDatabase,USERS,COMPANIES} from './catering-db.mjs';
 import {randomUUID} from 'node:crypto';
 const browser=await launch({headless:true,args:['--no-sandbox']});let checks=0;const errors=[];
 const check=(v,m)=>{assert.ok(v,m);checks++;};
 const button=(p,name)=>p.getByRole('button',{name,exact:true});
-const nav=(p,name)=>p.locator(`[data-view="${name}"]`).first().click();
+const nav=(p,name)=>openCateringSection(p,name);
 const read=p=>p.evaluate(()=>structuredClone(state));
 const localToday=()=>{const d=new Date();return `${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,'0')}-${String(d.getUTCDate()).padStart(2,'0')}`;};
 function seed({unlinked=false}={}){

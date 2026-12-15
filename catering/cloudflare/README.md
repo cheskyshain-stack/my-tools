@@ -193,3 +193,33 @@ blocked, an eight-second timeout and a bounded response. Protected retailer APIs
 and carts are not used. Dynamic pages without a verifiable USD Product/Offer return
 connection-required and no observation. This currently applies to NPGS. Tests use
 local retailer fixtures and never make real retailer or account requests.
+
+## Company website feedback
+
+Apply `migrations/0003_website_feedback.sql` before deploying the feedback routes.
+It adds `support_tickets` and `support_replies`; it does not alter accounts,
+company documents or client write protocol 3. The existing production bootstrap
+must never be rerun. Deploy only the existing dedicated API Worker.
+
+Authenticated `/support/tickets` list/create, per-ticket read/reply/manage/read-flag
+routes and the owner-only `/support/summary` serve the in-app inbox. Lists have
+30-row cursor pages and company/type/status filters. The owner alone may use
+`scope=all`, read unread counts and set administrator statuses. Company viewers
+may ask for help without gaining business-write permissions. Every ticket/read/
+reply checks current membership; owners can inspect suspended-company requests.
+Authors come from the session, with an expected-author check on queued sends.
+CSRF and CORS remain mandatory. Accepted message and reply IDs deduplicate retries;
+reusing an ID for different text is rejected. Status changes require the current
+revision. Replies reopen resolved feedback and mark company follow-ups unread.
+
+Creation is limited to 30 requests per author per hour; replies to 60 per hour.
+Titles are capped at 200 characters, messages at 10,000 and replies at 5,000, with
+200 replies per thread. Audit entries contain identifiers/types/statuses, never
+message bodies. Existing Worker application logging stays disabled. Business
+JSON sync and financial/stock permanence rules remain independent of feedback.
+
+`npm test` covers author integrity, tenant isolation, owner privileges, retry
+idempotency, status revisions, company follow-ups and revocation. The real browser
+suite covers feature search, grouped navigation, replies, preserved reply drafts,
+offline close/reopen, explicit send review, dropped responses, sign-out warnings
+and four viewport widths. Local test messages never reach the production inbox.

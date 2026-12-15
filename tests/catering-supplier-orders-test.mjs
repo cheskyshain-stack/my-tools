@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
-import {launchCateringDeviceOnly as launch,BASE} from './pw.mjs';
+import {launchCateringDeviceOnly as launch,BASE,openCateringSection} from './pw.mjs';
 import {fixtureState,createDatabase,USERS,COMPANIES} from './catering-db.mjs';
 import {randomUUID} from 'node:crypto';
 
 const browser=await launch({headless:true,args:['--no-sandbox']});let checks=0;const errors=[],posts=[];
 const check=(ok,message)=>{assert.ok(ok,message);checks++;};
 const button=(p,name)=>p.getByRole('button',{name,exact:true});
-const nav=(p,view)=>p.locator(`[data-view="${view}"]`).first().click();
+const nav=(p,view)=>openCateringSection(p,view);
 const picker=(p,id)=>p.locator(`[data-pick-id="${id}"]`);
 const line=(p,id)=>p.locator('.purchase-editor-row').filter({has:p.locator(`[data-po-item] option[value="${id}"]:checked`)});
 const read=p=>p.evaluate(()=>structuredClone(state));

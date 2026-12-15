@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {launch} from './pw.mjs';
+import {launch,openCateringSection} from './pw.mjs';
 import {startCloudServer} from './catering-cloud-server.mjs';
 import {USERS,COMPANIES} from './catering-db.mjs';
 
@@ -8,7 +8,7 @@ const server=await startCloudServer();
 const browser=await launch({headless:true,args:['--no-sandbox']});let checks=0;const errors=[];
 const check=(v,message)=>{assert.ok(v,message);checks++;};
 const button=(p,name)=>p.getByRole('button',{name,exact:true});
-const nav=(p,view)=>p.locator(`[data-view="${view}"]`).first().click();
+const nav=(p,view)=>openCateringSection(p,view);
 async function client(user,width=393){const c=await browser.newContext({viewport:{width,height:852}});await c.route('https://fonts.googleapis.com/**',r=>r.fulfill({contentType:'text/css',body:''}));const p=await c.newPage();await p.clock.install({time:new Date(Date.now()-fixtureClockOffset)});p.on('pageerror',e=>errors.push(e.message));await p.goto(server.url+'/catering/');await p.locator('#cloud-login-form [name=email]').fill(user.email);await p.locator('#cloud-login-form [name=password]').fill('test-password');await button(p,'Sign in').click();if(user!==USERS.pending)await p.locator('.navigation').waitFor({state:'visible'});else await p.getByRole('heading',{name:'Request company access'}).waitFor();return {c,p};}
 async function synced(p){await p.waitForFunction(()=>cloud.company&&!cloud.busy&&!cloud.error&&!cloud.conflicts.length&&!unsynced(),{},{timeout:20000});}
 async function forceSync(p){await p.evaluate(()=>syncCompany({force:true}));if(await p.evaluate(()=>!!offlinePending())){await p.locator('#cloud-offline-review-form').waitFor();for(const select of await p.locator('#cloud-offline-review-form select').all())await select.selectOption('keep');await button(p,'Approve and upload').click();}await synced(p);}
@@ -67,7 +67,7 @@ try{
  check((await owner.p.locator('#customer-results').innerText()).includes('Local Family'),'Conflicting edits are resolved explicitly and shared.');
 
  await pending.p.locator('#cloud-access-form [name=companyName]').fill('Third Caterer');await button(pending.p,'Submit access request').click();
- await nav(owner.p,'account');await button(owner.p,'Refresh requests').click();await owner.p.locator('#cloud-admin-content').getByText('Third Caterer',{exact:true}).waitFor();await owner.p.locator('#cloud-admin-content [data-action=cloud-review-request]').click();
+ await nav(owner.p,'admin');await button(owner.p,'Refresh requests').click();await owner.p.locator('#cloud-admin-content').getByText('Third Caterer',{exact:true}).waitFor();await owner.p.locator('#cloud-admin-content [data-action=cloud-review-request]').click();
  await button(owner.p,'Approve access').click();await owner.p.locator('#editor').waitFor({state:'hidden'});await button(pending.p,'Check approval').click();await pending.p.locator('.navigation').waitFor({state:'visible'});await synced(pending.p);
  check((await pending.p.locator('#company-bar').innerText()).includes('Third Caterer'),'Administrator approval activates a new company for its user.');
  check(!(await pending.p.evaluate(()=>state.customers)).some(c=>c.name==='Local Family'),'Newly approved companies start with isolated records.');
@@ -83,7 +83,7 @@ try{
 
  await nav(alice.p,'account');
  for(const [width,height] of [[375,667],[393,852],[412,839],[1280,900]]){await alice.p.setViewportSize({width,height});const size=await alice.p.evaluate(()=>({overflow:document.documentElement.scrollWidth-innerWidth,header:[...document.querySelector('.cj-page-header').children].every(e=>e.getBoundingClientRect().right<=innerWidth+1)}));check(size.overflow===0&&size.header,`${width}px company/account controls fit the viewport.`);}
- await nav(owner.p,'account');
+ await nav(owner.p,'admin');
  for(const [width,height] of [[375,667],[393,852],[412,839],[1280,900]]){await owner.p.setViewportSize({width,height});await owner.p.locator('#cloud-admin-content').getByText('Approved companies',{exact:true}).waitFor();check(await owner.p.evaluate(()=>document.documentElement.scrollWidth===innerWidth),`${width}px owner approval controls fit the viewport.`);}
  await forceSync(alice.p);await button(alice.p,'Sign out').click();await alice.p.locator('#cloud-login-form').waitFor();
  check(await alice.p.evaluate(uid=>!Object.keys(localStorage).some(k=>k.startsWith('cjCateringCompanyV2:'+uid+':')),USERS.alice.id),'Sign-out removes the account’s cached company records from the device.');

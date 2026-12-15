@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
-import {launchCateringDeviceOnly as launch,BASE} from './pw.mjs';
+import {launchCateringDeviceOnly as launch,BASE,openCateringSection} from './pw.mjs';
 
 const browser=await launch({headless:true,args:['--no-sandbox']});let checks=0;const errors=[],sent=[];
 const check=(value,message)=>{assert.ok(value,message);checks++;};
 const button=(p,name)=>p.getByRole('button',{name,exact:true});
-const nav=(p,v)=>p.locator(`[data-view="${v}"]`).first().click();
+const nav=(p,v)=>openCateringSection(p,v);
 const saved=p=>p.evaluate(()=>JSON.parse(localStorage.getItem('cjCateringV1')));
 const supply=(p,name)=>p.locator('.supply-table tbody tr').filter({has:p.locator('.item-name strong').getByText(name,{exact:true})});
 async function fits(p,label){const size=await p.evaluate(()=>({overflow:document.documentElement.scrollWidth-innerWidth,dialog:document.querySelector('dialog[open]')?document.querySelector('dialog[open]').scrollWidth-document.querySelector('dialog[open]').clientWidth:0}));check(size.overflow===0&&size.dialog===0,label+' '+JSON.stringify(size));}

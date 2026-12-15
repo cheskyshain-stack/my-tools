@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
-import {launchCateringDeviceOnly as launch,BASE} from './pw.mjs';
+import {launchCateringDeviceOnly as launch,BASE,openCateringSection} from './pw.mjs';
 import {fixtureState,move,createDatabase,USERS,COMPANIES} from './catering-db.mjs';
 import {randomUUID} from 'node:crypto';
 
 const browser=await launch({headless:true,args:['--no-sandbox']});let checks=0;const errors=[];
 const check=(ok,msg)=>{assert.ok(ok,msg);checks++;};
 const button=(p,name)=>p.getByRole('button',{name,exact:true});
-const nav=(p,name)=>p.locator(`[data-view="${name}"]`).first().click();
+const nav=(p,name)=>openCateringSection(p,name);
 const row=(p,name)=>p.locator('.shopping-table tbody tr').filter({has:p.locator('.item-name strong').getByText(name,{exact:true})});
 const supply=(p,name)=>p.locator('.supply-table tbody tr').filter({has:p.locator('.item-name strong').getByText(name,{exact:true})});
 async function client(seed){const c=await browser.newContext({viewport:{width:393,height:852}});await c.route('https://fonts.googleapis.com/**',r=>r.fulfill({contentType:'text/css',body:''}));if(seed)await c.addInitScript(data=>{if(location.protocol==='http:'&&!localStorage.getItem('cjCateringV1'))localStorage.setItem('cjCateringV1',JSON.stringify(data));},seed);const p=await c.newPage();p.on('pageerror',e=>errors.push(e.message));await p.goto(BASE+'/catering/');return {c,p};}

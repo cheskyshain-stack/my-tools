@@ -33,3 +33,13 @@ export async function launchCateringDeviceOnly(options = {}) {
   browser.newPage = async options => {const result = await page(options); await cateringDeviceOnly(result); return result;};
   return browser;
 }
+
+// Follow the app's work-area navigation instead of assuming a flat tab strip.
+export async function openCateringSection(page, section) {
+  const groups={bookings:'bookings',quotes:'bookings',customers:'bookings',sms:'bookings',neighborhoods:'bookings',history:'bookings',shopping:'supplies',inventory:'supplies',purchases:'supplies',suppliers:'supplies',templates:'supplies',prices:'supplies',finance:'money',help:'help',support:'help',account:'company',backups:'company',admin:'company','admin-feedback':'company'};
+  const homes={bookings:'bookings',supplies:'shopping',money:'finance',help:'help',company:'account'},group=groups[section];
+  const tab=page.locator('.navigation [data-work-area="'+group+'"]');
+  if(section==='admin'&&!await tab.isVisible()){await page.locator('[data-action=cloud-open-admin]').first().click();return;}
+  await tab.click();
+  if(homes[group]!==section)await page.locator('#section-navigation [data-view="'+section+'"]').click();
+}

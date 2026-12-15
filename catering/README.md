@@ -11,17 +11,76 @@ warm cream canvas, burgundy accents, serif headings and rounded white cards.
 The booking overview groups real counts in a burgundy summary with subtle gold
 accents that match the crown branding. Native forms,
 dialogs, tables and SMS conversations remain light, including in dark system mode.
-One navigation serves both desktop and mobile. On phones its fixed icon bar has
-four visible shortcuts and a permanently visible More button. More opens a labeled
-grid of all sections, so nobody needs to discover horizontal scrolling. Swiping
-the shortcuts still works; the active section scrolls into that part of the bar
-without moving the page or hiding More. Safe-area padding keeps final content and
-toast messages above the bar. Native dialogs cover it.
+Five fixed work areas serve desktop and mobile: Bookings, Supplies, Money, Help
+and Company. All five stay visible, with no horizontal navigation scroll. Each
+area has a small, wrapping set of related screens. Safe-area padding keeps final
+content and toast messages above the phone bar. Native dialogs cover it. Ordinary
+online sync appears as a compact status strip; offline work and pending uploads
+retain the prominent review panel.
+
 
 Its `html[data-theme="light"]` tokens override the shared portal palette only
 inside this app. Keep the shared stylesheet after the inline styles; do not change
 other tools to restyle Simcha King. The manifest and browser theme colors match
 the cream canvas. Bump the scoped service-worker cache when changing the palette.
+
+## Navigation and finding a feature
+
+| Work area | Screens |
+| --- | --- |
+| Bookings | Bookings, Quotes, Customers, Text requests, Neighborhoods, Event notes |
+| Supplies | Shopping list, Inventory, Supplier orders, Suppliers, Supply rules, Price checks |
+| Money | Payments & profit |
+| Help | Find a feature, Feedback & requests |
+| Company | Company & sync, Backups, plus owner-only Administration and Company feedback |
+
+The normal workflow is customer/quote/booking, supply planning and purchases,
+payments and profit, then event notes after the party. Existing records and
+calculations are unchanged. Header branding remains decorative. Website
+administration is a dedicated Company screen instead of a long section appended
+to synchronization settings; the owner’s existing Administration shortcut opens it.
+
+The search bar finds built-in features and instructions offline, with synonyms
+for quotes, tablecloths, waiter fees, linked supplies, stock, shopping and sync.
+Results show their work area and exact location. They can open a screen or start
+a booking, quote, linked-rule editor or feedback form. Search indexes feature
+instructions, not private company records; customer/booking searches stay in their
+own screens. Owner-only help results are excluded for company users. Unsaved event
+notes still require a leave confirmation, and focused search input is preserved.
+
+## Website feedback and administrator inbox
+
+Help → Feedback & requests sends problems, suggestions, questions and comments to
+the website administrator. Bookings → Event notes remains the after-party feedback
+library. These are separate records and workflows.
+
+Company members, including viewers, can submit and read their company’s website
+feedback and reply to the administrator. Company → Company feedback is owner-only
+and includes all companies, filters, unread counts, replies and New / Under review /
+Planned / Resolved statuses. A company follow-up reopens resolved feedback. Reading
+a thread clears its owner unread flag. Status updates retain any typed reply.
+
+Messages and replies are saved in the owner’s Cloudflare D1 database, outside the
+booking document. They do not change bookings, inventory, finances or sync revisions.
+No email, SMS or external helpdesk is used. Revoked users and other companies cannot
+read threads or send queued messages. The server derives authors from the login and
+checks the client’s expected author before accepting a queued message.
+
+Before sending, the browser saves each message under a separate stable-ID key in
+`cjCateringFeedbackV1:<user>:<company>:outbox:<id>`. Separate keys avoid replacing
+another tab’s pending message. Offline messages stay there across page closures.
+On reconnect a review asks before sending; a visible saved-feedback panel reopens
+it. Business uploads and feedback sends have separate explicit approvals. Failed
+or uncertain sends keep the same queued ID, so retries cannot duplicate accepted
+messages or replies. Removing a device copy does not retract an earlier server send.
+
+Lists and opened threads are cached under the same user/company prefix for offline
+reading, with an offline freshness label. The owner’s all-company list has its own
+scope. Late responses are discarded after a workspace/account change. Sign-out
+warns about queued feedback in any cached company before clearing that user’s
+business copies and feedback caches. Review saved feedback offers a separate device
+copy download; ordinary business JSON backups do not contain the website inbox or
+its pending outbox. Unreadable queued bytes are preserved for recovery.
 
 ## Records and supplies
 
@@ -119,7 +178,7 @@ booking adjustments and explicitly refreshing supplies remain separate actions.
 
 ## Quotes
 
-Choose New quote on Bookings, or Quotes in More, to give a customer a price before
+Choose New quote on Bookings, or Bookings → Quotes, to give a customer a price before
 confirming work. The editor reuses tables, tablecloth shapes, fees and saved supply
 snapshots. Set the offered amount and an optional customer note or validity date.
 Food quantities in the quote recalculate its linked supplies. Quotes stay out of
@@ -150,7 +209,7 @@ Remove links before deleting a parent. No food ratios are assumed for the owner.
 
 ## Experimental NPGS price checks
 
-Price checks in More, also linked from Inventory, maps an inventory item to its
+Supplies → Price checks, also linked from Inventory, maps an inventory item to its
 exact HTTPS gonpgs.com product URL and stock units per retailer package. Check
 website reads only that public page, on request, through the company's authenticated
 Cloudflare API. It never logs in to NPGS, calls the protected product API, adds to
