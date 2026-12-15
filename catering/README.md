@@ -230,10 +230,14 @@ The ordinary planner and conversation preview remain available offline.
 
 ## Company accounts and offline use
 
-Empty public settings deliberately leave the app in local-only mode, explicitly
-labeled This device only. Existing records and all local operations remain usable.
+The public app is connected to its dedicated Cloudflare API at
+`https://simcha-api.cjaffa.com/api`. Approved users sign in before opening company
+records. Existing device-only records remain on their original device until the
+user reviews, backs up and imports them into an approved company. They are not
+uploaded automatically. Clearing the public API URL deliberately restores
+device-only mode for a separate local deployment.
 
-The current deployment target is the owner's Cloudflare account. See
+The production backend runs in the owner's Cloudflare account. See
 [cloudflare/README.md](cloudflare/README.md) for the Worker, D1 database, private
 activation links and deployment. The platform owner approves every company and
 user. Company admins and staff can edit; viewers can read. Server authorization

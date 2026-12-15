@@ -1,12 +1,22 @@
-# Continue this task in Codex Desktop
+# Maintain Simcha King from Codex Desktop
 
 Repository: `cheskyshain-stack/my-tools`. Read root `AGENTS.md` and `CLAUDE.md`, then
 this directory's README. The user wants Codex to perform the Cloudflare setup,
 using browser sign-in instead of asking them to generate or paste an API token.
 
-The Cloudflare backend and matching frontend have been built and tested. The
-public `catering/cloud-config.js` deliberately has an empty URL. Production is
-still device-only: do not claim that login or online sync is already activated.
+The Cloudflare backend is deployed at `https://simcha-api.cjaffa.com/api`, and the
+public `catering/cloud-config.js` connects it to the website. Real production
+browser checks verified login, isolation, roles, booking/payment sync, offline
+reopening/reconnection, revocation and logout. The initial Simcha King company is
+approved for the reserved website owner. Their first password is chosen through
+a privately delivered activation link, never by the agent. Temporary verification
+accounts and records have been removed, as has the initial bootstrap secret.
+
+Do not recreate existing resources, reset records or rerun initial provisioning.
+Use authenticated Cloudflare reads to verify the current account, Worker bindings
+and D1 schema before any future update. If the local private deployment manifest
+is missing, reconstruct it only after confirming those actual resources belong
+to this deployment. Nothing requires moving the portal away from GitHub Pages.
 
 ## Sign in without a manually created API token
 
@@ -26,16 +36,16 @@ run `wrangler auth token` as a visible terminal command. The deployment helper
 captures its documented JSON output privately in memory, without printing it.
 Use an existing authorized Wrangler login when available.
 
-Set `SIMCHA_OWNER_EMAIL` in the deployment process environment to the main website
-administrator email provided by the user. Keep it out of tracked source files.
-Then run `npm test`, `npm run test:browser` and:
+For an update, run `npm test` and `npm run test:browser`, apply required D1
+migrations and use the existing private deployment configuration:
 
 ```sh
-node deploy.mjs --api-host simcha-api.cjaffa.com
+npx wrangler deploy --config .wrangler/deployment/wrangler.json
 ```
 
-The helper supports Wrangler's local browser-authorized OAuth session and optional
-private environment tokens. No manual API token is needed for the OAuth path.
+The initial `deploy.mjs` helper is for a new installation only. It supports
+Wrangler's local browser-authorized OAuth session and optional private environment
+tokens. No manual API token is needed for the OAuth path.
 Cloudflare's account must own `cjaffa.com`. If access is denied, inspect the private
 diagnostic file or Cloudflare's actual response and fix that specific permission.
 Do not request unrelated account/billing access or change plans.
@@ -50,10 +60,12 @@ existing resource collisions. The helper's custom-domain API call explicitly
 forbids replacing another origin or an existing DNS record. Do not substitute a
 non-interactive Wrangler custom-domain route deployment that can overwrite DNS.
 
-The helper's private `.wrangler/deployment/` directory contains the deployment
-manifest and one-time owner activation link. Do not print those credentials into
-tool outputs or commit them. Leave the owner's activation link unused for the
-owner. Never pick or publish the owner's password.
+The private `.wrangler/deployment/` directory holds deployment metadata and any
+unconsumed owner activation link. Do not print credentials into tool outputs or
+commit them. Leave an unused owner activation link for the owner. Never pick or
+publish the owner's password. Owner recovery requires trusted Cloudflare account
+access to create an expiring reset token for the same owner, rather than creating
+another administrator or deleting records.
 
 ## Finish and verify
 
@@ -64,12 +76,11 @@ Verify real HttpOnly/Secure cookies, company isolation, roles, two-device sync,
 offline reopening/editing/reconnection and logout. Remove only the temporary
 accounts and test records you created. All normal app data must be retained.
 
-Once those tests pass, set the public frontend URL to
-`https://simcha-api.cjaffa.com/api`, keep `provider:'cloudflare'`, bump only the
-catering service-worker cache, publish the frontend through GitHub Pages and
-verify the actual live page. Give the owner the private activation link directly,
-so they choose their own password. After activation, remove the bootstrap Worker
-secret and local setup-link/key files while retaining the deployment manifest.
+After an update, preserve the public frontend URL
+`https://simcha-api.cjaffa.com/api` and `provider:'cloudflare'`. Bump only the
+catering service-worker cache when frontend resources change, publish through
+GitHub Pages and verify the actual live page. Keep all normal data and existing
+logins. The initial bootstrap secret is already removed and must stay removed.
 
 All routine company approvals, membership management, invitations and password
 reset requests belong in Simcha King's Company & sync screen. No external auth or

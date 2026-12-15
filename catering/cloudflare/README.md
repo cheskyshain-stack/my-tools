@@ -6,14 +6,23 @@ external identity provider or hosted email service is involved. Cloudflare hosts
 the backend in the owner's account, rather than on a computer in their building.
 The existing optional Google Fonts are appearance assets, not account services.
 
-The public frontend setting stays empty until the API is deployed and tested.
-An empty URL means device-only storage. Code in this directory alone does not
-create a functioning online login.
+The production API is deployed at `https://simcha-api.cjaffa.com/api` in the
+owner's Cloudflare account and is connected in the public frontend settings.
+Live browser checks verified secure cookie login, company isolation, roles,
+two-device booking/payment sync, offline reopening and queued changes, revocation,
+logout and phone layouts. Temporary verification accounts and records were removed.
+The initial Simcha King company is approved for the reserved website owner. The
+owner chooses their own password using a privately delivered activation link.
+The bootstrap secret has been removed; do not recreate the owner or rerun initial
+provisioning against this existing production database.
+
+An empty public URL is still supported for a deliberately device-only deployment.
+Code in this directory alone does not provision another Cloudflare deployment.
 
 ## Isolation and deployment
 
 **Never attach this Worker to tools.cjaffa.com or a route that covers it.**
-The proposed new hostname is `simcha-api.cjaffa.com`. The deployment helper refuses
+The dedicated API hostname is `simcha-api.cjaffa.com`. The deployment helper refuses
 existing Worker, database and DNS collisions. It never changes the portal's CNAME,
 proxy status or GitHub Pages settings, or the unrelated Money Flow Worker.
 The API needs its own HTTPS hostname under `cjaffa.com`: `workers.dev` is a
@@ -31,7 +40,9 @@ settings**, never a chat message, repository file, public frontend setting or
 command-line argument. Scope it to the website's account and zone with Workers
 Scripts Edit, D1 Edit, Zone Read and Workers Routes Edit.
 
-After Cloudflare sign-in, set `SIMCHA_OWNER_EMAIL` privately, then run:
+For a fresh installation only, after Cloudflare sign-in, set `SIMCHA_OWNER_EMAIL`
+privately, then run the commands below. Existing production updates use the saved
+deployment configuration described later, rather than initial provisioning.
 
 ```sh
 cd catering/cloudflare
