@@ -157,6 +157,13 @@ legacy compatibility test. The current Cloudflare backend has separate actual
 Workerd/D1 account and Chromium tests in `catering/cloudflare/` with real hashing,
 cookie sessions, company approvals, revocation, chunked files and offline sync.
 Run `npm test` and `npm run test:browser` in that directory after `npm ci`.
+`npm run test:catering:guests` starts a fresh server for guest-based main quantities,
+checkbox selection, manual/automatic modes, shared sub-items, bulk creation/removal,
+stale setup refusal, customer deletion, direct inventory editing with draft/Escape
+preservation, menu deletion, archive/restore and independent stock/packing/event/
+payment statuses. It checks four widths, offline reopening and the shared validator.
+The current Cloudflare browser suite also verifies portion rules, bulk sub-items,
+packing/completion with an unpaid balance, and customer deletion across two devices.
 The Cloudflare browser group also checks withheld offline uploads, reconnect and
 reopen review, duplicate-customer reuse with booking references, stale approval,
 interrupted accepted responses, explicit conflicts, administrator diagnostics and

@@ -84,6 +84,46 @@ calculations are unchanged. Header branding remains decorative. Website
 administration is a dedicated Company screen instead of a long section appended
 to synchronization settings; the owner’s existing Administration shortcut opens it.
 
+## Guest portions, lists and booking preparation
+
+Item setup's main-item editor supports a quantity for a group of people, such as
+1 tray for 20 people. This reuses the existing `guests` basis and quantity-per-person
+rate, with no new business-document fields. Reopening shows an equivalent rule per
+100 people. Fractional units remain valid; purchase packs round up as before. Switching a
+main item from a table/event rule to guests requires an explicit new portion rule
+and clears neighborhood rates expressed in the old basis for future bookings.
+New bookings and quotes have a Number of people control plus an optional adult/child
+split. Each main item has an include checkbox, a live calculated quantity, a manual
+adjustment and Use automatic. Unchecked items save a zero override; automatic mode
+removes the override. Linked sub-items use those same saved amounts. Editing saved
+booking or quote quantities uses the same controls. Setup changes keep existing
+bookings' saved rules and prices until explicitly refreshed.
+
+Choose several sub-items selects multiple existing supplies with individual ratios
+and creates multiple new supplies in one transaction. Other parent links survive
+removal of one attachment. Saved booking snapshots stay intact. Stale workspace
+or template confirmations are refused, and cycle/quantity validation is unchanged.
+
+Item setup, Supply rules and Inventory expose direct Edit/Delete controls. Deleting
+a menu parent detaches its children, restoring the prior independent rule when no
+parent remains. Existing bookings/quotes and inventory history stay intact. Linked
+inventory is archived instead of permanently deleted and can be restored. Archived
+links remain selected in existing item editors. Edit selected inventory item opens
+that dropdown entry and returns to the original unsaved form, including on Escape.
+Stock name edits do not overwrite an unsaved menu price; actual stock price/pack/unit
+changes update the returned form. Existing price-scope review remains in force.
+
+Customers have a confirmed Delete customer action. Linked bookings or quotes prevent
+deletion, and the final confirmation rechecks references before removing a customer.
+
+Every booking shows Supplies, Packing, and Event & payment cards. Supply readiness
+uses actual counts/receipts and issued stock, less other bookings' reservations;
+incoming purchases and unconfirmed shared movements never claim stock is ready.
+Unknown or unlinked stock needs attention. Check / receive supplies opens counts,
+linked supplier receipts and existing dispatch/order controls. Mark all packed uses
+the existing packing flags and never deducts stock. Event completion changes only
+the booking status; unpaid balances remain visible and payments stay separate.
+
 The search bar finds built-in features and instructions offline, with synonyms
 for quotes, tablecloths, waiter fees, linked supplies, stock, shopping and sync.
 Results show their work area and exact location. They can open a screen or start
