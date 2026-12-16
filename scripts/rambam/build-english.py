@@ -166,7 +166,8 @@ def main():
         raw = encoded(payload)
         (OUTPUT / (key + '.json')).write_bytes(raw)
         files[key] = {'sha256': sha256(raw).hexdigest(), 'bytes': len(raw), 'units': len(units),
-                      'refs': [p['ref'] for p in units], 'segments': sum(len(p['segments']) for p in units)}
+                      'refs': [p['ref'] for p in units], 'versions': [p['versionTitle'] for p in units],
+                      'segments': sum(len(p['segments']) for p in units)}
         missing += [(key, p['ref'], s['n']) for p in units for s in p['segments'] if not s['text']]
         unavailable += [(key, p['ref']) for p in units if not any(s['text'] for s in p['segments'])]
         different += [(key, a['ref'], len(a['segments']), len(b['segments']))
