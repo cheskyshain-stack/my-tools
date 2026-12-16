@@ -13,6 +13,7 @@ function watch(p){p.setDefaultTimeout(12000);p.on('pageerror',e=>errors.push(e.m
 async function fits(p,compact=true){
  const m=await p.locator('body').evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,viewport:visualViewport.height,rect:document.querySelector('#calendar-reader').getBoundingClientRect().toJSON(),outside:[...document.querySelectorAll('button:enabled,a,input,select')].filter(e=>e.getClientRects().length&&(e.getBoundingClientRect().right>innerWidth+.5||e.getBoundingClientRect().left<-.5)).map(e=>e.id||e.textContent)}));
  assert.equal(m.scroll,m.width);assert.deepEqual(m.outside,[]);if(compact)assert.ok(m.rect.bottom<=m.viewport+1,'Full month fits '+m.width+'px: '+JSON.stringify(m));
+ const spill=await p.locator('.calendar-month:visible').evaluateAll(cards=>cards.filter(card=>card.querySelector('.days').getBoundingClientRect().bottom>card.getBoundingClientRect().bottom+1).map(card=>card.dataset.month));assert.deepEqual(spill,[],'Day rows stay inside each month');
  const labels=await p.locator('.calendar-month:not([hidden]) .cell-reading').evaluateAll(nodes=>nodes.filter(e=>getComputedStyle(e).visibility!=='hidden').map(e=>({whole:getComputedStyle(e).wordBreak==='normal'&&getComputedStyle(e).overflowWrap==='normal',fits:e.scrollHeight<=e.clientHeight+1&&[...e.children].every(c=>c.scrollWidth<=e.clientWidth+1)})));
  assert.ok(labels.every(x=>x.whole&&x.fits),'Visible Hebrew labels fit as whole words');
 }
@@ -56,7 +57,7 @@ try{
  await p.setViewportSize({width:393,height:852});await p.waitForTimeout(100);await p.locator('.day[data-date="2027-01-08"]').click();
  assert.deepEqual(await p.locator('#reading p').allTextContents(),['הקדמת הרמב״ם']);assert.match(await p.locator('#lesson-source').textContent(),/original Cycle 47 PDF/);await closeDay(p);
  await p.locator('#year-view').click();assert.equal(await p.locator('.calendar-month:visible').count(),12);await fits(p,false);await p.setViewportSize({width:1440,height:900});
- assert.equal(await p.locator('#calendar-months').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length),3);
+ assert.equal(await p.locator('#calendar-months').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length),3);await p.waitForTimeout(120);await fits(p,false);
  await p.screenshot({path:path.join(tmp,'year-1440.png'),fullPage:true});
  await p.reload();assert.equal(await p.locator('#year-view').getAttribute('aria-pressed'),'true');
  await p.locator('#list-view').click();assert.equal(await p.locator('.list-day').count(),31);await p.locator('.list-day[data-date="2027-01-15"]').click();

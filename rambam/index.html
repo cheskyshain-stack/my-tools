@@ -216,9 +216,11 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
 .year-grid:not(.one-month) .day,.year-grid:not(.one-month) .empty-day{min-height:79px}
 .year-grid:not(.one-month) .calendar-month{border:1px solid #dfe3e4}
 .year-grid:not(.one-month) .calendar-month{height:380px}
+.year-grid:not(.one-month) .days{min-height:0;grid-template-rows:repeat(var(--cal-weeks),minmax(0,1fr));grid-auto-rows:unset}
 .year-grid:not(.one-month) .day,.year-grid:not(.one-month) .empty-day{min-height:0}
 .year-grid:not(.one-month) .day{grid-template-rows:10px minmax(0,1fr) 8px;padding:2px}
 .year-grid:not(.one-month) .greg-day{font-size:10px;line-height:10px}
+.year-grid:not(.one-month) .done-mark{font-size:10px;line-height:10px}
 .year-grid:not(.one-month) .hebrew-day{font-size:8px;line-height:8px}
 .year-grid:not(.one-month) .cell-reading{font-size:clamp(8px,2.3cqw,11px)}
 .year-grid:not(.one-month) .day[aria-current=date] .greg-day{width:16px;height:16px}
