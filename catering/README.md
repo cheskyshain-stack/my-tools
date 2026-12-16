@@ -18,6 +18,12 @@ content and toast messages above the phone bar. Native dialogs cover it. Ordinar
 online sync appears as a compact status strip; offline work and pending uploads
 retain the prominent review panel.
 
+Tablets use a compact layout from 701 to 1366 pixels and on larger touch screens.
+The header and booking overview take less vertical space, with three record cards
+across from 1100 pixels. Item setup and bulk sub-item selection use two columns.
+Editors expand to the available width, up to 1100 pixels, while buttons keep at
+least 44 pixels of height. Portrait and landscape rotation preserve entered values.
+
 
 Its `html[data-theme="light"]` tokens override the shared portal palette only
 inside this app. Keep the shared stylesheet after the inline styles; do not change

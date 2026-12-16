@@ -246,6 +246,36 @@ html[data-theme="light"]{
 #customer-results .list-row{align-items:flex-start}#customer-results .list-row>.row{flex-wrap:wrap;justify-content:flex-end}#customer-results .list-row>.row .btn{min-height:44px}
 .booking-workflow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}.booking-workflow .panel{margin:0}.booking-workflow .hint{min-height:48px}.booking-workflow .btn{font-size:12px}.booking-workflow h3{overflow-wrap:anywhere}@media(max-width:700px){.booking-workflow{grid-template-columns:1fr}.booking-workflow .hint{min-height:0}}
 .main-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px}.main-choice{padding:14px;border:1px solid var(--cj-line);border-radius:13px;background:#fff;min-width:0}.main-choice .row{flex-wrap:nowrap;align-items:end}.main-choice .field{flex:1}.main-choice strong{overflow-wrap:anywhere}.main-choice .btn{flex-shrink:0;font-size:11px;padding:8px}.main-choice .hint{min-height:32px}.bulk-new .form-grid{margin-top:12px}
+/* Use tablet width for working space while retaining comfortable touch controls. */
+@media screen and (min-width:701px) and (max-width:1366px),screen and (min-width:701px) and (pointer:coarse){
+ .app{max-width:1440px;padding:12px 20px 32px}
+ .app .cj-page-header{grid-template-columns:40px minmax(0,1fr) auto;gap:12px;padding:0 0 10px}
+ .app .cj-brand{width:40px;height:40px}.app .cj-page-header h1{font-size:26px}.subhead{font-size:12px;margin-top:2px}
+ .company-bar{margin:10px 0;gap:12px;align-items:center;flex-wrap:wrap}.workspace-identity{flex:1 1 260px}.company-bar>.row{gap:8px}
+ .feature-search{margin:10px 0;gap:8px}.feature-search input{padding:9px 12px}.feature-search .btn{padding:8px 14px}
+ .navigation{margin:10px 0 12px;padding:4px;border-radius:16px}.navigation button{min-height:44px;padding:8px 6px;font-size:13px;gap:8px}.navigation button svg{width:20px;height:20px}
+ .workspace-location{margin-bottom:8px}.section-links{gap:6px;margin-bottom:16px}.section-links button{min-height:44px;padding:8px 12px;font-size:13px}
+ .heading{margin-bottom:16px;gap:12px;flex-wrap:wrap}.heading h2{font-size:30px}.heading p{font-size:14px}
+ .panel,.booking-card{padding:16px;border-radius:18px}.panel{margin-bottom:14px}.cards,.feedback-grid{gap:12px}
+ .booking-card h3{font-size:22px;margin:10px 0 6px}.booking-card p{margin-bottom:10px}.booking-card footer{padding-top:12px}
+ .tools-row{padding:10px;gap:10px;margin-bottom:14px;border-radius:16px;flex-wrap:wrap}
+ .stats{gap:12px;margin-bottom:14px}.stat{padding:14px 16px}.stat strong{font-size:30px}
+ .booking-overview{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.9fr);align-items:center;gap:16px;padding:20px;border-radius:22px;margin-bottom:16px}
+ .booking-overview .heading{display:block;margin:0}.booking-overview .heading h2{font-size:32px;margin-bottom:6px}.booking-overview .heading p{font-size:14px;line-height:1.45;margin-bottom:12px}.booking-overview .heading>.row{gap:8px;justify-content:flex-start}
+ .overview-stats{margin:0;gap:8px}.overview-stats .stat{padding:12px 10px;border-radius:14px;min-width:0}.overview-stats .stat strong{font-size:30px}.overview-stats .stat span{font-size:12px;line-height:1.4}
+ .summary-grid{gap:12px;margin-bottom:14px}.summary-grid .panel{padding:14px 16px}.detail-heading>.row{gap:6px}
+ .booking-workflow{gap:10px;margin:14px 0}.booking-workflow .panel{padding:14px}.booking-workflow .hint{min-height:40px}.booking-workflow .row{gap:6px}.booking-workflow .btn{padding:8px 10px}
+ .inventory-metrics{margin:14px 0;padding:12px 0}.inventory-metrics>div{min-width:0}.inventory-metrics strong{font-size:21px;overflow-wrap:anywhere}
+ .device-sync{grid-template-columns:40px minmax(0,1fr) auto;padding:14px 16px;gap:12px;margin:12px 0;border-radius:16px}.device-sync .sync-mark{width:40px;height:40px}.device-sync h2{font-size:18px}.device-sync .sync-actions{min-width:144px}.device-sync .sync-actions .btn{min-height:44px;font-size:13px}
+ dialog{width:min(1100px,calc(100% - 32px));max-height:calc(100dvh - 32px)}.dialog-inner{padding:20px}.dialog-heading{padding-bottom:12px;margin-bottom:16px}.dialog-heading h2{font-size:24px}.close{width:44px;height:44px}
+ .form-grid{gap:12px 16px}.form-grid fieldset{padding:14px}.form-grid .counts{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.form-grid .counts:has([name=regular]){grid-template-columns:repeat(4,minmax(0,1fr))}.actions{margin-top:16px;padding-top:12px}dialog .check-label{min-height:44px}.segment button{min-height:44px}.purchase-editor-row{grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr)) 44px}.purchase-editor-row .close{width:44px}.adjustment{grid-template-columns:minmax(0,1fr) 95px 44px}
+ .main-choices{gap:10px}.main-choice{padding:12px}.main-choice .hint{margin:4px 0 10px}
+ #setup-bulk-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#setup-bulk-form>*{grid-column:1/-1}#setup-bulk-form>[data-bulk-existing]{grid-column:auto;margin:0;padding:12px}#setup-bulk-form>button{justify-self:start}#setup-bulk-new{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#setup-bulk-new .return-line{margin:0}
+ #main:has(>[data-main-item]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start;align-content:start}#main:has(>[data-main-item])>*{grid-column:1/-1;margin-bottom:0}#main>[data-main-item]{grid-column:auto}
+ #main:has(>[data-main-item])>.segment{justify-self:start}#main:has(>[data-main-item])>section.panel:not([data-main-item]):not(:last-child){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}#main:has(>[data-main-item])>section.panel:not([data-main-item]):not(:last-child)>*{grid-column:1/-1}#main:has(>[data-main-item])>section.panel:not([data-main-item]):not(:last-child)>.setup-child{grid-column:auto}
+}
+@media screen and (min-width:701px) and (max-width:900px){.detail-heading{display:grid;grid-template-columns:minmax(0,1fr)}.detail-heading>.row{justify-content:flex-start}}
+@media screen and (min-width:1100px) and (max-width:1366px),screen and (min-width:1100px) and (pointer:coarse){.cards,.feedback-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.booking-overview .heading{display:flex;align-items:center}}
 @media print{.navigation,#feedback-sync,.feature-search,#section-navigation{display:none!important}#main{min-height:0!important}}
 </style>
 <link rel="stylesheet" href="/assets/cj.css?v=5">
