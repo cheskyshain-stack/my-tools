@@ -241,7 +241,15 @@ verified reading payloads while keeping their actual date/progress. The reader
 identifies Torat Emet or Wikisource and its license for each part. This necessary
 text attribution is an exception scoped to the reader, not permission to restore
 PDF/source footers elsewhere. Preserve the explicit source numbering-gap note
-at Torah Study 7:8. Read rambam/README.md and texts/LICENSE.md before source updates.
+at Torah Study 7:8. The reader also offers Hebrew/English/Both, remembering only
+the language preference in cjRambamReadingLanguageV1. English snapshots load on
+demand with independent hashes, retry and stale-response protection. Most use
+Eliyahu Touger / Moznaim (CC BY-NC, keep the copyright credit); the contents
+outline uses Hyamson (public domain) and Order of Prayer uses the explicit
+English community translation (CC0). Identify source gaps and differing paragraph
+divisions; never mix translations or introduce machine rewriting silently.
+Keep source notes collapsed and retain paragraph selection when switching.
+Read rambam/README.md, texts/LICENSE.md and english/LICENSE.md before source updates.
 Test standalone, mobile, printing, .ics and navigation with
 `npm run test:rambam` and `node home-directory-test.mjs` from `tests/`.
 

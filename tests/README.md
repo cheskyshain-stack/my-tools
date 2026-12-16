@@ -27,7 +27,14 @@ reading/date mappings, 15,932 numbered segments, edition/license selection,
 introductory lists, mixed chapters, Haggadah and the explicit source numbering
 gap. Browser checks cover six viewport sizes, part/zoom controls, whole-day
 mark/undo, earlier dates, cache reuse, damaged downloads, retry, stale replies,
-cross-tab updates, Escape/outside dismissal, focus return and iframe reading. Also run
+cross-tab updates, Escape/outside dismissal, focus return and iframe reading.
+The English suite checks all 339 file hashes, 377 date mappings, known translated
+examples, 15,866 source segments, source copyright/license credits, separate
+notes, four missing parts and source numbering/division gaps. Browser checks
+cover language persistence, retained chapter, independent retry and hash errors,
+late replies after closing/switching, six viewport sizes, original-date progress,
+bilingual alignment notices and touch iframe use. Independent Python fixtures
+verify nested source footnotes, preserved labels, entities and malformed notes. Also run
 `node home-directory-test.mjs` after changing the portal catalog.
 
 ## Care Log

@@ -164,8 +164,7 @@ verified equivalent readings. It updates `texts/index.json` and inline
 
 Halakhic chapters use Sefaria's Torat Emet 363/370 editions (CC BY-NC). The four
 introductory lists and Haggadah use Wikisource Mishneh Torah (CC BY-SA), with
-original paragraph numbers and per-part edition/license attribution. No English
-translation is copied. HTML is removed without rewriting the Hebrew. The
+original paragraph numbers and per-part edition/license attribution. These Hebrew files contain no English translation. HTML is removed without rewriting the Hebrew. The
 source's empty aligned Torah Study 7:8 slot is explicitly noted in the reader;
 never fill it silently or renumber other paragraphs. See `texts/LICENSE.md`
 and the manifest's source URLs, versions, retrieval dates and hashes.
@@ -174,3 +173,44 @@ The user supplied Sefaria and requested daily text. Reader-only text attribution
 is required for these imported editions and is distinct from the calendar/PDF
 attribution that the user removed. Keep the main calendar, print and .ics free
 of PDF/source footers. Do not add an All apps/home entry point.
+
+## English reading option
+
+The reader has Hebrew, English and Both buttons. The language choice is kept
+separately in `cjRambamReadingLanguageV1`; it never alters learning progress or
+chapter selection. Both stacks matching paragraphs on phones. Where source
+editions have different paragraph divisions, it shows each complete part in
+sequence and explains the difference instead of claiming a one-to-one match.
+Text-size controls apply to both languages. Translator notes are collapsed by
+default, keeping their original bracketed marker labels and full wording.
+
+`python3 scripts/rambam/build-english.py` builds 339 separate English snapshots
+and an inline `english-catalog`. The existing Hebrew payloads stay byte-for-byte
+unchanged. English files are requested only when English or Both is selected,
+verified against their SHA-256 hashes, cached in memory and matched to the same
+exact daily references. Retry and late-response protection are independent of
+Hebrew loading. A translation download failure leaves Hebrew usable.
+
+Most English chapters use Rabbi Eliyahu Touger's Moznaim translation, CC BY-NC,
+with the required Moznaim copyright credit in the reader. The contents overview
+uses Moses Hyamson's public-domain translation. The Order of Prayer uses the
+explicit English Sefaria Community Translation, CC0, because Sefaria has no
+Touger version for that book. These choices and all source URLs, licenses,
+notes, response hashes and retrieval dates are recorded in `english/index.json`.
+Never use a Portuguese version merely because Sefaria lists it under `en`.
+
+Current English gaps: Torah Study 7:8 and Order of Prayer 2:30 are empty source
+slots; Order of Prayer 3, 4 and 5 and the Haggadah supplement have no translation
+in these editions. Identify missing text explicitly. Order of Prayer 2 has
+33 English slots and 37 Hebrew slots, so Both shows the two full texts separately.
+No automatic translation, simplified rewrite or silent edition fallback is used.
+Only HTML formatting, footnote placement and long dash punctuation are adapted;
+wording and source paragraph numbers are preserved. `english/LICENSE.md` gives
+the separate source credits and reuse conditions.
+
+The English suite checks all file hashes and date/reference mappings, source
+credits, known gaps, language/part persistence, six viewport sizes, bilingual
+alignment, notes, actual-date progress, retries, late replies and mobile iframe
+use. Parser fixtures check nested notes, marker labels, entities and line breaks.
+An independent import check counted the letters and digits from all 15,866 raw
+source segments, including their 30,392 notes, against the extracted text.
