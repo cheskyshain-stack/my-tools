@@ -1,11 +1,11 @@
 {
   "name": "Rambam Yomi",
   "short_name": "Rambam Yomi",
-  "description": "Daily Rambam learning calendar, Cycle 47, three chapters a day.",
+  "description": "Daily Rambam calendar and saved progress, three chapters a day, 2026 to 2027.",
   "start_url": "/rambam/",
   "scope": "/rambam/",
   "display": "standalone",
-  "background_color": "#f4f6fb",
-  "theme_color": "#f4f6fb",
+  "background_color": "#faf7f0",
+  "theme_color": "#142b46",
   "icons": [{"src": "/rambam/icon.png?v=1", "sizes": "512x512", "type": "image/png", "purpose": "any"}]
 }

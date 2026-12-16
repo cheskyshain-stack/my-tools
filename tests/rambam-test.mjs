@@ -2,173 +2,109 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {BASE,launch} from './pw.mjs';
-
-const data=JSON.parse(fs.readFileSync(new URL('../rambam/schedule.json',import.meta.url),'utf8'));
-const source=fs.readFileSync(new URL('../rambam/cycle-47.pdf',import.meta.url));
-assert.equal(createHash('sha256').update(source).digest('hex'),data.sourceSha256);
-assert.equal(data.sourceSha256,'9645d8a31edd197981a8625e737eb971271b892e86b1f19055eb00be59ce4667');
-assert.equal(data.entries.length,339);
-const hebrew=new Intl.DateTimeFormat('en-u-ca-hebrew',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
-const months={'טבת':'Tevet','שבט':'Shevat','אדר א׳':'Adar I','אדר ב׳':'Adar II','ניסן':'Nisan','אייר':'Iyar','סיון':'Sivan','תמוז':'Tamuz','אב':'Av','אלול':'Elul','תשרי':'Tishri','חשון':'Heshvan','כסלו':'Kislev'};
-const values={א:1,ב:2,ג:3,ד:4,ה:5,ו:6,ז:7,ח:8,ט:9,י:10,כ:20,ל:30};
-for(let i=0;i<data.entries.length;i++){
- const e=data.entries[i];
- assert.equal(e.date,new Date(Date.parse('2027-01-08T12:00Z')+i*86400000).toISOString().slice(0,10));
- const parts=Object.fromEntries(hebrew.formatToParts(new Date(e.date+'T12:00Z')).map(p=>[p.type,p.value]));
- const [day,...month]=e.hebrew.split(' '),numeric=[...day].reduce((sum,char)=>sum+(values[char]||0),0);
- assert.equal(numeric,Number(parts.day),e.date+' Hebrew day');
- assert.equal(months[month.join(' ')],parts.month,e.date+' Hebrew month');
- assert.equal(e.hebrewYear,Number(parts.year),e.date+' Hebrew year');
- assert.ok(e.reading.every(line=>/[א-ת]/.test(line)));
-}
-// Independently read examples from the source, including split sections,
-// Haggadah's mixed RTL/plus sign, Rosh Hashana and the cycle's last reading.
-const examples={
- '2027-01-08':['הקדמת הרמב״ם'],
- '2027-01-12':['יסודי התורה','א׳־ג׳'],
- '2027-01-15':['יסודי התורה י׳','דעות א׳־ב׳'],
- '2027-02-02':['תפילה י״ד־ט״ו','תפילין מזוזה וס״ת א׳'],
- '2027-03-04':['חמץ ומצה ח׳ + הגדה','שופר סוכה ולולב א׳־ב׳'],
- '2027-12-04':['ממרים ז׳','אבל א׳־ב׳'],
- '2027-12-12':['מלכים ומלחמות','י׳־י״ב']
-};
-for(const [date,reading]of Object.entries(examples))assert.deepEqual(data.entries.find(e=>e.date===date).reading,reading);
-
+const pdf=JSON.parse(fs.readFileSync(new URL('../rambam/schedule.json',import.meta.url),'utf8'));
+const earlier=JSON.parse(fs.readFileSync(new URL('../rambam/earlier.json',import.meta.url),'utf8'));
+const entries=[...earlier.entries,...pdf.entries.map(e=>({...e,cycle:47}))];
+const KEY='cjRambamProgressV1',errors=[],tmp=fs.mkdtempSync(path.join(os.tmpdir(),'cj-rambam-compact-'));
 const browser=await launch({headless:true});
-const errors=[];
-const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'cj-rambam-'));
-function watch(page){
- page.setDefaultTimeout(12000);
- page.on('pageerror',e=>errors.push(e.message));
- page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
- page.on('response',r=>{if(r.url().startsWith(BASE+'/')&&r.status()>=400)errors.push(r.status()+' '+r.url());});
+function watch(p){p.setDefaultTimeout(12000);p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error')errors.push(m.text());});p.on('response',r=>{if(r.url().startsWith(BASE+'/')&&r.status()>=400)errors.push(r.status()+' '+r.url());});}
+async function fits(p,compact=true){
+ const m=await p.locator('body').evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,viewport:visualViewport.height,rect:document.querySelector('#calendar-reader').getBoundingClientRect().toJSON(),outside:[...document.querySelectorAll('button:enabled,a,input,select')].filter(e=>e.getClientRects().length&&(e.getBoundingClientRect().right>innerWidth+.5||e.getBoundingClientRect().left<-.5)).map(e=>e.id||e.textContent)}));
+ assert.equal(m.scroll,m.width);assert.deepEqual(m.outside,[]);if(compact)assert.ok(m.rect.bottom<=m.viewport+1,'Full month fits '+m.width+'px: '+JSON.stringify(m));
+ const labels=await p.locator('.calendar-month:not([hidden]) .cell-reading').evaluateAll(nodes=>nodes.filter(e=>getComputedStyle(e).visibility!=='hidden').map(e=>({whole:getComputedStyle(e).wordBreak==='normal'&&getComputedStyle(e).overflowWrap==='normal',fits:e.scrollHeight<=e.clientHeight+1&&[...e.children].every(c=>c.scrollWidth<=e.clientWidth+1)})));
+ assert.ok(labels.every(x=>x.whole&&x.fits),'Visible Hebrew labels fit as whole words');
 }
-async function fits(view){
- const dimensions=await view.locator('body').evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,outside:[...document.querySelectorAll('button:enabled,a,input')].filter(e=>e.getClientRects().length&& (e.getBoundingClientRect().right>innerWidth+.5||e.getBoundingClientRect().left<-.5)).map(e=>e.id||e.textContent)}));
- assert.equal(dimensions.scroll,dimensions.width);assert.deepEqual(dimensions.outside,[]);
-}
-async function calendarFile(page){
- if(!await page.locator('#download').isVisible())await page.locator('#options summary').click();
- const downloadEvent=page.waitForEvent('download');await page.locator('#download').click();
- const download=await downloadEvent;assert.equal(download.suggestedFilename(),'Rambam-Yomi-Cycle-47.ics');
- return fs.readFileSync(await download.path(),'utf8');
-}
+async function closeDay(p){if(await p.locator('#day-dialog').count()&&await p.locator('#day-dialog').getAttribute('open')!==null)await p.getByRole('button',{name:'Close daily learning'}).click();}
+async function options(p){await closeDay(p);if(!await p.locator('#download').isVisible())await p.locator('#options summary').click();}
+async function openDate(p,date){await closeDay(p);await p.goto(BASE+'/rambam/?date='+date+'&detail=1');await p.locator('#day-dialog[open]').waitFor();}
+async function mark(p,desired=true){await p.locator('#mark-done').click();await p.locator('#mark-done[aria-pressed="'+desired+'"]:enabled').waitFor();}
+async function download(p,id){const event=p.waitForEvent('download');await p.locator('#'+id).click();const d=await event;return {name:d.suggestedFilename(),text:fs.readFileSync(await d.path(),'utf8')};}
 function checkICS(text){
- assert.ok(text.startsWith('BEGIN:VCALENDAR\r\n'));assert.ok(text.endsWith('END:VCALENDAR\r\n'));
- for(const line of text.split('\r\n'))assert.ok(Buffer.byteLength(line)<=75,'UTF-8 fold: '+Buffer.byteLength(line));
- const unfolded=text.replace(/\r\n /g,'');
- const events=unfolded.match(/BEGIN:VEVENT\r\n[\s\S]*?END:VEVENT\r\n/g)||[];
- assert.equal(events.length,339);const uids=new Set();
- const unescape=s=>s.replace(/\\([nN,;\\])/g,(_,char)=>/[nN]/.test(char)?'\n':char);
+ for(const l of text.split('\r\n'))assert.ok(Buffer.byteLength(l)<=75);
+ const unfolded=text.replace(/\r\n /g,''),events=unfolded.match(/BEGIN:VEVENT\r\n[\s\S]*?END:VEVENT\r\n/g)||[];assert.equal(events.length,377);const uids=new Set();
+ const unescape=s=>s.replace(/\\([nN,;\\])/g,(_,c)=>/[nN]/.test(c)?'\n':c);
  for(let i=0;i<events.length;i++){
-  const e=data.entries[i],event=events[i],start=e.date.replace(/-/g,''),end=new Date(Date.parse(e.date+'T12:00Z')+86400000).toISOString().slice(0,10).replace(/-/g,'');
-  assert.ok(event.includes('DTSTART;VALUE=DATE:'+start+'\r\n'));
-  assert.ok(event.includes('DTEND;VALUE=DATE:'+end+'\r\n'));
-  const uid=event.match(/UID:([^\r]+)/)[1];assert.equal(uid,'rambam-47-'+e.date+'@tools.cjaffa.com');uids.add(uid);
-  assert.equal(unescape(event.match(/SUMMARY:([^\r]+)/)[1]),'Rambam: '+e.reading.join(' '));
-  assert.ok(unescape(event.match(/DESCRIPTION:([^\r]+)/)[1]).includes(e.hebrew+' '+e.hebrewYear+'\n'+e.reading.join('\n')));
-  assert.ok(!event.includes('VALARM'));assert.ok(event.includes('TRANSP:TRANSPARENT'));
+  const e=entries[i],event=events[i],end=new Date(Date.parse(e.date+'T12:00Z')+86400000).toISOString().slice(0,10).replace(/-/g,'');
+  assert.ok(event.includes('DTSTART;VALUE=DATE:'+e.date.replace(/-/g,'')+'\r\n'));assert.ok(event.includes('DTEND;VALUE=DATE:'+end+'\r\n'));
+  const uid=event.match(/UID:([^\r]+)/)[1];assert.equal(uid,'rambam-'+e.cycle+'-'+e.date+'@tools.cjaffa.com');uids.add(uid);
+  assert.equal(unescape(event.match(/SUMMARY:([^\r]+)/)[1]),'Rambam: '+e.reading.join(' '));assert.ok(!event.includes('VALARM'));
  }
- assert.equal(uids.size,339);return events;
+ assert.equal(uids.size,377);assert.ok(!unfolded.includes(KEY));assert.ok(!unfolded.includes('Done'));return unfolded;
 }
 try{
- const context=await browser.newContext({timezoneId:'America/New_York',reducedMotion:'reduce',viewport:{width:393,height:852},acceptDownloads:true});
- const page=await context.newPage();watch(page);
- await page.clock.install({time:new Date('2027-03-04T15:00:00Z')});
- await page.goto(BASE+'/rambam/');await page.locator('#app').waitFor();
- assert.equal(await page.title(),'Rambam Yomi | CJ Portal');
- assert.deepEqual(JSON.parse(await page.locator('#schedule-data').textContent()),data);
- assert.equal(await page.locator('#selected-date').textContent(),'Thursday, Mar 4, 2027');
- assert.equal(await page.locator('#lesson-label').textContent(),'Today’s learning');
- assert.deepEqual(await page.locator('#reading p').allTextContents(),examples['2027-03-04']);
- assert.equal(await page.locator('#hebrew-date').textContent(),'כ״ה אדר א׳ 5787');
- assert.equal(await page.locator('.day[aria-current=date]').getAttribute('data-date'),'2027-03-04');
- assert.equal(await page.locator('.day[aria-pressed=true]').getAttribute('data-date'),'2027-03-04');
- assert.equal(await page.locator('.day.shabbos').count(),4);
- const colors=await page.locator('#days').evaluate(el=>[getComputedStyle(el.querySelector('.shabbos')).backgroundColor,getComputedStyle(el.querySelector('[data-date="2027-03-07"]')).backgroundColor]);
- assert.notEqual(colors[0],colors[1]);
- for(const [width,height]of [[375,667],[393,852],[412,839],[1280,900]]){
-  await page.setViewportSize({width,height});await fits(page);
-  const geometry=await page.locator('.lesson').evaluate(e=>e.getBoundingClientRect().toJSON());assert.ok(geometry.bottom<height,'Daily lesson visible at '+width);
-  await page.screenshot({path:path.join(tmp,'calendar-'+width+'.png'),fullPage:true});
+ const c=await browser.newContext({viewport:{width:393,height:852},reducedMotion:'reduce',timezoneId:'America/New_York',acceptDownloads:true});
+ const p=await c.newPage();watch(p);await p.clock.install({time:new Date('2026-12-16T15:00Z')});await p.goto(BASE+'/rambam/');await p.locator('#app').waitFor();
+ assert.equal(await p.locator('#month-title').textContent(),'December 2026');assert.equal(await p.locator('#grid-view').getAttribute('aria-pressed'),'true');
+ assert.deepEqual(JSON.parse(await p.locator('#schedule-data').textContent()),pdf);assert.deepEqual(JSON.parse(await p.locator('#earlier-data').textContent()),earlier);
+ assert.equal(await p.locator('button.day:enabled').count(),377);assert.equal(await p.evaluate(key=>localStorage.getItem(key),KEY),null);
+ assert.equal(await p.locator('.day[aria-current=date]').getAttribute('data-date'),'2026-12-16');assert.equal(await p.locator('#previous-month').isDisabled(),true);
+ await p.locator('.day[data-date="2026-12-16"]').click();assert.deepEqual(await p.locator('#reading p').allTextContents(),['סנהדרין','י״ג־ט״ו']);assert.match(await p.locator('#lesson-english').textContent(),/Sanhedrin.*13-15/);assert.match(await p.locator('#lesson-source').textContent(),/Hebcal/);
+ await mark(p);assert.equal(await p.locator('#progress-count').textContent(),'1 / 377 done');assert.ok(await p.locator('.day[data-date="2026-12-16"]').evaluate(e=>e.classList.contains('is-done')));
+ await closeDay(p);assert.equal(await p.evaluate(()=>document.activeElement.dataset.date),'2026-12-16');await p.reload();assert.equal(await p.locator('#progress-count').textContent(),'1 / 377 done');
+ await p.locator('.day[data-date="2026-12-16"]').click();await mark(p,false);assert.equal(await p.locator('#progress-count').textContent(),'0 / 377 done');await mark(p);await closeDay(p);
+ // Verify actual reader geometry and full Hebrew words in the requested guide sizes.
+ for(const [w,h]of [[320,568],[375,640],[375,667],[393,852],[412,839],[768,1024],[1280,900],[1440,900],[844,390]]){
+  await p.setViewportSize({width:w,height:h});await p.waitForTimeout(120);await p.evaluate(()=>scrollTo(0,0));await fits(p);
+  await p.screenshot({path:path.join(tmp,'month-'+w+'x'+h+'.png'),fullPage:true});
  }
- await page.setViewportSize({width:393,height:852});
- await page.locator('#next-day').click();assert.equal(new URL(page.url()).searchParams.get('date'),'2027-03-05');
- await page.locator('#previous-day').click();assert.deepEqual(await page.locator('#reading p').allTextContents(),examples['2027-03-04']);
- await page.locator('#jump-date').fill('2027-01-15');await page.locator('#date-form button').click();
- assert.deepEqual(await page.locator('#reading p').allTextContents(),examples['2027-01-15']);
- assert.equal(await page.locator('#month-title').textContent(),'January 2027');
- assert.ok(await page.locator('#previous-month').isDisabled());assert.equal(await page.locator('.day:disabled').count(),7);
- await page.locator('#jump-date').fill('2027-01-07');await page.locator('#date-form button').click();
- assert.ok(await page.locator('#date-error').isVisible());assert.match(await page.locator('#date-error').textContent(),/January 8/);
- assert.equal(new URL(page.url()).searchParams.get('date'),'2027-01-15');
- await page.locator('#next-month').click();assert.equal(await page.locator('#month-title').textContent(),'February 2027');
- await page.locator('#days [data-date="2027-02-02"]').click();
- assert.deepEqual(await page.locator('#reading p').allTextContents(),examples['2027-02-02']);
- assert.ok(await page.locator('.lesson').evaluate(e=>{const r=e.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight;}));
- await page.locator('#list-view').click();assert.equal(await page.locator('.list-day').count(),28);
- await fits(page);await page.locator('.list-day[data-date="2027-02-01"]').click();
- assert.equal(await page.locator('#selected-date').textContent(),'Monday, Feb 1, 2027');
- await page.reload();assert.equal(await page.locator('#list-view').getAttribute('aria-pressed'),'true');
- assert.equal(await page.locator('#selected-date').textContent(),'Monday, Feb 1, 2027');
- await page.locator('#grid-view').click();await page.locator('#today').click();assert.equal(await page.locator('#selected-date').textContent(),'Thursday, Mar 4, 2027');
- await page.locator('#jump-date').fill('2027-12-12');await page.locator('#date-form button').click();
- assert.deepEqual(await page.locator('#reading p').allTextContents(),examples['2027-12-12']);
- assert.ok(await page.locator('#next-day').isDisabled());assert.ok(await page.locator('#next-month').isDisabled());
- assert.equal(await page.locator('.day:disabled').count(),19);
- const ics=await calendarFile(page);checkICS(ics);
- assert.match(await page.locator('#status').textContent(),/downloaded/);
- await page.evaluate(()=>{Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:()=>Promise.reject(new Error('Denied'))}});});
- await page.locator('#copy-link').click();await page.locator('#status a').waitFor();await fits(page);
- assert.equal(await page.locator('#status a').getAttribute('href'),'https://tools.cjaffa.com/rambam/?date=2027-12-12');
- await page.goto(BASE+'/rambam/?date=2027-03-04');
- await page.emulateMedia({media:'print'});
- assert.equal(await page.locator('.layout').isVisible(),false);
- assert.equal(await page.locator('#print-rows tr').count(),31);
- assert.ok(await page.locator('.print-month').isVisible());
- assert.ok(await page.locator('.print-month').evaluate(table=>table.querySelector('tr').getBoundingClientRect().width/table.getBoundingClientRect().width>.98),'Print rows span the page');
- await page.pdf({path:path.join(tmp,'rambam-march.pdf'),preferCSSPageSize:true});
- const printText=execFileSync('pdftotext',['-layout',path.join(tmp,'rambam-march.pdf'),'-'],{encoding:'utf8'});
- assert.equal([...printText.matchAll(/\bMar\s+\d{1,2}\b/g)].length,31);
- assert.ok(!printText.includes('Download calendar'));assert.ok(!printText.includes('Previous day'));
- assert.ok(Number(execFileSync('pdfinfo',[path.join(tmp,'rambam-march.pdf')],{encoding:'utf8'}).match(/Pages:\s+(\d+)/)[1])<=2,'A full month fits two readable print pages');
- await page.emulateMedia({media:'screen'});
- await context.close();
- // A midnight refresh preserves a focused draft and the historical date being read.
- const midnight=await browser.newPage({timezoneId:'America/New_York',viewport:{width:375,height:667},reducedMotion:'reduce'});watch(midnight);
- await midnight.clock.install({time:new Date('2027-03-13T23:59:30-05:00')});
- await midnight.goto(BASE+'/rambam/?date=2027-03-04');await midnight.locator('#jump-date').fill('2027-08-04');await midnight.locator('#jump-date').focus();
- await midnight.clock.fastForward(60000);
- assert.equal(await midnight.locator('#jump-date').inputValue(),'2027-08-04');
- assert.equal(await midnight.locator('#selected-date').textContent(),'Thursday, Mar 4, 2027');
- assert.equal(await midnight.locator('.day[aria-current=date]').getAttribute('data-date'),'2027-03-14');
- await midnight.close();
- for(const [timezone,time,boundary]of [['Pacific/Honolulu','2026-12-31T23:00Z','2027-01-08'],['Asia/Jerusalem','2028-01-01T12:00Z','2027-12-12']]){
-  const p=await browser.newPage({timezoneId:timezone,acceptDownloads:true,viewport:{width:375,height:667},reducedMotion:'reduce'});watch(p);
-  await p.addInitScript(()=>{Storage.prototype.getItem=()=>{throw new Error('Blocked')};Storage.prototype.setItem=()=>{throw new Error('Blocked')};});
-  await p.clock.install({time:new Date(time)});await p.goto(BASE+'/rambam/?date=not-a-date');
-  assert.ok(await p.locator('#cycle-notice').isVisible());
-  assert.ok((await p.locator('#selected-date').textContent()).includes(boundary==='2027-01-08'?'Jan 8':'Dec 12'));
-  checkICS(await calendarFile(p));await p.locator('#list-view').click();await fits(p);await p.close();
+ await p.setViewportSize({width:375,height:640});await p.locator('#next-month').click();assert.equal(await p.locator('#month-title').textContent(),'January 2027');
+ await p.waitForTimeout(100);await fits(p);assert.equal(await p.locator('#month-2027-01 .days').evaluate(e=>e.style.getPropertyValue('--cal-weeks')),'6');
+ const selected=await p.locator('.day[aria-pressed=true]').getAttribute('data-date');assert.equal(selected,'2027-01-16');
+ await p.setViewportSize({width:844,height:390});await p.waitForTimeout(100);await fits(p);assert.ok(await p.locator('#calendar-months').evaluate(e=>e.classList.contains('hide-facts')));
+ await p.setViewportSize({width:393,height:852});await p.waitForTimeout(100);await p.locator('.day[data-date="2027-01-08"]').click();
+ assert.deepEqual(await p.locator('#reading p').allTextContents(),['הקדמת הרמב״ם']);assert.match(await p.locator('#lesson-source').textContent(),/original Cycle 47 PDF/);await closeDay(p);
+ await p.locator('#year-view').click();assert.equal(await p.locator('.calendar-month:visible').count(),12);await fits(p,false);await p.setViewportSize({width:1440,height:900});
+ assert.equal(await p.locator('#calendar-months').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length),3);
+ await p.screenshot({path:path.join(tmp,'year-1440.png'),fullPage:true});
+ await p.reload();assert.equal(await p.locator('#year-view').getAttribute('aria-pressed'),'true');
+ await p.locator('#list-view').click();assert.equal(await p.locator('.list-day').count(),31);await p.locator('.list-day[data-date="2027-01-15"]').click();
+ assert.deepEqual(await p.locator('#reading p').allTextContents(),['יסודי התורה י׳','דעות א׳־ב׳']);await closeDay(p);await p.locator('#grid-view').click();
+ await p.locator('#today').click();assert.equal(await p.locator('#month-title').textContent(),'December 2026');assert.equal(await p.locator('.day[aria-pressed=true]').getAttribute('data-date'),'2026-12-16');
+ await options(p);await p.locator('#jump-date').fill('2026-11-30');await p.locator('#date-form button').click();assert.ok(await p.locator('#date-error').isVisible());
+ await p.locator('#jump-date').fill('2027-03-04');await p.locator('#date-form button').click();assert.deepEqual(await p.locator('#reading p').allTextContents(),['חמץ ומצה ח׳ + הגדה','שופר סוכה ולולב א׳־ב׳']);await closeDay(p);
+ // Cross-tab changes preserve focused drafts and merge distinct completed dates.
+ await p.locator('#jump-date').fill('2027-08-04');await p.locator('#jump-date').focus();
+ const other=await c.newPage();watch(other);await openDate(other,'2026-12-01');await mark(other);
+ await p.locator('#progress-count').filter({hasText:'2 / 377 done'}).waitFor();assert.equal(await p.locator('#jump-date').inputValue(),'2027-08-04');assert.equal(await p.evaluate(()=>document.activeElement.id),'jump-date');
+ await openDate(p,'2027-02-01');await openDate(other,'2027-03-04');await Promise.all([p.locator('#mark-done').click(),other.locator('#mark-done').click()]);
+ await p.waitForFunction(key=>JSON.parse(localStorage.getItem(key)).done.length===4,KEY);assert.deepEqual(await p.evaluate(key=>JSON.parse(localStorage.getItem(key)).done,KEY),['2026-12-01','2026-12-16','2027-02-01','2027-03-04']);
+ await other.close();await options(p);const backup=await download(p,'export-progress'),saved=JSON.parse(backup.text);assert.equal(backup.name,'Rambam-progress.json');assert.equal(saved.done.length,4);
+ const ics=await download(p,'download');assert.equal(ics.name,'Rambam-Yomi-2026-2027.ics');checkICS(ics.text);
+ await p.evaluate(()=>{Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:()=>Promise.reject(new Error('Denied'))}});});await p.locator('#copy-link').click();await p.locator('#status a').waitFor();await fits(p);assert.ok((await p.locator('#status a').getAttribute('href')).endsWith('detail=1'));
+ // A real print PDF retains all readings in the chosen month and correct sources.
+ await p.goto(BASE+'/rambam/?date=2027-03-04');await p.emulateMedia({media:'print'});assert.equal(await p.locator('#print-rows tr').count(),31);assert.ok(await p.locator('.print-month').isVisible());assert.ok(!await p.locator('#app').isVisible());
+ await p.pdf({path:path.join(tmp,'march.pdf'),preferCSSPageSize:true});const text=execFileSync('pdftotext',['-layout',path.join(tmp,'march.pdf'),'-'],{encoding:'utf8'});assert.equal([...text.matchAll(/\bMar\s+\d{1,2}\b/g)].length,31);assert.ok(!text.includes('Mark done'));await p.emulateMedia({media:'screen'});
+ await c.close();
+ // Backup restore is explicit, merges existing checkmarks, and rejects bad files.
+ const restore=await browser.newPage({viewport:{width:375,height:667},reducedMotion:'reduce',acceptDownloads:true});watch(restore);await openDate(restore,'2027-01-08');await mark(restore);await options(restore);
+ const initial=await restore.evaluate(key=>localStorage.getItem(key),KEY),input=restore.locator('#progress-file');
+ await input.setInputFiles({name:'progress.json',mimeType:'application/json',buffer:Buffer.from(backup.text)});await restore.locator('#restore-dialog[open]').waitFor();assert.equal(await restore.evaluate(()=>document.activeElement.id),'cancel-restore');assert.equal(await restore.evaluate(key=>localStorage.getItem(key),KEY),initial);
+ await restore.locator('#cancel-restore').click();assert.equal(await restore.evaluate(key=>localStorage.getItem(key),KEY),initial);
+ await input.setInputFiles({name:'progress.json',mimeType:'application/json',buffer:Buffer.from(backup.text)});await restore.locator('#confirm-restore').click();await restore.locator('#restore-dialog[open]').waitFor({state:'hidden'});assert.equal(await restore.locator('#progress-count').textContent(),'5 / 377 done');
+ for(const value of [{...saved,version:2},{...saved,calendar:'other'},{...saved,done:['2026-11-30']},{...saved,done:['2026-12-16','2026-12-16']}]){
+  const before=await restore.evaluate(key=>localStorage.getItem(key),KEY);await input.setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(value))});assert.equal(await restore.evaluate(key=>localStorage.getItem(key),KEY),before);assert.equal(await restore.locator('#restore-dialog').getAttribute('open'),null);
  }
- const mobile=await browser.newPage({viewport:{width:393,height:852},isMobile:true,hasTouch:true,reducedMotion:'reduce'});watch(mobile);
- await mobile.goto(BASE+'/rambam/?date=2027-03-04');await mobile.locator('#days').scrollIntoViewIfNeeded();
- const box=await mobile.locator('#days').boundingBox(),cdp=await mobile.context().newCDPSession(mobile);
- async function touch(type,x,y){await cdp.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x,y}],modifiers:0});}
- await touch('touchStart',box.x+box.width-30,box.y+85);
- for(let i=1;i<=6;i++)await touch('touchMove',box.x+box.width-30-i*28,box.y+85);
- await touch('touchEnd',0,0);await mobile.waitForTimeout(400);
- assert.equal(await mobile.locator('#month-title').textContent(),'April 2027');await fits(mobile);await mobile.close();
- const shell=await browser.newPage({viewport:{width:375,height:667},reducedMotion:'reduce'});watch(shell);await shell.goto(BASE+'/');
- const frame=shell.frameLocator('#shellFrame');await frame.locator('.category[href="#jewish"]').click();
- await frame.locator('a[href="/rambam/"]').click();await shell.waitForURL(/\/rambam\//);await frame.locator('#app').waitFor();
- await fits(frame);assert.equal(await shell.locator('#shellFrame').count(),1);
- await frame.locator('.home-link').click();await frame.locator('#query').fill('Rambam');
- assert.equal(await frame.locator('#result-apps a[href="/rambam/"]').count(),1);
- await shell.close();assert.deepEqual(errors,[]);
- console.log('Rambam: all 339 source/Hebrew dates, UI, boundary dates, mobile geometry, swipe, printing, ICS, time zones and portal integration verified.');
- console.log('Screenshots and print sample: '+tmp);
+ await restore.close();
+ // Failed writes and unreadable saved records cannot silently clear progress.
+ const fail=await browser.newPage({viewport:{width:375,height:667},reducedMotion:'reduce'});watch(fail);await fail.addInitScript(({key,state})=>{localStorage.setItem(key,JSON.stringify(state));const original=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k===key)throw new DOMException('Full','QuotaExceededError');return original.call(this,k,v);};},{key:KEY,state:saved});
+ await openDate(fail,'2027-04-01');await fail.locator('#mark-done').click();await fail.locator('#dialog-error:not([hidden])').waitFor();assert.deepEqual(await fail.evaluate(key=>JSON.parse(localStorage.getItem(key)),KEY),saved);assert.equal(await fail.locator('#mark-done').getAttribute('aria-pressed'),'false');await fail.close();
+ const bad=await browser.newPage({viewport:{width:375,height:667},reducedMotion:'reduce',acceptDownloads:true});watch(bad);await bad.addInitScript(key=>localStorage.setItem(key,'{unreadable'),KEY);await openDate(bad,'2026-12-16');assert.ok(await bad.locator('#mark-done').isDisabled());assert.equal(await bad.evaluate(key=>localStorage.getItem(key),KEY),'{unreadable');await options(bad);const raw=await download(bad,'export-progress');assert.equal(raw.text,'{unreadable');checkICS((await download(bad,'download')).text);await bad.close();
+ const blocked=await browser.newPage({viewport:{width:375,height:667},reducedMotion:'reduce'});watch(blocked);await blocked.addInitScript(()=>{Storage.prototype.getItem=()=>{throw new Error('Blocked')};Storage.prototype.setItem=()=>{throw new Error('Blocked')};});await openDate(blocked,'2026-12-16');assert.ok(await blocked.locator('#mark-done').isDisabled());await closeDay(blocked);await blocked.locator('#next-month').click();await fits(blocked);await blocked.close();
+ // Midnight and a resize keep the selected date, month and focused draft.
+ const midnight=await browser.newPage({timezoneId:'America/New_York',viewport:{width:393,height:852},reducedMotion:'reduce'});watch(midnight);await midnight.clock.install({time:new Date('2027-03-13T23:59:30-05:00')});await midnight.goto(BASE+'/rambam/?date=2027-03-04');await options(midnight);await midnight.locator('#jump-date').fill('2027-08-04');await midnight.locator('#jump-date').focus();await midnight.clock.fastForward(60000);assert.equal(await midnight.locator('#jump-date').inputValue(),'2027-08-04');assert.equal(await midnight.locator('#month-title').textContent(),'March 2027');assert.equal(await midnight.locator('.day[aria-current=date]').getAttribute('data-date'),'2027-03-14');await midnight.close();
+ // Touch and trackpad: one month per gesture/burst, across the new month's DOM.
+ const touch=await browser.newPage({viewport:{width:393,height:852},isMobile:true,hasTouch:true,reducedMotion:'reduce'});watch(touch);await touch.goto(BASE+'/rambam/?date=2027-03-04');await fits(touch);
+ const cdp=await touch.context().newCDPSession(touch);
+ async function swipe(dx,dy=0){const box=await touch.locator('.calendar-month:visible .days').boundingBox(),x=dx<0?box.x+box.width-30:box.x+30,y=box.y+55;await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});for(let i=1;i<=6;i++)await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x+dx*i/6,y:y+dy*i/6}]});await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await touch.waitForTimeout(100);}
+ await swipe(-160);assert.equal(await touch.locator('#month-title').textContent(),'April 2027');assert.equal(await touch.locator('#day-dialog').getAttribute('open'),null);await touch.waitForTimeout(520);await swipe(160);assert.equal(await touch.locator('#month-title').textContent(),'March 2027');await touch.waitForTimeout(520);await swipe(-25);assert.equal(await touch.locator('#month-title').textContent(),'March 2027');await touch.close();
+ const wheel=await browser.newPage({viewport:{width:393,height:852},reducedMotion:'reduce'});watch(wheel);await wheel.goto(BASE+'/rambam/?date=2027-03-04');
+ let box=await wheel.locator('.calendar-month:visible .days').boundingBox();await wheel.mouse.move(box.x+box.width/2,box.y+50);await wheel.mouse.wheel(80,0);await wheel.locator('#month-title').filter({hasText:'April 2027'}).waitFor();for(let i=0;i<12;i++)await wheel.mouse.wheel(15,1);assert.equal(await wheel.locator('#month-title').textContent(),'April 2027');
+ await wheel.waitForTimeout(240);await wheel.mouse.wheel(-80,0);await wheel.locator('#month-title').filter({hasText:'March 2027'}).waitFor();await wheel.mouse.wheel(0,100);assert.equal(await wheel.locator('#month-title').textContent(),'March 2027');
+ await wheel.goto(BASE+'/rambam/?date=2026-12-01');const first=wheel.locator('.day[data-date="2026-12-01"]');await first.focus();await wheel.keyboard.press('ArrowLeft');assert.equal(await wheel.locator('.day[aria-pressed=true]').getAttribute('data-date'),'2026-12-01');await wheel.keyboard.press('End');assert.equal(await wheel.locator('.day[aria-pressed=true]').getAttribute('data-date'),'2026-12-05');await wheel.keyboard.press('PageDown');assert.equal(await wheel.locator('#month-title').textContent(),'January 2027');await wheel.close();
+ // Time zone-safe .ics export, original final date and portal iframe integration.
+ for(const tz of ['Pacific/Honolulu','Asia/Jerusalem']){const z=await browser.newPage({timezoneId:tz,viewport:{width:375,height:667},reducedMotion:'reduce',acceptDownloads:true});watch(z);await openDate(z,'2027-12-12');assert.ok(await z.locator('#next-day').isDisabled());assert.deepEqual(await z.locator('#reading p').allTextContents(),['מלכים ומלחמות','י׳־י״ב']);await options(z);checkICS((await download(z,'download')).text);await z.close();}
+ const shell=await browser.newPage({viewport:{width:375,height:667},reducedMotion:'reduce'});watch(shell);await shell.goto(BASE+'/');const frame=shell.frameLocator('#shellFrame');await frame.locator('.category[href="#jewish"]').click();await frame.locator('a[href="/rambam/"]').click();await frame.locator('#app').waitFor();await fits(frame);await frame.locator('.day[data-date="2026-12-16"]').click();await frame.locator('#day-dialog[open]').waitFor();await frame.locator('#mark-done').click();await frame.locator('#mark-done[aria-pressed=true]').waitFor();await frame.getByRole('button',{name:'Close daily learning'}).click();assert.equal(await frame.locator('a[href="/home/"],a[href="/"]').count(),0);assert.equal(await frame.getByRole('link',{name:'All apps'}).count(),0);await shell.close();
+ assert.deepEqual(errors,[]);console.log('Rambam compact calendar: source data, guide sizes, whole Hebrew labels, details, progress persistence/undo/concurrency/backups/failures, print, 377-event ICS, gestures/inertia/keyboard, retained state and portal verified.');console.log('Screenshots and print: '+tmp);
 }finally{await browser.close();}

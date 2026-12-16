@@ -206,15 +206,22 @@ fields and the other person's latest values from another open tab. See
 
 ## Rambam Yomi
 
-`rambam/` is a public digital calendar in Jewish Life, digitizing the supplied
-Cycle 47 PDF, three chapters a day, January 8 to December 12, 2027. Read its
-README before changing the schedule. All 339 dates and Hebrew readings are
-preserved from the pinned PDF, not generated from a replacement calendar feed.
-The extraction script updates both the reviewable JSON and the inline data;
-the independent Poppler verifier checks every cell. Hebrew dates are daytime
-labels, and exported .ics entries are all-day Gregorian dates, not sunset times.
-Never extrapolate another cycle or mark learning complete from a date. Shabbos
-is blue. Test standalone, mobile, printing, .ics and portal navigation with
+`rambam/` is a public digital calendar in Jewish Life with browser-local learning
+checkmarks. Read its README before changing data or progress. All 339 Cycle 47
+PDF readings stay unchanged; 38 pinned Hebcal readings extend the start to
+December 1, 2026 as the user requested, with no offset-based extrapolation.
+The compact month follows the user's shul calendar style/scrolling guide: cream,
+navy, gold selection, Shabbos tint, viewport-fitted rows and whole Hebrew words.
+Year remains an optional PDF-like overview. Tapping a day opens details and an
+explicit Mark done toggle. Never mark from time or browsing. Progress uses
+`cjRambamProgressV1`, validated dates, latest-record writes, a Web Lock, cross-tab
+updates and confirmed merge backups. Failed writes and unreadable records must
+not clear progress. View/month/date persist separately in `cjRambamViewV2`.
+Keep both source datasets inlined, their reproducible scripts and hash checks.
+Hebrew dates are daytime labels; .ics exports all 377 readings as all-day dates,
+without private checkmarks. The user explicitly removed All apps and the clickable
+home/logo shortcut from this calendar; do not restore those entry points.
+Test standalone, mobile, printing, .ics and navigation with
 `npm run test:rambam` and `node home-directory-test.mjs` from `tests/`.
 
 ## The school calendar

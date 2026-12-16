@@ -4,17 +4,21 @@
 
 Serve the repository root on a fresh unused port, then run
 `CJ_BASE_URL=http://127.0.0.1:<port> npm run test:rambam` from `tests/`.
-Poppler independently checks the pinned PDF against all 339 transcribed dates,
-Hebrew dates and exact readings, including visual RTL order. Node checks every
-Hebrew date against ICU, contiguous dates, source hash and independently read
-split-section examples. Chromium covers daily/month navigation, both views,
-date boundaries and invalid dates, four viewport sizes, Shabbos, touch swiping,
-focused date drafts at midnight, source/inline identity, portal discovery and
-the shell iframe. Actual downloaded ICS files are unfolded and checked for all
-339 stable UIDs, original dates, exclusive end dates, Hebrew content, 75-octet
-UTF-8 folding and no alarms in three time zones. Real print PDFs retain all
-month readings in a full-width clean table. Also run `node home-directory-test.mjs`
-after changing the portal catalog.
+Poppler checks the pinned PDF against all 339 transcribed dates, Hebrew dates
+and exact readings. Node checks the 38 earlier entries against the pinned
+published .ics, all 377 continuous dates, original PDF equivalence, source hashes,
+split-section examples and two independent Hebrew calendar engines. Chromium
+covers the supplied compact-calendar guide sizes, measured month/row bounds,
+whole Hebrew words, short landscape facts, Month/Year/List, daily dialogs, source
+labels, retained selection, real touch swipes, trackpad inertia across month DOMs,
+keyboard navigation, bounds and focused drafts at midnight. Progress checks
+include explicit mark/unmark, persistence, cross-tab concurrency and focused
+drafts, full backups, Cancel-focused merge confirmation, malformed/invalid imports,
+quota failures, blocked storage and raw unreadable-record export. Actual .ics
+downloads validate all 377 stable UIDs, dates, UTF-8 folding and no private marks
+in three time zones. Real print PDFs retain a month's readings in a clean table.
+The suite also covers direct use and portal iframe navigation/marking. Also run
+`node home-directory-test.mjs` after changing the portal catalog.
 
 ## Care Log
 

@@ -1,10 +1,11 @@
 # Rambam Yomi
 
-`/rambam/` is a public, light calendar in Jewish Life. It digitizes the user's
-`Rambam_Yomi_Cycle_47_Calendar.pdf`, one landscape page, without replacing its
-schedule with a live feed. Cycle 47 contains 339 consecutive daily readings,
-January 8 to December 12, 2027, in the three-chapters-a-day track. The opening
-introduction and mitzvah lists are included exactly as printed.
+`/rambam/` is a public calendar and browser-local learning tracker in Jewish
+Life. It includes 377 consecutive daily readings, December 1, 2026 through
+December 12, 2027, in the three-chapters-a-day track. The user explicitly chose
+the beginning of December 2026 for the retroactive extension. Do not move that
+start when another month arrives. The opening introduction and mitzvah lists
+from the supplied Cycle 47 PDF are included exactly as printed.
 
 The supplied PDF is pinned as `cycle-47.pdf`, SHA-256
 `9645d8a31edd197981a8625e737eb971271b892e86b1f19055eb00be59ce4667`.
@@ -25,19 +26,84 @@ also checks every Hebrew date against ICU's Hebrew calendar and the inline/JSON
 identity. The years from the title are 5787 and 5788, with the year transition
 on October 2, 2027.
 
-Tap a day to read its lesson, use the previous/next day or month controls, swipe
-the calendar sideways, jump to a date, or use List for all of a month's lessons.
-Shabbos has a blue background. A selected date link uses `?date=YYYY-MM-DD`.
-Only view preference is saved, in `cjRambamViewV1`; there is no personal data or
-completion tracking. Blocked storage does not prevent use. On local midnight or
-resume Today is updated without moving the date being read or rewriting a
-focused date input. Outside this cycle, start/end context is explicit and Today
-opens the nearest boundary. Blank dates in January and December are disabled.
+## Earlier dates
 
-Calendar download exports all 339 readings as RFC 5545 all-day events. DTSTART
-is the PDF's printed Gregorian date and DTEND is the exclusive following date.
+`earlier.json` adds 38 Cycle 46 readings, December 1, 2026 through January 7,
+2027, from Hebcal's published Daily Rambam (3 Chapters) calendar. The downloaded
+2026-2028 .ics is pinned in `sources/`, SHA-256
+`316329b917b060faa2859373bb1c2e7ebabad1d568cc4626c7de1e1ab3b3e012`.
+The URL and download date are in the JSON. Regenerate its JSON and inline copy
+with `node scripts/rambam/build-earlier.mjs`. Each dated published English
+reading, including all chapter ranges, must match an equivalent published 2027
+reading before reusing the PDF's abbreviated Hebrew label. No date-offset
+extrapolation is used. Earlier Hebrew dates use ICU, checked independently
+against the birthday tool's calendar engine. The original 339 PDF entries stay
+unchanged. Each day names its actual source.
+
+## Layout and navigation
+
+The user supplied `COMPACT-CALENDAR-STYLE-AND-SCROLL-HANDOFF.md` from the
+zmanim-tool congregation calendar. This port follows its cream `#faf7f0`, navy
+`#142b46`, restrained gold selection, white cells, Shabbos tint and circular
+navy Today badge. Month is the default compact view. English numbers are at the
+top, whole-word Hebrew readings in the middle, and Hebrew dates at bottom right.
+Tap a day for its full Hebrew/English reading, source, previous/next day and
+explicit Mark done toggle. Native dialogs scroll internally. Year is an optional
+three-column overview with navy month strips resembling the PDF; it reflows to
+two or one column. List remains available.
+
+The month fits measured chrome and actual week rows into the visual viewport,
+with safe-area allowance. Preferred row size is
+`min(128, max(72, width * 1.35 / 7))`, without a fixed minimum on short screens.
+The `--cal-reader-*` and `--cal-weeks` variables control equal rows. Refit on
+render, fonts, window/visual viewport resize and container width changes without
+moving selection. Shrink whole words; hide facts from a grid that is too short,
+retaining the full reading in its dialog.
+
+Month swipes require `max(45px, 15% of width)`, 1.4 horizontal dominance and at
+most 1200ms. Prevent competing gestures only after a clearly horizontal 10px
+move. Keep vertical scrolling and pinch zoom native. Commit on the next frame;
+suppress synthetic clicks for 500ms. Horizontal wheels normalize line/page
+units and accumulate 70px; advance once per burst, including inertia across the
+new month's DOM. A gap over 200ms starts another burst. Vertical wheels never
+change months. Arrow/Home/End keys move the focused day, PageUp/PageDown change
+month. All paths use the full saved bounds. The shul's login, private permissions,
+three-month limit, Messages tab and server caches do not apply to this fully
+inlined public schedule.
+
+`cjRambamViewV2` keeps view, month and date on refresh. The old V1 preference is
+left intact. `?date=YYYY-MM-DD` selects a date; `&detail=1` opens it. Shared links
+include that flag and no progress. Close/Escape remove it immediately. Midnight
+and resume update Today without moving selection or rewriting focused fields.
+Outside the saved range, the notice is explicit and Today selects the nearest
+boundary.
+
+The user explicitly requested no direct access to All apps from this calendar.
+There is no portal/home link and the header icon is noninteractive. Keep this
+exception to the portal's usual clickable-brand convention.
+
+## Progress
+
+`cjRambamProgressV1` stores `{version:1, calendar:"rambam-yomi-3", done:[dates]}`.
+Only explicit user actions mark/unmark a day. Browsing and time never mark it.
+Completed days have a green check and the counter covers all 377 readings.
+Checkmarks stay in this browser, not shared links, ICS or a backend. Never write
+progress on load, resize or refresh. Validate known unique dates, version and
+calendar. Preserve malformed/unknown records; blocked or unreadable storage
+disables marking while browsing remains usable. A failed write leaves existing
+progress unchanged and shows an error. Export preserves unreadable raw records.
+
+Reread the latest record under a Web Lock when available and change only the
+requested date. Cross-tab events update marks/counts without recreating the
+calendar, closing dialogs or rewriting drafts. Backups export all marks. Restore
+validates first, asks for Cancel-focused confirmation, and merges into the latest
+record without clearing any dates. Invalid/cancelled imports write nothing.
+
+Calendar download exports all 377 readings as RFC 5545 all-day events. DTSTART
+is the source's printed Gregorian date and DTEND is the exclusive following date.
 Hebrew dates label that daytime; these are not sunset alarms. Dates stay dates
-across time zones and DST. UIDs are stable per cycle/date, UTF-8 lines are folded
+across time zones and DST. UIDs are stable per cycle/date, preserving the original
+Cycle 47 IDs. UTF-8 lines are folded
 at 75 octets, escaping is applied, and no reminders are added. This is a manual
 one-time import, not a subscribed calendar or external account integration.
 
