@@ -44,6 +44,11 @@ Routine synchronization runs quietly. Clean, checking and offline-ready states
 have no sync banner or changing status text in the company bar. Pending offline
 edits, original device records, conflicts and errors still expose review actions.
 Company & sync retains the manual Sync now control and detailed sync status.
+Unchanged five-second checks update sync controls without rebuilding the current
+screen. Administration keeps its loaded companies and users visible during refresh,
+including slow or failed requests, and retains visible controls and keyboard focus
+when data changes. Late responses cannot overwrite a newer request, another screen
+or a different signed-in workspace. Refresh requests updates the access list explicitly.
 
 For the website owner, the header distinguishes **Website administration** from a
 **Company workspace**. Booking and quote forms name the target company. Bookings

@@ -163,6 +163,12 @@ interrupted accepted responses, explicit conflicts, administrator diagnostics an
 suspended-company inspection. Device-only suites explicitly override public cloud
 settings, keeping real production accounts outside local regression tests.
 
+`npm run test:catering:admin` starts its own fresh server and checks the actual
+five-second idle timer, unchanged and changed company documents, delayed/failed
+administrator refreshes, focus and frame-by-frame scroll stability at 375/393/412/1280px.
+It also checks overlapping and stale responses after navigation or owner-access
+changes. All accounts and records are synthetic; it makes no business writes.
+
 The Cloudflare browser group also exercises per-record offline save/discard,
 selective upload followed by reopen without another reminder, original-device
 remainders, saved-copy export/import, restore without duplicate identities,
