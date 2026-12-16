@@ -168,6 +168,15 @@ five-second idle timer, unchanged and changed company documents, delayed/failed
 administrator refreshes, focus and frame-by-frame scroll stability at 375/393/412/1280px.
 It also checks overlapping and stale responses after navigation or owner-access
 changes. All accounts and records are synthetic; it makes no business writes.
+It also reproduces expired-session retries on the shopping screen and samples
+each frame to ensure the attention banner stays visible and the page stays still.
+
+`npm run test:catering:actions` uses its own ephemeral server for visible logout
+controls across five work areas and four widths, confirmation/retention/deletion
+of quotes and bookings, cancellation with payment/stock/accepted-quote history,
+rechecking stale confirmations and preserving offline work when logout is cancelled.
+The Cloudflare browser suite also verifies deletion synchronization between devices
+and the header logout button against the actual local Worker and D1.
 
 The Cloudflare browser group also exercises per-record offline save/discard,
 selective upload followed by reopen without another reminder, original-device

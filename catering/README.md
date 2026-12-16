@@ -44,6 +44,9 @@ Routine synchronization runs quietly. Clean, checking and offline-ready states
 have no sync banner or changing status text in the company bar. Pending offline
 edits, original device records, conflicts and errors still expose review actions.
 Company & sync retains the manual Sync now control and detailed sync status.
+Failed sync retries keep the existing warning visible, including an expired login.
+They do not hide the banner or replace it with a checking message on each retry.
+The warning clears after a successful check.
 Unchanged five-second checks update sync controls without rebuilding the current
 screen. Administration keeps its loaded companies and users visible during refresh,
 including slow or failed requests, and retains visible controls and keyboard focus
@@ -56,6 +59,14 @@ belong only to that company; the global administrator area has no separate booki
 records. The owner can open approved companies to inspect and edit, with suspended
 companies remaining read only. No company membership or records are moved by this
 UI change.
+
+The company header includes a labeled **Log out** button on every signed-in screen.
+It uses the existing sign-out flow, including the warning about offline work.
+Booking and quote detail headers expose **Delete booking** and **Delete quote**.
+Confirmation names the record and retains its customer. Accepted quotes remain
+the original price record. Bookings linked to quotes, texts, payments, stock or
+supplier orders offer cancellation instead, retaining those records. Eligibility
+is checked again when confirming deletion in case another edit arrived meanwhile.
 
 ## Navigation and finding a feature
 
