@@ -233,6 +233,15 @@ Keep both source datasets inlined, their reproducible scripts and hash checks.
 Hebrew dates are daytime labels; .ics exports all 377 readings as all-day dates,
 without private checkmarks. The user explicitly removed All apps and the clickable
 home/logo shortcut from this calendar; do not restore those entry points.
+Each day's Read text opens the assigned Hebrew chapters in a separate reader,
+with part navigation, font controls and the existing whole-day Done toggle.
+Use pinned same-origin Sefaria Hebrew snapshots, verify hashes before display,
+and keep stale responses from replacing another date. Earlier dates reuse
+verified reading payloads while keeping their actual date/progress. The reader
+identifies Torat Emet or Wikisource and its license for each part. This necessary
+text attribution is an exception scoped to the reader, not permission to restore
+PDF/source footers elsewhere. Preserve the explicit source numbering-gap note
+at Torah Study 7:8. Read rambam/README.md and texts/LICENSE.md before source updates.
 Test standalone, mobile, printing, .ics and navigation with
 `npm run test:rambam` and `node home-directory-test.mjs` from `tests/`.
 

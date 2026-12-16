@@ -21,7 +21,13 @@ cover navy done-button contrast under hover/active and mouse/touch
 backdrop dismissal without accidental inside-click dismissal. Actual .ics
 downloads validate all 377 stable UIDs, dates, UTF-8 folding and no private marks
 in three time zones. Real print PDFs retain a month's readings in a clean table.
-The suite also covers direct use and portal iframe navigation/marking. Also run
+The suite also covers direct use and portal iframe navigation/marking.
+The text suite verifies all 339 hashes, published reference ranges, all 377
+reading/date mappings, 15,932 numbered segments, edition/license selection,
+introductory lists, mixed chapters, Haggadah and the explicit source numbering
+gap. Browser checks cover six viewport sizes, part/zoom controls, whole-day
+mark/undo, earlier dates, cache reuse, damaged downloads, retry, stale replies,
+cross-tab updates, Escape/outside dismissal, focus return and iframe reading. Also run
 `node home-directory-test.mjs` after changing the portal catalog.
 
 ## Care Log

@@ -10,8 +10,7 @@ from the supplied Cycle 47 PDF are included exactly as printed.
 The supplied PDF is pinned as `cycle-47.pdf`, SHA-256
 `9645d8a31edd197981a8625e737eb971271b892e86b1f19055eb00be59ce4667`.
 Its footer credits Chabad.org / Hebcal for the daily schedule and labels its
-section names as abbreviated. This page identifies that credit without claiming
-an independently issued Chabad edition. Preserve the PDF's Hebrew spelling,
+section names as abbreviated. The original credit is kept in internal provenance records. Preserve the PDF's Hebrew spelling,
 chapter numbers, split readings and dates. No automatic cycle extrapolation.
 
 `schedule.json` is the reviewable transcription. The same data is inlined into
@@ -138,3 +137,40 @@ It deliberately omits grid cells, controls and navigation.
 
 Serve the checkout on a fresh port and run `npm run test:rambam` from `tests/`.
 Also run `node home-directory-test.mjs` after changing catalog integration.
+
+## Daily reading text
+
+Tap a date, then **Read text** for the assigned Hebrew learning. A separate
+scrolling dialog keeps the compact calendar and Done controls usable. Choose
+any part or use Previous/Next part, and A−/A+ adjusts the Hebrew from 16px to
+28px. Close with X, Escape or an outside tap to return to that day's details.
+Reading never completes a day automatically. The reader's Mark day done uses
+the same date and progress record as the calendar, including undo, failed-write
+handling and cross-tab updates. Earlier dates keep their real date and checkmark.
+
+Text is served from this website, one daily JSON on demand, not requested from
+Sefaria on every opening. Successful, hash-verified responses are cached in
+memory for the tab. Failed loads offer Retry and direct assigned Sefaria links.
+Late responses after closing or changing dates cannot overwrite the next reading.
+The original calendar still works when a text file cannot load.
+
+`scripts/rambam/build-texts.py` downloads Hebrew-only snapshots of 88 books,
+plus the Haggadah supplement, with two requests in flight and a cache outside
+the public checkout. It expands exact assigned Sefaria references from the
+pinned published .ics, including introductory lists, mixed sections and March
+4's Haggadah. There are 339 canonical daily files; all 38 earlier dates use
+verified equivalent readings. It updates `texts/index.json` and inline
+`text-catalog`. Rebuilding must be reviewed as a source-data update.
+
+Halakhic chapters use Sefaria's Torat Emet 363/370 editions (CC BY-NC). The four
+introductory lists and Haggadah use Wikisource Mishneh Torah (CC BY-SA), with
+original paragraph numbers and per-part edition/license attribution. No English
+translation is copied. HTML is removed without rewriting the Hebrew. The
+source's empty aligned Torah Study 7:8 slot is explicitly noted in the reader;
+never fill it silently or renumber other paragraphs. See `texts/LICENSE.md`
+and the manifest's source URLs, versions, retrieval dates and hashes.
+
+The user supplied Sefaria and requested daily text. Reader-only text attribution
+is required for these imported editions and is distinct from the calendar/PDF
+attribution that the user removed. Keep the main calendar, print and .ics free
+of PDF/source footers. Do not add an All apps/home entry point.
