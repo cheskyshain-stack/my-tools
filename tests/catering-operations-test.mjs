@@ -104,7 +104,7 @@ try{
  check(errors.length===0,'No JavaScript errors: '+errors.join('\n'));
  const legacy=await p.evaluate(()=>fresh());legacy.customers.push({id:'legacy-customer',name:'Legacy customer',phone:'',email:'',notes:''});
  const legacyContext=await browser.newContext({viewport:{width:375,height:667}});await legacyContext.route('https://fonts.googleapis.com/**',r=>r.fulfill({contentType:'text/css',body:''}));
- await legacyContext.addInitScript(data=>{if(location.protocol==='http:'&&!localStorage.getItem('cjCateringV1'))localStorage.setItem('cjCateringV1',JSON.stringify(data));},legacy);
+ await legacyContext.addInitScript(data=>{if((location.protocol==='http:'||location.protocol==='https:')&&!localStorage.getItem('cjCateringV1'))localStorage.setItem('cjCateringV1',JSON.stringify(data));},legacy);
  const old=await legacyContext.newPage();await old.goto(BASE+'/catering/');await nav(old,'customers');
  check((await old.locator('#customer-results').innerText()).includes('Legacy customer'),'The upgrade retains existing version 1 device records.');
  await button(old,'+ Add customer').click();await old.locator('#customer-form [name=name]').fill('New customer after upgrade');await button(old,'Save customer').click();

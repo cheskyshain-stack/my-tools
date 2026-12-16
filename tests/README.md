@@ -440,3 +440,30 @@ and tab coordinates at 375/393/412/1280px, checks keyboard focus without scrolli
 unchanged background renders, the portal iframe, overflow and zero business writes.
 The original regression reset a 408px phone scroll to 0 after a Shopping list tap.
 Test profiles and records are local fixtures; no production account is used.
+
+
+`CJ_BASE_URL=http://127.0.0.1:<fresh-port> npm run test:catering:buttons` exercises
+secondary controls including hierarchy promotion/edit/unlink, customer and
+neighborhood history, explicit rule updates, supplier edits and procurement,
+copy/EML/mail-protocol handoff, cancellations, quote navigation, print requests
+and PDF output, shopping breakdown, confirmed deletion, file pickers, original
+and saved-copy recovery, and the installation-event handoff. All business records
+are disposable browser fixtures. Physical printing, actual app installation and
+message delivery are outside this test. A private browser profile cannot install
+a PWA. A managed browser can block mail-app launching; the test resumes the planner
+after that explicit environment limitation and verifies its preserved location.
+Use `CJ_CATERING_SKIP_EXTERNAL_HANDOFFS=1` to omit already-audited external mail
+and retailer launches. Copy and EML generation remain tested.
+
+Set `CJ_CATERING_AUDIT_DIR` to a private output directory to record button clicks,
+visible controls and submitted form identifiers from the Chromium suites. This is
+opt-in test instrumentation, never part of the app. It excludes input values,
+credentials and request payloads. Recordings can contain synthetic booking-card
+labels, so do not use personal browser profiles for audits. HTTPS runs respect
+the inherited HTTPS proxy; device-only suites keep cloud settings disconnected.
+The current Cloudflare browser suite also checks retries without new revisions,
+unconfirmed-stock discard, conflict-review cancellation, activity and feedback
+pagination, feedback filters, every feature-guide Open/Start control and the
+direct-site sign-in fallback link. Pagination records exist only in its isolated
+local database. SMS pagination uses the separate isolated PostgreSQL fixture and
+never sends a real text.

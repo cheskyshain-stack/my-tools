@@ -52,7 +52,7 @@ try{
 
  await alice.p.waitForFunction(()=>navigator.serviceWorker.controller&&offlineReady);
  await alice.c.setOffline(true);await addCustomer(alice.p,'Offline Family');
- check((await alice.p.locator('#company-bar').innerText()).includes('Changes queued'),'Offline changes are labeled as waiting for sync.');
+ check((await alice.p.locator('#device-sync').innerText()).includes('waiting'),'Pending offline changes keep their upload review while routine status stays quiet.');
  await nav(owner.p,'customers');await owner.p.locator('#customer-search').fill('Company A customer');await owner.p.locator('[data-action=edit-customer][data-id=customer-test]').click();await owner.p.locator('#customer-form [name=phone]').fill('555-0123');await button(owner.p,'Save customer').click();await synced(owner.p);
  await alice.c.setOffline(false);await forceSync(alice.p);await forceSync(owner.p);
  const merged=await alice.p.evaluate(()=>state.customers);

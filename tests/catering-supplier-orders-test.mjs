@@ -19,7 +19,7 @@ function seed(){
  d.movements.push({id:'old-receipt',inventoryId:'stock-cups',type:'receive',quantity:10,unit:'cups',date:'2026-11-02T12:00:00Z',notes:'Original delivery',bookingId:null,orderId:'order-old',lineId:'old-cups'});return d;
 }
 try{
- const c=await browser.newContext({viewport:{width:393,height:852}});await c.route('https://fonts.googleapis.com/**',r=>r.fulfill({contentType:'text/css',body:''}));await c.addInitScript(data=>{if(location.protocol==='http:'&&!localStorage.getItem('cjCateringV1'))localStorage.setItem('cjCateringV1',JSON.stringify(data));},seed());
+ const c=await browser.newContext({viewport:{width:393,height:852}});await c.route('https://fonts.googleapis.com/**',r=>r.fulfill({contentType:'text/css',body:''}));await c.addInitScript(data=>{if((location.protocol==='http:'||location.protocol==='https:')&&!localStorage.getItem('cjCateringV1'))localStorage.setItem('cjCateringV1',JSON.stringify(data));},seed());
  c.on('page',p=>{p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/fonts\.(googleapis|gstatic)\.com/.test(m.location().url||''))errors.push(m.text());});p.on('request',r=>{if(r.method()==='POST')posts.push(r.url());});});
  const p=await c.newPage();await p.goto(BASE+'/catering/');const original=await read(p),source=original.purchaseOrders[0];
  await nav(p,'suppliers');check(await p.locator('[data-action=repeat-purchase]').count()===1,'Only suppliers with a previous non-cancelled order offer Repeat last order.');check(await p.locator('[data-action=repeat-purchase]').getAttribute('data-id')==='order-old','The supplier shortcut skips a more recent cancelled order.');
