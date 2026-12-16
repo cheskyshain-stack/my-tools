@@ -261,6 +261,34 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
 }
 @media(max-width:350px){.page{padding-left:3px;padding-right:3px}.one-month{padding-left:1px;padding-right:1px}}
 @media print{.reader,.toolbar,.calendar-note{display:none!important}}
+
+/* Readable rows take priority over fitting the entire month into a short window. */
+.reader{height:auto;overflow:visible}
+.one-month{flex:none}
+.one-month .calendar-month,.year-grid:not(.one-month) .calendar-month{height:auto}
+.one-month .days,.year-grid:not(.one-month) .days{grid-template-rows:repeat(var(--cal-weeks),minmax(96px,auto));grid-auto-rows:minmax(96px,auto);min-height:auto}
+.day,.one-month .day,.year-grid:not(.one-month) .day{grid-template-columns:minmax(0,1fr);grid-template-rows:22px minmax(min-content,1fr) 15px;justify-content:stretch;min-height:96px;padding:4px 1px;gap:3px;overflow-wrap:normal}
+.empty-day,.one-month .empty-day,.year-grid:not(.one-month) .empty-day{min-height:96px}
+.cell-reading,.year-grid:not(.one-month) .cell-reading{font-size:clamp(10px,3.2cqw,14px);line-height:1.35;overflow:visible;visibility:visible;align-items:center;text-align:center}
+.cell-reading span{max-width:100%;text-align:center}
+.greg-wrap{position:relative;justify-content:center;align-items:center}
+.greg-day,.one-month .greg-day,.year-grid:not(.one-month) .greg-day{font-size:12px;line-height:22px}
+.greg-wrap .done-mark{position:absolute;right:0;top:0;font-size:11px;line-height:18px}
+.day[aria-current=date] .greg-day,.one-month .day[aria-current=date] .greg-day,.year-grid:not(.one-month) .day[aria-current=date] .greg-day{width:22px;height:22px;transform:none}
+.hebrew-day,.one-month .hebrew-day,.year-grid:not(.one-month) .hebrew-day{justify-self:center;text-align:center;font-size:clamp(7.5px,2.4cqw,11px);line-height:15px}
+.day.cycle-start,.list-day.cycle-start{border-top:3px solid #a47520;background:#fff3d6}
+.day.section-start,.list-day.section-start{border-top:3px solid #8061a4}
+.day.section-start:not(.shabbos),.list-day.section-start:not(.shabbos){background:#f5f0fb}
+.day-milestones{margin:12px 0;display:grid;gap:6px}
+.milestone-pill{margin:0;padding:7px 10px;font-size:.8rem;line-height:1.6;border-left:3px solid;overflow-wrap:normal}
+.milestone-pill.cycle{background:#fff3d6;border-color:#a47520;color:#6d4c16}
+.milestone-pill.section{background:#f5f0fb;border-color:#8061a4;color:#614781}
+.calendar-note{align-items:center;gap:8px}
+.calendar-key{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.calendar-key span{white-space:nowrap}
+.start-key{display:inline-block;width:12px;height:6px;border-radius:2px;margin-right:4px;vertical-align:middle}
+.start-key.cycle{background:#a47520}.start-key.section{background:#8061a4}
+@media(max-width:450px){.page{padding-left:3px;padding-right:3px}.one-month{padding-left:1px;padding-right:1px}}
 </style>
 <link rel="stylesheet" href="/assets/cj.css?v=5">
 </head>
@@ -271,7 +299,7 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
  <div><h1>Rambam Yomi</h1><p lang="he" dir="rtl">לוח לימוד הרמב״ם היומי</p></div>
 </header>
 <main>
- <noscript><p>Enable JavaScript to browse the calendar, or <a href="cycle-47.pdf">open the original calendar PDF</a>.</p></noscript>
+ <noscript><p>Enable JavaScript to browse this calendar.</p></noscript>
  <p id="load-error" class="error" role="alert" hidden></p>
  <div id="app" hidden>
   <div class="toolbar">
@@ -288,7 +316,7 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
   </section>
   <p class="notice" id="cycle-notice" hidden></p>
   <p class="error" id="progress-error" role="alert" hidden></p>
-  <p class="calendar-note">Tap a day for details or to mark it done. <span><b class="done-key">✓</b> Done</span></p>
+  <div class="calendar-note"><span>Tap a day for details.</span><div class="calendar-key"><span><i class="start-key cycle"></i>Cycle start</span><span><i class="start-key section"></i>Perek 1</span><span><b class="done-key">✓</b> Done</span></div></div>
 
  </div>
  <details class="options" id="options">
@@ -300,18 +328,18 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
   <div class="option-buttons"><button id="export-progress" type="button">Save progress backup</button><button id="import-progress" type="button">Restore progress</button><input id="progress-file" type="file" accept=".json,application/json" hidden></div>
   <div class="option-buttons"><button id="download" type="button">Download calendar (.ics)</button><button id="copy-link" type="button">Copy date link</button><button id="print" type="button">Print month</button></div>
   <p>Import the .ics file into Apple Calendar, Google Calendar, Outlook, or another calendar app. It includes all 377 readings as all-day events, without personal checkmarks. This is a one-time import, with no automatic updates or reminders.</p>
-  <p>Dates follow the printed calendar. Hebrew dates are the daytime dates beside each reading; these are not timed sunset events.</p>
+  <p>Entries are all-day learning assignments. Hebrew dates are daytime labels; these are not timed sunset events.</p>
  </details>
  <p id="status" class="status" role="status"></p>
- <p class="source">From your <a href="/rambam/cycle-47.pdf" target="_blank" rel="noopener">original Cycle 47 calendar (PDF)</a>. The PDF’s 339 readings are preserved. Earlier dates from December 1, 2026 through January 7, 2027 use the <a href="https://www.hebcal.com/learning/rambam3" target="_blank" rel="noopener">Hebcal three-chapter schedule</a>, with matching abbreviated Hebrew titles. Cycles 46 and 47 are included.<small>The PDF credits Chabad.org / Hebcal for the daily schedule and uses abbreviated Hebrew section titles.</small></p>
- <div class="print-heading"><h1>Rambam Yomi · 3 chapters a day</h1><h2 id="print-title"></h2><p id="print-source"></p></div>
+
+ <div class="print-heading"><h1>Rambam Yomi · 3 chapters a day</h1><h2 id="print-title"></h2></div>
  <table class="print-month"><thead><tr><th>Date</th><th>Hebrew date</th><th>Daily learning</th></tr></thead><tbody id="print-rows"></tbody></table>
 </main>
 </div>
 <dialog id="day-dialog" aria-labelledby="selected-date">
  <div class="dialog-top"><p id="lesson-label">Daily learning</p><button type="button" id="close-day" aria-label="Close daily learning" autofocus>×</button></div>
  <section class="lesson">
-  <div aria-live="polite" aria-atomic="true"><h2 id="selected-date"></h2><p id="hebrew-date" class="hebrew-date" lang="he" dir="rtl"></p><div class="reading" id="reading" lang="he" dir="rtl"></div><p class="day-number" id="day-number"></p><p class="lesson-english" id="lesson-english"></p><p class="lesson-source" id="lesson-source"></p></div>
+  <div aria-live="polite" aria-atomic="true"><h2 id="selected-date"></h2><p id="hebrew-date" class="hebrew-date" lang="he" dir="rtl"></p><div id="day-milestones" class="day-milestones" hidden></div><div class="reading" id="reading" lang="he" dir="rtl"></div><p class="day-number" id="day-number"></p><p class="lesson-english" id="lesson-english"></p></div>
   <button type="button" class="mark-done" id="mark-done" aria-pressed="false">Mark done</button>
   <p class="save-note" id="save-note">Saved on this browser.</p>
   <p class="error" id="dialog-error" role="alert" hidden></p>
@@ -4221,8 +4249,25 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
   entries=[...earlier.entries.map(e=>({...e,source:'hebcal'})),...pdf.entries.map(e=>({...e,cycle:47,english:earlier.pdfEnglish[e.date],source:'pdf'}))];
   if(entries.some((e,i)=>e.date!==new Date(Date.parse('2026-12-01T12:00Z')+i*DAY).toISOString().slice(0,10)))throw new Error('Calendar gap');
  }catch{
-  $('load-error').textContent='The calendar could not load. Please reload, or use the original PDF below.';
+  $('load-error').textContent='The calendar could not load. Please reload and try again.';
   $('load-error').hidden=false;$('options').hidden=true;return;
+ }
+ const introductionNames=new Set(['Transmission of the Oral Law','Positive Mitzvot','Negative Mitzvot','Overview of Mishneh Torah Contents']);
+ function sectionStarts(entry){
+  const parts=entry.english.split(/(?<=\d),\s*/);
+  return parts.flatMap((part,index)=>{
+   const match=part.match(/^(.*) (\d+(?::\d+)?(?:-\d+(?::\d+)?)?)$/);
+   if(!match||introductionNames.has(match[1])||!/^1(?:-|$)/.test(match[2]))return [];
+   const words=entry.reading.length===parts.length?entry.reading[index]:entry.reading.join(' ');
+   const title=words.match(/^(.*?)\s+א׳(?:־[א-ת׳״]+)?$/);
+   return [{name:match[1],title:title?title[1]:match[1]}];
+  });
+ }
+ entries=entries.map(e=>({...e,cycleStart:e.english==='Transmission of the Oral Law 1-45',sectionStarts:sectionStarts(e)}));
+ function decorateStarts(button,e){
+  button.classList.toggle('cycle-start',e.cycleStart);button.classList.toggle('section-start',e.sectionStarts.length>0);
+  if(e.cycleStart)button.title='Cycle '+e.cycle+' begins';
+  else if(e.sectionStarts.length)button.title='Perek 1 begins: '+e.sectionStarts.map(part=>part.title).join(', ');
  }
  const byDate=new Map(entries.map((e,i)=>[e.date,{...e,index:i}]));
  const months=[...new Set(entries.map(e=>e.date.slice(0,7)))],years=[...new Set(months.map(m=>m.slice(0,4)))];
@@ -4300,8 +4345,10 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
   const e=byDate.get(selected);$('selected-date').textContent=dayFormat.format(asDate(selected));$('lesson-label').textContent=selected===todayKey()?"Today’s learning":'Daily learning';
   $('hebrew-date').textContent=e.hebrew+' '+e.hebrewYear;$('reading').replaceChildren(...e.reading.map(line=>node('p',line)));
   $('day-number').textContent='Cycle '+e.cycle+' · 3 chapters a day';$('lesson-english').textContent=e.english;
-  const source=node('a',e.source==='pdf'?'Your original Cycle 47 PDF':'Hebcal published daily schedule');source.href=e.source==='pdf'?'/rambam/cycle-47.pdf':earlier.sourceUrl;source.target='_blank';source.rel='noopener';
-  $('lesson-source').replaceChildren(node('span','Source: '),source);
+  const milestones=[];
+  if(e.cycleStart)milestones.push(node('p','Cycle '+e.cycle+' begins','milestone-pill cycle'));
+  for(const part of e.sectionStarts){const badge=node('p',undefined,'milestone-pill section'),title=node('bdi',part.title);title.dir='rtl';title.lang='he';badge.append(node('span','New section: '),title,node('span',' · Perek 1'));milestones.push(badge);}
+  $('day-milestones').replaceChildren(...milestones);$('day-milestones').hidden=milestones.length===0;
   $('previous-day').disabled=e.index===0;$('next-day').disabled=e.index===entries.length-1;
   if(document.activeElement!==$('jump-date'))$('jump-date').value=selected;
   const today=todayKey();$('cycle-notice').hidden=today>=entries[0].date&&today<=entries.at(-1).date;
@@ -4317,7 +4364,7 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
  dialog.addEventListener('cancel',event=>{event.preventDefault();closeDay();});
  dialog.addEventListener('close',()=>{writeUrl();const button=document.querySelector('#calendar-months button[data-date="'+selected+'"]');if(button?.getClientRects().length){button.focus({preventScroll:true});button.scrollIntoView({block:'nearest'});}});
  for(const[id,step]of [['previous-day',-1],['next-day',1]])$(id).addEventListener('click',()=>{const e=entries[byDate.get(selected).index+step];if(e)selectDate(e.date);});
- function labelFor(e){return dayFormat.format(asDate(e.date))+', '+e.hebrew+', '+e.reading.join(' ');}
+ function labelFor(e){return dayFormat.format(asDate(e.date))+', '+e.hebrew+', '+e.reading.join(' ')+(e.cycleStart?', Cycle '+e.cycle+' begins':'')+(e.sectionStarts.length?', Perek 1 begins: '+e.sectionStarts.map(part=>part.name).join(', '):'');}
  function buildMonths(){
   for(const key of months){
    const[y,m]=key.split('-').map(Number),first=new Date(y,m-1,1,12),total=new Date(y,m,0,12).getDate(),weeks=Math.ceil((first.getDay()+total)/7);
@@ -4329,7 +4376,7 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
    for(let day=1;day<=total;day++){
     const date=new Date(y,m-1,day,12),dateKey=iso(date),e=byDate.get(dateKey),button=node('button',undefined,'day'+(date.getDay()===6?' shabbos':''));button.type='button';button.disabled=!e;
     if(e){
-     button.dataset.date=dateKey;button.dataset.label=labelFor(e);button.classList.toggle('boundary',dateKey===pdf.start||dateKey===pdf.end);
+     button.dataset.date=dateKey;button.dataset.label=labelFor(e);decorateStarts(button,e);
      const dates=node('span',undefined,'cell-date'),greg=node('span',undefined,'greg-wrap');greg.append(node('span',String(day),'greg-day'),node('span','✓','done-mark'));greg.lastChild.hidden=true;greg.lastChild.setAttribute('aria-hidden','true');
      const heb=node('span',e.hebrew,'hebrew-day');heb.lang='he';heb.dir='rtl';dates.append(greg,heb);
      const reading=node('span',undefined,'cell-reading');reading.lang='he';reading.dir='rtl';reading.append(...e.reading.map(line=>node('span',line)));button.append(dates,reading);
@@ -4356,7 +4403,7 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
   document.querySelectorAll('#calendar-months button[data-date]').forEach(button=>{button.setAttribute('aria-pressed',String(button.dataset.date===selected));if(button.dataset.date===todayKey())button.setAttribute('aria-current','date');else button.removeAttribute('aria-current');});
   $('month-list').hidden=view!=='list';
   if(view==='list'){
-   const rows=inMonth.map(e=>{const d=asDate(e.date),row=node('button',undefined,'list-day'+(d.getDay()===6?' shabbos':''));row.type='button';row.dataset.date=e.date;row.dataset.label=labelFor(e);row.setAttribute('aria-pressed',String(e.date===selected));
+   const rows=inMonth.map(e=>{const d=asDate(e.date),row=node('button',undefined,'list-day'+(d.getDay()===6?' shabbos':''));row.type='button';row.dataset.date=e.date;row.dataset.label=labelFor(e);decorateStarts(row,e);row.setAttribute('aria-pressed',String(e.date===selected));
     const label=node('span',d.toLocaleDateString('en-US',{month:'short',day:'numeric'}),'list-date');label.append(node('small',d.getDay()===6?'Shabbos':d.toLocaleDateString('en-US',{weekday:'long'})));const heb=node('small',e.hebrew);heb.dir='rtl';heb.lang='he';label.append(heb,node('span','✓','done-mark'));
     const lesson=node('span',undefined,'list-lesson');lesson.dir='rtl';lesson.lang='he';lesson.append(...e.reading.map(line=>node('span',line)));row.append(label,lesson);return row;});$('month-list').replaceChildren(...rows);
   }
@@ -4364,7 +4411,7 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
   if($('month-select').dataset.year!==year){const available=months.filter(m=>m.startsWith(year));$('month-select').replaceChildren(...available.map(m=>{const option=node('option',monthFormat.format(asDate(m+'-01')));option.value=m;return option;}));$('month-select').dataset.year=year;}
   if(document.activeElement!==$('month-select'))$('month-select').value=key;
   $('print-title').textContent=monthFormat.format(asDate(key+'-01'));
-  $('print-source').textContent=inMonth.some(e=>e.source==='hebcal')?'Sources: Hebcal Daily Rambam (earlier dates); supplied Cycle 47 PDF (from January 8, 2027).':'From Rambam_Yomi_Cycle_47_Calendar.pdf';
+
   $('print-rows').replaceChildren(...inMonth.map(e=>{const tr=node('tr');tr.append(node('td',asDate(e.date).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})),node('td',e.hebrew+' '+e.hebrewYear),node('td',e.reading.join('\n')));tr.children[1].lang=tr.lastChild.lang='he';return tr;}));
   renderProgress();scheduleFit();
  }
@@ -4404,27 +4451,10 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
   });
  }
  let fitFrame=0;
- const safe=node('div');safe.style.cssText='position:fixed;visibility:hidden;pointer-events:none;padding-bottom:env(safe-area-inset-bottom);';document.body.append(safe);
  function scheduleFit(){cancelAnimationFrame(fitFrame);fitFrame=requestAnimationFrame(fitReader);}
  function fitReader(){
-  if(view==='month'){
-   const card=$('month-'+months[monthIndex]),grid=card.querySelector('.days'),weeks=Number(grid.style.getPropertyValue('--cal-weeks'));
-   const vh=window.visualViewport?.height||innerHeight,top=Math.max(0,reader.getBoundingClientRect().top),safeBottom=parseFloat(getComputedStyle(safe).paddingBottom)||0;
-   const chrome=$('reader-chrome').offsetHeight+card.querySelector('.weekdays').offsetHeight+11,space=Math.max(100,vh-top-safeBottom-35),preferred=Math.min(128,Math.max(72,card.clientWidth*1.35/7));
-   const height=Math.min(space,chrome+weeks*preferred);reader.style.setProperty('--cal-reader-height',height+'px');reader.style.setProperty('--cal-reader-space',space+'px');reader.style.setProperty('--cal-reader-chrome',chrome+'px');reader.style.setProperty('--cal-reader-cell',(height-chrome)/weeks+'px');
-   $('calendar-months').classList.toggle('hide-facts',(height-chrome)/weeks<44);
-  }
-  fitLabels();
- }
- function fitLabels(){
-  if(view==='list')return;
-  document.querySelectorAll('.calendar-month:not([hidden]) .cell-reading').forEach(label=>{
-   label.style.fontSize='';label.style.visibility='';if(!label.clientHeight)return;
-   let size=parseFloat(getComputedStyle(label).fontSize);
-   const over=()=>label.scrollHeight>label.clientHeight+1||[...label.children].some(child=>child.scrollWidth>label.clientWidth+1);
-   while(size>7&&over()){size=Math.max(7,size-.25);label.style.fontSize=size+'px';}
-   if(over())label.style.visibility='hidden';
-  });
+  reader.style.removeProperty('--cal-reader-height');$('calendar-months').classList.remove('hide-facts');
+  document.querySelectorAll('.cell-reading').forEach(label=>{label.style.fontSize='';label.style.visibility='';});
  }
  window.addEventListener('resize',scheduleFit);window.addEventListener('orientationchange',scheduleFit);window.visualViewport?.addEventListener('resize',scheduleFit);
  if(window.ResizeObserver){let width=0;new ResizeObserver(()=>{const next=Math.round(reader.getBoundingClientRect().width);if(next!==width){width=next;scheduleFit();}}).observe(reader);}
@@ -4435,7 +4465,7 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
   const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//CJ Portal//Rambam Yomi//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:Rambam Yomi - 3 Chapters'];
   const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z$/,'Z');
   for(const e of entries){const end=new Date(Date.parse(e.date+'T12:00Z')+DAY).toISOString().slice(0,10).replace(/-/g,'');
-   const description=e.hebrew+' '+e.hebrewYear+'\n'+e.reading.join('\n')+'\nCycle '+e.cycle+', three chapters a day. All-day reading, not a sunset reminder.\nSource: '+(e.source==='pdf'?'https://tools.cjaffa.com/rambam/cycle-47.pdf':earlier.sourceUrl);
+   const description=e.hebrew+' '+e.hebrewYear+'\n'+e.reading.join('\n')+'\nCycle '+e.cycle+', three chapters a day. All-day reading, not a sunset reminder.';
    lines.push('BEGIN:VEVENT','UID:rambam-'+e.cycle+'-'+e.date+'@tools.cjaffa.com','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+e.date.replace(/-/g,''),'DTEND;VALUE=DATE:'+end,'SUMMARY:'+escapeICS('Rambam: '+e.reading.join(' ')),'DESCRIPTION:'+escapeICS(description),'URL:https://tools.cjaffa.com/rambam/?date='+e.date+'&detail=1','TRANSP:TRANSPARENT','END:VEVENT');}
   lines.push('END:VCALENDAR');return lines.map(foldICS).join('\r\n')+'\r\n';
  }

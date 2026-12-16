@@ -38,7 +38,10 @@ reading, including all chapter ranges, must match an equivalent published 2027
 reading before reusing the PDF's abbreviated Hebrew label. No date-offset
 extrapolation is used. Earlier Hebrew dates use ICU, checked independently
 against the birthday tool's calendar engine. The original 339 PDF entries stay
-unchanged. Each day names its actual source.
+unchanged. The user clarified that ChatGPT generated the supplied PDF and does
+not want references to it in the product. Retain these internal provenance
+records, but do not restore source footers, day source links, print attribution
+or PDF references in calendar downloads.
 
 ## Layout and navigation
 
@@ -46,19 +49,30 @@ The user supplied `COMPACT-CALENDAR-STYLE-AND-SCROLL-HANDOFF.md` from the
 zmanim-tool congregation calendar. This port follows its cream `#faf7f0`, navy
 `#142b46`, restrained gold selection, white cells, Shabbos tint and circular
 navy Today badge. Month is the default compact view. English numbers are at the
-top, whole-word Hebrew readings in the middle, and Hebrew dates at bottom right.
-Tap a day for its full Hebrew/English reading, source, previous/next day and
+top, whole-word Hebrew readings in the middle, and Hebrew dates at the bottom.
+The user subsequently asked to center all of this information in each box;
+the done checkmark stays in a corner. Tap a day for its full Hebrew/English reading, previous/next day and
 explicit Mark done toggle. Native dialogs scroll internally. Year is an optional
 three-column overview with navy month strips resembling the PDF; it reflows to
 two or one column. List remains available.
 
-The month fits measured chrome and actual week rows into the visual viewport,
-with safe-area allowance. Preferred row size is
-`min(128, max(72, width * 1.35 / 7))`, without a fixed minimum on short screens.
-The `--cal-reader-*` and `--cal-weeks` variables control equal rows. Refit on
-render, fonts, window/visual viewport resize and container width changes without
-moving selection. Shrink whole words; hide facts from a grid that is too short,
-retaining the full reading in its dialog.
+The user's latest instruction prioritizes full readable information over fitting
+the month into one viewport. This supersedes the handoff's compact-height rule.
+Rows start at 96px and grow to fit their contents; the page scrolls vertically,
+including in short landscape windows. Reading fonts respond to width (10px to
+14px), but JavaScript never shrinks or hides a reading to fit a cell. Keep whole
+Hebrew words, normal line wrapping, centered dates/text and no horizontal page
+overflow. Resizing and font loading must preserve the selection and focused drafts.
+
+Gold marks the true cycle beginning (January 8, 2027), not the first date in the
+displayed range or the final day. Purple marks a new section whose published
+chapter reference begins at Perek 1. Exclude the four introductory lists, and
+do not mistake Perek 10 or 11 for Perek 1. Parse book names containing commas
+without splitting them. Mixed readings must flag a new section even when that
+day finishes the preceding one. All 91 such days across the saved range carry
+the class in Month/Year/List and name the new section in the day details. The
+legend, tooltip and accessible label explain both colors. Keep the Shabbos tint
+and the independent green done checkmark.
 
 Month swipes require `max(45px, 15% of width)`, 1.4 horizontal dominance and at
 most 1200ms. Prevent competing gestures only after a clearly horizontal 10px

@@ -8,9 +8,11 @@ Poppler checks the pinned PDF against all 339 transcribed dates, Hebrew dates
 and exact readings. Node checks the 38 earlier entries against the pinned
 published .ics, all 377 continuous dates, original PDF equivalence, source hashes,
 split-section examples and two independent Hebrew calendar engines. Chromium
-covers the supplied compact-calendar guide sizes, measured month/row bounds,
-whole Hebrew words, short landscape facts, Month/Year/List, daily dialogs, source
-labels, retained selection, real touch swipes, trackpad inertia across month DOMs,
+covers the supplied calendar guide sizes, measured row bounds, centered content,
+whole Hebrew words and fully visible readings at normal sizes in short landscape,
+Month/Year/List, cycle/Perek 1 markers including mixed readings and names containing
+commas, no PDF references in the product/exports, retained selection, real touch
+swipes, trackpad inertia across month DOMs,
 keyboard navigation, bounds and focused drafts at midnight. Progress checks
 include explicit mark/unmark, persistence, cross-tab concurrency and focused
 drafts, full backups, Cancel-focused merge confirmation, malformed/invalid imports,

@@ -210,8 +210,13 @@ fields and the other person's latest values from another open tab. See
 checkmarks. Read its README before changing data or progress. All 339 Cycle 47
 PDF readings stay unchanged; 38 pinned Hebcal readings extend the start to
 December 1, 2026 as the user requested, with no offset-based extrapolation.
-The compact month follows the user's shul calendar style/scrolling guide: cream,
-navy, gold selection, Shabbos tint, viewport-fitted rows and whole Hebrew words.
+The month follows the user's shul calendar palette and gestures: cream, navy,
+gold selection and Shabbos tint. Their latest instruction overrides viewport
+fitting: center dates/readings, let rows grow and scroll, never shrink/hide learning.
+Gold marks the true cycle start; purple marks a new section at Perek 1, including
+mixed readings. Preserve complete names containing commas and exclude intro lists.
+Do not show PDF/source attribution in the UI, printing or calendar downloads;
+the user says ChatGPT generated that PDF. Keep the pinned internal provenance.
 Year remains an optional PDF-like overview. Tapping a day opens details and an
 explicit Mark done toggle. Never mark from time or browsing. Progress uses
 `cjRambamProgressV1`, validated dates, latest-record writes, a Web Lock, cross-tab

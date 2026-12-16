@@ -12,10 +12,11 @@ const browser=await launch({headless:true});
 function watch(p){p.setDefaultTimeout(12000);p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error')errors.push(m.text());});p.on('response',r=>{if(r.url().startsWith(BASE+'/')&&r.status()>=400)errors.push(r.status()+' '+r.url());});}
 async function fits(p,compact=true){
  const m=await p.locator('body').evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,viewport:visualViewport.height,rect:document.querySelector('#calendar-reader').getBoundingClientRect().toJSON(),outside:[...document.querySelectorAll('button:enabled,a,input,select')].filter(e=>e.getClientRects().length&&(e.getBoundingClientRect().right>innerWidth+.5||e.getBoundingClientRect().left<-.5)).map(e=>e.id||e.textContent)}));
- assert.equal(m.scroll,m.width);assert.deepEqual(m.outside,[]);if(compact)assert.ok(m.rect.bottom<=m.viewport+1,'Full month fits '+m.width+'px: '+JSON.stringify(m));
+ assert.equal(m.scroll,m.width);assert.deepEqual(m.outside,[]);
  const spill=await p.locator('.calendar-month:visible').evaluateAll(cards=>cards.filter(card=>card.querySelector('.days').getBoundingClientRect().bottom>card.getBoundingClientRect().bottom+1).map(card=>card.dataset.month));assert.deepEqual(spill,[],'Day rows stay inside each month');
- const labels=await p.locator('.calendar-month:not([hidden]) .cell-reading').evaluateAll(nodes=>nodes.filter(e=>getComputedStyle(e).visibility!=='hidden').map(e=>({whole:getComputedStyle(e).wordBreak==='normal'&&getComputedStyle(e).overflowWrap==='normal',fits:e.scrollHeight<=e.clientHeight+1&&[...e.children].every(c=>c.scrollWidth<=e.clientWidth+1)})));
- assert.ok(labels.every(x=>x.whole&&x.fits),'Visible Hebrew labels fit as whole words');
+ const labels=await p.locator('.calendar-month:not([hidden]) .cell-reading').evaluateAll(nodes=>nodes.filter(e=>e.getClientRects().length).map(e=>({whole:getComputedStyle(e).wordBreak==='normal'&&getComputedStyle(e).overflowWrap==='normal',visible:getComputedStyle(e).visibility==='visible',normalSize:parseFloat(getComputedStyle(e).fontSize)>=10&&!e.style.fontSize,fits:e.scrollHeight<=e.clientHeight+1&&[...e.children].every(c=>c.scrollWidth<=e.clientWidth+1)})));
+ assert.ok(labels.every(x=>x.whole&&x.visible&&x.normalSize&&x.fits),'Every reading stays visible at its normal size, with whole Hebrew words');
+ const alignment=await p.locator('.calendar-month:visible .day:enabled').evaluateAll(days=>days.every(day=>['.greg-day','.hebrew-day','.cell-reading'].every(selector=>{const a=day.getBoundingClientRect(),b=day.querySelector(selector).getBoundingClientRect();return Math.abs((a.left+a.right-b.left-b.right)/2)<1.5;})));assert.ok(alignment,'Dates and learning are centered in every box');
 }
 async function closeDay(p){if(await p.locator('#day-dialog').count()&&await p.locator('#day-dialog').getAttribute('open')!==null)await p.getByRole('button',{name:'Close daily learning'}).click();}
 async function options(p){await closeDay(p);if(!await p.locator('#download').isVisible())await p.locator('#options summary').click();}
@@ -32,7 +33,7 @@ function checkICS(text){
   const uid=event.match(/UID:([^\r]+)/)[1];assert.equal(uid,'rambam-'+e.cycle+'-'+e.date+'@tools.cjaffa.com');uids.add(uid);
   assert.equal(unescape(event.match(/SUMMARY:([^\r]+)/)[1]),'Rambam: '+e.reading.join(' '));assert.ok(!event.includes('VALARM'));
  }
- assert.equal(uids.size,377);assert.ok(!unfolded.includes(KEY));assert.ok(!unfolded.includes('Done'));return unfolded;
+ assert.equal(uids.size,377);assert.ok(!unfolded.includes(KEY));assert.ok(!unfolded.includes('Done'));assert.ok(!/\.pdf|Source:/i.test(unfolded));return unfolded;
 }
 try{
  const c=await browser.newContext({viewport:{width:393,height:852},reducedMotion:'reduce',timezoneId:'America/New_York',acceptDownloads:true});
@@ -40,8 +41,13 @@ try{
  assert.equal(await p.locator('#month-title').textContent(),'December 2026');assert.equal(await p.locator('#grid-view').getAttribute('aria-pressed'),'true');
  assert.deepEqual(JSON.parse(await p.locator('#schedule-data').textContent()),pdf);assert.deepEqual(JSON.parse(await p.locator('#earlier-data').textContent()),earlier);
  assert.equal(await p.locator('button.day:enabled').count(),377);assert.equal(await p.evaluate(key=>localStorage.getItem(key),KEY),null);
+ assert.equal(await p.locator('.day.cycle-start').count(),1);assert.equal(await p.locator('.day.cycle-start').getAttribute('data-date'),'2027-01-08');
+ assert.equal(await p.locator('.day.section-start').count(),91);
+ for(const date of ['2026-12-03','2026-12-08','2027-01-12','2027-01-15','2027-02-02','2027-02-13','2027-03-04'])assert.ok(await p.locator('.day[data-date="'+date+'"]').evaluate(e=>e.classList.contains('section-start')));
+ for(const date of ['2026-12-01','2027-01-08','2027-01-09','2027-01-11','2027-02-01','2027-12-12'])assert.ok(!await p.locator('.day[data-date="'+date+'"]').evaluate(e=>e.classList.contains('section-start')));
+ assert.equal(await p.locator('a[href$=".pdf"],#lesson-source,.source').count(),0);assert.ok(!(await p.locator('body').innerText()).includes('PDF'));
  assert.equal(await p.locator('.day[aria-current=date]').getAttribute('data-date'),'2026-12-16');assert.equal(await p.locator('#previous-month').isDisabled(),true);
- await p.locator('.day[data-date="2026-12-16"]').click();assert.deepEqual(await p.locator('#reading p').allTextContents(),['סנהדרין','י״ג־ט״ו']);assert.match(await p.locator('#lesson-english').textContent(),/Sanhedrin.*13-15/);assert.match(await p.locator('#lesson-source').textContent(),/Hebcal/);
+ await p.locator('.day[data-date="2026-12-16"]').click();assert.deepEqual(await p.locator('#reading p').allTextContents(),['סנהדרין','י״ג־ט״ו']);assert.match(await p.locator('#lesson-english').textContent(),/Sanhedrin.*13-15/);assert.ok(!await p.locator('#day-milestones').isVisible());
  await mark(p);assert.equal(await p.locator('#progress-count').textContent(),'1 / 377 done');assert.ok(await p.locator('.day[data-date="2026-12-16"]').evaluate(e=>e.classList.contains('is-done')));
  await closeDay(p);assert.equal(await p.evaluate(()=>document.activeElement.dataset.date),'2026-12-16');await p.reload();assert.equal(await p.locator('#progress-count').textContent(),'1 / 377 done');
  await p.locator('.day[data-date="2026-12-16"]').click();await mark(p,false);assert.equal(await p.locator('#progress-count').textContent(),'0 / 377 done');await mark(p);await closeDay(p);
@@ -53,18 +59,18 @@ try{
  await p.setViewportSize({width:375,height:640});await p.locator('#next-month').click();assert.equal(await p.locator('#month-title').textContent(),'January 2027');
  await p.waitForTimeout(100);await fits(p);assert.equal(await p.locator('#month-2027-01 .days').evaluate(e=>e.style.getPropertyValue('--cal-weeks')),'6');
  const selected=await p.locator('.day[aria-pressed=true]').getAttribute('data-date');assert.equal(selected,'2027-01-16');
- await p.setViewportSize({width:844,height:390});await p.waitForTimeout(100);await fits(p);assert.ok(await p.locator('#calendar-months').evaluate(e=>e.classList.contains('hide-facts')));
+ await p.setViewportSize({width:844,height:390});await p.waitForTimeout(100);await fits(p);assert.ok(!await p.locator('#calendar-months').evaluate(e=>e.classList.contains('hide-facts')));assert.ok(await p.locator('#calendar-reader').evaluate(e=>e.getBoundingClientRect().height>innerHeight),'A short screen scrolls instead of hiding readings');
  await p.setViewportSize({width:393,height:852});await p.waitForTimeout(100);await p.locator('.day[data-date="2027-01-08"]').click();
- assert.deepEqual(await p.locator('#reading p').allTextContents(),['הקדמת הרמב״ם']);assert.match(await p.locator('#lesson-source').textContent(),/original Cycle 47 PDF/);await closeDay(p);
+ assert.deepEqual(await p.locator('#reading p').allTextContents(),['הקדמת הרמב״ם']);assert.match(await p.locator('#day-milestones').textContent(),/Cycle 47 begins/);await closeDay(p);
  await p.locator('#year-view').click();assert.equal(await p.locator('.calendar-month:visible').count(),12);await fits(p,false);await p.setViewportSize({width:1440,height:900});
  assert.equal(await p.locator('#calendar-months').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length),3);await p.waitForTimeout(120);await fits(p,false);
  await p.screenshot({path:path.join(tmp,'year-1440.png'),fullPage:true});
  await p.reload();assert.equal(await p.locator('#year-view').getAttribute('aria-pressed'),'true');
  await p.locator('#list-view').click();assert.equal(await p.locator('.list-day').count(),31);await p.locator('.list-day[data-date="2027-01-15"]').click();
- assert.deepEqual(await p.locator('#reading p').allTextContents(),['יסודי התורה י׳','דעות א׳־ב׳']);await closeDay(p);await p.locator('#grid-view').click();
+ assert.deepEqual(await p.locator('#reading p').allTextContents(),['יסודי התורה י׳','דעות א׳־ב׳']);assert.equal(await p.locator('#day-milestones .section').count(),1);assert.match(await p.locator('#day-milestones').textContent(),/דעות.*Perek 1/);await closeDay(p);await p.locator('#grid-view').click();
  await p.locator('#today').click();assert.equal(await p.locator('#month-title').textContent(),'December 2026');assert.equal(await p.locator('.day[aria-pressed=true]').getAttribute('data-date'),'2026-12-16');
  await options(p);await p.locator('#jump-date').fill('2026-11-30');await p.locator('#date-form button').click();assert.ok(await p.locator('#date-error').isVisible());
- await p.locator('#jump-date').fill('2027-03-04');await p.locator('#date-form button').click();assert.deepEqual(await p.locator('#reading p').allTextContents(),['חמץ ומצה ח׳ + הגדה','שופר סוכה ולולב א׳־ב׳']);await closeDay(p);
+ await p.locator('#jump-date').fill('2027-03-04');await p.locator('#date-form button').click();assert.deepEqual(await p.locator('#reading p').allTextContents(),['חמץ ומצה ח׳ + הגדה','שופר סוכה ולולב א׳־ב׳']);assert.match(await p.locator('#day-milestones').textContent(),/שופר סוכה ולולב.*Perek 1/);await closeDay(p);
  // Cross-tab changes preserve focused drafts and merge distinct completed dates.
  await p.locator('#jump-date').fill('2027-08-04');await p.locator('#jump-date').focus();
  const other=await c.newPage();watch(other);await openDate(other,'2026-12-01');await mark(other);
@@ -74,9 +80,9 @@ try{
  await other.close();await options(p);const backup=await download(p,'export-progress'),saved=JSON.parse(backup.text);assert.equal(backup.name,'Rambam-progress.json');assert.equal(saved.done.length,4);
  const ics=await download(p,'download');assert.equal(ics.name,'Rambam-Yomi-2026-2027.ics');checkICS(ics.text);
  await p.evaluate(()=>{Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:()=>Promise.reject(new Error('Denied'))}});});await p.locator('#copy-link').click();await p.locator('#status a').waitFor();await fits(p);assert.ok((await p.locator('#status a').getAttribute('href')).endsWith('detail=1'));
- // A real print PDF retains all readings in the chosen month and correct sources.
+ // A real print PDF retains all readings without provenance text in the product.
  await p.goto(BASE+'/rambam/?date=2027-03-04');await p.emulateMedia({media:'print'});assert.equal(await p.locator('#print-rows tr').count(),31);assert.ok(await p.locator('.print-month').isVisible());assert.ok(!await p.locator('#app').isVisible());
- await p.pdf({path:path.join(tmp,'march.pdf'),preferCSSPageSize:true});const text=execFileSync('pdftotext',['-layout',path.join(tmp,'march.pdf'),'-'],{encoding:'utf8'});assert.equal([...text.matchAll(/\bMar\s+\d{1,2}\b/g)].length,31);assert.ok(!text.includes('Mark done'));await p.emulateMedia({media:'screen'});
+ await p.pdf({path:path.join(tmp,'march.pdf'),preferCSSPageSize:true});const text=execFileSync('pdftotext',['-layout',path.join(tmp,'march.pdf'),'-'],{encoding:'utf8'});assert.equal([...text.matchAll(/\bMar\s+\d{1,2}\b/g)].length,31);assert.ok(!text.includes('Mark done'));assert.ok(!/PDF|Source:/i.test(text));await p.emulateMedia({media:'screen'});
  await c.close();
  // Backup restore is explicit, merges existing checkmarks, and rejects bad files.
  const restore=await browser.newPage({viewport:{width:375,height:667},reducedMotion:'reduce',acceptDownloads:true});watch(restore);await openDate(restore,'2027-01-08');await mark(restore);await options(restore);
