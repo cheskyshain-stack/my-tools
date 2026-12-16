@@ -212,9 +212,16 @@ PDF readings stay unchanged; 38 pinned Hebcal readings extend the start to
 December 1, 2026 as the user requested, with no offset-based extrapolation.
 The month follows the user's shul calendar palette and gestures: cream, navy,
 gold selection and Shabbos tint. Their latest instruction overrides viewport
-fitting: center dates/readings, let rows grow and scroll, never shrink/hide learning.
-Gold marks the true cycle start; purple marks a new section at Perek 1, including
+fitting: center readings, never hide learning, and allow scrolling if needed.
+English dates stay top left and Hebrew dates bottom right, as the user clarified.
+Their latest reference uses compact 72px rows and smaller bold reading text;
+only fuller days grow beyond that base. Preserve the June 2027 screenshot's density.
+Gold marks the true cycle start. New sections at Perek 1 use only a subtle plum
+color on the section name, with no purple stripe or shaded box, including
 mixed readings. Preserve complete names containing commas and exclude intro lists.
+Done buttons and checkmarks use navy, not green. Keep text contrast in both
+states, including hover/active after touch; completed buttons stay pale blue/navy.
+Outside clicks/taps dismiss the daily dialog like X/Escape without changing progress.
 Do not show PDF/source attribution in the UI, printing or calendar downloads;
 the user says ChatGPT generated that PDF. Keep the pinned internal provenance.
 Year remains an optional PDF-like overview. Tapping a day opens details and an

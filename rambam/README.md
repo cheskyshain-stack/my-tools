@@ -50,29 +50,38 @@ zmanim-tool congregation calendar. This port follows its cream `#faf7f0`, navy
 `#142b46`, restrained gold selection, white cells, Shabbos tint and circular
 navy Today badge. Month is the default compact view. English numbers are at the
 top, whole-word Hebrew readings in the middle, and Hebrew dates at the bottom.
-The user subsequently asked to center all of this information in each box;
-the done checkmark stays in a corner. Tap a day for its full Hebrew/English reading, previous/next day and
+The user clarified that only the Rambam reading should be centered. English
+numbers stay at top left, Hebrew dates at bottom right, and the done checkmark
+in a corner. Tap a day for its full Hebrew/English reading, previous/next day and
 explicit Mark done toggle. Native dialogs scroll internally. Year is an optional
 three-column overview with navy month strips resembling the PDF; it reflows to
 two or one column. List remains available.
 
 The user's latest instruction prioritizes full readable information over fitting
 the month into one viewport. This supersedes the handoff's compact-height rule.
-Rows start at 96px and grow to fit their contents; the page scrolls vertically,
-including in short landscape windows. Reading fonts respond to width (10px to
-14px), but JavaScript never shrinks or hides a reading to fit a cell. Keep whole
-Hebrew words, normal line wrapping, centered dates/text and no horizontal page
+The user then preferred the earlier compact spacing and supplied a June 2027
+screenshot as the reference. Rows start at 72px and grow only when their full
+contents need it. Reading text is smaller and bold (9px to 11px depending on
+width), with tighter line spacing. The page can scroll vertically in short
+windows; JavaScript never shrinks or hides a reading to fit a cell. Keep whole
+Hebrew words, normal line wrapping, centered readings and no horizontal page
 overflow. Resizing and font loading must preserve the selection and focused drafts.
 
 Gold marks the true cycle beginning (January 8, 2027), not the first date in the
-displayed range or the final day. Purple marks a new section whose published
+displayed range or the final day. The user asked for a subtle new-section cue:
+only the new section's name changes to muted plum, without a purple stripe or
+shaded day. The same inline treatment appears in Month/Year/List and details.
+This marks a new section whose published
 chapter reference begins at Perek 1. Exclude the four introductory lists, and
 do not mistake Perek 10 or 11 for Perek 1. Parse book names containing commas
 without splitting them. Mixed readings must flag a new section even when that
 day finishes the preceding one. All 91 such days across the saved range carry
 the class in Month/Year/List and name the new section in the day details. The
-legend, tooltip and accessible label explain both colors. Keep the Shabbos tint
-and the independent green done checkmark.
+legend, tooltip and accessible label explain the cues. Keep the Shabbos tint
+and the independent navy done checkmark. The user does not want green progress
+controls. The mark button uses navy/white when unmarked and pale blue/navy when
+done; hover and active states must retain readable contrast, including Android's
+sticky hover after a tap.
 
 Month swipes require `max(45px, 15% of width)`, 1.4 horizontal dominance and at
 most 1200ms. Prevent competing gestures only after a clearly horizontal 10px
@@ -87,7 +96,10 @@ inlined public schedule.
 
 `cjRambamViewV2` keeps view, month and date on refresh. The old V1 preference is
 left intact. `?date=YYYY-MM-DD` selects a date; `&detail=1` opens it. Shared links
-include that flag and no progress. Close/Escape remove it immediately. Midnight
+include that flag and no progress. X, Escape and an outside click/tap remove
+the flag immediately and dismiss the daily dialog in the same way. A backdrop
+gesture must start outside the dialog, so dragging from its contents does not
+accidentally close it. Dismissal never changes progress. Midnight
 and resume update Today without moving selection or rewriting focused fields.
 Outside the saved range, the notice is explicit and Today selects the nearest
 boundary.
@@ -100,7 +112,7 @@ exception to the portal's usual clickable-brand convention.
 
 `cjRambamProgressV1` stores `{version:1, calendar:"rambam-yomi-3", done:[dates]}`.
 Only explicit user actions mark/unmark a day. Browsing and time never mark it.
-Completed days have a green check and the counter covers all 377 readings.
+Completed days have a navy check and the counter covers all 377 readings.
 Checkmarks stay in this browser, not shared links, ICS or a backend. Never write
 progress on load, resize or refresh. Validate known unique dates, version and
 calendar. Preserve malformed/unknown records; blocked or unreadable storage

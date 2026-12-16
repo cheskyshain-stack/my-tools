@@ -40,11 +40,11 @@ header .cj-brand{width:28px;height:28px;border-radius:7px;box-shadow:none}
 .views button[aria-pressed=true]{background:#122b3c;color:#fff}
 .month-nav select{min-width:0;max-width:180px;background:#fff;border:1px solid #cad6e1;min-height:44px;padding:7px 6px;border-radius:7px;font-size:.8rem}
 .arrow{font-size:1.3rem;width:44px;padding:0}
-.progress-count{font-size:.78rem;color:#145d46;font-weight:700;white-space:nowrap}
+.progress-count{font-size:.78rem;color:#435c74;font-weight:700;white-space:nowrap}
 .calendar-note{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin:0 0 12px;color:#516475;font-size:.74rem}
 .legend{display:flex;gap:13px;align-items:center;flex-wrap:wrap}
 .swatch{display:inline-block;width:11px;height:11px;border:1px solid #cad7e1;background:#e8f0f7;margin-right:4px;vertical-align:middle}
-.done-key{color:#087048;font-weight:800}
+.done-key{color:#142b46;font-weight:800}
 .notice{font-size:.78rem;color:#536777;margin:0 0 12px}
 .year-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 14px;align-items:stretch}
 .year-grid.one-month{grid-template-columns:minmax(0,1fr);max-width:860px;margin:auto}
@@ -71,8 +71,8 @@ header .cj-brand{width:28px;height:28px;border-radius:7px;box-shadow:none}
 .hebrew-day{font-size:clamp(6.9px,2cqw,10.5px);color:#5b7182;text-align:right;min-width:0;line-height:1.3}
 .cell-reading{display:block;width:100%;font-size:clamp(9px,2.7cqw,14px);line-height:1.18;font-weight:700;text-align:center}
 .cell-reading span{display:block}
-.done-mark{color:#087048;font:800 clamp(9px,2.5cqw,12px)/1 Arial,sans-serif}
-.day.is-done{border-bottom:3px solid #23805e;padding-bottom:5px}
+.done-mark{color:#142b46;font:800 clamp(9px,2.5cqw,12px)/1 Arial,sans-serif}
+.day.is-done{border-bottom:3px solid #142b46;padding-bottom:5px}
 .jump{display:flex;gap:8px;align-items:end;justify-content:center;margin:18px 0 0}
 .jump label{font-size:.74rem;font-weight:700;display:flex;min-width:0;flex-direction:column;gap:4px;color:#526775}
 .jump input{width:100%;max-width:240px;min-width:0;min-height:44px;border:1px solid #cad6e1;border-radius:7px;padding:7px 9px;background:#fff;color:#142e40}
@@ -81,7 +81,7 @@ header .cj-brand{width:28px;height:28px;border-radius:7px;box-shadow:none}
 .list-day{display:grid;grid-template-columns:92px 1fr;align-items:center;gap:12px;width:100%;padding:13px;text-align:left;min-height:80px;border-radius:3px}
 .list-day.shabbos{background:#e8f0f7}
 .list-day[aria-pressed=true]{outline:2px solid #3371aa;outline-offset:-2px}
-.list-day.is-done{border-left:4px solid #23805e}
+.list-day.is-done{border-left:4px solid #142b46}
 .list-date{font-size:.87rem}
 .list-date small{display:block;font-weight:400;color:#526775;font-size:.7rem}
 .list-lesson{text-align:right;font:500 1.1rem/1.6 Arial,sans-serif}
@@ -98,9 +98,10 @@ dialog{overscroll-behavior:contain}
 .reading{padding:18px 10px;margin:17px 0;background:#f3f6f9;border:1px solid #dce4eb;text-align:center}
 .reading p{font:500 1.9rem/1.55 Arial,sans-serif;margin:0;overflow-wrap:anywhere}
 .day-number{font-size:.78rem;color:#526775;margin:0 0 16px}
-.mark-done{width:100%;min-height:49px;background:#176647;color:#fff;border-color:#176647;font-size:.95rem}
-.mark-done:hover:not(:disabled){background:#0e5438}
-.mark-done[aria-pressed=true]{background:#e9f5ef;border-color:#75ab92;color:#145a3d}
+.mark-done{width:100%;min-height:49px;background:#142b46;color:#fff;border-color:#142b46;font-size:.95rem}
+.mark-done:hover:not(:disabled),.mark-done:active:not(:disabled){background:#203d5d;color:#fff}
+.mark-done[aria-pressed=true]{background:#e8eef5;border-color:#9cabbc;color:#142b46}
+.mark-done[aria-pressed=true]:hover:not(:disabled),.mark-done[aria-pressed=true]:active:not(:disabled){background:#dfe8f2;color:#142b46}
 .save-note{font-size:.73rem;color:#526775;margin:7px 0 17px;text-align:center}
 .daily-nav{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .options{margin-top:20px;padding:0 15px;background:#fff;border:1px solid #cad6e1;border-radius:7px}
@@ -111,7 +112,7 @@ summary{cursor:pointer;font-size:.84rem;font-weight:700;padding:13px 0;color:#24
 .source{margin:16px 0 0;line-height:1.8}
 .source a{font-weight:700;text-underline-offset:3px}
 .source small{display:block;font-size:.7rem}
-.status{color:#146445;font-size:.8rem;min-height:1.45em;margin:7px 0 0;overflow-wrap:anywhere}
+.status{color:#435c74;font-size:.8rem;min-height:1.45em;margin:7px 0 0;overflow-wrap:anywhere}
 .restore-body{padding:20px}
 .restore-body h2{font-size:1.2rem;margin:0 0 12px}
 .restore-body p{font-size:.9rem}
@@ -181,7 +182,7 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
 .reader-heading p{font:400 .86rem/1.3 Arial,sans-serif;margin:4px 0 0;color:#6d725f}
 .arrow{border-color:transparent;background:#faf8f3}
 .calendar-meta{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:7px;font-size:.69rem;color:#657080;min-height:18px}
-.progress-count{font-size:.7rem;color:#33634d}
+.progress-count{font-size:.7rem;color:#435c74}
 .one-month{flex:1;min-height:0;padding:0 8px 8px;max-width:none;width:100%;margin:0}
 .one-month .calendar-month{height:100%;min-height:0}
 .one-month .month-heading{display:none}
@@ -206,7 +207,7 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
 .cell-reading{grid-area:2/1;min-height:0;min-width:0;display:flex;flex-direction:column;justify-content:center;overflow:hidden;overflow-wrap:normal;word-break:normal;hyphens:none;font-size:clamp(9px,2.7cqw,14px);font-weight:500;line-height:1.13}
 .cell-reading span{flex-shrink:0;max-width:100%}
 .day.is-done{border-bottom:1px solid #e3e4df;padding-bottom:3px}
-.done-mark{font-size:12px;line-height:18px;font-weight:800;color:#18714e}
+.done-mark{font-size:12px;line-height:18px;font-weight:800;color:#142b46}
 .one-month.hide-facts .cell-reading{visibility:hidden}
 .calendar-note{max-width:860px;margin:7px auto 0;display:flex;justify-content:space-between;gap:9px;font-size:.68rem;color:#727563}
 .reader.year-mode,.reader.list-mode{height:auto;max-width:none;overflow:visible}
@@ -262,32 +263,32 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
 @media(max-width:350px){.page{padding-left:3px;padding-right:3px}.one-month{padding-left:1px;padding-right:1px}}
 @media print{.reader,.toolbar,.calendar-note{display:none!important}}
 
-/* Readable rows take priority over fitting the entire month into a short window. */
+/* Compact bold readings, with extra height only when the full text needs it. */
 .reader{height:auto;overflow:visible}
 .one-month{flex:none}
 .one-month .calendar-month,.year-grid:not(.one-month) .calendar-month{height:auto}
-.one-month .days,.year-grid:not(.one-month) .days{grid-template-rows:repeat(var(--cal-weeks),minmax(96px,auto));grid-auto-rows:minmax(96px,auto);min-height:auto}
-.day,.one-month .day,.year-grid:not(.one-month) .day{grid-template-columns:minmax(0,1fr);grid-template-rows:22px minmax(min-content,1fr) 15px;justify-content:stretch;min-height:96px;padding:4px 1px;gap:3px;overflow-wrap:normal}
-.empty-day,.one-month .empty-day,.year-grid:not(.one-month) .empty-day{min-height:96px}
-.cell-reading,.year-grid:not(.one-month) .cell-reading{font-size:clamp(10px,3.2cqw,14px);line-height:1.35;overflow:visible;visibility:visible;align-items:center;text-align:center}
+.one-month .days,.year-grid:not(.one-month) .days{grid-template-rows:repeat(var(--cal-weeks),minmax(72px,auto));grid-auto-rows:minmax(72px,auto);min-height:auto}
+.day,.one-month .day,.year-grid:not(.one-month) .day{grid-template-columns:minmax(0,1fr);grid-template-rows:16px minmax(min-content,1fr) 11px;justify-content:stretch;min-height:72px;padding:2px 1px;gap:1px;overflow-wrap:normal}
+.empty-day,.one-month .empty-day,.year-grid:not(.one-month) .empty-day{min-height:72px}
+.cell-reading,.year-grid:not(.one-month) .cell-reading{font-size:clamp(9px,2.5cqw,11px);font-weight:700;line-height:1.1;overflow:visible;visibility:visible;align-items:center;text-align:center}
 .cell-reading span{max-width:100%;text-align:center}
-.greg-wrap{position:relative;justify-content:center;align-items:center}
-.greg-day,.one-month .greg-day,.year-grid:not(.one-month) .greg-day{font-size:12px;line-height:22px}
-.greg-wrap .done-mark{position:absolute;right:0;top:0;font-size:11px;line-height:18px}
-.day[aria-current=date] .greg-day,.one-month .day[aria-current=date] .greg-day,.year-grid:not(.one-month) .day[aria-current=date] .greg-day{width:22px;height:22px;transform:none}
-.hebrew-day,.one-month .hebrew-day,.year-grid:not(.one-month) .hebrew-day{justify-self:center;text-align:center;font-size:clamp(7.5px,2.4cqw,11px);line-height:15px}
+.greg-wrap{position:relative;justify-content:flex-start;align-items:center}
+.greg-day,.one-month .greg-day,.year-grid:not(.one-month) .greg-day{font-size:11px;line-height:16px}
+.greg-wrap .done-mark{position:absolute;right:0;top:0;font-size:10px;line-height:14px}
+.day[aria-current=date] .greg-day,.one-month .day[aria-current=date] .greg-day,.year-grid:not(.one-month) .day[aria-current=date] .greg-day{width:16px;height:16px;transform:none}
+.hebrew-day,.one-month .hebrew-day,.year-grid:not(.one-month) .hebrew-day{justify-self:end;text-align:right;font-size:clamp(7px,2cqw,9.5px);line-height:11px}
 .day.cycle-start,.list-day.cycle-start{border-top:3px solid #a47520;background:#fff3d6}
-.day.section-start,.list-day.section-start{border-top:3px solid #8061a4}
-.day.section-start:not(.shabbos),.list-day.section-start:not(.shabbos){background:#f5f0fb}
+.cell-reading .new-section-name,.list-lesson .new-section-name,.reading .new-section-name{display:inline;color:#6c5a7c;font-weight:inherit}
 .day-milestones{margin:12px 0;display:grid;gap:6px}
 .milestone-pill{margin:0;padding:7px 10px;font-size:.8rem;line-height:1.6;border-left:3px solid;overflow-wrap:normal}
 .milestone-pill.cycle{background:#fff3d6;border-color:#a47520;color:#6d4c16}
-.milestone-pill.section{background:#f5f0fb;border-color:#8061a4;color:#614781}
+.milestone-pill.section{background:transparent;border:0;padding:0;color:#6c5a7c;font-size:.76rem}
 .calendar-note{align-items:center;gap:8px}
 .calendar-key{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .calendar-key span{white-space:nowrap}
 .start-key{display:inline-block;width:12px;height:6px;border-radius:2px;margin-right:4px;vertical-align:middle}
 .start-key.cycle{background:#a47520}.start-key.section{background:#8061a4}
+.section-key{color:#6c5a7c;font-weight:700}
 @media(max-width:450px){.page{padding-left:3px;padding-right:3px}.one-month{padding-left:1px;padding-right:1px}}
 </style>
 <link rel="stylesheet" href="/assets/cj.css?v=5">
@@ -316,7 +317,7 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
   </section>
   <p class="notice" id="cycle-notice" hidden></p>
   <p class="error" id="progress-error" role="alert" hidden></p>
-  <div class="calendar-note"><span>Tap a day for details.</span><div class="calendar-key"><span><i class="start-key cycle"></i>Cycle start</span><span><i class="start-key section"></i>Perek 1</span><span><b class="done-key">✓</b> Done</span></div></div>
+  <div class="calendar-note"><span>Tap a day for details.</span><div class="calendar-key"><span><i class="start-key cycle"></i>Cycle start</span><span class="section-key">New section</span><span><b class="done-key">✓</b> Done</span></div></div>
 
  </div>
  <details class="options" id="options">
@@ -4269,6 +4270,12 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
   if(e.cycleStart)button.title='Cycle '+e.cycle+' begins';
   else if(e.sectionStarts.length)button.title='Perek 1 begins: '+e.sectionStarts.map(part=>part.title).join(', ');
  }
+ function readingLine(line,entry,tag='span'){
+  const result=node(tag),matches=entry.sectionStarts.map(part=>({title:part.title,index:line.indexOf(part.title)})).filter(part=>part.index>=0).sort((a,b)=>a.index-b.index);
+  let cursor=0;
+  for(const part of matches){if(part.index<cursor)continue;result.append(document.createTextNode(line.slice(cursor,part.index)),node('span',part.title,'new-section-name'));cursor=part.index+part.title.length;}
+  result.append(document.createTextNode(line.slice(cursor)));return result;
+ }
  const byDate=new Map(entries.map((e,i)=>[e.date,{...e,index:i}]));
  const months=[...new Set(entries.map(e=>e.date.slice(0,7)))],years=[...new Set(months.map(m=>m.slice(0,4)))];
  const clamp=s=>s<entries[0].date?entries[0].date:s>entries.at(-1).date?entries.at(-1).date:s;
@@ -4343,7 +4350,7 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
  });
  function renderLesson(){
   const e=byDate.get(selected);$('selected-date').textContent=dayFormat.format(asDate(selected));$('lesson-label').textContent=selected===todayKey()?"Today’s learning":'Daily learning';
-  $('hebrew-date').textContent=e.hebrew+' '+e.hebrewYear;$('reading').replaceChildren(...e.reading.map(line=>node('p',line)));
+  $('hebrew-date').textContent=e.hebrew+' '+e.hebrewYear;$('reading').replaceChildren(...e.reading.map(line=>readingLine(line,e,'p')));
   $('day-number').textContent='Cycle '+e.cycle+' · 3 chapters a day';$('lesson-english').textContent=e.english;
   const milestones=[];
   if(e.cycleStart)milestones.push(node('p','Cycle '+e.cycle+' begins','milestone-pill cycle'));
@@ -4362,6 +4369,12 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
  function closeDay(){dialog.close();writeUrl();}
  $('close-day').addEventListener('click',closeDay);
  dialog.addEventListener('cancel',event=>{event.preventDefault();closeDay();});
+ let backdropDown=false;
+ const outsideDay=event=>{const r=dialog.getBoundingClientRect();return event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom;};
+ dialog.addEventListener('pointerdown',event=>{backdropDown=event.isPrimary&&event.target===dialog&&outsideDay(event);});
+ dialog.addEventListener('pointercancel',()=>{backdropDown=false;});
+ dialog.addEventListener('click',event=>{const dismiss=backdropDown&&event.target===dialog&&outsideDay(event);backdropDown=false;if(dismiss){event.preventDefault();event.stopPropagation();closeDay();}});
+ dialog.addEventListener('close',()=>{backdropDown=false;});
  dialog.addEventListener('close',()=>{writeUrl();const button=document.querySelector('#calendar-months button[data-date="'+selected+'"]');if(button?.getClientRects().length){button.focus({preventScroll:true});button.scrollIntoView({block:'nearest'});}});
  for(const[id,step]of [['previous-day',-1],['next-day',1]])$(id).addEventListener('click',()=>{const e=entries[byDate.get(selected).index+step];if(e)selectDate(e.date);});
  function labelFor(e){return dayFormat.format(asDate(e.date))+', '+e.hebrew+', '+e.reading.join(' ')+(e.cycleStart?', Cycle '+e.cycle+' begins':'')+(e.sectionStarts.length?', Perek 1 begins: '+e.sectionStarts.map(part=>part.name).join(', '):'');}
@@ -4379,7 +4392,7 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
      button.dataset.date=dateKey;button.dataset.label=labelFor(e);decorateStarts(button,e);
      const dates=node('span',undefined,'cell-date'),greg=node('span',undefined,'greg-wrap');greg.append(node('span',String(day),'greg-day'),node('span','✓','done-mark'));greg.lastChild.hidden=true;greg.lastChild.setAttribute('aria-hidden','true');
      const heb=node('span',e.hebrew,'hebrew-day');heb.lang='he';heb.dir='rtl';dates.append(greg,heb);
-     const reading=node('span',undefined,'cell-reading');reading.lang='he';reading.dir='rtl';reading.append(...e.reading.map(line=>node('span',line)));button.append(dates,reading);
+     const reading=node('span',undefined,'cell-reading');reading.lang='he';reading.dir='rtl';reading.append(...e.reading.map(line=>readingLine(line,e)));button.append(dates,reading);
     }else button.setAttribute('aria-label',dayFormat.format(date)+', outside this saved calendar');
     grid.append(button);
    }
@@ -4405,7 +4418,7 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
   if(view==='list'){
    const rows=inMonth.map(e=>{const d=asDate(e.date),row=node('button',undefined,'list-day'+(d.getDay()===6?' shabbos':''));row.type='button';row.dataset.date=e.date;row.dataset.label=labelFor(e);decorateStarts(row,e);row.setAttribute('aria-pressed',String(e.date===selected));
     const label=node('span',d.toLocaleDateString('en-US',{month:'short',day:'numeric'}),'list-date');label.append(node('small',d.getDay()===6?'Shabbos':d.toLocaleDateString('en-US',{weekday:'long'})));const heb=node('small',e.hebrew);heb.dir='rtl';heb.lang='he';label.append(heb,node('span','✓','done-mark'));
-    const lesson=node('span',undefined,'list-lesson');lesson.dir='rtl';lesson.lang='he';lesson.append(...e.reading.map(line=>node('span',line)));row.append(label,lesson);return row;});$('month-list').replaceChildren(...rows);
+    const lesson=node('span',undefined,'list-lesson');lesson.dir='rtl';lesson.lang='he';lesson.append(...e.reading.map(line=>readingLine(line,e)));row.append(label,lesson);return row;});$('month-list').replaceChildren(...rows);
   }
   if(document.activeElement!==$('year-select'))$('year-select').value=year;
   if($('month-select').dataset.year!==year){const available=months.filter(m=>m.startsWith(year));$('month-select').replaceChildren(...available.map(m=>{const option=node('option',monthFormat.format(asDate(m+'-01')));option.value=m;return option;}));$('month-select').dataset.year=year;}
