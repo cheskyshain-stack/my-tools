@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="112" fill="#eaf1fc"/>
+<rect x="55" y="64" width="402" height="385" rx="57" fill="#fff"/>
+<path d="M89 180Q172 153 256 192Q340 153 423 180V353Q336 331 256 369Q176 331 89 353Z" fill="#dce8fa" stroke="#20538c" stroke-width="14" stroke-linejoin="round"/>
+<path d="M106 156Q183 137 256 178Q329 137 406 156V328Q325 316 256 354Q187 316 106 328Z" fill="#fff" stroke="#20538c" stroke-width="13" stroke-linejoin="round"/>
+<path d="M256 179V352" stroke="#20538c" stroke-width="10"/>
+<path d="M142 211Q180 211 218 226M142 244Q180 244 218 259M142 277Q180 277 218 292M294 226Q332 211 370 211M294 259Q332 244 370 244M294 292Q332 277 370 277" fill="none" stroke="#7097ca" stroke-width="9" stroke-linecap="round"/>
+<path d="M326 146V231L343 220L360 231V143Z" fill="#cb9b3b"/>
+<rect x="185" y="388" width="142" height="13" rx="6.5" fill="#20538c"/>
+<circle cx="227" cy="108" r="8" fill="#cb9b3b"/><circle cx="256" cy="108" r="8" fill="#cb9b3b"/><circle cx="285" cy="108" r="8" fill="#cb9b3b"/>
+</svg>

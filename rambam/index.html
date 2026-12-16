@@ -1,0 +1,3415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f6fb">
+<meta name="description" content="Rambam Yomi Cycle 47: a digital calendar of all 339 daily readings from January 8 through December 12, 2027, from the supplied calendar.">
+<title>Rambam Yomi | CJ Portal</title>
+<link rel="manifest" href="/rambam/manifest.json?v=1">
+<link rel="icon" href="/rambam/icon.png?v=1">
+<link rel="apple-touch-icon" href="/rambam/icon.png?v=1">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;overscroll-behavior-y:none}
+body{line-height:1.5}
+button,input,select{font:inherit;color:inherit}
+button,a,input,select{-webkit-tap-highlight-color:transparent}
+button,a{touch-action:manipulation}
+button{cursor:pointer}
+button:disabled{cursor:default;opacity:.4}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #497bd0;outline-offset:3px}
+[hidden]{display:none!important}
+a{color:var(--cj-accent)}
+button,.button{min-height:44px;border:1px solid var(--cj-line);border-radius:11px;background:#fff;padding:9px 13px;font-size:.87rem;font-weight:700;text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button:hover:not(:disabled),.button:hover{background:var(--cj-card-hover)}
+.page{max-width:1030px;margin:auto;padding:8px 20px 28px}
+header.cj-page-header{width:100%;padding:10px 0 22px}
+header p{margin:4px 0 0;color:var(--cj-muted);font-size:.83rem}
+.home-link{font-size:.82rem;font-weight:700;text-decoration:none;padding:10px 0}
+.intro{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:19px}
+.tag{font-size:.76rem;font-weight:700;letter-spacing:.01em;padding:5px 10px;border:1px solid #cdd9ed;background:#eaf1fd;border-radius:7px;color:#264f8c}
+.range{font-size:.83rem;color:var(--cj-muted)}
+.layout{display:grid;grid-template-columns:minmax(0, .9fr) minmax(0, 1.2fr);gap:18px;align-items:start}
+.card{background:var(--cj-card);border:1px solid var(--cj-line);border-radius:20px;box-shadow:var(--cj-shadow-sm);overflow:hidden;min-width:0}
+.lesson{padding:22px;border-top:4px solid var(--cj-accent)}
+.eyebrow{font-size:.72rem;letter-spacing:.1em;font-weight:800;text-transform:uppercase;color:var(--cj-accent);margin:0 0 9px}
+h2{font-family:var(--cj-display);font-size:1.6rem;line-height:1.25;margin:0}
+.hebrew-date{color:var(--cj-muted);font-size:1.1rem;margin:7px 0 0;text-align:left}
+.reading{margin:20px 0;padding:20px 12px;background:#f4f7fd;border:1px solid #e0e8f5;border-radius:13px;text-align:center;min-height:106px;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.reading p{font:500 1.85rem/1.65 "Noto Sans Hebrew","Arial",sans-serif;margin:0;overflow-wrap:anywhere}
+.day-number{font-size:.78rem;color:var(--cj-muted);margin:10px 0 16px}
+.daily-nav{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.notice{font-size:.84rem;color:var(--cj-muted);margin:16px 0 0;border-left:3px solid #b7cae9;padding-left:11px}
+.calendar{padding:18px}
+.month-nav{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:8px}
+.arrow{font-size:1.4rem;padding:0;min-width:44px}
+.month-heading{text-align:center}
+.month-heading h2{font-size:1.35rem}
+.month-heading p{font-size:.89rem;color:var(--cj-muted);margin:4px 0 0}
+.calendar-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:17px 0}
+.views{display:flex;gap:3px;background:#edf2fa;border:1px solid var(--cj-line);border-radius:12px;padding:3px}
+.views button{border:0;background:transparent;min-height:36px;padding:6px 13px;font-size:.79rem}
+.views button[aria-pressed=true]{background:#fff;color:var(--cj-accent);box-shadow:0 1px 4px #264a8020}
+.today{min-height:44px;font-size:.79rem}
+.weekdays,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.weekdays{margin-bottom:6px;color:var(--cj-muted);text-align:center;font-size:.65rem;font-weight:700}
+.weekdays span:last-child{color:#245c9f}
+.days{touch-action:pan-y pinch-zoom}
+.day,.empty-day{min-height:60px;min-width:0;border-radius:10px}
+.day{padding:6px 1px;display:flex;flex-direction:column;justify-content:center;gap:1px;font-size:.92rem;font-weight:700;border:1px solid #e2e8f2}
+.day .hebrew-day{font:400 .76rem/1.5 Arial,sans-serif;color:var(--cj-muted)}
+.day.shabbos{background:#eaf2fe;border-color:#d4e1f5}
+.day[aria-pressed=true]{border:2px solid var(--cj-accent);padding:5px 0;box-shadow:0 0 0 1px #205bb014;background:#f0f5ff}
+.day[aria-current=date] .greg-day{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;color:var(--cj-accent)}
+.day:disabled{background:#f1f3f7;border-color:transparent;opacity:.65}
+.legend{display:flex;gap:15px;font-size:.71rem;color:var(--cj-muted);margin:13px 0 0;flex-wrap:wrap}
+.legend span{display:inline-flex;gap:5px;align-items:center}
+.swatch{width:10px;height:10px;display:inline-block;background:#eaf2fe;border:1px solid #bacdea;border-radius:3px}
+.legend .underline{font-weight:800;color:var(--cj-accent);text-decoration:underline;text-underline-offset:2px}
+.jump{border-top:1px solid var(--cj-line-soft);margin-top:17px;padding-top:14px;display:flex;gap:8px;align-items:end}
+.jump label{font-size:.73rem;font-weight:700;display:flex;flex:1;min-width:0;flex-direction:column;gap:5px;color:var(--cj-muted)}
+.jump input{width:100%;min-width:0;min-height:44px;border:1px solid var(--cj-line);border-radius:10px;padding:7px 10px;background:#fff;color:var(--cj-text)}
+.jump-error{color:var(--cj-danger);font-size:.8rem;margin:8px 0 0}
+.month-list{display:flex;flex-direction:column;gap:8px}
+.list-day{display:grid;grid-template-columns:70px 1fr;align-items:center;gap:12px;width:100%;padding:12px;text-align:left;min-height:80px}
+.list-day.shabbos{background:#eaf2fe}
+.list-day[aria-pressed=true]{border:2px solid var(--cj-accent);padding:11px}
+.list-date{font-size:.87rem}
+.list-date small{display:block;font-weight:500;color:var(--cj-muted);font-size:.69rem}
+.list-lesson{text-align:right;font:500 1.1rem/1.6 Arial,sans-serif}
+.list-lesson span{display:block}
+.options{margin-top:18px;padding:0 18px;background:#fff;border:1px solid var(--cj-line);border-radius:15px}
+summary{cursor:pointer;font-size:.87rem;font-weight:700;padding:15px 0;color:var(--cj-accent)}
+.option-buttons{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:11px}
+.options p,.source{font-size:.78rem;color:var(--cj-muted)}
+.options p{margin:9px 0 15px}
+.source{margin:20px 2px 0;line-height:1.8}
+.source a{font-weight:700;text-underline-offset:3px}
+.source small{display:block;font-size:.72rem}
+.status{color:var(--cj-success);font-size:.81rem;min-height:1.5em;margin:9px 0 0;overflow-wrap:anywhere}
+.print-heading,.print-month{display:none}
+noscript p{padding:15px;background:#fff}
+@media(max-width:700px){
+ .page{padding:4px 14px 24px;max-width:520px}
+ header.cj-page-header{padding-bottom:13px}
+ .intro{gap:7px;margin-bottom:14px}
+ .range{font-size:.77rem}
+ .layout{grid-template-columns:minmax(0,1fr);gap:14px}
+ .lesson{padding:17px}
+ h2{font-size:1.4rem}
+ .hebrew-date{font-size:1rem;margin-top:5px}
+ .reading{margin:14px 0 10px;padding:12px;min-height:89px}
+ .reading p{font-size:1.65rem;line-height:1.5}
+ .day-number{margin:8px 0 12px}
+ .notice{margin-top:11px;font-size:.77rem}
+ .calendar{padding:15px}
+ .day,.empty-day{min-height:54px;border-radius:9px}
+ .days,.weekdays{gap:4px}
+ .home-link{font-size:.76rem}
+}
+@media print{
+ @page{size:auto;margin:14mm}
+ body,.page{padding:0!important;max-width:none!important;background:#fff!important;color:#000!important}
+ .intro,.layout,.options,.source,.status,header{display:none!important}
+ .print-heading{display:block}
+ .print-heading{margin-bottom:18px}
+ .print-heading h1{font-size:22pt;margin:0 0 5px}
+ .print-heading p{font-size:10pt;margin:4px 0}
+ .print-month{display:table;width:100%;border-collapse:collapse;table-layout:fixed;font-size:9pt}
+ .print-month th,.print-month td{border-bottom:1px solid #bbb;padding:5px;text-align:left;vertical-align:top}
+ .print-month th:first-child{width:22%}
+ .print-month th:nth-child(2){width:26%}
+ .print-month thead{display:table-header-group}
+ .print-month tr{break-inside:avoid}
+ .print-month td:last-child{direction:rtl;text-align:right;font:11.5pt/1.25 Arial,sans-serif}
+ .print-month td:nth-child(2){direction:rtl;text-align:right}
+}
+</style>
+<link rel="stylesheet" href="/assets/cj.css?v=5">
+</head>
+<body>
+<div class="page">
+<header class="cj-page-header">
+ <a href="/home/" class="cj-brand" aria-label="CJ Portal home"><img src="/rambam/icon.png?v=1" alt=""></a>
+ <div><h1>Rambam Yomi</h1><p lang="he" dir="rtl" style="text-align:left">לוח לימוד הרמב״ם היומי</p></div>
+ <a class="home-link" href="/home/">All apps</a>
+</header>
+<main>
+ <div class="intro"><span class="tag">Cycle 47</span><span class="tag">3 chapters a day</span><span class="range">Jan 8 to Dec 12, 2027</span></div>
+ <noscript><p>Enable JavaScript to browse the calendar, or <a href="cycle-47.pdf">open the original calendar PDF</a>.</p></noscript>
+ <p id="load-error" class="jump-error" role="alert" hidden></p>
+ <div class="layout" id="app" hidden>
+  <section class="card lesson" aria-labelledby="selected-date">
+   <p class="eyebrow" id="lesson-label">Daily learning</p>
+   <div aria-live="polite" aria-atomic="true">
+    <h2 id="selected-date"></h2>
+    <p id="hebrew-date" class="hebrew-date" lang="he" dir="rtl"></p>
+    <div class="reading" id="reading" lang="he" dir="rtl"></div>
+    <p class="day-number" id="day-number"></p>
+   </div>
+   <nav class="daily-nav" aria-label="Daily learning"><button id="previous-day" type="button">‹ Previous day</button><button id="next-day" type="button">Next day ›</button></nav>
+   <p class="notice" id="cycle-notice" hidden></p>
+  </section>
+  <section class="card calendar" aria-labelledby="month-title">
+   <div class="month-nav">
+    <button class="arrow" id="previous-month" type="button" aria-label="Previous month">‹</button>
+    <div class="month-heading"><h2 id="month-title" aria-live="polite"></h2><p lang="he" dir="rtl" id="hebrew-months"></p></div>
+    <button class="arrow" id="next-month" type="button" aria-label="Next month">›</button>
+   </div>
+   <div class="calendar-tools">
+    <div class="views" role="group" aria-label="Calendar view"><button type="button" id="grid-view" aria-pressed="true">Calendar</button><button type="button" id="list-view" aria-pressed="false">List</button></div>
+    <button class="today" id="today" type="button">Today</button>
+   </div>
+   <div id="grid-panel">
+    <div class="weekdays" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Shabbos</span></div>
+    <div class="days" id="days" role="group" aria-label="Days in this month"></div>
+    <p class="legend"><span><i class="swatch"></i>Shabbos</span><span><b class="underline">1</b>Today</span><span>Tap a day for its learning</span></p>
+   </div>
+   <div class="month-list" id="month-list" role="group" aria-label="Readings in this month" hidden></div>
+   <form class="jump" id="date-form" novalidate><label for="jump-date">Go to a date<input id="jump-date" type="date" min="2027-01-08" max="2027-12-12" required></label><button type="submit">Go</button></form>
+   <p id="date-error" class="jump-error" role="alert" hidden></p>
+  </section>
+ </div>
+ <details class="options" id="options">
+  <summary>Calendar download, sharing &amp; print</summary>
+  <div class="option-buttons"><button id="download" type="button">Download calendar (.ics)</button><button id="copy-link" type="button">Copy date link</button><button id="print" type="button">Print month</button></div>
+  <p>Import the downloaded file into Apple Calendar, Google Calendar, Outlook, or another calendar app. It includes all 339 daily readings as all-day events. This is a one-time import, with no automatic updates or reminders.</p>
+  <p>Dates follow the printed calendar. Hebrew dates are the daytime dates beside each reading; these are not timed sunset events.</p>
+ </details>
+ <p id="status" class="status" role="status"></p>
+ <p class="source">From your <a href="/rambam/cycle-47.pdf" target="_blank" rel="noopener">original Cycle 47 calendar (PDF)</a>. All 339 daily readings and Hebrew date spellings are preserved. Only this cycle is included.<small>The PDF credits Chabad.org / Hebcal for the daily schedule and uses abbreviated Hebrew section titles.</small></p>
+ <div class="print-heading"><h1>Rambam Yomi · Cycle 47</h1><h2 id="print-title"></h2><p>Three chapters a day · From Rambam_Yomi_Cycle_47_Calendar.pdf</p></div>
+ <table class="print-month"><thead><tr><th>Date</th><th>Hebrew date</th><th>Daily learning</th></tr></thead><tbody id="print-rows"></tbody></table>
+</main>
+</div>
+<script type="application/json" id="schedule-data">{
+  "cycle": 47,
+  "year": 2027,
+  "track": "Three chapters a day",
+  "start": "2027-01-08",
+  "end": "2027-12-12",
+  "sourceFile": "cycle-47.pdf",
+  "sourceSha256": "9645d8a31edd197981a8625e737eb971271b892e86b1f19055eb00be59ce4667",
+  "sourceCredit": "Daily schedule: Chabad.org / Hebcal; Hebrew dates: Jewish calendar; abbreviated section titles",
+  "hebrewMonths": [
+    "טבת / שבט",
+    "שבט / אדר א׳",
+    "אדר א׳ / אדר ב׳",
+    "אדר ב׳ / ניסן",
+    "ניסן / אייר",
+    "אייר / סיוון",
+    "סיוון / תמוז",
+    "תמוז / אב",
+    "אב / אלול",
+    "אלול / תשרי",
+    "חשוון",
+    "כסלו / טבת"
+  ],
+  "entries": [
+    {
+      "date": "2027-01-08",
+      "hebrew": "כ״ט טבת",
+      "hebrewYear": 5787,
+      "reading": [
+        "הקדמת הרמב״ם"
+      ]
+    },
+    {
+      "date": "2027-01-09",
+      "hebrew": "א׳ שבט",
+      "hebrewYear": 5787,
+      "reading": [
+        "מצוות עשה"
+      ]
+    },
+    {
+      "date": "2027-01-10",
+      "hebrew": "ב׳ שבט",
+      "hebrewYear": 5787,
+      "reading": [
+        "מצוות לא תעשה"
+      ]
+    },
+    {
+      "date": "2027-01-11",
+      "hebrew": "ג׳ שבט",
+      "hebrewYear": 5787,
+      "reading": [
+        "מנין המצוות",
+        "לפי ההלכות"
+      ]
+    },
+    {
+      "date": "2027-01-12",
+      "hebrew": "ד׳ שבט",
+      "hebrewYear": 5787,
+      "reading": [
+        "יסודי התורה",
+        "א׳־ג׳"
+      ]
+    },
+    {
+      "date": "2027-01-13",
+      "hebrew": "ה׳ שבט",
+      "hebrewYear": 5787,
+      "reading": [
+        "יסודי התורה",
+        "ד׳־ו׳"
+      ]
+    },
+    {
+      "date": "2027-01-14",
+      "hebrew": "ו׳ שבט",
+      "hebrewYear": 5787,
+      "reading": [
+        "יסודי התורה",
+        "ז׳־ט׳"
+      ]
+    },
+    {
+      "date": "2027-01-15",
+      "hebrew": "ז׳ שבט",
+      "hebrewYear": 5787,
+      "reading": [
+        "יסודי התורה י׳",
+        "דעות א׳־ב׳"
+      ]
+    },
+    {
+      "date": "2027-01-16",
+      "hebrew": "ח׳ שבט",
+      "hebrewYear": 5787,
+      "reading": [
+        "דעות",
+        "ג׳־ה׳"
+      ]
+    },
+    {
+      "date": "2027-01-17",
+      "hebrew": "ט׳ שבט",
+      "hebrewYear": 5787,
+      "reading": [
+        "דעות ו׳־ז׳",
+        "תלמוד תורה א׳"
+      ]
+    },
+    {
+      "date": "2027-01-18",
+      "hebrew": "י׳ שבט",
+      "hebrewYear": 5787,
+      "reading": [
+        "תלמוד תורה",
+        "ב׳־ד׳"
+      ]
+    },
+    {
+      "date": "2027-01-19",
+      "hebrew": "י״א שבט",
+      "hebrewYear": 5787,
+      "reading": [
+        "תלמוד תורה",
+        "ה׳־ז׳"
+      ]
+    },
+    {
+      "date": "2027-01-20",
+      "hebrew": "י״ב שבט",
+      "hebrewYear": 5787,
+      "reading": [
+        "עבודה זרה",
+        "א׳־ג׳"
+      ]
+    },
+    {
+      "date": "2027-01-21",
+      "hebrew": "י״ג שבט",
+      "hebrewYear": 5787,
+      "reading": [
+        "עבודה זרה",
+        "ד׳־ו׳"
+      ]
+    },
+    {
+      "date": "2027-01-22",
+      "hebrew": "י״ד שבט",
+      "hebrewYear": 5787,
+      "reading": [
+        "עבודה זרה",
+        "ז׳־ט׳"
+      ]
+    },
+    {
+      "date": "2027-01-23",
+      "hebrew": "ט״ו שבט",
+      "hebrewYear": 5787,
+      "reading": [
+        "עבודה זרה",
+        "י׳־י״ב"
+      ]
+    },
+    {
+      "date": "2027-01-24",
+      "hebrew": "ט״ז שבט",
+      "hebrewYear": 5787,
+      "reading": [
+        "תשובה",
+        "א׳־ג׳"
+      ]
+    },
+    {
+      "date": "2027-01-25",
+      "hebrew": "י״ז שבט",
+      "hebrewYear": 5787,
+      "reading": [
+        "תשובה",
+        "ד׳־ו׳"
+      ]
+    },
+    {
+      "date": "2027-01-26",
+      "hebrew": "י״ח שבט",
+      "hebrewYear": 5787,
+      "reading": [
+        "תשובה",
+        "ז׳־ט׳"
+      ]
+    },
+    {
+      "date": "2027-01-27",
+      "hebrew": "י״ט שבט",
+      "hebrewYear": 5787,
+      "reading": [
+        "תשובה י׳",
+        "קריאת שמע א׳־ב׳"
+      ]
+    },
+    {
+      "date": "2027-01-28",
+      "hebrew": "כ׳ שבט",
+      "hebrewYear": 5787,
+      "reading": [
+        "קריאת שמע ג׳־ד׳",
+        "תפילה א׳"
+      ]
+    },
+    {
+      "date": "2027-01-29",
+      "hebrew": "כ״א שבט",
+      "hebrewYear": 5787,
+      "reading": [
+        "תפילה",
+        "ב׳־ד׳"
+      ]
+    },
+    {
+      "date": "2027-01-30",
+      "hebrew": "כ״ב שבט",
+      "hebrewYear": 5787,
+      "reading": [
+        "תפילה",
+        "ה׳־ז׳"
+      ]
+    },
+    {
+      "date": "2027-01-31",
+      "hebrew": "כ״ג שבט",
+      "hebrewYear": 5787,
+      "reading": [
+        "תפילה",
+        "ח׳־י׳"
+      ]
+    },
+    {
+      "date": "2027-02-01",
+      "hebrew": "כ״ד שבט",
+      "hebrewYear": 5787,
+      "reading": [
+        "תפילה",
+        "י״א־י״ג"
+      ]
+    },
+    {
+      "date": "2027-02-02",
+      "hebrew": "כ״ה שבט",
+      "hebrewYear": 5787,
+      "reading": [
+        "תפילה י״ד־ט״ו",
+        "תפילין מזוזה וס״ת א׳"
+      ]
+    },
+    {
+      "date": "2027-02-03",
+      "hebrew": "כ״ו שבט",
+      "hebrewYear": 5787,
+      "reading": [
+        "תפילין ומזוזה וס״ת",
+        "ב׳־ד׳"
+      ]
+    },
+    {
+      "date": "2027-02-04",
+      "hebrew": "כ״ז שבט",
+      "hebrewYear": 5787,
+      "reading": [
+        "תפילין ומזוזה וס״ת",
+        "ה׳־ז׳"
+      ]
+    },
+    {
+      "date": "2027-02-05",
+      "hebrew": "כ״ח שבט",
+      "hebrewYear": 5787,
+      "reading": [
+        "תפילין ומזוזה וס״ת",
+        "ח׳־י׳"
+      ]
+    },
+    {
+      "date": "2027-02-06",
+      "hebrew": "כ״ט שבט",
+      "hebrewYear": 5787,
+      "reading": [
+        "ציצית",
+        "א׳־ג׳"
+      ]
+    },
+    {
+      "date": "2027-02-07",
+      "hebrew": "ל׳ שבט",
+      "hebrewYear": 5787,
+      "reading": [
+        "ברכות",
+        "א׳־ג׳"
+      ]
+    },
+    {
+      "date": "2027-02-08",
+      "hebrew": "א׳ אדר א׳",
+      "hebrewYear": 5787,
+      "reading": [
+        "ברכות",
+        "ד׳־ו׳"
+      ]
+    },
+    {
+      "date": "2027-02-09",
+      "hebrew": "ב׳ אדר א׳",
+      "hebrewYear": 5787,
+      "reading": [
+        "ברכות",
+        "ז׳־ט׳"
+      ]
+    },
+    {
+      "date": "2027-02-10",
+      "hebrew": "ג׳ אדר א׳",
+      "hebrewYear": 5787,
+      "reading": [
+        "ברכות י׳־י״א",
+        "מילה א׳"
+      ]
+    },
+    {
+      "date": "2027-02-11",
+      "hebrew": "ד׳ אדר א׳",
+      "hebrewYear": 5787,
+      "reading": [
+        "מילה ב׳־ג׳",
+        "סדר התפילה א׳"
+      ]
+    },
+    {
+      "date": "2027-02-12",
+      "hebrew": "ה׳ אדר א׳",
+      "hebrewYear": 5787,
+      "reading": [
+        "סדר התפילה",
+        "ב׳־ד׳"
+      ]
+    },
+    {
+      "date": "2027-02-13",
+      "hebrew": "ו׳ אדר א׳",
+      "hebrewYear": 5787,
+      "reading": [
+        "סדר התפילה ה׳",
+        "שבת א׳־ב׳"
+      ]
+    },
+    {
+      "date": "2027-02-14",
+      "hebrew": "ז׳ אדר א׳",
+      "hebrewYear": 5787,
+      "reading": [
+        "שבת",
+        "ג׳־ה׳"
+      ]
+    },
+    {
+      "date": "2027-02-15",
+      "hebrew": "ח׳ אדר א׳",
+      "hebrewYear": 5787,
+      "reading": [
+        "שבת",
+        "ו׳־ח׳"
+      ]
+    },
+    {
+      "date": "2027-02-16",
+      "hebrew": "ט׳ אדר א׳",
+      "hebrewYear": 5787,
+      "reading": [
+        "שבת",
+        "ט׳־י״א"
+      ]
+    },
+    {
+      "date": "2027-02-17",
+      "hebrew": "י׳ אדר א׳",
+      "hebrewYear": 5787,
+      "reading": [
+        "שבת",
+        "י״ב־י״ד"
+      ]
+    },
+    {
+      "date": "2027-02-18",
+      "hebrew": "י״א אדר א׳",
+      "hebrewYear": 5787,
+      "reading": [
+        "שבת",
+        "ט״ו־י״ז"
+      ]
+    },
+    {
+      "date": "2027-02-19",
+      "hebrew": "י״ב אדר א׳",
+      "hebrewYear": 5787,
+      "reading": [
+        "שבת",
+        "י״ח־כ׳"
+      ]
+    },
+    {
+      "date": "2027-02-20",
+      "hebrew": "י״ג אדר א׳",
+      "hebrewYear": 5787,
+      "reading": [
+        "שבת",
+        "כ״א־כ״ג"
+      ]
+    },
+    {
+      "date": "2027-02-21",
+      "hebrew": "י״ד אדר א׳",
+      "hebrewYear": 5787,
+      "reading": [
+        "שבת",
+        "כ״ד־כ״ו"
+      ]
+    },
+    {
+      "date": "2027-02-22",
+      "hebrew": "ט״ו אדר א׳",
+      "hebrewYear": 5787,
+      "reading": [
+        "שבת",
+        "כ״ז־כ״ט"
+      ]
+    },
+    {
+      "date": "2027-02-23",
+      "hebrew": "ט״ז אדר א׳",
+      "hebrewYear": 5787,
+      "reading": [
+        "שבת ל׳",
+        "עירובין א׳־ב׳"
+      ]
+    },
+    {
+      "date": "2027-02-24",
+      "hebrew": "י״ז אדר א׳",
+      "hebrewYear": 5787,
+      "reading": [
+        "עירובין",
+        "ג׳־ה׳"
+      ]
+    },
+    {
+      "date": "2027-02-25",
+      "hebrew": "י״ח אדר א׳",
+      "hebrewYear": 5787,
+      "reading": [
+        "עירובין",
+        "ו׳־ח׳"
+      ]
+    },
+    {
+      "date": "2027-02-26",
+      "hebrew": "י״ט אדר א׳",
+      "hebrewYear": 5787,
+      "reading": [
+        "שביתת עשור",
+        "א׳־ג׳"
+      ]
+    },
+    {
+      "date": "2027-02-27",
+      "hebrew": "כ׳ אדר א׳",
+      "hebrewYear": 5787,
+      "reading": [
+        "שביתת יו״ט",
+        "א׳־ג׳"
+      ]
+    },
+    {
+      "date": "2027-02-28",
+      "hebrew": "כ״א אדר א׳",
+      "hebrewYear": 5787,
+      "reading": [
+        "שביתת יו״ט",
+        "ד׳־ו׳"
+      ]
+    },
+    {
+      "date": "2027-03-01",
+      "hebrew": "כ״ב אדר א׳",
+      "hebrewYear": 5787,
+      "reading": [
+        "שביתת יו״ט ז׳־ח׳",
+        "חמץ ומצה א׳"
+      ]
+    },
+    {
+      "date": "2027-03-02",
+      "hebrew": "כ״ג אדר א׳",
+      "hebrewYear": 5787,
+      "reading": [
+        "חמץ ומצה",
+        "ב׳־ד׳"
+      ]
+    },
+    {
+      "date": "2027-03-03",
+      "hebrew": "כ״ד אדר א׳",
+      "hebrewYear": 5787,
+      "reading": [
+        "חמץ ומצה",
+        "ה׳־ז׳"
+      ]
+    },
+    {
+      "date": "2027-03-04",
+      "hebrew": "כ״ה אדר א׳",
+      "hebrewYear": 5787,
+      "reading": [
+        "חמץ ומצה ח׳ + הגדה",
+        "שופר סוכה ולולב א׳־ב׳"
+      ]
+    },
+    {
+      "date": "2027-03-05",
+      "hebrew": "כ״ו אדר א׳",
+      "hebrewYear": 5787,
+      "reading": [
+        "שופר סוכה ולולב",
+        "ג׳־ה׳"
+      ]
+    },
+    {
+      "date": "2027-03-06",
+      "hebrew": "כ״ז אדר א׳",
+      "hebrewYear": 5787,
+      "reading": [
+        "שופר סוכה ולולב",
+        "ו׳־ח׳"
+      ]
+    },
+    {
+      "date": "2027-03-07",
+      "hebrew": "כ״ח אדר א׳",
+      "hebrewYear": 5787,
+      "reading": [
+        "שקלים",
+        "א׳־ג׳"
+      ]
+    },
+    {
+      "date": "2027-03-08",
+      "hebrew": "כ״ט אדר א׳",
+      "hebrewYear": 5787,
+      "reading": [
+        "שקלים ד׳",
+        "קידוש החודש א׳־ב׳"
+      ]
+    },
+    {
+      "date": "2027-03-09",
+      "hebrew": "ל׳ אדר א׳",
+      "hebrewYear": 5787,
+      "reading": [
+        "קידוש החודש",
+        "ג׳־ה׳"
+      ]
+    },
+    {
+      "date": "2027-03-10",
+      "hebrew": "א׳ אדר ב׳",
+      "hebrewYear": 5787,
+      "reading": [
+        "קידוש החודש",
+        "ו׳־ח׳"
+      ]
+    },
+    {
+      "date": "2027-03-11",
+      "hebrew": "ב׳ אדר ב׳",
+      "hebrewYear": 5787,
+      "reading": [
+        "קידוש החודש",
+        "ט׳־י״א"
+      ]
+    },
+    {
+      "date": "2027-03-12",
+      "hebrew": "ג׳ אדר ב׳",
+      "hebrewYear": 5787,
+      "reading": [
+        "קידוש החודש",
+        "י״ב־י״ד"
+      ]
+    },
+    {
+      "date": "2027-03-13",
+      "hebrew": "ד׳ אדר ב׳",
+      "hebrewYear": 5787,
+      "reading": [
+        "קידוש החודש",
+        "ט״ו־י״ז"
+      ]
+    },
+    {
+      "date": "2027-03-14",
+      "hebrew": "ה׳ אדר ב׳",
+      "hebrewYear": 5787,
+      "reading": [
+        "קידוש החודש י״ח־י״ט",
+        "תעניות א׳"
+      ]
+    },
+    {
+      "date": "2027-03-15",
+      "hebrew": "ו׳ אדר ב׳",
+      "hebrewYear": 5787,
+      "reading": [
+        "תעניות",
+        "ב׳־ד׳"
+      ]
+    },
+    {
+      "date": "2027-03-16",
+      "hebrew": "ז׳ אדר ב׳",
+      "hebrewYear": 5787,
+      "reading": [
+        "תעניות ה׳",
+        "מגילה וחנוכה א׳־ב׳"
+      ]
+    },
+    {
+      "date": "2027-03-17",
+      "hebrew": "ח׳ אדר ב׳",
+      "hebrewYear": 5787,
+      "reading": [
+        "מגילה וחנוכה ג׳־ד׳",
+        "אישות א׳"
+      ]
+    },
+    {
+      "date": "2027-03-18",
+      "hebrew": "ט׳ אדר ב׳",
+      "hebrewYear": 5787,
+      "reading": [
+        "אישות",
+        "ב׳־ד׳"
+      ]
+    },
+    {
+      "date": "2027-03-19",
+      "hebrew": "י׳ אדר ב׳",
+      "hebrewYear": 5787,
+      "reading": [
+        "אישות",
+        "ה׳־ז׳"
+      ]
+    },
+    {
+      "date": "2027-03-20",
+      "hebrew": "י״א אדר ב׳",
+      "hebrewYear": 5787,
+      "reading": [
+        "אישות",
+        "ח׳־י׳"
+      ]
+    },
+    {
+      "date": "2027-03-21",
+      "hebrew": "י״ב אדר ב׳",
+      "hebrewYear": 5787,
+      "reading": [
+        "אישות",
+        "י״א־י״ג"
+      ]
+    },
+    {
+      "date": "2027-03-22",
+      "hebrew": "י״ג אדר ב׳",
+      "hebrewYear": 5787,
+      "reading": [
+        "אישות",
+        "י״ד־ט״ז"
+      ]
+    },
+    {
+      "date": "2027-03-23",
+      "hebrew": "י״ד אדר ב׳",
+      "hebrewYear": 5787,
+      "reading": [
+        "אישות",
+        "י״ז־י״ט"
+      ]
+    },
+    {
+      "date": "2027-03-24",
+      "hebrew": "ט״ו אדר ב׳",
+      "hebrewYear": 5787,
+      "reading": [
+        "אישות",
+        "כ׳־כ״ב"
+      ]
+    },
+    {
+      "date": "2027-03-25",
+      "hebrew": "ט״ז אדר ב׳",
+      "hebrewYear": 5787,
+      "reading": [
+        "אישות",
+        "כ״ג־כ״ה"
+      ]
+    },
+    {
+      "date": "2027-03-26",
+      "hebrew": "י״ז אדר ב׳",
+      "hebrewYear": 5787,
+      "reading": [
+        "גירושין",
+        "א׳־ג׳"
+      ]
+    },
+    {
+      "date": "2027-03-27",
+      "hebrew": "י״ח אדר ב׳",
+      "hebrewYear": 5787,
+      "reading": [
+        "גירושין",
+        "ד׳־ו׳"
+      ]
+    },
+    {
+      "date": "2027-03-28",
+      "hebrew": "י״ט אדר ב׳",
+      "hebrewYear": 5787,
+      "reading": [
+        "גירושין",
+        "ז׳־ט׳"
+      ]
+    },
+    {
+      "date": "2027-03-29",
+      "hebrew": "כ׳ אדר ב׳",
+      "hebrewYear": 5787,
+      "reading": [
+        "גירושין",
+        "י׳־י״ב"
+      ]
+    },
+    {
+      "date": "2027-03-30",
+      "hebrew": "כ״א אדר ב׳",
+      "hebrewYear": 5787,
+      "reading": [
+        "גירושין י״ג",
+        "יבום וחליצה א׳־ב׳"
+      ]
+    },
+    {
+      "date": "2027-03-31",
+      "hebrew": "כ״ב אדר ב׳",
+      "hebrewYear": 5787,
+      "reading": [
+        "יבום וחליצה",
+        "ג׳־ה׳"
+      ]
+    },
+    {
+      "date": "2027-04-01",
+      "hebrew": "כ״ג אדר ב׳",
+      "hebrewYear": 5787,
+      "reading": [
+        "יבום וחליצה",
+        "ו׳־ח׳"
+      ]
+    },
+    {
+      "date": "2027-04-02",
+      "hebrew": "כ״ד אדר ב׳",
+      "hebrewYear": 5787,
+      "reading": [
+        "נערה בתולה",
+        "א׳־ג׳"
+      ]
+    },
+    {
+      "date": "2027-04-03",
+      "hebrew": "כ״ה אדר ב׳",
+      "hebrewYear": 5787,
+      "reading": [
+        "סוטה",
+        "א׳־ג׳"
+      ]
+    },
+    {
+      "date": "2027-04-04",
+      "hebrew": "כ״ו אדר ב׳",
+      "hebrewYear": 5787,
+      "reading": [
+        "סוטה ד׳",
+        "איסורי ביאה א׳־ב׳"
+      ]
+    },
+    {
+      "date": "2027-04-05",
+      "hebrew": "כ״ז אדר ב׳",
+      "hebrewYear": 5787,
+      "reading": [
+        "איסורי ביאה",
+        "ג׳־ה׳"
+      ]
+    },
+    {
+      "date": "2027-04-06",
+      "hebrew": "כ״ח אדר ב׳",
+      "hebrewYear": 5787,
+      "reading": [
+        "איסורי ביאה",
+        "ו׳־ח׳"
+      ]
+    },
+    {
+      "date": "2027-04-07",
+      "hebrew": "כ״ט אדר ב׳",
+      "hebrewYear": 5787,
+      "reading": [
+        "איסורי ביאה",
+        "ט׳־י״א"
+      ]
+    },
+    {
+      "date": "2027-04-08",
+      "hebrew": "א׳ ניסן",
+      "hebrewYear": 5787,
+      "reading": [
+        "איסורי ביאה",
+        "י״ב־י״ד"
+      ]
+    },
+    {
+      "date": "2027-04-09",
+      "hebrew": "ב׳ ניסן",
+      "hebrewYear": 5787,
+      "reading": [
+        "איסורי ביאה",
+        "ט״ו־י״ז"
+      ]
+    },
+    {
+      "date": "2027-04-10",
+      "hebrew": "ג׳ ניסן",
+      "hebrewYear": 5787,
+      "reading": [
+        "איסורי ביאה",
+        "י״ח־כ׳"
+      ]
+    },
+    {
+      "date": "2027-04-11",
+      "hebrew": "ד׳ ניסן",
+      "hebrewYear": 5787,
+      "reading": [
+        "איסורי ביאה כ״א־כ״ב",
+        "מאכלות אסורות א׳"
+      ]
+    },
+    {
+      "date": "2027-04-12",
+      "hebrew": "ה׳ ניסן",
+      "hebrewYear": 5787,
+      "reading": [
+        "מאכלות אסורות",
+        "ב׳־ד׳"
+      ]
+    },
+    {
+      "date": "2027-04-13",
+      "hebrew": "ו׳ ניסן",
+      "hebrewYear": 5787,
+      "reading": [
+        "מאכלות אסורות",
+        "ה׳־ז׳"
+      ]
+    },
+    {
+      "date": "2027-04-14",
+      "hebrew": "ז׳ ניסן",
+      "hebrewYear": 5787,
+      "reading": [
+        "מאכלות אסורות",
+        "ח׳־י׳"
+      ]
+    },
+    {
+      "date": "2027-04-15",
+      "hebrew": "ח׳ ניסן",
+      "hebrewYear": 5787,
+      "reading": [
+        "מאכלות אסורות",
+        "י״א־י״ג"
+      ]
+    },
+    {
+      "date": "2027-04-16",
+      "hebrew": "ט׳ ניסן",
+      "hebrewYear": 5787,
+      "reading": [
+        "מאכלות אסורות",
+        "י״ד־ט״ז"
+      ]
+    },
+    {
+      "date": "2027-04-17",
+      "hebrew": "י׳ ניסן",
+      "hebrewYear": 5787,
+      "reading": [
+        "מאכלות אסורות י״ז",
+        "שחיטה א׳־ב׳"
+      ]
+    },
+    {
+      "date": "2027-04-18",
+      "hebrew": "י״א ניסן",
+      "hebrewYear": 5787,
+      "reading": [
+        "שחיטה",
+        "ג׳־ה׳"
+      ]
+    },
+    {
+      "date": "2027-04-19",
+      "hebrew": "י״ב ניסן",
+      "hebrewYear": 5787,
+      "reading": [
+        "שחיטה",
+        "ו׳־ח׳"
+      ]
+    },
+    {
+      "date": "2027-04-20",
+      "hebrew": "י״ג ניסן",
+      "hebrewYear": 5787,
+      "reading": [
+        "שחיטה",
+        "ט׳־י״א"
+      ]
+    },
+    {
+      "date": "2027-04-21",
+      "hebrew": "י״ד ניסן",
+      "hebrewYear": 5787,
+      "reading": [
+        "שחיטה",
+        "י״ב־י״ד"
+      ]
+    },
+    {
+      "date": "2027-04-22",
+      "hebrew": "ט״ו ניסן",
+      "hebrewYear": 5787,
+      "reading": [
+        "שבועות",
+        "א׳־ג׳"
+      ]
+    },
+    {
+      "date": "2027-04-23",
+      "hebrew": "ט״ז ניסן",
+      "hebrewYear": 5787,
+      "reading": [
+        "שבועות",
+        "ד׳־ו׳"
+      ]
+    },
+    {
+      "date": "2027-04-24",
+      "hebrew": "י״ז ניסן",
+      "hebrewYear": 5787,
+      "reading": [
+        "שבועות",
+        "ז׳־ט׳"
+      ]
+    },
+    {
+      "date": "2027-04-25",
+      "hebrew": "י״ח ניסן",
+      "hebrewYear": 5787,
+      "reading": [
+        "שבועות",
+        "י׳־י״ב"
+      ]
+    },
+    {
+      "date": "2027-04-26",
+      "hebrew": "י״ט ניסן",
+      "hebrewYear": 5787,
+      "reading": [
+        "נדרים",
+        "א׳־ג׳"
+      ]
+    },
+    {
+      "date": "2027-04-27",
+      "hebrew": "כ׳ ניסן",
+      "hebrewYear": 5787,
+      "reading": [
+        "נדרים",
+        "ד׳־ו׳"
+      ]
+    },
+    {
+      "date": "2027-04-28",
+      "hebrew": "כ״א ניסן",
+      "hebrewYear": 5787,
+      "reading": [
+        "נדרים",
+        "ז׳־ט׳"
+      ]
+    },
+    {
+      "date": "2027-04-29",
+      "hebrew": "כ״ב ניסן",
+      "hebrewYear": 5787,
+      "reading": [
+        "נדרים",
+        "י׳־י״ב"
+      ]
+    },
+    {
+      "date": "2027-04-30",
+      "hebrew": "כ״ג ניסן",
+      "hebrewYear": 5787,
+      "reading": [
+        "נדרים י״ג",
+        "נזירות א׳־ב׳"
+      ]
+    },
+    {
+      "date": "2027-05-01",
+      "hebrew": "כ״ד ניסן",
+      "hebrewYear": 5787,
+      "reading": [
+        "נזירות",
+        "ג׳־ה׳"
+      ]
+    },
+    {
+      "date": "2027-05-02",
+      "hebrew": "כ״ה ניסן",
+      "hebrewYear": 5787,
+      "reading": [
+        "נזירות",
+        "ו׳־ח׳"
+      ]
+    },
+    {
+      "date": "2027-05-03",
+      "hebrew": "כ״ו ניסן",
+      "hebrewYear": 5787,
+      "reading": [
+        "נזירות ט׳־י׳",
+        "ערכים וחרמין א׳"
+      ]
+    },
+    {
+      "date": "2027-05-04",
+      "hebrew": "כ״ז ניסן",
+      "hebrewYear": 5787,
+      "reading": [
+        "ערכים וחרמין",
+        "ב׳־ד׳"
+      ]
+    },
+    {
+      "date": "2027-05-05",
+      "hebrew": "כ״ח ניסן",
+      "hebrewYear": 5787,
+      "reading": [
+        "ערכים וחרמין",
+        "ה׳־ז׳"
+      ]
+    },
+    {
+      "date": "2027-05-06",
+      "hebrew": "כ״ט ניסן",
+      "hebrewYear": 5787,
+      "reading": [
+        "ערכים וחרמין ח׳",
+        "כלאים א׳־ב׳"
+      ]
+    },
+    {
+      "date": "2027-05-07",
+      "hebrew": "ל׳ ניסן",
+      "hebrewYear": 5787,
+      "reading": [
+        "כלאים",
+        "ג׳־ה׳"
+      ]
+    },
+    {
+      "date": "2027-05-08",
+      "hebrew": "א׳ אייר",
+      "hebrewYear": 5787,
+      "reading": [
+        "כלאים",
+        "ו׳־ח׳"
+      ]
+    },
+    {
+      "date": "2027-05-09",
+      "hebrew": "ב׳ אייר",
+      "hebrewYear": 5787,
+      "reading": [
+        "כלאים ט׳־י׳",
+        "מתנות עניים א׳"
+      ]
+    },
+    {
+      "date": "2027-05-10",
+      "hebrew": "ג׳ אייר",
+      "hebrewYear": 5787,
+      "reading": [
+        "מתנות עניים",
+        "ב׳־ד׳"
+      ]
+    },
+    {
+      "date": "2027-05-11",
+      "hebrew": "ד׳ אייר",
+      "hebrewYear": 5787,
+      "reading": [
+        "מתנות עניים",
+        "ה׳־ז׳"
+      ]
+    },
+    {
+      "date": "2027-05-12",
+      "hebrew": "ה׳ אייר",
+      "hebrewYear": 5787,
+      "reading": [
+        "מתנות עניים",
+        "ח׳־י׳"
+      ]
+    },
+    {
+      "date": "2027-05-13",
+      "hebrew": "ו׳ אייר",
+      "hebrewYear": 5787,
+      "reading": [
+        "תרומות",
+        "א׳־ג׳"
+      ]
+    },
+    {
+      "date": "2027-05-14",
+      "hebrew": "ז׳ אייר",
+      "hebrewYear": 5787,
+      "reading": [
+        "תרומות",
+        "ד׳־ו׳"
+      ]
+    },
+    {
+      "date": "2027-05-15",
+      "hebrew": "ח׳ אייר",
+      "hebrewYear": 5787,
+      "reading": [
+        "תרומות",
+        "ז׳־ט׳"
+      ]
+    },
+    {
+      "date": "2027-05-16",
+      "hebrew": "ט׳ אייר",
+      "hebrewYear": 5787,
+      "reading": [
+        "תרומות",
+        "י׳־י״ב"
+      ]
+    },
+    {
+      "date": "2027-05-17",
+      "hebrew": "י׳ אייר",
+      "hebrewYear": 5787,
+      "reading": [
+        "תרומות",
+        "י״ג־ט״ו"
+      ]
+    },
+    {
+      "date": "2027-05-18",
+      "hebrew": "י״א אייר",
+      "hebrewYear": 5787,
+      "reading": [
+        "מעשרות",
+        "א׳־ג׳"
+      ]
+    },
+    {
+      "date": "2027-05-19",
+      "hebrew": "י״ב אייר",
+      "hebrewYear": 5787,
+      "reading": [
+        "מעשרות",
+        "ד׳־ו׳"
+      ]
+    },
+    {
+      "date": "2027-05-20",
+      "hebrew": "י״ג אייר",
+      "hebrewYear": 5787,
+      "reading": [
+        "מעשרות",
+        "ז׳־ט׳"
+      ]
+    },
+    {
+      "date": "2027-05-21",
+      "hebrew": "י״ד אייר",
+      "hebrewYear": 5787,
+      "reading": [
+        "מעשרות",
+        "י׳־י״ב"
+      ]
+    },
+    {
+      "date": "2027-05-22",
+      "hebrew": "ט״ו אייר",
+      "hebrewYear": 5787,
+      "reading": [
+        "מעשרות י״ג־י״ד",
+        "מעשר שני ונטע רבעי א׳"
+      ]
+    },
+    {
+      "date": "2027-05-23",
+      "hebrew": "ט״ז אייר",
+      "hebrewYear": 5787,
+      "reading": [
+        "מעשר שני ונטע רבעי",
+        "ב׳־ד׳"
+      ]
+    },
+    {
+      "date": "2027-05-24",
+      "hebrew": "י״ז אייר",
+      "hebrewYear": 5787,
+      "reading": [
+        "מעשר שני ונטע רבעי",
+        "ה׳־ז׳"
+      ]
+    },
+    {
+      "date": "2027-05-25",
+      "hebrew": "י״ח אייר",
+      "hebrewYear": 5787,
+      "reading": [
+        "מעשר שני ונטע רבעי",
+        "ח׳־י׳"
+      ]
+    },
+    {
+      "date": "2027-05-26",
+      "hebrew": "י״ט אייר",
+      "hebrewYear": 5787,
+      "reading": [
+        "מעשר שני ונטע רבעי י״א",
+        "ביכורים א׳־ב׳"
+      ]
+    },
+    {
+      "date": "2027-05-27",
+      "hebrew": "כ׳ אייר",
+      "hebrewYear": 5787,
+      "reading": [
+        "ביכורים",
+        "ג׳־ה׳"
+      ]
+    },
+    {
+      "date": "2027-05-28",
+      "hebrew": "כ״א אייר",
+      "hebrewYear": 5787,
+      "reading": [
+        "ביכורים",
+        "ו׳־ח׳"
+      ]
+    },
+    {
+      "date": "2027-05-29",
+      "hebrew": "כ״ב אייר",
+      "hebrewYear": 5787,
+      "reading": [
+        "ביכורים",
+        "ט׳־י״א"
+      ]
+    },
+    {
+      "date": "2027-05-30",
+      "hebrew": "כ״ג אייר",
+      "hebrewYear": 5787,
+      "reading": [
+        "ביכורים י״ב",
+        "שמיטה ויובל א׳־ב׳"
+      ]
+    },
+    {
+      "date": "2027-05-31",
+      "hebrew": "כ״ד אייר",
+      "hebrewYear": 5787,
+      "reading": [
+        "שמיטה ויובל",
+        "ג׳־ה׳"
+      ]
+    },
+    {
+      "date": "2027-06-01",
+      "hebrew": "כ״ה אייר",
+      "hebrewYear": 5787,
+      "reading": [
+        "שמיטה ויובל",
+        "ו׳־ח׳"
+      ]
+    },
+    {
+      "date": "2027-06-02",
+      "hebrew": "כ״ו אייר",
+      "hebrewYear": 5787,
+      "reading": [
+        "שמיטה ויובל",
+        "ט׳־י״א"
+      ]
+    },
+    {
+      "date": "2027-06-03",
+      "hebrew": "כ״ז אייר",
+      "hebrewYear": 5787,
+      "reading": [
+        "שמיטה ויובל י״ב־י״ג",
+        "בית הבחירה א׳"
+      ]
+    },
+    {
+      "date": "2027-06-04",
+      "hebrew": "כ״ח אייר",
+      "hebrewYear": 5787,
+      "reading": [
+        "בית הבחירה",
+        "ב׳־ד׳"
+      ]
+    },
+    {
+      "date": "2027-06-05",
+      "hebrew": "כ״ט אייר",
+      "hebrewYear": 5787,
+      "reading": [
+        "בית הבחירה",
+        "ה׳־ז׳"
+      ]
+    },
+    {
+      "date": "2027-06-06",
+      "hebrew": "א׳ סיון",
+      "hebrewYear": 5787,
+      "reading": [
+        "בית הבחירה ח׳",
+        "כלי המקדש א׳־ב׳"
+      ]
+    },
+    {
+      "date": "2027-06-07",
+      "hebrew": "ב׳ סיון",
+      "hebrewYear": 5787,
+      "reading": [
+        "כלי המקדש",
+        "ג׳־ה׳"
+      ]
+    },
+    {
+      "date": "2027-06-08",
+      "hebrew": "ג׳ סיון",
+      "hebrewYear": 5787,
+      "reading": [
+        "כלי המקדש",
+        "ו׳־ח׳"
+      ]
+    },
+    {
+      "date": "2027-06-09",
+      "hebrew": "ד׳ סיון",
+      "hebrewYear": 5787,
+      "reading": [
+        "כלי המקדש ט׳־י׳",
+        "ביאת המקדש א׳"
+      ]
+    },
+    {
+      "date": "2027-06-10",
+      "hebrew": "ה׳ סיון",
+      "hebrewYear": 5787,
+      "reading": [
+        "ביאת המקדש",
+        "ב׳־ד׳"
+      ]
+    },
+    {
+      "date": "2027-06-11",
+      "hebrew": "ו׳ סיון",
+      "hebrewYear": 5787,
+      "reading": [
+        "ביאת המקדש",
+        "ה׳־ז׳"
+      ]
+    },
+    {
+      "date": "2027-06-12",
+      "hebrew": "ז׳ סיון",
+      "hebrewYear": 5787,
+      "reading": [
+        "ביאת המקדש ח׳־ט׳",
+        "איסורי המזבח א׳"
+      ]
+    },
+    {
+      "date": "2027-06-13",
+      "hebrew": "ח׳ סיון",
+      "hebrewYear": 5787,
+      "reading": [
+        "איסורי המזבח",
+        "ב׳־ד׳"
+      ]
+    },
+    {
+      "date": "2027-06-14",
+      "hebrew": "ט׳ סיון",
+      "hebrewYear": 5787,
+      "reading": [
+        "איסורי המזבח",
+        "ה׳־ז׳"
+      ]
+    },
+    {
+      "date": "2027-06-15",
+      "hebrew": "י׳ סיון",
+      "hebrewYear": 5787,
+      "reading": [
+        "מעשה הקרבנות",
+        "א׳־ג׳"
+      ]
+    },
+    {
+      "date": "2027-06-16",
+      "hebrew": "י״א סיון",
+      "hebrewYear": 5787,
+      "reading": [
+        "מעשה הקרבנות",
+        "ד׳־ו׳"
+      ]
+    },
+    {
+      "date": "2027-06-17",
+      "hebrew": "י״ב סיון",
+      "hebrewYear": 5787,
+      "reading": [
+        "מעשה הקרבנות",
+        "ז׳־ט׳"
+      ]
+    },
+    {
+      "date": "2027-06-18",
+      "hebrew": "י״ג סיון",
+      "hebrewYear": 5787,
+      "reading": [
+        "מעשה הקרבנות",
+        "י׳־י״ב"
+      ]
+    },
+    {
+      "date": "2027-06-19",
+      "hebrew": "י״ד סיון",
+      "hebrewYear": 5787,
+      "reading": [
+        "מעשה הקרבנות",
+        "י״ג־ט״ו"
+      ]
+    },
+    {
+      "date": "2027-06-20",
+      "hebrew": "ט״ו סיון",
+      "hebrewYear": 5787,
+      "reading": [
+        "מעשה הקרבנות",
+        "ט״ז־י״ח"
+      ]
+    },
+    {
+      "date": "2027-06-21",
+      "hebrew": "ט״ז סיון",
+      "hebrewYear": 5787,
+      "reading": [
+        "מעשה הקרבנות י״ט",
+        "תמידין ומוספין א׳־ב׳"
+      ]
+    },
+    {
+      "date": "2027-06-22",
+      "hebrew": "י״ז סיון",
+      "hebrewYear": 5787,
+      "reading": [
+        "תמידין ומוספין",
+        "ג׳־ה׳"
+      ]
+    },
+    {
+      "date": "2027-06-23",
+      "hebrew": "י״ח סיון",
+      "hebrewYear": 5787,
+      "reading": [
+        "תמידין ומוספין",
+        "ו׳־ח׳"
+      ]
+    },
+    {
+      "date": "2027-06-24",
+      "hebrew": "י״ט סיון",
+      "hebrewYear": 5787,
+      "reading": [
+        "תמידין ומוספין ט׳־י׳",
+        "פסולי המוקדשין א׳"
+      ]
+    },
+    {
+      "date": "2027-06-25",
+      "hebrew": "כ׳ סיון",
+      "hebrewYear": 5787,
+      "reading": [
+        "פסולי המוקדשין",
+        "ב׳־ד׳"
+      ]
+    },
+    {
+      "date": "2027-06-26",
+      "hebrew": "כ״א סיון",
+      "hebrewYear": 5787,
+      "reading": [
+        "פסולי המוקדשין",
+        "ה׳־ז׳"
+      ]
+    },
+    {
+      "date": "2027-06-27",
+      "hebrew": "כ״ב סיון",
+      "hebrewYear": 5787,
+      "reading": [
+        "פסולי המוקדשין",
+        "ח׳־י׳"
+      ]
+    },
+    {
+      "date": "2027-06-28",
+      "hebrew": "כ״ג סיון",
+      "hebrewYear": 5787,
+      "reading": [
+        "פסולי המוקדשין",
+        "י״א־י״ג"
+      ]
+    },
+    {
+      "date": "2027-06-29",
+      "hebrew": "כ״ד סיון",
+      "hebrewYear": 5787,
+      "reading": [
+        "פסולי המוקדשין",
+        "י״ד־ט״ז"
+      ]
+    },
+    {
+      "date": "2027-06-30",
+      "hebrew": "כ״ה סיון",
+      "hebrewYear": 5787,
+      "reading": [
+        "פסולי המוקדשין",
+        "י״ז־י״ט"
+      ]
+    },
+    {
+      "date": "2027-07-01",
+      "hebrew": "כ״ו סיון",
+      "hebrewYear": 5787,
+      "reading": [
+        "עבודת יוה״כ",
+        "א׳־ג׳"
+      ]
+    },
+    {
+      "date": "2027-07-02",
+      "hebrew": "כ״ז סיון",
+      "hebrewYear": 5787,
+      "reading": [
+        "עבודת יוה״כ ד׳־ה׳",
+        "מעילה א׳"
+      ]
+    },
+    {
+      "date": "2027-07-03",
+      "hebrew": "כ״ח סיון",
+      "hebrewYear": 5787,
+      "reading": [
+        "מעילה",
+        "ב׳־ד׳"
+      ]
+    },
+    {
+      "date": "2027-07-04",
+      "hebrew": "כ״ט סיון",
+      "hebrewYear": 5787,
+      "reading": [
+        "מעילה",
+        "ה׳־ז׳"
+      ]
+    },
+    {
+      "date": "2027-07-05",
+      "hebrew": "ל׳ סיון",
+      "hebrewYear": 5787,
+      "reading": [
+        "מעילה ח׳",
+        "קרבן פסח א׳־ב׳"
+      ]
+    },
+    {
+      "date": "2027-07-06",
+      "hebrew": "א׳ תמוז",
+      "hebrewYear": 5787,
+      "reading": [
+        "קרבן פסח",
+        "ג׳־ה׳"
+      ]
+    },
+    {
+      "date": "2027-07-07",
+      "hebrew": "ב׳ תמוז",
+      "hebrewYear": 5787,
+      "reading": [
+        "קרבן פסח",
+        "ו׳־ח׳"
+      ]
+    },
+    {
+      "date": "2027-07-08",
+      "hebrew": "ג׳ תמוז",
+      "hebrewYear": 5787,
+      "reading": [
+        "קרבן פסח ט׳־י׳",
+        "חגיגה א׳"
+      ]
+    },
+    {
+      "date": "2027-07-09",
+      "hebrew": "ד׳ תמוז",
+      "hebrewYear": 5787,
+      "reading": [
+        "חגיגה ב׳־ג׳",
+        "בכורות א׳"
+      ]
+    },
+    {
+      "date": "2027-07-10",
+      "hebrew": "ה׳ תמוז",
+      "hebrewYear": 5787,
+      "reading": [
+        "בכורות",
+        "ב׳־ד׳"
+      ]
+    },
+    {
+      "date": "2027-07-11",
+      "hebrew": "ו׳ תמוז",
+      "hebrewYear": 5787,
+      "reading": [
+        "בכורות",
+        "ה׳־ז׳"
+      ]
+    },
+    {
+      "date": "2027-07-12",
+      "hebrew": "ז׳ תמוז",
+      "hebrewYear": 5787,
+      "reading": [
+        "בכורות ח׳",
+        "שגגות א׳־ב׳"
+      ]
+    },
+    {
+      "date": "2027-07-13",
+      "hebrew": "ח׳ תמוז",
+      "hebrewYear": 5787,
+      "reading": [
+        "שגגות",
+        "ג׳־ה׳"
+      ]
+    },
+    {
+      "date": "2027-07-14",
+      "hebrew": "ט׳ תמוז",
+      "hebrewYear": 5787,
+      "reading": [
+        "שגגות",
+        "ו׳־ח׳"
+      ]
+    },
+    {
+      "date": "2027-07-15",
+      "hebrew": "י׳ תמוז",
+      "hebrewYear": 5787,
+      "reading": [
+        "שגגות",
+        "ט׳־י״א"
+      ]
+    },
+    {
+      "date": "2027-07-16",
+      "hebrew": "י״א תמוז",
+      "hebrewYear": 5787,
+      "reading": [
+        "שגגות",
+        "י״ב־י״ד"
+      ]
+    },
+    {
+      "date": "2027-07-17",
+      "hebrew": "י״ב תמוז",
+      "hebrewYear": 5787,
+      "reading": [
+        "שגגות ט״ו",
+        "מחוסרי כפרה א׳־ב׳"
+      ]
+    },
+    {
+      "date": "2027-07-18",
+      "hebrew": "י״ג תמוז",
+      "hebrewYear": 5787,
+      "reading": [
+        "מחוסרי כפרה",
+        "ג׳־ה׳"
+      ]
+    },
+    {
+      "date": "2027-07-19",
+      "hebrew": "י״ד תמוז",
+      "hebrewYear": 5787,
+      "reading": [
+        "תמורה",
+        "א׳־ג׳"
+      ]
+    },
+    {
+      "date": "2027-07-20",
+      "hebrew": "ט״ו תמוז",
+      "hebrewYear": 5787,
+      "reading": [
+        "תמורה ד׳",
+        "טומאת מת א׳־ב׳"
+      ]
+    },
+    {
+      "date": "2027-07-21",
+      "hebrew": "ט״ז תמוז",
+      "hebrewYear": 5787,
+      "reading": [
+        "טומאת מת",
+        "ג׳־ה׳"
+      ]
+    },
+    {
+      "date": "2027-07-22",
+      "hebrew": "י״ז תמוז",
+      "hebrewYear": 5787,
+      "reading": [
+        "טומאת מת",
+        "ו׳־ח׳"
+      ]
+    },
+    {
+      "date": "2027-07-23",
+      "hebrew": "י״ח תמוז",
+      "hebrewYear": 5787,
+      "reading": [
+        "טומאת מת",
+        "ט׳־י״א"
+      ]
+    },
+    {
+      "date": "2027-07-24",
+      "hebrew": "י״ט תמוז",
+      "hebrewYear": 5787,
+      "reading": [
+        "טומאת מת",
+        "י״ב־י״ד"
+      ]
+    },
+    {
+      "date": "2027-07-25",
+      "hebrew": "כ׳ תמוז",
+      "hebrewYear": 5787,
+      "reading": [
+        "טומאת מת",
+        "ט״ו־י״ז"
+      ]
+    },
+    {
+      "date": "2027-07-26",
+      "hebrew": "כ״א תמוז",
+      "hebrewYear": 5787,
+      "reading": [
+        "טומאת מת",
+        "י״ח־כ׳"
+      ]
+    },
+    {
+      "date": "2027-07-27",
+      "hebrew": "כ״ב תמוז",
+      "hebrewYear": 5787,
+      "reading": [
+        "טומאת מת",
+        "כ״א־כ״ג"
+      ]
+    },
+    {
+      "date": "2027-07-28",
+      "hebrew": "כ״ג תמוז",
+      "hebrewYear": 5787,
+      "reading": [
+        "טומאת מת כ״ד־כ״ה",
+        "פרה אדומה א׳"
+      ]
+    },
+    {
+      "date": "2027-07-29",
+      "hebrew": "כ״ד תמוז",
+      "hebrewYear": 5787,
+      "reading": [
+        "פרה אדומה",
+        "ב׳־ד׳"
+      ]
+    },
+    {
+      "date": "2027-07-30",
+      "hebrew": "כ״ה תמוז",
+      "hebrewYear": 5787,
+      "reading": [
+        "פרה אדומה",
+        "ה׳־ז׳"
+      ]
+    },
+    {
+      "date": "2027-07-31",
+      "hebrew": "כ״ו תמוז",
+      "hebrewYear": 5787,
+      "reading": [
+        "פרה אדומה",
+        "ח׳־י׳"
+      ]
+    },
+    {
+      "date": "2027-08-01",
+      "hebrew": "כ״ז תמוז",
+      "hebrewYear": 5787,
+      "reading": [
+        "פרה אדומה",
+        "י״א־י״ג"
+      ]
+    },
+    {
+      "date": "2027-08-02",
+      "hebrew": "כ״ח תמוז",
+      "hebrewYear": 5787,
+      "reading": [
+        "פרה אדומה י״ד־ט״ו",
+        "טומאת צרעת א׳"
+      ]
+    },
+    {
+      "date": "2027-08-03",
+      "hebrew": "כ״ט תמוז",
+      "hebrewYear": 5787,
+      "reading": [
+        "טומאת צרעת",
+        "ב׳־ד׳"
+      ]
+    },
+    {
+      "date": "2027-08-04",
+      "hebrew": "א׳ אב",
+      "hebrewYear": 5787,
+      "reading": [
+        "טומאת צרעת",
+        "ה׳־ז׳"
+      ]
+    },
+    {
+      "date": "2027-08-05",
+      "hebrew": "ב׳ אב",
+      "hebrewYear": 5787,
+      "reading": [
+        "טומאת צרעת",
+        "ח׳־י׳"
+      ]
+    },
+    {
+      "date": "2027-08-06",
+      "hebrew": "ג׳ אב",
+      "hebrewYear": 5787,
+      "reading": [
+        "טומאת צרעת",
+        "י״א־י״ג"
+      ]
+    },
+    {
+      "date": "2027-08-07",
+      "hebrew": "ד׳ אב",
+      "hebrewYear": 5787,
+      "reading": [
+        "טומאת צרעת",
+        "י״ד־ט״ז"
+      ]
+    },
+    {
+      "date": "2027-08-08",
+      "hebrew": "ה׳ אב",
+      "hebrewYear": 5787,
+      "reading": [
+        "משכב ומושב",
+        "א׳־ג׳"
+      ]
+    },
+    {
+      "date": "2027-08-09",
+      "hebrew": "ו׳ אב",
+      "hebrewYear": 5787,
+      "reading": [
+        "משכב ומושב",
+        "ד׳־ו׳"
+      ]
+    },
+    {
+      "date": "2027-08-10",
+      "hebrew": "ז׳ אב",
+      "hebrewYear": 5787,
+      "reading": [
+        "משכב ומושב",
+        "ז׳־ט׳"
+      ]
+    },
+    {
+      "date": "2027-08-11",
+      "hebrew": "ח׳ אב",
+      "hebrewYear": 5787,
+      "reading": [
+        "משכב ומושב",
+        "י׳־י״ב"
+      ]
+    },
+    {
+      "date": "2027-08-12",
+      "hebrew": "ט׳ אב",
+      "hebrewYear": 5787,
+      "reading": [
+        "משכב ומושב י״ג",
+        "שאר אבות הטומאות א׳־ב׳"
+      ]
+    },
+    {
+      "date": "2027-08-13",
+      "hebrew": "י׳ אב",
+      "hebrewYear": 5787,
+      "reading": [
+        "שאר אבות הטומאות",
+        "ג׳־ה׳"
+      ]
+    },
+    {
+      "date": "2027-08-14",
+      "hebrew": "י״א אב",
+      "hebrewYear": 5787,
+      "reading": [
+        "שאר אבות הטומאות",
+        "ו׳־ח׳"
+      ]
+    },
+    {
+      "date": "2027-08-15",
+      "hebrew": "י״ב אב",
+      "hebrewYear": 5787,
+      "reading": [
+        "שאר אבות הטומאות",
+        "ט׳־י״א"
+      ]
+    },
+    {
+      "date": "2027-08-16",
+      "hebrew": "י״ג אב",
+      "hebrewYear": 5787,
+      "reading": [
+        "שאר אבות הטומאות",
+        "י״ב־י״ד"
+      ]
+    },
+    {
+      "date": "2027-08-17",
+      "hebrew": "י״ד אב",
+      "hebrewYear": 5787,
+      "reading": [
+        "שאר אבות הטומאות",
+        "ט״ו־י״ז"
+      ]
+    },
+    {
+      "date": "2027-08-18",
+      "hebrew": "ט״ו אב",
+      "hebrewYear": 5787,
+      "reading": [
+        "שאר אבות הטומאות",
+        "י״ח־כ׳"
+      ]
+    },
+    {
+      "date": "2027-08-19",
+      "hebrew": "ט״ז אב",
+      "hebrewYear": 5787,
+      "reading": [
+        "טומאת אוכלין",
+        "א׳־ג׳"
+      ]
+    },
+    {
+      "date": "2027-08-20",
+      "hebrew": "י״ז אב",
+      "hebrewYear": 5787,
+      "reading": [
+        "טומאת אוכלין",
+        "ד׳־ו׳"
+      ]
+    },
+    {
+      "date": "2027-08-21",
+      "hebrew": "י״ח אב",
+      "hebrewYear": 5787,
+      "reading": [
+        "טומאת אוכלין",
+        "ז׳־ט׳"
+      ]
+    },
+    {
+      "date": "2027-08-22",
+      "hebrew": "י״ט אב",
+      "hebrewYear": 5787,
+      "reading": [
+        "טומאת אוכלין",
+        "י׳־י״ב"
+      ]
+    },
+    {
+      "date": "2027-08-23",
+      "hebrew": "כ׳ אב",
+      "hebrewYear": 5787,
+      "reading": [
+        "טומאת אוכלין",
+        "י״ג־ט״ו"
+      ]
+    },
+    {
+      "date": "2027-08-24",
+      "hebrew": "כ״א אב",
+      "hebrewYear": 5787,
+      "reading": [
+        "טומאת אוכלין ט״ז",
+        "כלים א׳־ב׳"
+      ]
+    },
+    {
+      "date": "2027-08-25",
+      "hebrew": "כ״ב אב",
+      "hebrewYear": 5787,
+      "reading": [
+        "כלים",
+        "ג׳־ה׳"
+      ]
+    },
+    {
+      "date": "2027-08-26",
+      "hebrew": "כ״ג אב",
+      "hebrewYear": 5787,
+      "reading": [
+        "כלים",
+        "ו׳־ח׳"
+      ]
+    },
+    {
+      "date": "2027-08-27",
+      "hebrew": "כ״ד אב",
+      "hebrewYear": 5787,
+      "reading": [
+        "כלים",
+        "ט׳־י״א"
+      ]
+    },
+    {
+      "date": "2027-08-28",
+      "hebrew": "כ״ה אב",
+      "hebrewYear": 5787,
+      "reading": [
+        "כלים",
+        "י״ב־י״ד"
+      ]
+    },
+    {
+      "date": "2027-08-29",
+      "hebrew": "כ״ו אב",
+      "hebrewYear": 5787,
+      "reading": [
+        "כלים",
+        "ט״ו־י״ז"
+      ]
+    },
+    {
+      "date": "2027-08-30",
+      "hebrew": "כ״ז אב",
+      "hebrewYear": 5787,
+      "reading": [
+        "כלים",
+        "י״ח־כ׳"
+      ]
+    },
+    {
+      "date": "2027-08-31",
+      "hebrew": "כ״ח אב",
+      "hebrewYear": 5787,
+      "reading": [
+        "כלים",
+        "כ״א־כ״ג"
+      ]
+    },
+    {
+      "date": "2027-09-01",
+      "hebrew": "כ״ט אב",
+      "hebrewYear": 5787,
+      "reading": [
+        "כלים",
+        "כ״ד־כ״ו"
+      ]
+    },
+    {
+      "date": "2027-09-02",
+      "hebrew": "ל׳ אב",
+      "hebrewYear": 5787,
+      "reading": [
+        "כלים כ״ז־כ״ח",
+        "מקואות א׳"
+      ]
+    },
+    {
+      "date": "2027-09-03",
+      "hebrew": "א׳ אלול",
+      "hebrewYear": 5787,
+      "reading": [
+        "מקואות",
+        "ב׳־ד׳"
+      ]
+    },
+    {
+      "date": "2027-09-04",
+      "hebrew": "ב׳ אלול",
+      "hebrewYear": 5787,
+      "reading": [
+        "מקואות",
+        "ה׳־ז׳"
+      ]
+    },
+    {
+      "date": "2027-09-05",
+      "hebrew": "ג׳ אלול",
+      "hebrewYear": 5787,
+      "reading": [
+        "מקואות",
+        "ח׳־י׳"
+      ]
+    },
+    {
+      "date": "2027-09-06",
+      "hebrew": "ד׳ אלול",
+      "hebrewYear": 5787,
+      "reading": [
+        "מקואות י״א",
+        "נזקי ממון א׳־ב׳"
+      ]
+    },
+    {
+      "date": "2027-09-07",
+      "hebrew": "ה׳ אלול",
+      "hebrewYear": 5787,
+      "reading": [
+        "נזקי ממון",
+        "ג׳־ה׳"
+      ]
+    },
+    {
+      "date": "2027-09-08",
+      "hebrew": "ו׳ אלול",
+      "hebrewYear": 5787,
+      "reading": [
+        "נזקי ממון",
+        "ו׳־ח׳"
+      ]
+    },
+    {
+      "date": "2027-09-09",
+      "hebrew": "ז׳ אלול",
+      "hebrewYear": 5787,
+      "reading": [
+        "נזקי ממון",
+        "ט׳־י״א"
+      ]
+    },
+    {
+      "date": "2027-09-10",
+      "hebrew": "ח׳ אלול",
+      "hebrewYear": 5787,
+      "reading": [
+        "נזקי ממון",
+        "י״ב־י״ד"
+      ]
+    },
+    {
+      "date": "2027-09-11",
+      "hebrew": "ט׳ אלול",
+      "hebrewYear": 5787,
+      "reading": [
+        "גניבה",
+        "א׳־ג׳"
+      ]
+    },
+    {
+      "date": "2027-09-12",
+      "hebrew": "י׳ אלול",
+      "hebrewYear": 5787,
+      "reading": [
+        "גניבה",
+        "ד׳־ו׳"
+      ]
+    },
+    {
+      "date": "2027-09-13",
+      "hebrew": "י״א אלול",
+      "hebrewYear": 5787,
+      "reading": [
+        "גניבה",
+        "ז׳־ט׳"
+      ]
+    },
+    {
+      "date": "2027-09-14",
+      "hebrew": "י״ב אלול",
+      "hebrewYear": 5787,
+      "reading": [
+        "גזילה ואבידה",
+        "א׳־ג׳"
+      ]
+    },
+    {
+      "date": "2027-09-15",
+      "hebrew": "י״ג אלול",
+      "hebrewYear": 5787,
+      "reading": [
+        "גזילה ואבידה",
+        "ד׳־ו׳"
+      ]
+    },
+    {
+      "date": "2027-09-16",
+      "hebrew": "י״ד אלול",
+      "hebrewYear": 5787,
+      "reading": [
+        "גזילה ואבידה",
+        "ז׳־ט׳"
+      ]
+    },
+    {
+      "date": "2027-09-17",
+      "hebrew": "ט״ו אלול",
+      "hebrewYear": 5787,
+      "reading": [
+        "גזילה ואבידה",
+        "י׳־י״ב"
+      ]
+    },
+    {
+      "date": "2027-09-18",
+      "hebrew": "ט״ז אלול",
+      "hebrewYear": 5787,
+      "reading": [
+        "גזילה ואבידה",
+        "י״ג־ט״ו"
+      ]
+    },
+    {
+      "date": "2027-09-19",
+      "hebrew": "י״ז אלול",
+      "hebrewYear": 5787,
+      "reading": [
+        "גזילה ואבידה",
+        "ט״ז־י״ח"
+      ]
+    },
+    {
+      "date": "2027-09-20",
+      "hebrew": "י״ח אלול",
+      "hebrewYear": 5787,
+      "reading": [
+        "חובל ומזיק",
+        "א׳־ג׳"
+      ]
+    },
+    {
+      "date": "2027-09-21",
+      "hebrew": "י״ט אלול",
+      "hebrewYear": 5787,
+      "reading": [
+        "חובל ומזיק",
+        "ד׳־ו׳"
+      ]
+    },
+    {
+      "date": "2027-09-22",
+      "hebrew": "כ׳ אלול",
+      "hebrewYear": 5787,
+      "reading": [
+        "חובל ומזיק ז׳־ח׳",
+        "רוצח ושמירת נפש א׳"
+      ]
+    },
+    {
+      "date": "2027-09-23",
+      "hebrew": "כ״א אלול",
+      "hebrewYear": 5787,
+      "reading": [
+        "רוצח ושמירת נפש",
+        "ב׳־ד׳"
+      ]
+    },
+    {
+      "date": "2027-09-24",
+      "hebrew": "כ״ב אלול",
+      "hebrewYear": 5787,
+      "reading": [
+        "רוצח ושמירת נפש",
+        "ה׳־ז׳"
+      ]
+    },
+    {
+      "date": "2027-09-25",
+      "hebrew": "כ״ג אלול",
+      "hebrewYear": 5787,
+      "reading": [
+        "רוצח ושמירת נפש",
+        "ח׳־י׳"
+      ]
+    },
+    {
+      "date": "2027-09-26",
+      "hebrew": "כ״ד אלול",
+      "hebrewYear": 5787,
+      "reading": [
+        "רוצח ושמירת נפש",
+        "י״א־י״ג"
+      ]
+    },
+    {
+      "date": "2027-09-27",
+      "hebrew": "כ״ה אלול",
+      "hebrewYear": 5787,
+      "reading": [
+        "מכירה",
+        "א׳־ג׳"
+      ]
+    },
+    {
+      "date": "2027-09-28",
+      "hebrew": "כ״ו אלול",
+      "hebrewYear": 5787,
+      "reading": [
+        "מכירה",
+        "ד׳־ו׳"
+      ]
+    },
+    {
+      "date": "2027-09-29",
+      "hebrew": "כ״ז אלול",
+      "hebrewYear": 5787,
+      "reading": [
+        "מכירה",
+        "ז׳־ט׳"
+      ]
+    },
+    {
+      "date": "2027-09-30",
+      "hebrew": "כ״ח אלול",
+      "hebrewYear": 5787,
+      "reading": [
+        "מכירה",
+        "י׳־י״ב"
+      ]
+    },
+    {
+      "date": "2027-10-01",
+      "hebrew": "כ״ט אלול",
+      "hebrewYear": 5787,
+      "reading": [
+        "מכירה",
+        "י״ג־ט״ו"
+      ]
+    },
+    {
+      "date": "2027-10-02",
+      "hebrew": "א׳ תשרי",
+      "hebrewYear": 5788,
+      "reading": [
+        "מכירה",
+        "ט״ז־י״ח"
+      ]
+    },
+    {
+      "date": "2027-10-03",
+      "hebrew": "ב׳ תשרי",
+      "hebrewYear": 5788,
+      "reading": [
+        "מכירה",
+        "י״ט־כ״א"
+      ]
+    },
+    {
+      "date": "2027-10-04",
+      "hebrew": "ג׳ תשרי",
+      "hebrewYear": 5788,
+      "reading": [
+        "מכירה",
+        "כ״ב־כ״ד"
+      ]
+    },
+    {
+      "date": "2027-10-05",
+      "hebrew": "ד׳ תשרי",
+      "hebrewYear": 5788,
+      "reading": [
+        "מכירה",
+        "כ״ה־כ״ז"
+      ]
+    },
+    {
+      "date": "2027-10-06",
+      "hebrew": "ה׳ תשרי",
+      "hebrewYear": 5788,
+      "reading": [
+        "מכירה",
+        "כ״ח־ל׳"
+      ]
+    },
+    {
+      "date": "2027-10-07",
+      "hebrew": "ו׳ תשרי",
+      "hebrewYear": 5788,
+      "reading": [
+        "זכייה ומתנה",
+        "א׳־ג׳"
+      ]
+    },
+    {
+      "date": "2027-10-08",
+      "hebrew": "ז׳ תשרי",
+      "hebrewYear": 5788,
+      "reading": [
+        "זכייה ומתנה",
+        "ד׳־ו׳"
+      ]
+    },
+    {
+      "date": "2027-10-09",
+      "hebrew": "ח׳ תשרי",
+      "hebrewYear": 5788,
+      "reading": [
+        "זכייה ומתנה",
+        "ז׳־ט׳"
+      ]
+    },
+    {
+      "date": "2027-10-10",
+      "hebrew": "ט׳ תשרי",
+      "hebrewYear": 5788,
+      "reading": [
+        "זכייה ומתנה",
+        "י׳־י״ב"
+      ]
+    },
+    {
+      "date": "2027-10-11",
+      "hebrew": "י׳ תשרי",
+      "hebrewYear": 5788,
+      "reading": [
+        "שכנים",
+        "א׳־ג׳"
+      ]
+    },
+    {
+      "date": "2027-10-12",
+      "hebrew": "י״א תשרי",
+      "hebrewYear": 5788,
+      "reading": [
+        "שכנים",
+        "ד׳־ו׳"
+      ]
+    },
+    {
+      "date": "2027-10-13",
+      "hebrew": "י״ב תשרי",
+      "hebrewYear": 5788,
+      "reading": [
+        "שכנים",
+        "ז׳־ט׳"
+      ]
+    },
+    {
+      "date": "2027-10-14",
+      "hebrew": "י״ג תשרי",
+      "hebrewYear": 5788,
+      "reading": [
+        "שכנים",
+        "י׳־י״ב"
+      ]
+    },
+    {
+      "date": "2027-10-15",
+      "hebrew": "י״ד תשרי",
+      "hebrewYear": 5788,
+      "reading": [
+        "שכנים י״ג־י״ד",
+        "שלוחין ושותפין א׳"
+      ]
+    },
+    {
+      "date": "2027-10-16",
+      "hebrew": "ט״ו תשרי",
+      "hebrewYear": 5788,
+      "reading": [
+        "שלוחין ושותפין",
+        "ב׳־ד׳"
+      ]
+    },
+    {
+      "date": "2027-10-17",
+      "hebrew": "ט״ז תשרי",
+      "hebrewYear": 5788,
+      "reading": [
+        "שלוחין ושותפין",
+        "ה׳־ז׳"
+      ]
+    },
+    {
+      "date": "2027-10-18",
+      "hebrew": "י״ז תשרי",
+      "hebrewYear": 5788,
+      "reading": [
+        "שלוחין ושותפין",
+        "ח׳־י׳"
+      ]
+    },
+    {
+      "date": "2027-10-19",
+      "hebrew": "י״ח תשרי",
+      "hebrewYear": 5788,
+      "reading": [
+        "עבדים",
+        "א׳־ג׳"
+      ]
+    },
+    {
+      "date": "2027-10-20",
+      "hebrew": "י״ט תשרי",
+      "hebrewYear": 5788,
+      "reading": [
+        "עבדים",
+        "ד׳־ו׳"
+      ]
+    },
+    {
+      "date": "2027-10-21",
+      "hebrew": "כ׳ תשרי",
+      "hebrewYear": 5788,
+      "reading": [
+        "עבדים",
+        "ז׳־ט׳"
+      ]
+    },
+    {
+      "date": "2027-10-22",
+      "hebrew": "כ״א תשרי",
+      "hebrewYear": 5788,
+      "reading": [
+        "שכירות",
+        "א׳־ג׳"
+      ]
+    },
+    {
+      "date": "2027-10-23",
+      "hebrew": "כ״ב תשרי",
+      "hebrewYear": 5788,
+      "reading": [
+        "שכירות",
+        "ד׳־ו׳"
+      ]
+    },
+    {
+      "date": "2027-10-24",
+      "hebrew": "כ״ג תשרי",
+      "hebrewYear": 5788,
+      "reading": [
+        "שכירות",
+        "ז׳־ט׳"
+      ]
+    },
+    {
+      "date": "2027-10-25",
+      "hebrew": "כ״ד תשרי",
+      "hebrewYear": 5788,
+      "reading": [
+        "שכירות",
+        "י׳־י״ב"
+      ]
+    },
+    {
+      "date": "2027-10-26",
+      "hebrew": "כ״ה תשרי",
+      "hebrewYear": 5788,
+      "reading": [
+        "שכירות י״ג",
+        "שאלה ופיקדון א׳־ב׳"
+      ]
+    },
+    {
+      "date": "2027-10-27",
+      "hebrew": "כ״ו תשרי",
+      "hebrewYear": 5788,
+      "reading": [
+        "שאלה ופיקדון",
+        "ג׳־ה׳"
+      ]
+    },
+    {
+      "date": "2027-10-28",
+      "hebrew": "כ״ז תשרי",
+      "hebrewYear": 5788,
+      "reading": [
+        "שאלה ופיקדון",
+        "ו׳־ח׳"
+      ]
+    },
+    {
+      "date": "2027-10-29",
+      "hebrew": "כ״ח תשרי",
+      "hebrewYear": 5788,
+      "reading": [
+        "מלוה ולוה",
+        "א׳־ג׳"
+      ]
+    },
+    {
+      "date": "2027-10-30",
+      "hebrew": "כ״ט תשרי",
+      "hebrewYear": 5788,
+      "reading": [
+        "מלוה ולוה",
+        "ד׳־ו׳"
+      ]
+    },
+    {
+      "date": "2027-10-31",
+      "hebrew": "ל׳ תשרי",
+      "hebrewYear": 5788,
+      "reading": [
+        "מלוה ולוה",
+        "ז׳־ט׳"
+      ]
+    },
+    {
+      "date": "2027-11-01",
+      "hebrew": "א׳ חשון",
+      "hebrewYear": 5788,
+      "reading": [
+        "מלוה ולוה",
+        "י׳־י״ב"
+      ]
+    },
+    {
+      "date": "2027-11-02",
+      "hebrew": "ב׳ חשון",
+      "hebrewYear": 5788,
+      "reading": [
+        "מלוה ולוה",
+        "י״ג־ט״ו"
+      ]
+    },
+    {
+      "date": "2027-11-03",
+      "hebrew": "ג׳ חשון",
+      "hebrewYear": 5788,
+      "reading": [
+        "מלוה ולוה",
+        "ט״ז־י״ח"
+      ]
+    },
+    {
+      "date": "2027-11-04",
+      "hebrew": "ד׳ חשון",
+      "hebrewYear": 5788,
+      "reading": [
+        "מלוה ולוה",
+        "י״ט־כ״א"
+      ]
+    },
+    {
+      "date": "2027-11-05",
+      "hebrew": "ה׳ חשון",
+      "hebrewYear": 5788,
+      "reading": [
+        "מלוה ולוה",
+        "כ״ב־כ״ד"
+      ]
+    },
+    {
+      "date": "2027-11-06",
+      "hebrew": "ו׳ חשון",
+      "hebrewYear": 5788,
+      "reading": [
+        "מלוה ולוה",
+        "כ״ה־כ״ז"
+      ]
+    },
+    {
+      "date": "2027-11-07",
+      "hebrew": "ז׳ חשון",
+      "hebrewYear": 5788,
+      "reading": [
+        "טוען ונטען",
+        "א׳־ג׳"
+      ]
+    },
+    {
+      "date": "2027-11-08",
+      "hebrew": "ח׳ חשון",
+      "hebrewYear": 5788,
+      "reading": [
+        "טוען ונטען",
+        "ד׳־ו׳"
+      ]
+    },
+    {
+      "date": "2027-11-09",
+      "hebrew": "ט׳ חשון",
+      "hebrewYear": 5788,
+      "reading": [
+        "טוען ונטען",
+        "ז׳־ט׳"
+      ]
+    },
+    {
+      "date": "2027-11-10",
+      "hebrew": "י׳ חשון",
+      "hebrewYear": 5788,
+      "reading": [
+        "טוען ונטען",
+        "י׳־י״ב"
+      ]
+    },
+    {
+      "date": "2027-11-11",
+      "hebrew": "י״א חשון",
+      "hebrewYear": 5788,
+      "reading": [
+        "טוען ונטען",
+        "י״ג־ט״ו"
+      ]
+    },
+    {
+      "date": "2027-11-12",
+      "hebrew": "י״ב חשון",
+      "hebrewYear": 5788,
+      "reading": [
+        "טוען ונטען ט״ז",
+        "נחלות א׳־ב׳"
+      ]
+    },
+    {
+      "date": "2027-11-13",
+      "hebrew": "י״ג חשון",
+      "hebrewYear": 5788,
+      "reading": [
+        "נחלות",
+        "ג׳־ה׳"
+      ]
+    },
+    {
+      "date": "2027-11-14",
+      "hebrew": "י״ד חשון",
+      "hebrewYear": 5788,
+      "reading": [
+        "נחלות",
+        "ו׳־ח׳"
+      ]
+    },
+    {
+      "date": "2027-11-15",
+      "hebrew": "ט״ו חשון",
+      "hebrewYear": 5788,
+      "reading": [
+        "נחלות",
+        "ט׳־י״א"
+      ]
+    },
+    {
+      "date": "2027-11-16",
+      "hebrew": "ט״ז חשון",
+      "hebrewYear": 5788,
+      "reading": [
+        "סנהדרין",
+        "א׳־ג׳"
+      ]
+    },
+    {
+      "date": "2027-11-17",
+      "hebrew": "י״ז חשון",
+      "hebrewYear": 5788,
+      "reading": [
+        "סנהדרין",
+        "ד׳־ו׳"
+      ]
+    },
+    {
+      "date": "2027-11-18",
+      "hebrew": "י״ח חשון",
+      "hebrewYear": 5788,
+      "reading": [
+        "סנהדרין",
+        "ז׳־ט׳"
+      ]
+    },
+    {
+      "date": "2027-11-19",
+      "hebrew": "י״ט חשון",
+      "hebrewYear": 5788,
+      "reading": [
+        "סנהדרין",
+        "י׳־י״ב"
+      ]
+    },
+    {
+      "date": "2027-11-20",
+      "hebrew": "כ׳ חשון",
+      "hebrewYear": 5788,
+      "reading": [
+        "סנהדרין",
+        "י״ג־ט״ו"
+      ]
+    },
+    {
+      "date": "2027-11-21",
+      "hebrew": "כ״א חשון",
+      "hebrewYear": 5788,
+      "reading": [
+        "סנהדרין",
+        "ט״ז־י״ח"
+      ]
+    },
+    {
+      "date": "2027-11-22",
+      "hebrew": "כ״ב חשון",
+      "hebrewYear": 5788,
+      "reading": [
+        "סנהדרין",
+        "י״ט־כ״א"
+      ]
+    },
+    {
+      "date": "2027-11-23",
+      "hebrew": "כ״ג חשון",
+      "hebrewYear": 5788,
+      "reading": [
+        "סנהדרין",
+        "כ״ב־כ״ד"
+      ]
+    },
+    {
+      "date": "2027-11-24",
+      "hebrew": "כ״ד חשון",
+      "hebrewYear": 5788,
+      "reading": [
+        "סנהדרין כ״ה־כ״ו",
+        "עדות א׳"
+      ]
+    },
+    {
+      "date": "2027-11-25",
+      "hebrew": "כ״ה חשון",
+      "hebrewYear": 5788,
+      "reading": [
+        "עדות",
+        "ב׳־ד׳"
+      ]
+    },
+    {
+      "date": "2027-11-26",
+      "hebrew": "כ״ו חשון",
+      "hebrewYear": 5788,
+      "reading": [
+        "עדות",
+        "ה׳־ז׳"
+      ]
+    },
+    {
+      "date": "2027-11-27",
+      "hebrew": "כ״ז חשון",
+      "hebrewYear": 5788,
+      "reading": [
+        "עדות",
+        "ח׳־י׳"
+      ]
+    },
+    {
+      "date": "2027-11-28",
+      "hebrew": "כ״ח חשון",
+      "hebrewYear": 5788,
+      "reading": [
+        "עדות",
+        "י״א־י״ג"
+      ]
+    },
+    {
+      "date": "2027-11-29",
+      "hebrew": "כ״ט חשון",
+      "hebrewYear": 5788,
+      "reading": [
+        "עדות",
+        "י״ד־ט״ז"
+      ]
+    },
+    {
+      "date": "2027-11-30",
+      "hebrew": "ל׳ חשון",
+      "hebrewYear": 5788,
+      "reading": [
+        "עדות",
+        "י״ז־י״ט"
+      ]
+    },
+    {
+      "date": "2027-12-01",
+      "hebrew": "א׳ כסלו",
+      "hebrewYear": 5788,
+      "reading": [
+        "עדות",
+        "כ׳־כ״ב"
+      ]
+    },
+    {
+      "date": "2027-12-02",
+      "hebrew": "ב׳ כסלו",
+      "hebrewYear": 5788,
+      "reading": [
+        "ממרים",
+        "א׳־ג׳"
+      ]
+    },
+    {
+      "date": "2027-12-03",
+      "hebrew": "ג׳ כסלו",
+      "hebrewYear": 5788,
+      "reading": [
+        "ממרים",
+        "ד׳־ו׳"
+      ]
+    },
+    {
+      "date": "2027-12-04",
+      "hebrew": "ד׳ כסלו",
+      "hebrewYear": 5788,
+      "reading": [
+        "ממרים ז׳",
+        "אבל א׳־ב׳"
+      ]
+    },
+    {
+      "date": "2027-12-05",
+      "hebrew": "ה׳ כסלו",
+      "hebrewYear": 5788,
+      "reading": [
+        "אבל",
+        "ג׳־ה׳"
+      ]
+    },
+    {
+      "date": "2027-12-06",
+      "hebrew": "ו׳ כסלו",
+      "hebrewYear": 5788,
+      "reading": [
+        "אבל",
+        "ו׳־ח׳"
+      ]
+    },
+    {
+      "date": "2027-12-07",
+      "hebrew": "ז׳ כסלו",
+      "hebrewYear": 5788,
+      "reading": [
+        "אבל",
+        "ט׳־י״א"
+      ]
+    },
+    {
+      "date": "2027-12-08",
+      "hebrew": "ח׳ כסלו",
+      "hebrewYear": 5788,
+      "reading": [
+        "אבל",
+        "י״ב־י״ד"
+      ]
+    },
+    {
+      "date": "2027-12-09",
+      "hebrew": "ט׳ כסלו",
+      "hebrewYear": 5788,
+      "reading": [
+        "מלכים ומלחמות",
+        "א׳־ג׳"
+      ]
+    },
+    {
+      "date": "2027-12-10",
+      "hebrew": "י׳ כסלו",
+      "hebrewYear": 5788,
+      "reading": [
+        "מלכים ומלחמות",
+        "ד׳־ו׳"
+      ]
+    },
+    {
+      "date": "2027-12-11",
+      "hebrew": "י״א כסלו",
+      "hebrewYear": 5788,
+      "reading": [
+        "מלכים ומלחמות",
+        "ז׳־ט׳"
+      ]
+    },
+    {
+      "date": "2027-12-12",
+      "hebrew": "י״ב כסלו",
+      "hebrewYear": 5788,
+      "reading": [
+        "מלכים ומלחמות",
+        "י׳־י״ב"
+      ]
+    }
+  ]
+}</script>
+<script>
+'use strict';
+(() => {
+ const $=id=>document.getElementById(id);
+ const DAY=86400000;
+ const iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+ const asDate=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d,12);};
+ const dayFormat=new Intl.DateTimeFormat('en-US',{weekday:'long',month:'short',day:'numeric',year:'numeric'});
+ const monthFormat=new Intl.DateTimeFormat('en-US',{month:'long',year:'numeric'});
+ let data;
+ try{
+  data=JSON.parse($('schedule-data').textContent);
+  if(data.cycle!==47||data.entries.length!==339||data.entries[0].date!==data.start||data.entries.at(-1).date!==data.end)throw new Error('Invalid calendar');
+ }catch{
+  $('load-error').textContent='The calendar could not load. Please reload, or use the original PDF below.';
+  $('load-error').hidden=false;$('options').hidden=true;return;
+ }
+ const byDate=new Map(data.entries.map((e,i)=>[e.date,{...e,index:i}]));
+ const clamp=date=>date<data.start?data.start:date>data.end?data.end:date;
+ const todayKey=()=>iso(new Date());
+ const urlDate=new URL(location.href).searchParams.get('date');
+ let selected=byDate.has(urlDate)?urlDate:clamp(todayKey());
+ let month=Number(selected.slice(5,7))-1;
+ let list=false;
+ try{list=localStorage.getItem('cjRambamViewV1')==='list';}catch{}
+ let observedToday=todayKey();
+ const node=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
+ function readingNodes(entry){return entry.reading.map(line=>node('p',line));}
+ function writeUrl(){
+  const url=new URL(location.href);url.searchParams.set('date',selected);
+  try{history.replaceState(null,'',url);}catch{}
+ }
+ function selectDate(date){
+  if(!byDate.has(date))return;
+  selected=date;month=Number(date.slice(5,7))-1;
+  $('date-error').hidden=true;$('status').textContent='';writeUrl();render();
+ }
+ function revealLesson(){
+  $('app').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+ }
+ function renderLesson(){
+  const entry=byDate.get(selected),date=asDate(selected);
+  $('selected-date').textContent=dayFormat.format(date);
+  $('lesson-label').textContent=selected===todayKey()?"Today’s learning":'Daily learning';
+  $('hebrew-date').textContent=entry.hebrew+' '+entry.hebrewYear;
+  $('reading').replaceChildren(...readingNodes(entry));
+  $('day-number').textContent='Reading '+(entry.index+1)+' of 339 · Cycle 47';
+  $('previous-day').disabled=entry.index===0;$('next-day').disabled=entry.index===338;
+  if(document.activeElement!==$('jump-date'))$('jump-date').value=selected;
+  const current=todayKey();
+  $('cycle-notice').hidden=current>=data.start&&current<=data.end;
+  $('cycle-notice').textContent=current<data.start?'Cycle 47 begins January 8, 2027. You can browse the full calendar now.':'Cycle 47 ended December 12, 2027. This page keeps its original schedule for reference.';
+ }
+ function renderCalendar(){
+  const first=new Date(2027,month,1,12),total=new Date(2027,month+1,0,12).getDate();
+  $('month-title').textContent=monthFormat.format(first);
+  $('hebrew-months').textContent=data.hebrewMonths[month];
+  $('previous-month').disabled=month===0;$('next-month').disabled=month===11;
+  $('grid-view').setAttribute('aria-pressed',String(!list));$('list-view').setAttribute('aria-pressed',String(list));
+  $('grid-panel').hidden=list;$('month-list').hidden=!list;
+  const grid=[],rows=[],printRows=[];
+  for(let i=0;i<first.getDay();i++)grid.push(node('span',undefined,'empty-day'));
+  for(let d=1;d<=total;d++){
+   const date=new Date(2027,month,d,12),key=iso(date),entry=byDate.get(key),shabbos=date.getDay()===6;
+   const button=node('button',undefined,'day'+(shabbos?' shabbos':''));button.type='button';
+   button.append(node('span',String(d),'greg-day'));
+   button.setAttribute('aria-label',dayFormat.format(date)+(entry?', '+entry.hebrew+', '+entry.reading.join(' '):', outside Cycle 47'));
+   button.disabled=!entry;
+   if(entry){
+    button.dataset.date=key;button.setAttribute('aria-pressed',String(key===selected));
+    const heb=node('span',entry.hebrew.split(' ')[0],'hebrew-day');heb.lang='he';heb.dir='rtl';button.append(heb);
+   }
+   if(key===todayKey())button.setAttribute('aria-current','date');
+   grid.push(button);
+   if(!entry)continue;
+   const row=node('button',undefined,'list-day'+(shabbos?' shabbos':''));row.type='button';row.dataset.date=key;
+   row.setAttribute('aria-pressed',String(key===selected));row.setAttribute('aria-label',button.getAttribute('aria-label'));
+   const label=node('span',date.toLocaleDateString('en-US',{month:'short',day:'numeric'}),'list-date');
+   label.append(node('small',shabbos?'Shabbos':date.toLocaleDateString('en-US',{weekday:'long'})));
+   const hebDate=node('small',entry.hebrew);hebDate.dir='rtl';hebDate.lang='he';label.append(hebDate);
+   const lesson=node('span',undefined,'list-lesson');lesson.dir='rtl';lesson.lang='he';
+   lesson.append(...entry.reading.map(line=>node('span',line)));row.append(label,lesson);rows.push(row);
+   const tr=node('tr');tr.append(node('td',date.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})),node('td',entry.hebrew+' '+entry.hebrewYear),node('td',entry.reading.join('\n')));tr.lastChild.style.whiteSpace='pre-line';tr.children[1].lang=tr.lastChild.lang='he';printRows.push(tr);
+  }
+  $('days').replaceChildren(...grid);$('month-list').replaceChildren(...rows);
+  $('print-title').textContent=monthFormat.format(first);$('print-rows').replaceChildren(...printRows);
+ }
+ function render(){renderLesson();renderCalendar();}
+ for(const [id,step] of [['previous-day',-1],['next-day',1]])$(id).addEventListener('click',()=>{
+  const next=data.entries[byDate.get(selected).index+step];if(next)selectDate(next.date);
+ });
+ function changeMonth(step){
+  const next=month+step;if(next<0||next>11)return;
+  month=next;renderCalendar();
+ }
+ $('previous-month').addEventListener('click',()=>changeMonth(-1));$('next-month').addEventListener('click',()=>changeMonth(1));
+ for(const id of ['days','month-list'])$(id).addEventListener('click',event=>{
+  const button=event.target.closest('button[data-date]');if(button){selectDate(button.dataset.date);revealLesson();}
+ });
+ for(const [id,value]of [['grid-view',false],['list-view',true]])$(id).addEventListener('click',()=>{
+  list=value;try{localStorage.setItem('cjRambamViewV1',list?'list':'grid');}catch{}renderCalendar();
+ });
+ $('today').addEventListener('click',()=>{selectDate(clamp(todayKey()));revealLesson();});
+ $('date-form').addEventListener('submit',event=>{
+  event.preventDefault();const value=$('jump-date').value;
+  if(!byDate.has(value)){$('date-error').textContent='Choose a date from January 8 through December 12, 2027.';$('date-error').hidden=false;return;}
+  selectDate(value);revealLesson();
+ });
+ // Horizontal touch gestures stay within the grid; vertical page scrolling stays native.
+ let gesture;
+ $('days').addEventListener('pointerdown',event=>{if(event.pointerType!=='touch')return;gesture={x:event.clientX,y:event.clientY,time:performance.now()};});
+ let suppressClick=false;
+ $('days').addEventListener('pointerup',event=>{
+  if(!gesture)return;const dx=event.clientX-gesture.x,dy=event.clientY-gesture.y,elapsed=performance.now()-gesture.time;gesture=null;
+  if(Math.abs(dx)<48||Math.abs(dx)<Math.abs(dy)*1.5||elapsed>900)return;
+  suppressClick=true;setTimeout(()=>{suppressClick=false;},350);changeMonth(dx<0?1:-1);
+ });
+ $('days').addEventListener('pointercancel',()=>{gesture=null;});
+ $('days').addEventListener('click',event=>{if(suppressClick){event.preventDefault();event.stopImmediatePropagation();}},true);
+ function escapeICS(value){return value.replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/;/g,'\\;').replace(/,/g,'\\,');}
+ function foldICS(line){
+  const encoder=new TextEncoder();let result='',width=0;
+  for(const char of line){const length=encoder.encode(char).length;if(width+length>75){result+='\r\n ';width=1;}result+=char;width+=length;}
+  return result;
+ }
+ function makeICS(){
+  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//CJ Portal//Rambam Yomi Cycle 47//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:Rambam Yomi - Cycle 47'];
+  const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z$/,'Z');
+  for(const entry of data.entries){
+   // Use UTC only to increment the date, never to infer a local midnight event.
+   const end=new Date(Date.parse(entry.date+'T12:00:00Z')+DAY).toISOString().slice(0,10).replace(/-/g,'');
+   const description=entry.hebrew+' '+entry.hebrewYear+'\n'+entry.reading.join('\n')+'\nCycle 47, three chapters a day. From the supplied Rambam Yomi calendar. All-day reading, not a sunset reminder.\nOriginal PDF: https://tools.cjaffa.com/rambam/cycle-47.pdf';
+   lines.push('BEGIN:VEVENT','UID:rambam-47-'+entry.date+'@tools.cjaffa.com','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+entry.date.replace(/-/g,''),'DTEND;VALUE=DATE:'+end,'SUMMARY:'+escapeICS('Rambam: '+entry.reading.join(' ')),'DESCRIPTION:'+escapeICS(description),'URL:https://tools.cjaffa.com/rambam/?date='+entry.date,'TRANSP:TRANSPARENT','END:VEVENT');
+  }
+  lines.push('END:VCALENDAR');return lines.map(foldICS).join('\r\n')+'\r\n';
+ }
+ $('download').addEventListener('click',()=>{
+  const blob=new Blob([makeICS()],{type:'text/calendar;charset=utf-8'}),url=URL.createObjectURL(blob),a=node('a');
+  a.href=url;a.download='Rambam-Yomi-Cycle-47.ics';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+  $('status').textContent='Calendar downloaded. Import the .ics file into your calendar app.';
+ });
+ $('copy-link').addEventListener('click',async()=>{
+  const url='https://tools.cjaffa.com/rambam/?date='+selected;
+  try{await navigator.clipboard.writeText(url);$('status').textContent='Date link copied.';}catch{$('status').replaceChildren(node('span','Copy this date link: '),Object.assign(node('a',url),{href:url}));}
+ });
+ $('print').addEventListener('click',()=>window.print());
+ window.addEventListener('popstate',()=>{const key=new URL(location.href).searchParams.get('date');if(byDate.has(key)){selected=key;month=Number(key.slice(5,7))-1;render();}});
+ // On resume or local midnight, update Today without moving the date being read.
+ function checkDay(){if(todayKey()!==observedToday){observedToday=todayKey();render();}}
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkDay();});window.addEventListener('pageshow',checkDay);setInterval(checkDay,30000);
+ $('app').hidden=false;render();
+})();
+</script>
+<script src="/assets/cj-refresh.js" defer></script>
+</body>
+</html>

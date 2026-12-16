@@ -6,9 +6,9 @@ const errors = [];
 const expected = {
   everyday:['/groceries/','/qr-code/','/stopwatch/','/braille/'],
   money:['/rental-cash-flow/','https://caretrace-ownership.cheskyshain.chatgpt.site/','/finances/','/budget/','/prospr/','/market-edge/'],
-  family:['/birthday/','/school/','/rewards/','/care-log/','/qwikpen/'],
+  family:['/shain-family/','/birthday/','/school/','/rewards/','/care-log/','/qwikpen/'],
   work:['/hours/','/label-cropper/','/simcha-king/','/catering/'],
-  jewish:['/horizon/','/sunset-weather/','/torah-codes/'],
+  jewish:['/rambam/','/horizon/','/sunset-weather/','/torah-codes/'],
   play:['/music/','https://suno.com/@cjaffa','/chess/','/sudoku/','/tic-tac-toe/','/dreidel/']
 };
 
@@ -56,7 +56,7 @@ try {
     assert.deepEqual(await appLinks(page),links);
     await page.getByRole('link',{name:'Home',exact:true}).click();
   }
-  assert.equal(new Set(Object.values(expected).flat()).size,28);
+  assert.equal(new Set(Object.values(expected).flat()).size,30);
 
   for (const [width,height] of [[375,667],[393,760],[412,839]]) {
     await page.setViewportSize({width,height});
@@ -96,10 +96,10 @@ try {
   const unpinned = editor.locator('button[data-pin][aria-pressed="false"]');
   const names = await unpinned.evaluateAll(buttons => buttons.map(button => button.getAttribute('aria-label')));
   for (const name of names) await editor.getByRole('button',{name,exact:true}).click();
-  assert.equal(await editor.locator('#pin-count').textContent(),'28 pinned');
+  assert.equal(await editor.locator('#pin-count').textContent(),'30 pinned');
   await editor.getByRole('button',{name:'Done',exact:true}).click();
   await page.reload();
-  assert.equal(await page.locator('.pin').count(),28);
+  assert.equal(await page.locator('.pin').count(),30);
   await page.setViewportSize({width:375,height:667});
   await noOverflow(page);
   await page.getByRole('button',{name:'Share',exact:true}).click();

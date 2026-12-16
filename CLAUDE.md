@@ -204,6 +204,19 @@ after validation and confirmation. Preserve unreadable records, focused name
 fields and the other person's latest values from another open tab. See
 `qwikpen/README.md` and `tests/qwikpen-test.mjs`.
 
+## Rambam Yomi
+
+`rambam/` is a public digital calendar in Jewish Life, digitizing the supplied
+Cycle 47 PDF, three chapters a day, January 8 to December 12, 2027. Read its
+README before changing the schedule. All 339 dates and Hebrew readings are
+preserved from the pinned PDF, not generated from a replacement calendar feed.
+The extraction script updates both the reviewable JSON and the inline data;
+the independent Poppler verifier checks every cell. Hebrew dates are daytime
+labels, and exported .ics entries are all-day Gregorian dates, not sunset times.
+Never extrapolate another cycle or mark learning complete from a date. Shabbos
+is blue. Test standalone, mobile, printing, .ics and portal navigation with
+`npm run test:rambam` and `node home-directory-test.mjs` from `tests/`.
+
 ## The school calendar
 
 `school/` is the family's school calendar for 2026 to 2027, a hidden tool. It holds two

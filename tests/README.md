@@ -1,5 +1,21 @@
 # Tests
 
+## Rambam Yomi
+
+Serve the repository root on a fresh unused port, then run
+`CJ_BASE_URL=http://127.0.0.1:<port> npm run test:rambam` from `tests/`.
+Poppler independently checks the pinned PDF against all 339 transcribed dates,
+Hebrew dates and exact readings, including visual RTL order. Node checks every
+Hebrew date against ICU, contiguous dates, source hash and independently read
+split-section examples. Chromium covers daily/month navigation, both views,
+date boundaries and invalid dates, four viewport sizes, Shabbos, touch swiping,
+focused date drafts at midnight, source/inline identity, portal discovery and
+the shell iframe. Actual downloaded ICS files are unfolded and checked for all
+339 stable UIDs, original dates, exclusive end dates, Hebrew content, 75-octet
+UTF-8 folding and no alarms in three time zones. Real print PDFs retain all
+month readings in a full-width clean table. Also run `node home-directory-test.mjs`
+after changing the portal catalog.
+
 ## Care Log
 
 Serve the repository root on a fresh unused port, then run
