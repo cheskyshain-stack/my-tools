@@ -81,3 +81,8 @@ Every month has six rows and 42 cells, with gray filler cells including fully em
 last weeks. All months share a measured grid height at the current width, preserving
 complete readings. This comes from the common Rambam template. No large bookmark
 panel appears, and saved marks/bookmarks stay separate between calendars.
+
+A−/A+ remembers the reading size in the shared browser preference
+`cjLearningTextSizeV1`. Both Rambam tracks and Kitzur use it on future reader
+opens, including refreshes and new tabs. It never changes the separate bookmark
+or progress records. Rebuild this page from the common template after changes.

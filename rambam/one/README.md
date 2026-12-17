@@ -60,3 +60,8 @@ original. Browser checks cover switching, independent records, one assigned
 chapter, translations, refresh/start-over, cross-tab progress, backup rejection,
 ICS/share/print, six viewport sizes, integrity retry, remembered selection and
 native portal Back/Forward.
+
+Reading text size is shared with the other study readers through
+`cjLearningTextSizeV1`, independently of the track-specific learning records.
+A−/A+ saves the preference immediately for refreshes, new tabs and future visits.
+A valid preference overrides a stale tab-recovery font size.

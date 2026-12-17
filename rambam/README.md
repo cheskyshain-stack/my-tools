@@ -353,3 +353,17 @@ launches honor it. Legacy dated `/rambam/` links stay three-chapter links; one
 chapter links use `/rambam/one/`. Back/Forward and refresh keep the current mode.
 After changing this reader template, rebuild both one chapter and Kitzur, and run
 their suites too. The track switch is removed from Kitzur by its builder.
+
+## Remembered reading size
+
+A−/A+ now saves `{version:1,size}` immediately in the shared browser preference
+`cjLearningTextSizeV1`. Integer sizes from 16 to 28px are accepted. Both Rambam
+tracks and Kitzur use the same preferred reading size when a reader opens. New
+tabs, navigation and reopening the browser retain it. Existing open readers do
+not resize unexpectedly when another tab changes the preference.
+
+A valid shared preference overrides an older per-tab recovery size. Valid legacy
+tab sizes still provide a fallback, and a nondefault legacy size is migrated only
+when no shared record exists. Malformed/unknown records are preserved on load.
+A failed write keeps the size usable in the current reading and explains that it
+could not be remembered. Bookmarks and Done marks remain independent.

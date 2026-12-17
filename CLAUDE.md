@@ -282,6 +282,16 @@ and chapter headings, abbreviate the selector, and remove redundant Mishneh Tora
 prefix from the displayed heading only. Keep the body font controls and full
 source refs intact. Avoid fixed help/status rows that take reading space.
 
+Reading text size is a shared browser preference in `cjLearningTextSizeV1`,
+`{version:1,size:16..28}` with an integer size. It applies to both Rambam tracks
+and Kitzur when a reader opens, and is saved immediately on A−/A+. A valid shared
+preference takes priority over stale per-tab recovery fonts. An existing valid
+nondefault legacy tab size is migrated only when the new key is absent. Preserve
+malformed/unknown preferences on load; do not rewrite them with defaults. Failed
+writes leave reading usable and show an actual save-failure message. Font changes
+must not modify bookmarks, Done marks or reading text. Rebuild both generated
+readers after changing this logic, and run `test:learning-size`.
+
 Refresh recovery uses cjRambamReadingSessionV1 in per-tab sessionStorage,
 separate from manual bookmarks and Done marks. Restore open reader/day popups,
 chapter/paragraph, translation, font, expanded notes, day/main scroll, view and
@@ -303,7 +313,7 @@ first chapter of that day's three-chapter reading or a calculated date offset.
 existing hash-verified snapshots. Preserve paragraph numbers, notes and licenses.
 Read `rambam/one/README.md` before changing its schedule or source mapping.
 
-All one-chapter saved keys use `cjRambamOne`, with progress calendar ID
+One-chapter study records use `cjRambamOne`, with progress calendar ID
 `rambam-yomi-1` and its own Web Lock. Keep the original three-chapter records
 unchanged and reject the other track's progress backups. The global
 `cjRambamTrackV1` preference only selects the last-used track. Fresh bare launches

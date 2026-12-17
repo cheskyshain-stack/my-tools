@@ -30,7 +30,8 @@
     "test:torah-codes": "node torah-codes-engine-test.mjs && node torah-codes-test.mjs && node torah-codes-print-test.mjs && node torah-codes-collections-test.mjs && node torah-codes-nearby-test.mjs && node torah-codes-position-test.mjs",
     "test:kitzur": "python3 kitzur-data-test.py && node kitzur-test.mjs",
     "test:learning": "node learning-start-test.mjs && node learning-calendar-layout-test.mjs",
-    "test:rambam-one": "node rambam-one-data-test.mjs && node rambam-one-test.mjs"
+    "test:rambam-one": "node rambam-one-data-test.mjs && node rambam-one-test.mjs",
+    "test:learning-size": "node learning-text-size-test.mjs"
   },
   "keywords": [],
   "author": "",

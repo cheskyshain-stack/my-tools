@@ -570,3 +570,8 @@ actual assignments, independent saved records, refresh/start-over, translation,
 cross-tab progress, incompatible backup rejection, ICS/share/print, six viewport
 sizes, integrity retry, remembered selection and native portal Back/Forward. The
 learning layout suite includes the one-chapter mode and checks its full date range.
+
+`npm run test:learning-size` checks text-size persistence after reader/calendar
+refresh, new tabs and reopening from browser storage. It covers both Rambam
+tracks and Kitzur, precedence over stale recovery sizes, legacy size migration,
+unchanged learning records, size limits and malformed/blocked browser storage.
