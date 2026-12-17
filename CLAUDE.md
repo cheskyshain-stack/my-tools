@@ -241,26 +241,33 @@ verified reading payloads while keeping their actual date/progress. The reader
 identifies Torat Emet or Wikisource and its license for each part. This necessary
 text attribution is an exception scoped to the reader, not permission to restore
 PDF/source footers elsewhere. Preserve the explicit source numbering-gap note
-at Torah Study 7:8. The reader uses one Show English / Hide English toggle,
-always keeping Hebrew on the right and optionally English on the left. Reserve
-both columns and row heights even when English is hidden; toggling changes only
-visibility/inert/aria state, never the Hebrew nodes, width, wrapping or scroll.
-Prepare and verify the English snapshot in the background when a reading opens,
-with independent retry and stale-response protection. Preserve the current
-Hebrew paragraph during that first preparation. Keep open notes across toggles.
-The language preference stays in cjRambamReadingLanguageV1 (`he` or `both`);
-older `en` preferences/bookmarks enable the English side without rewriting saved
-records on load. Most English uses Eliyahu Touger / Moznaim (CC BY-NC, keep its
-copyright credit); the contents outline uses Hyamson (public domain) and Order
-of Prayer uses the explicit English community translation (CC0). Identify source
-gaps and differing paragraph divisions; use independent columns for different
-divisions, never false pairing, silent edition mixing or machine rewriting.
-Font-size changes retain the visible source paragraph. Save bookmark explicitly
-stores one reading place in cjRambamBookmarkV1; Continue reading restores the
-actual date/chapter, translation state and paragraph after refresh. Preserve
-legacy English paragraph anchors and existing records. No automatic bookmarking
-or completion. Validate records and loaded targets, preserve failed/unreadable
-stored data, and keep cross-tab bookmark updates from moving the active reader.
+at Torah Study 7:8. The reader uses one Show English / Hide English toggle.
+Hebrew uses the full reading width; each matching English paragraph expands
+beneath it, pushing the next paragraph down. Hiding English collapses the space.
+Use a visible 320ms slide/fade, honoring prefers-reduced-motion. Keep the current
+paragraph in view during expansion/collapse above it, but let manual scrolling
+cancel automatic tracking. Keep open translator notes across toggles. Different
+source divisions use complete Hebrew followed by complete English and a notice,
+never false paragraph pairing. Prepare and verify English in the background,
+with independent retry and stale-response protection. The language preference
+stays in cjRambamReadingLanguageV1 (`he` or `both`); older `en` preferences and
+bookmarks enable English without rewriting records on load. Most English uses
+Eliyahu Touger / Moznaim (CC BY-NC, keep its copyright credit); the contents
+outline uses Hyamson (public domain) and Order of Prayer uses the explicit
+English community translation (CC0). No silent edition mixing or AI rewriting.
+
+Save bookmark keeps a separate cjRambamBookmarkV1 reading place. Identify it
+with a small bookmark symbol by the paragraph number, never a yellow text/page
+background. Continue reading restores the actual date/chapter and paragraph.
+Keep legacy English anchors and preserve malformed/failed saved records.
+
+Refresh recovery uses cjRambamReadingSessionV1 in per-tab sessionStorage,
+separate from manual bookmarks and Done marks. Restore open reader/day popups,
+chapter/paragraph, translation, font, expanded notes, day/main scroll, view and
+options after validation. Explicit new date links override old tab state.
+Capture beforeunload/pagehide and debounce interaction/scroll saves. Do not save
+intermediate loading positions during recovery, reopen closed popups or share
+automatic reading state between tabs. Manual bookmarks/progress stay unchanged.
 Read rambam/README.md, texts/LICENSE.md and english/LICENSE.md before source updates.
 Test standalone, mobile, printing, .ics and navigation with
 `npm run test:rambam` and `node home-directory-test.mjs` from `tests/`.

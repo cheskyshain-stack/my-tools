@@ -176,28 +176,33 @@ of PDF/source footers. Do not add an All apps/home entry point.
 
 ## English reading option
 
-The reader has one **Show English / Hide English** button. Hebrew remains on
-the right and English appears beside it on the left. The two columns and row
-heights stay reserved when English is hidden, so toggling does not move,
-resize, rewrap or recreate any Hebrew paragraphs. Collapsed/open translator
-notes keep their state too. Hidden English is inert and excluded from the
-accessibility tree and bookmark capture. Text-size controls retain the normal
-16px to 28px range. Different paragraph divisions keep independent columns and
-a clear explanation; they are never paired falsely.
+The reader has one **Show English / Hide English** button. Each full-width
+Hebrew paragraph is followed by its English translation. Showing English
+expands the translation and pushes subsequent paragraphs down; hiding it closes
+the space and brings them back up. A 320ms height/opacity transition makes the
+movement visible, with immediate changes for prefers-reduced-motion. An anchor
+keeps the current Hebrew paragraph in view while earlier translations expand.
+Manual scrolling cancels this automatic tracking. Toggle reversals use the
+current transition state, and closed/replaced readers cannot apply late motions.
+
+Translator notes keep their open/closed state across toggles. Hidden English is
+inert and excluded from the accessibility tree and bookmark capture. Text size
+retains the normal 16px to 28px range. Where source paragraph divisions differ,
+show the complete Hebrew section first, then the complete English section with
+an explanation and its original numbering. Never create false paragraph pairs.
 
 `cjRambamReadingLanguageV1` remembers `he` or `both`. Earlier `en` preferences
 are displayed with English enabled, without rewriting storage on load. Legacy
 English-only bookmarks remain valid and resume their original English paragraph
-beside the Hebrew; their saved records are preserved.
+below the Hebrew; their saved records are preserved.
 
 `python3 scripts/rambam/build-english.py` builds 339 separate English snapshots
 and an inline `english-catalog`. The existing Hebrew payloads stay byte-for-byte
 unchanged. English files are prepared in the background when a reading opens,
 verified against their SHA-256 hashes, cached in memory and matched to the same
-exact daily references. Preparing the hidden translation establishes its row
-heights before toggling; the first preparation retains the current Hebrew
-paragraph if reading has already started. Retry and late-response protection are independent of
-Hebrew loading. A translation download failure leaves Hebrew usable.
+exact daily references. Hidden translation blocks take no reading space.
+The first preparation retains the current paragraph if reading has started.
+Retry and late-response protection are independent of Hebrew loading. A translation download failure leaves Hebrew usable.
 
 Most English chapters use Rabbi Eliyahu Touger's Moznaim translation, CC BY-NC,
 with the required Moznaim copyright credit in the reader. The contents overview
@@ -210,7 +215,7 @@ Never use a Portuguese version merely because Sefaria lists it under `en`.
 Current English gaps: Torah Study 7:8 and Order of Prayer 2:30 are empty source
 slots; Order of Prayer 3, 4 and 5 and the Haggadah supplement have no translation
 in these editions. Identify missing text explicitly. Order of Prayer 2 has
-33 English slots and 37 Hebrew slots, so Both shows independent columns.
+33 English slots and 37 Hebrew slots, so its English follows the full Hebrew section.
 No automatic translation, simplified rewrite or silent edition fallback is used.
 Only HTML formatting, footnote placement and long dash punctuation are adapted;
 wording and source paragraph numbers are preserved. `english/LICENSE.md` gives
@@ -218,23 +223,24 @@ the separate source credits and reuse conditions.
 
 The English suite checks all file hashes and date/reference mappings, source
 credits, known gaps, toggle/part persistence, six viewport sizes, identical
-Hebrew coordinates and node identity across toggles, retained open notes,
+stacked paragraph geometry, expansion/collapse and retained Hebrew node identity and open notes,
 actual-date progress, retries, late replies and mobile iframe use. Parser fixtures check nested notes, marker labels, entities and line breaks.
 An independent import check counted the letters and digits from all 15,866 raw
 source segments, including their 30,392 notes, against the extracted text.
 
 ## Reading position and bookmark
 
-Showing or hiding English keeps the Hebrew in place, including when English
-must finish loading first. Font-size changes keep that paragraph too.
+Showing or hiding English keeps the current paragraph in view while following
+paragraphs move down or up. English may finish loading before the expansion. Font-size changes keep that paragraph too.
 The anchor records a source reference, paragraph number, language column and
 relative position within the paragraph, rather than a raw scroll distance.
 Manual scrolling cancels a pending automatic move. A missing paragraph number
 is explained explicitly; switching back can restore the original Hebrew place.
 Different source divisions retain their existing visible notice.
 
-**Save bookmark** stores the paragraph at the top of the reading area. A subtle
-gold highlight and the status message show its number. **Continue reading** on
+**Save bookmark** stores the paragraph at the top of the reading area. A small
+bookmark symbol beside its number and the status message identify it. No yellow
+background or persistent paragraph/page coloring is applied. **Continue reading** on
 the calendar returns to its actual date, assigned chapter, language and paragraph
 after a refresh or break, including earlier Cycle 46 dates. The bookmarked day’s
 Read text button also becomes Continue reading, so a refresh into its open
@@ -250,3 +256,27 @@ payload before moving to it. Preserve malformed records on browsing, and show
 failed writes without replacing the old bookmark. Cross-tab changes update the
 resume shortcut and highlight without moving the active reading. Bookmarks are
 local to this browser; progress backups retain their existing checkmark schema.
+
+## Refresh recovery
+
+`cjRambamReadingSessionV1` in sessionStorage remembers the current tab's view,
+date/month, main scroll, options disclosure, day popup and its scroll, reader
+popup, assigned chapter/paragraph/column/fraction, translation state, text size
+and expanded translator notes. Refresh restores that state after validating
+references and loading the same hash-verified readings. This automatic tab state
+never changes the user's manual bookmark or Done marks. Different tabs keep
+independent state. The manual bookmark remains the persistent browser shortcut.
+
+Write tab state after interactions/scroll with a short debounce and immediately
+on beforeunload/pagehide. Do not replace it with intermediate loading positions
+while restoring. An explicit new date URL takes precedence; recovery applies to
+reloads, including a portal iframe reloading as the standalone route. Closed
+popups stay closed. Preserve malformed/unknown saved records and keep browsing
+usable if session storage is unavailable. File-restore confirmations are not
+reopened automatically. Background text failures leave the Hebrew available.
+
+`rambam-reading-state-test.mjs` measures intermediate animation frames in both
+directions, verifies reduced-motion behavior and a transparent bookmark marker,
+and checks refresh recovery of reader/day popups, chapter, paragraph, font,
+translation, expanded notes, day scroll, main view and options. It also checks
+explicit new-date navigation, portal reloads and an unchanged manual bookmark.

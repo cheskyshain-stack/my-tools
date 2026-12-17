@@ -304,22 +304,27 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
 .text-tools select{min-width:0;width:100%;max-width:240px;min-height:44px;border:1px solid #deded5;border-radius:7px;background:#fff;padding:5px;font-size:.76rem}
 .text-tools [role=group]{display:flex;gap:5px;flex:none}
 .text-tools button{padding:5px 9px;min-width:44px}
-#text-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:16px 20px;scrollbar-gutter:stable}
+#text-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:16px 20px;scrollbar-gutter:stable;overflow-anchor:none}
 #text-content{font:var(--reading-font,20px)/1.85 Arial,sans-serif;overflow-wrap:break-word}
 #text-heading{font-size:1.12em;line-height:1.5;margin:0 0 20px}
 .text-paragraph{margin:0 0 1em;white-space:pre-line}
 .text-gap{font:400 .75rem/1.6 var(--cj-body);background:#f5f3ef;padding:10px;border-radius:5px;color:#526070}
-.text-number{font-size:.8em;font-weight:700;color:#6c5a7c;margin-inline-end:.5em}
+.text-number{position:relative;font-size:.8em;font-weight:700;color:#6c5a7c;margin-inline-end:.5em}
 #text-credit{font-size:.68rem;color:#5b6776;line-height:1.7;margin:24px 0 0}
 #english-credit{font-size:.68rem;color:#5b6776;line-height:1.7;margin:24px 0 0}
 #english-loading,#english-failure,.text-alignment-note{font:400 .75rem/1.6 var(--cj-body);direction:ltr;text-align:left}
 .text-english{direction:ltr;text-align:left;font-family:var(--cj-body);line-height:1.7}
-.bilingual-paragraph,.bilingual-columns,.bilingual-headings{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"english hebrew";gap:12px;direction:ltr;align-items:start}
-.bilingual-paragraph{margin:0 0 1em;padding-bottom:1em;border-bottom:1px solid #eeeae1}
-.bilingual-paragraph>.text-paragraph,.hebrew-column{grid-area:hebrew;min-width:0}
-.bilingual-paragraph>.english-unit,.english-column{grid-area:english;min-width:0}
-.bilingual-paragraph .text-paragraph{margin:0}
+.bilingual-paragraph{display:block;margin:0 0 1em;padding-bottom:1em;border-bottom:1px solid #eeeae1}
+.bilingual-paragraph>.text-paragraph{margin:0}
+.bilingual-paragraph .text-english{margin:0}
+.english-unit{padding-top:12px}
 .bilingual-paragraph .text-notes{margin:8px 0 0}
+.bilingual-columns{display:block}
+.translation-reveal{display:grid;grid-template-rows:1fr;opacity:1;visibility:visible;transition:grid-template-rows 320ms ease,opacity 220ms ease,visibility 0s}
+.translation-inner{min-height:0;overflow:hidden}
+.translation-hidden .translation-reveal,.translation-reveal.reveal-start{grid-template-rows:0fr;opacity:0;visibility:hidden;transition-delay:0s,0s,320ms}
+@media(prefers-reduced-motion:reduce){.translation-reveal,.translation-hidden .translation-reveal,.translation-reveal.reveal-start{transition:none}}
+.text-notes{margin:8px 0 0}
 .bilingual-headings{font:700 .7rem/1.5 var(--cj-body);color:#657080;margin-bottom:12px}
 .bilingual-headings .hebrew-label{grid-area:hebrew;text-align:right}
 .bilingual-headings .english-label{grid-area:english;text-align:left}
@@ -340,7 +345,7 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
 #bookmark-status{font-size:.68rem;line-height:1.5;margin:5px 0 0;color:#596476}
 #resume-bookmark{width:100%;max-width:860px;margin:0 auto 9px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;background:#f4f1e7;text-align:left}
 #bookmark-description{font-size:.7rem;font-weight:400;overflow-wrap:anywhere}
-.reading-bookmarked{background:#fff6d8;outline:1px solid #d8bd71;outline-offset:2px;border-radius:3px}
+.reading-bookmarked .text-number::after{content:"🔖";position:absolute;inset-inline-start:-13px;top:0;font-size:12px}
 @media(max-width:450px){#text-scroll{padding:12px 14px}.text-tools{padding:6px 10px}.text-tools label{font-size:0}.text-tools select{font-size:.72rem}}
 @media print{#text-dialog{display:none!important}}
 @media(max-width:450px){.page{padding-left:3px;padding-right:3px}.one-month{padding-left:1px;padding-right:1px}}
@@ -413,7 +418,7 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
   <div id="english-failure" hidden><p class="error" role="alert">Couldn’t load the English translation. The Hebrew reading is still available.</p><button id="english-retry" type="button">Try English again</button> <a id="english-fallback" target="_blank" rel="noopener">Read English on Sefaria</a></div>
   <article id="text-content" lang="he" dir="rtl" hidden><h3 id="text-heading"></h3><div id="text-segments"></div></article>
   <p id="text-credit" hidden><a id="text-source" target="_blank" rel="noopener">Read on Sefaria</a> · <span id="text-edition"></span> · <a id="text-license" target="_blank" rel="noopener">License</a><br>Hebrew text via Sefaria. Source wording and paragraph numbers preserved; formatting simplified.</p>
-  <p id="english-credit" hidden><a id="english-source" target="_blank" rel="noopener">English on Sefaria</a> · <a id="english-license" target="_blank" rel="noopener">License</a><br><span id="english-attribution"></span></p>
+  <div class="translation-reveal"><div class="translation-inner"><p id="english-credit" hidden><a id="english-source" target="_blank" rel="noopener">English on Sefaria</a> · <a id="english-license" target="_blank" rel="noopener">License</a><br><span id="english-attribution"></span></p></div></div>
  </div>
  <div class="text-bottom"><nav class="daily-nav" aria-label="Reading parts"><button id="text-previous" type="button" disabled>‹ Previous part</button><button id="text-next" type="button" disabled>Next part ›</button></nav><div class="text-actions"><button id="save-bookmark" type="button" title="Save the paragraph at the top of the reading area" disabled>Save bookmark</button><button id="text-mark-done" type="button" class="mark-done" aria-pressed="false">Mark day done</button></div><p id="bookmark-status" role="status" hidden></p><p id="text-save-note" class="save-note"></p><p id="text-progress-error" class="error" role="alert" hidden></p></div>
 </dialog>
@@ -4353,10 +4358,14 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
  const clamp=s=>s<entries[0].date?entries[0].date:s>entries.at(-1).date?entries.at(-1).date:s;
  const todayKey=()=>iso(new Date()),VIEW_KEY='cjRambamViewV2',PROGRESS_KEY='cjRambamProgressV1';
  let saved={};try{saved=JSON.parse(localStorage.getItem(VIEW_KEY))||{};}catch{}
- const initialUrl=new URL(location.href),urlDate=initialUrl.searchParams.get('date');
- let selected=byDate.has(urlDate)?urlDate:byDate.has(saved.date)?saved.date:clamp(todayKey());
- let monthIndex=months.indexOf(byDate.has(urlDate)?selected.slice(0,7):months.includes(saved.month)?saved.month:selected.slice(0,7));
- let view=['month','year','list'].includes(saved.view)?saved.view:'month',observedToday=todayKey();
+ const initialUrl=new URL(location.href),urlDate=initialUrl.searchParams.get('date'),READING_SESSION_KEY='cjRambamReadingSessionV1';
+ let savedReadingSession=null,readingSessionWritable=true;
+ try{const raw=sessionStorage.getItem(READING_SESSION_KEY);if(raw!==null)savedReadingSession=validateReadingSession(JSON.parse(raw));}catch{readingSessionWritable=false;}
+ const reloadReadingSession=performance.getEntriesByType('navigation')[0]?.type==='reload'&&savedReadingSession&&(!urlDate||urlDate===savedReadingSession.date)?savedReadingSession:null;
+
+ let selected=reloadReadingSession?reloadReadingSession.date:byDate.has(urlDate)?urlDate:byDate.has(saved.date)?saved.date:clamp(todayKey());
+ let monthIndex=months.indexOf(reloadReadingSession?reloadReadingSession.month:byDate.has(urlDate)?selected.slice(0,7):months.includes(saved.month)?saved.month:selected.slice(0,7));
+ let view=reloadReadingSession?reloadReadingSession.view:['month','year','list'].includes(saved.view)?saved.view:'month',observedToday=todayKey();
  let progress={version:1,calendar:'rambam-yomi-3',done:[]},readable=true,progressProblem='',progressBusy=false,pendingRestore=null;
  const dialog=$('day-dialog'),reader=$('calendar-reader');
  const textDialog=$('text-dialog'),textCache=new Map(),textPending=new Map();
@@ -4364,7 +4373,8 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
  const englishCache=new Map(),englishPending=new Map(),READING_LANGUAGE_KEY='cjRambamReadingLanguageV1';
  let textLanguage='he',englishPayload=null,englishGeneration=0,englishBusy=false,englishFailed=false;
  const BOOKMARK_KEY='cjRambamBookmarkV1';
- let readingBookmark=null,pendingReadingPosition=null,readerResumeBookmark=null,readingColumn='he',positionFrame=0;
+ let readingBookmark=null,pendingReadingPosition=null,readerResumeBookmark=null,readingColumn='he',positionFrame=0,translationMotionFrame=0,englishAnimateWhenReady=false;
+ let restoringReadingSession=Boolean(reloadReadingSession),sessionSaveTimer=0,readerSessionResume=false,readerResumeNotes=[];
  try{const savedLanguage=localStorage.getItem(READING_LANGUAGE_KEY);if(['he','en','both'].includes(savedLanguage))textLanguage=savedLanguage==='he'?'he':'both';}catch{}
  const sefariaUrl=(ref,version,language='he')=>'https://www.sefaria.org/'+encodeURIComponent(ref.replaceAll(' ','_'))+'?lang='+language+(version?'&v'+language+'='+encodeURIComponent(version.replaceAll(' ','_')):'');
  async function dailyEnglish(date){
@@ -4434,6 +4444,24 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
   const entry=byDate.get(value.date),file=JSON.parse($('english-catalog').textContent).files[entry.equivalentPdfDate||value.date];if(!file?.refs.includes(value.ref))throw new Error('Unknown bookmarked chapter');
   return {version:1,date:value.date,ref:value.ref,paragraph:value.paragraph,language:value.language,column:value.column,fraction:value.fraction};
  }
+ function validateReadingSession(value){
+  if(!value||value.version!==1||!byDate.has(value.date)||!months.includes(value.month)||!['month','year','list'].includes(value.view)||typeof value.dayOpen!=='boolean'||typeof value.readerOpen!=='boolean'||!['he','both'].includes(value.translation)||!Number.isInteger(value.font)||value.font<16||value.font>28||!Array.isArray(value.notes)||value.notes.length>1000||value.notes.some(n=>!Number.isInteger(n)||n<1||n>1000)||![value.mainScroll,value.dayScroll].every(n=>Number.isFinite(n)&&n>=0&&n<10000000)||typeof value.optionsOpen!=='boolean')throw new Error('Invalid reading session');
+  const position=value.position===null?null:validBookmark(value.position);if(position&&position.date!==value.date)throw new Error('Session date mismatch');
+  return {...value,position};
+ }
+ function saveReadingSession(){
+  if(restoringReadingSession||!readingSessionWritable)return;
+  try{const position=textDialog.open?(pendingReadingPosition||captureReadingPosition()||readerResumeBookmark):null;
+   const state=validateReadingSession({version:1,date:selected,month:months[monthIndex],view,dayOpen:dialog.open,readerOpen:textDialog.open,translation:textLanguage==='he'?'he':'both',font:textSize,position,notes:[...$('text-segments').querySelectorAll('.english-unit')].filter(e=>e.querySelector('details[open]')).map(e=>Number(e.dataset.number)),mainScroll:Math.max(0,window.scrollY),dayScroll:Math.max(0,dialog.scrollTop),optionsOpen:$('options').open});sessionStorage.setItem(READING_SESSION_KEY,JSON.stringify(state));
+  }catch{}
+ }
+ function scheduleReadingSession(){clearTimeout(sessionSaveTimer);if(!restoringReadingSession)sessionSaveTimer=setTimeout(saveReadingSession,120);}
+ function finishReadingRestore(){if(!restoringReadingSession)return;restoringReadingSession=false;scheduleReadingSession();}
+ for(const element of [window,dialog,$('text-scroll')])element.addEventListener('scroll',scheduleReadingSession,{passive:true});
+ document.addEventListener('click',scheduleReadingSession);document.addEventListener('change',scheduleReadingSession);document.addEventListener('toggle',scheduleReadingSession,true);
+ for(const element of [dialog,textDialog])element.addEventListener('close',scheduleReadingSession);
+ window.addEventListener('pagehide',saveReadingSession);window.addEventListener('beforeunload',saveReadingSession);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)saveReadingSession();});
  function bookmarkMessage(message){$('bookmark-status').textContent=message;$('bookmark-status').hidden=!message;}
  function loadBookmark(){
   try{const raw=localStorage.getItem(BOOKMARK_KEY);readingBookmark=raw===null?null:validBookmark(JSON.parse(raw));}
@@ -4443,7 +4471,7 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
   highlightBookmark();
  }
  function updateReadButton(){$('read-text').textContent=readingBookmark?.date===selected?'Continue reading':'Read text';}
- function readingTargets(){return [...$('text-segments').querySelectorAll('[data-reading-language]')].filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden');}
+ function readingTargets(){return [...$('text-segments').querySelectorAll('[data-reading-language]')].filter(e=>e.getClientRects().length&&!e.inert&&!e.closest('[inert]')&&getComputedStyle(e).visibility!=='hidden');}
  function captureReadingPosition(){
   if(!textPayload||!textDialog.open)return null;
   const bounds=$('text-scroll').getBoundingClientRect(),line=bounds.top+8,preferred=textLanguage==='both'?readingColumn:textLanguage;
@@ -4467,15 +4495,16 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
   positionFrame=requestAnimationFrame(()=>{
    const position=pendingReadingPosition;if(!position||!textDialog.open||!textPayload)return;
    if(position.date!==textDate||position.ref!==textPayload.units[textPart].ref){pendingReadingPosition=null;return;}
-   if(textLanguage!=='he'&&!englishPayload)return;
+   if(textLanguage!=='he'&&!englishPayload){if(englishFailed)finishReadingRestore();return;}
    const target=positionTarget(position);
-   if(!target){bookmarkMessage('Paragraph '+position.paragraph+' is not available in this edition. Try Hebrew or Both.');return;}
+   if(!target){bookmarkMessage('Paragraph '+position.paragraph+' is not available in this edition. Try Hebrew or English.');finishReadingRestore();return;}
    const scroll=$('text-scroll'),rect=target.getBoundingClientRect();scroll.scrollTop+=rect.top-(scroll.getBoundingClientRect().top+8)+rect.height*position.fraction;
    pendingReadingPosition=null;highlightBookmark();
+   if(position.sessionRestore)finishReadingRestore();
    if(position.resume)bookmarkMessage('Resumed at paragraph '+position.paragraph+'. Bookmark saved on this browser.');
   });
  }
- for(const type of ['wheel','pointerdown','keydown'])$('text-scroll').addEventListener(type,event=>{if(type==='keydown'&&!['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(event.key))return;pendingReadingPosition=null;cancelAnimationFrame(positionFrame);},{passive:true});
+ for(const type of ['wheel','pointerdown','keydown'])$('text-scroll').addEventListener(type,event=>{if(type==='keydown'&&!['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(event.key))return;pendingReadingPosition=null;cancelAnimationFrame(positionFrame);cancelAnimationFrame(translationMotionFrame);finishReadingRestore();},{passive:true});
  $('save-bookmark').addEventListener('click',()=>{
   const position=captureReadingPosition();if(!position){bookmarkMessage('Open a paragraph before saving a bookmark.');return;}
   try{const saved=validBookmark(position);localStorage.setItem(BOOKMARK_KEY,JSON.stringify(saved));readingBookmark=saved;loadBookmark();bookmarkMessage('Bookmark saved on this browser: paragraph '+saved.paragraph+'.');}
@@ -4483,22 +4512,33 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
  });
  $('resume-bookmark').addEventListener('click',()=>{loadBookmark();if(!readingBookmark)return;const saved={...readingBookmark};selectDate(saved.date,{open:true});openReading(saved);});
  window.addEventListener('storage',event=>{if(event.key===BOOKMARK_KEY||event.key===null)loadBookmark();});
- function bilingualHeadings(){const headings=node('div',undefined,'bilingual-headings'),he=node('span','עברית','hebrew-label'),en=node('span','English','english-label');he.lang='he';he.dir='rtl';en.lang='en';en.dir='ltr';headings.append(he,en);return headings;}
- function renderTextPart({resetScroll=true}={}){
+ function translationReveal(content){const outer=node('div',undefined,'translation-reveal'),inner=node('div',undefined,'translation-inner');inner.append(content);outer.append(inner);return outer;}
+ function translationAnchor(){
+  if(!textPayload)return null;const position=captureReadingPosition();if(!position)return null;
+  const target=$('text-segments').querySelector('[data-reading-language="he"][data-number="'+position.paragraph+'"]');if(!target)return null;
+  const r=target.getBoundingClientRect(),bounds=$('text-scroll').getBoundingClientRect();return {target,offset:r.top-bounds.top,endOffset:r.bottom<=bounds.top+8?8:r.top-bounds.top,generation:textGeneration};
+ }
+ function followTranslationMotion(anchor){
+  cancelAnimationFrame(translationMotionFrame);if(!anchor)return;const start=performance.now(),reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const move=()=>{if(!textDialog.open||anchor.generation!==textGeneration||!anchor.target.isConnected)return;const elapsed=performance.now()-start,t=reduced?1:Math.min(1,elapsed/320),offset=anchor.offset+(anchor.endOffset-anchor.offset)*t,scroll=$('text-scroll');scroll.scrollTop+=anchor.target.getBoundingClientRect().top-scroll.getBoundingClientRect().top-offset;if(!reduced&&elapsed<360)translationMotionFrame=requestAnimationFrame(move);};
+  if(reduced)move();else translationMotionFrame=requestAnimationFrame(move);
+ }
+ function renderTextPart({resetScroll=true,animateEnglish=false}={}){
   if(!textPayload)return;
   const top=$('text-scroll').scrollTop,part=textPayload.units[textPart],translated=englishPayload?.units[textPart],wantEnglish=textLanguage!=='he';
   if(pendingReadingPosition&&(pendingReadingPosition.date!==textDate||pendingReadingPosition.ref!==part.ref))pendingReadingPosition=null;
   $('text-content').lang=wantEnglish?'mul':'he';$('text-content').dir='rtl';$('text-heading').textContent=part.heRef;
   const pieces=[];
   if(translated&&translated.segments.length===part.segments.length&&translated.segments.every((s,i)=>s.n===part.segments[i].n)){
-   pieces.push(bilingualHeadings(),...part.segments.map((s,i)=>{const pair=node('section',undefined,'bilingual-paragraph');pair.append(hebrewParagraph(s),englishParagraph(translated.segments[i]));return pair;}));
+   pieces.push(...part.segments.map((s,i)=>{const pair=node('section',undefined,'bilingual-paragraph');pair.append(hebrewParagraph(s),translationReveal(englishParagraph(translated.segments[i])));return pair;}));
   }else if(translated?.segments.length){
-   const note=node('p','These editions divide some paragraphs differently. Each column keeps its own original numbering.','text-alignment-note');note.lang='en';note.dir='ltr';
-   const columns=node('div',undefined,'bilingual-columns'),he=node('section',undefined,'hebrew-column'),en=node('section',undefined,'english-column');he.lang='he';he.dir='rtl';en.lang='en';en.dir='ltr';he.append(...part.segments.map(hebrewParagraph));en.append(...translated.segments.map(englishParagraph));columns.append(he,en);pieces.push(note,bilingualHeadings(),columns);
+   const note=node('p','These editions divide some paragraphs differently. The English follows the complete Hebrew section below, with its own original numbering.','text-alignment-note');note.lang='en';note.dir='ltr';
+   const columns=node('div',undefined,'bilingual-columns'),he=node('section',undefined,'hebrew-column'),en=node('section',undefined,'english-column');he.lang='he';he.dir='rtl';en.lang='en';en.dir='ltr';he.append(...part.segments.map(hebrewParagraph));en.append(...translated.segments.map(englishParagraph));const translatedSection=node('section');translatedSection.append(note,node('h4','English translation','text-english'),en);columns.append(he,translationReveal(translatedSection));pieces.push(columns);
   }else{
-   pieces.push(bilingualHeadings(),...part.segments.map((s,i)=>{const pair=node('section',undefined,'bilingual-paragraph');pair.append(hebrewParagraph(s));if(i===0&&translated){const missing=node('p','An English translation of this part is not available in the selected Sefaria edition. You can still read the Hebrew.','text-gap english-unavailable');missing.lang='en';missing.dir='ltr';missing.style.gridArea='english';pair.append(missing);}return pair;}));
+   pieces.push(...part.segments.map((s,i)=>{const pair=node('section',undefined,'bilingual-paragraph');pair.append(hebrewParagraph(s));if(i===0&&translated){const missing=node('p','An English translation of this part is not available in the selected Sefaria edition. You can still read the Hebrew.','text-gap english-unavailable');missing.lang='en';missing.dir='ltr';pair.append(translationReveal(missing));}return pair;}));
   }
   $('text-segments').replaceChildren(...pieces);
+  if(translated&&readerResumeNotes.length){for(const unit of $('text-segments').querySelectorAll('.english-unit'))if(readerResumeNotes.includes(Number(unit.dataset.number))){const details=unit.querySelector('details');if(details)details.open=true;}readerResumeNotes=[];}
   $('english-loading').hidden=!wantEnglish||!englishBusy;$('english-failure').hidden=!wantEnglish||!englishFailed;
   let expectedVersion=translated?.versionTitle;
   if(!expectedVersion)try{const entry=byDate.get(textDate);expectedVersion=JSON.parse($('english-catalog').textContent).files[entry.equivalentPdfDate||textDate].versions[textPart];}catch{}
@@ -4510,6 +4550,8 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
   if(translated){$('english-source').href=sefariaUrl(part.ref,translated.versionTitle,'en');$('english-attribution').textContent=translated.credit;$('english-license').textContent=translated.license.replaceAll('-',' ');$('english-license').href=translated.license==='CC-BY-NC'?'https://creativecommons.org/licenses/by-nc/':'https://creativecommons.org/publicdomain/zero/1.0/';if(translated.license==='Public Domain')$('english-license').href='https://creativecommons.org/publicdomain/mark/1.0/';}
   $('text-scroll').scrollTop=resetScroll?0:top;
   $('save-bookmark').disabled=false;refreshLanguageButtons();highlightBookmark();queueReadingPosition();
+  if(restoringReadingSession&&!pendingReadingPosition)requestAnimationFrame(finishReadingRestore);
+  if(animateEnglish&&textLanguage==='both'&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const reveals=[...$('text-segments').querySelectorAll('.translation-reveal')];reveals.forEach(e=>e.classList.add('reveal-start'));$('text-segments').getBoundingClientRect();const anchor=translationAnchor(),generation=textGeneration;requestAnimationFrame(()=>{if(!textDialog.open||generation!==textGeneration||!reveals[0]?.isConnected)return;reveals.forEach(e=>e.classList.remove('reveal-start'));followTranslationMotion(anchor);});}
  }
  async function loadEnglish(){
   if(!textPayload||englishBusy||englishPayload)return;
@@ -4518,17 +4560,17 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
    const data=await dailyEnglish(date);
    if(generation!==englishGeneration||!textDialog.open||textDate!==date)return;
    if(data.units.length!==textPayload.units.length||data.units.some((p,i)=>p.ref!==textPayload.units[i].ref)||JSON.stringify(data.assignedRefs)!==JSON.stringify(textPayload.assignedRefs))throw new Error('Translation references do not match');
-   if(!pendingReadingPosition&&$('text-scroll').scrollTop>0)pendingReadingPosition=captureReadingPosition();
+   if(textLanguage==='both'&&!pendingReadingPosition&&$('text-scroll').scrollTop>0)pendingReadingPosition=captureReadingPosition();
    englishPayload=data;
   }catch{if(generation===englishGeneration&&textDialog.open&&textDate===date)englishFailed=true;}
-  finally{if(generation===englishGeneration){englishBusy=false;if(textDialog.open)renderTextPart({resetScroll:false});}}
+  finally{if(generation===englishGeneration){englishBusy=false;if(textDialog.open){renderTextPart({resetScroll:false,animateEnglish:englishAnimateWhenReady});englishAnimateWhenReady=false;}}}
  }
  function resizeText(){
   $('text-content').style.setProperty('--reading-font',textSize+'px');$('text-smaller').disabled=textSize<=16;$('text-larger').disabled=textSize>=28;
  }
  async function loadText(resume=null){
   const generation=++textGeneration,date=textDate; textPayload=null;textPart=0;++englishGeneration;englishPayload=null;englishBusy=false;englishFailed=false;
-  pendingReadingPosition=null;cancelAnimationFrame(positionFrame);$('save-bookmark').disabled=true;bookmarkMessage('');
+  pendingReadingPosition=null;cancelAnimationFrame(positionFrame);cancelAnimationFrame(translationMotionFrame);englishAnimateWhenReady=false;$('save-bookmark').disabled=true;bookmarkMessage('');
   $('english-loading').hidden=true;$('english-failure').hidden=true;$('english-credit').hidden=true;refreshLanguageButtons();
   $('text-loading').hidden=false;$('text-failure').hidden=true;$('text-content').hidden=true;$('text-credit').hidden=true;
   $('text-part').replaceChildren(node('option','Loading…'));$('text-part').disabled=true;$('text-previous').disabled=true;$('text-next').disabled=true;
@@ -4537,24 +4579,24 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
    const payload=await dailyText(date);
    if(generation!==textGeneration||!textDialog.open||textDate!==date)return;
    textPayload=payload;
-   if(resume?.version===1){const index=payload.units.findIndex(p=>p.ref===resume.ref);if(index>=0){textPart=index;pendingReadingPosition={...resume,resume:true};}else bookmarkMessage('The bookmarked chapter is not available in this reading. Your bookmark has been kept.');}
+   if(resume?.version===1){const index=payload.units.findIndex(p=>p.ref===resume.ref);if(index>=0){textPart=index;pendingReadingPosition={...resume,resume:!readerSessionResume,sessionRestore:readerSessionResume};}else{bookmarkMessage('The saved chapter is not available in this reading. Your bookmark has been kept.');finishReadingRestore();}}
    $('text-part').replaceChildren(...payload.units.map((p,i)=>{const o=node('option','Part '+(i+1)+' of '+payload.units.length+' · '+p.heRef);o.value=String(i);return o;}));$('text-part').disabled=false;
    renderTextPart();$('text-content').hidden=false;loadEnglish();
   }catch{
    if(generation!==textGeneration||!textDialog.open||textDate!==date)return;
-   $('text-failure').hidden=false;
+   $('text-failure').hidden=false;finishReadingRestore();
    let refs=[];try{const e=byDate.get(date);refs=JSON.parse($('text-catalog').textContent).files[e.equivalentPdfDate||date].refs;}catch{}
    $('text-fallback').replaceChildren(...refs.map(ref=>{const a=node('a','Read on Sefaria: '+ref);a.href=sefariaUrl(ref);a.target='_blank';a.rel='noopener';return a;}));
   }finally{if(generation===textGeneration){$('text-loading').hidden=true;$('text-scroll').removeAttribute('aria-busy');}}
  }
- function openReading(resume=null){readerResumeBookmark=resume;textDate=selected;if(resume){textLanguage=resume.language==='he'?'he':'both';readingColumn=resume.column;}const e=byDate.get(textDate),hebrew=node('bdi',e.hebrew+' '+e.hebrewYear);hebrew.dir='rtl';hebrew.lang='he';$('text-date').replaceChildren(node('span',dayFormat.format(asDate(textDate))),node('span',' · '),hebrew);if(!textDialog.open)textDialog.showModal();resizeText();renderProgress();loadText(resume);}
+ function openReading(resume=null,options={}){readerSessionResume=Boolean(options.sessionRestore);readerResumeNotes=options.notes||[];if(options.font)textSize=options.font;if(options.translation)textLanguage=options.translation;readerResumeBookmark=resume;textDate=selected;if(resume){textLanguage=resume.language==='he'?'he':'both';readingColumn=resume.column;}const e=byDate.get(textDate),hebrew=node('bdi',e.hebrew+' '+e.hebrewYear);hebrew.dir='rtl';hebrew.lang='he';$('text-date').replaceChildren(node('span',dayFormat.format(asDate(textDate))),node('span',' · '),hebrew);if(!textDialog.open)textDialog.showModal();resizeText();renderProgress();loadText(resume);}
  $('read-text').addEventListener('click',()=>openReading(readingBookmark?.date===selected?{...readingBookmark}:null));
  $('text-retry').addEventListener('click',()=>loadText(readerResumeBookmark));
  $('english-retry').addEventListener('click',loadEnglish);
  $('toggle-english').addEventListener('click',()=>{
-  const shown=textLanguage!=='both';if(shown&&!englishPayload)pendingReadingPosition=pendingReadingPosition||captureReadingPosition();
+  const anchor=translationAnchor(),shown=textLanguage!=='both';if(shown&&!englishPayload)englishAnimateWhenReady=true;if(shown&&!englishPayload)pendingReadingPosition=pendingReadingPosition||captureReadingPosition();
   textLanguage=shown?'both':'he';if(!shown)readingColumn='he';try{localStorage.setItem(READING_LANGUAGE_KEY,textLanguage);}catch{}
-  refreshLanguageButtons();highlightBookmark();if(shown)loadEnglish();
+  refreshLanguageButtons();highlightBookmark();followTranslationMotion(anchor);if(shown)loadEnglish();
  });
  $('text-part').addEventListener('change',()=>{const index=Number($('text-part').value);if(textPayload&&Number.isInteger(index)&&index>=0&&index<textPayload.units.length){textPart=index;renderTextPart();}});
  for(const[id,step]of [['text-previous',-1],['text-next',1]])$(id).addEventListener('click',()=>{if(textPayload&&textPart+step>=0&&textPart+step<textPayload.units.length){textPart+=step;renderTextPart();}});
@@ -4567,7 +4609,7 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
  textDialog.addEventListener('pointerdown',event=>{textBackdropDown=event.isPrimary&&event.target===textDialog&&outsideText(event);});
  textDialog.addEventListener('pointercancel',()=>{textBackdropDown=false;});
  textDialog.addEventListener('click',event=>{const dismiss=textBackdropDown&&event.target===textDialog&&outsideText(event);textBackdropDown=false;if(dismiss){event.preventDefault();event.stopPropagation();closeText();}});
- textDialog.addEventListener('close',()=>{++textGeneration;++englishGeneration;pendingReadingPosition=null;cancelAnimationFrame(positionFrame);textBackdropDown=false;if(dialog.open)$('read-text').focus({preventScroll:true});});
+ textDialog.addEventListener('close',()=>{++textGeneration;++englishGeneration;pendingReadingPosition=null;cancelAnimationFrame(positionFrame);cancelAnimationFrame(translationMotionFrame);textBackdropDown=false;if(dialog.open)$('read-text').focus({preventScroll:true});});
  function remember(){try{localStorage.setItem(VIEW_KEY,JSON.stringify({version:1,view,date:selected,month:months[monthIndex]}));}catch{}}
  function writeUrl(){const url=new URL(location.href);url.searchParams.set('date',selected);url.searchParams.delete('detail');if(dialog.open)url.searchParams.set('detail','1');try{history.replaceState(null,'',url);}catch{}}
  function validateProgress(value){
@@ -4773,7 +4815,12 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
  function checkDay(){if(todayKey()!==observedToday){observedToday=todayKey();render();}}
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkDay();});window.addEventListener('pageshow',checkDay);setInterval(checkDay,30000);
  buildMonths();$('app').hidden=false;loadProgress();loadBookmark();render();
- if(byDate.has(urlDate)&&initialUrl.searchParams.get('detail')==='1')dialog.showModal();
+ if(reloadReadingSession){
+  const state=reloadReadingSession;$('options').open=state.optionsOpen;
+  if(state.dayOpen||state.readerOpen)dialog.showModal();dialog.scrollTop=state.dayScroll;
+  if(state.readerOpen)openReading(state.position,{sessionRestore:true,notes:state.notes,font:state.font,translation:state.translation});
+  else{restoringReadingSession=false;requestAnimationFrame(()=>{window.scrollTo(0,state.mainScroll);dialog.scrollTop=state.dayScroll;});}
+ }else if(byDate.has(urlDate)&&initialUrl.searchParams.get('detail')==='1')dialog.showModal();
 })();
 </script>
 <script src="/assets/cj-refresh.js" defer></script>

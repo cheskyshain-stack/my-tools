@@ -33,14 +33,18 @@ examples, 15,866 source segments, source copyright/license credits, separate
 notes, four missing parts and source numbering/division gaps. Browser checks
 cover translation-toggle persistence, retained chapter, independent retry and hash errors,
 late replies after closing/switching, six viewport sizes, original-date progress,
-identical Hebrew positions/wrapping/node identity across on/off toggles, retained
-open notes, measured side-by-side alignment and column order,
-independent columns for different source divisions, and touch iframe use. Independent Python fixtures
+stacked Hebrew/English order, expansion and space removal, retained Hebrew node
+identity and open notes, separate sections for different source divisions, and
+touch iframe use. Independent Python fixtures
 verify nested source footnotes, preserved labels, entities and malformed notes.
 The bookmark suite checks paragraph retention across delayed translation toggles,
 text-size changes, explicit save, refresh/resize resume, chapter and actual-date
 restoration, no automatic completion, failed writes, cross-tab preservation,
-malformed records, legacy English-only bookmark migration and source gaps. Also run
+malformed records, legacy English-only bookmark migration and source gaps. The reading-state suite measures intermediate animation frames in both
+directions, reduced-motion behavior, no yellow bookmark background, and refresh
+recovery of open reader/day popups, chapter/paragraph, translation, font, open
+notes, day scroll, main view/options, explicit-date precedence and portal reload.
+It verifies that automatic recovery leaves the manual bookmark unchanged. Also run
 `node home-directory-test.mjs` after changing the portal catalog.
 
 ## Care Log
