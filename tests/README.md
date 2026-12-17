@@ -573,5 +573,17 @@ learning layout suite includes the one-chapter mode and checks its full date ran
 
 `npm run test:learning-size` checks text-size persistence after reader/calendar
 refresh, new tabs and reopening from browser storage. It covers both Rambam
-tracks and Kitzur, precedence over stale recovery sizes, legacy size migration,
+tracks, Kitzur and Chok, precedence over stale recovery sizes, legacy size migration,
 unchanged learning records, size limits and malformed/blocked browser storage.
+
+## Chok L’Yisrael
+
+`npm run test:chok` independently checks all 377 dates against the reference
+Hebrew calendar, the published Diaspora parshiyos, exact sheet selections, daily
+hashes, Hebrew/Targum source words and licenses. Zohar excerpts must appear in the
+pinned Wikisource revisions and retain their mapping identities and gap markers.
+Browser checks cover the third chooser card, six viewport widths, real Hebrew
+and English, compact controls, independent bookmarks and progress, cross-tab
+Done/undo, font/paragraph refresh recovery, Thursday night, double parshiyos,
+holiday review, .ics, printing, stable six-row calendars, integrity retry and
+native portal navigation. Source gaps remain explicit, with original links.

@@ -289,8 +289,8 @@ preference takes priority over stale per-tab recovery fonts. An existing valid
 nondefault legacy tab size is migrated only when the new key is absent. Preserve
 malformed/unknown preferences on load; do not rewrite them with defaults. Failed
 writes leave reading usable and show an actual save-failure message. Font changes
-must not modify bookmarks, Done marks or reading text. Rebuild both generated
-readers after changing this logic, and run `test:learning-size`.
+must not modify bookmarks, Done marks or reading text. Rebuild the one-chapter,
+Kitzur and Chok readers after changing this logic, and run `test:learning-size`.
 
 Refresh recovery uses cjRambamReadingSessionV1 in per-tab sessionStorage,
 separate from manual bookmarks and Done marks. Restore open reader/day popups,
@@ -328,7 +328,7 @@ Kitzur builder strips the Rambam track markup and preference code. Run the new
 
 ## Learning calendars and Kitzur
 
-`/learning/` opens separate `/rambam/` and `/kitzur/` calendars. The portal's
+`/learning/` opens separate `/rambam/`, `/kitzur/` and `/chok/` calendars. The portal's
 Learning Calendars card keeps the original `rambam` pin ID for existing users.
 Do not merge the two studies' state or replace Rambam's saved records. There is
 still no All apps/home shortcut inside either calendar. The logo in both calendars
@@ -351,6 +351,32 @@ language and per-tab reading recovery keys use `cjKitzur`, never `cjRambam`.
 Review days offer earlier assigned readings and independent Done marks.
 Run `npm run test:kitzur`, `npm run test:rambam` and the home directory test after
 changing this integration. Pinned text archives allow source verification offline.
+
+## Chok L’Yisrael
+
+`/chok/` is the third learning option and uses the Rambam reader template through
+`scripts/chok/build.py`. Read `chok/README.md` and its source license file before
+changing references, mapping or editions. Rebuild it alongside Kitzur and the
+one-chapter reader after shared reader changes. It shares `cjLearningTextSizeV1`
+but keeps all other saved records under `cjChok`, with progress calendar identity
+`chok-diaspora-v1`. Never change existing learning records or the home pin ID.
+
+377 dates follow the pinned Diaspora weekly calendar and the 378-sheet Sefaria
+Chok collection. Thursday-night selections are labeled separately on Thursday.
+Double portions include both daily selections. Shabbos, major Yom Tov, Tisha
+B’Av and weeks without a regular Shabbos parsha offer review without an assumed
+assignment. These conventions and the fixed source haftarah custom stay visible
+in options. Preparatory instructions precede the main text; Targum is separate.
+
+Every part identifies its actual edition. Never use a merged or copyrighted
+default response when a reusable named edition is available. Sheet reference
+excerpts are not covered by the sheet author's license. Unknown-license text is
+excluded from the public archives. Zohar uses the pinned Wikisource transcription,
+mapped to the actual sheet excerpt rather than a potentially broader chapter
+reference. Preserve spelling and attribution, revision links, explicit unmatched
+text and missing English. Do not lower the mapping threshold or substitute whole
+chapters to hide gaps. Keep all same-origin daily SHA-256 checks and the source
+locks. Run `test:chok`, Kitzur/learning/text-size and home directory checks.
 
 ## The school calendar
 

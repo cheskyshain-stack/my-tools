@@ -10,7 +10,7 @@ try{
  const c=await browser.newContext({viewport:{width:375,height:667}}),p=await c.newPage();watch(p);
  const rambamProgress=JSON.stringify({version:1,calendar:'rambam-yomi-3',done:['2026-12-16']}),rambamBookmark=JSON.stringify({version:1,date:'2026-12-16',ref:'Mishneh Torah, The Sanhedrin and the Penalties within their Jurisdiction 14',paragraph:1,language:'he',column:'he',fraction:0});
  await p.goto(BASE+'/learning/');await p.evaluate(([a,b])=>{localStorage.setItem('cjRambamProgressV1',a);localStorage.setItem('cjRambamBookmarkV1',b);},[rambamProgress,rambamBookmark]);
- for(const size of [[375,667],[393,760],[412,839],[1280,900]]){await p.setViewportSize({width:size[0],height:size[1]});await fits(p);assert.equal(await p.locator('.choices a').count(),2);assert.equal(await p.locator('a[href="/rambam/"]').count(),1);assert.equal(await p.locator('a[href="/kitzur/"]').count(),1);}
+ for(const size of [[375,667],[393,760],[412,839],[1280,900]]){await p.setViewportSize({width:size[0],height:size[1]});await fits(p);assert.equal(await p.locator('.choices a').count(),3);assert.equal(await p.locator('a[href="/rambam/"]').count(),1);assert.equal(await p.locator('a[href="/kitzur/"]').count(),1);}
  await p.locator('a[href="/kitzur/"]').click();await p.locator('#app:not([hidden])').waitFor();assert.equal(await p.title(),'Kitzur Shulchan Aruch | CJ Portal');
  assert.equal(await p.locator('.day[data-date]').count(),385);
  await open(p,'2026-10-06');await read(p);

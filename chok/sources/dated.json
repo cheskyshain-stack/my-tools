@@ -1,0 +1,8143 @@
+{
+  "schema": 1,
+  "start": "2026-12-01",
+  "end": "2027-12-12",
+  "region": "Diaspora",
+  "entries": [
+    {
+      "date": "2026-12-01",
+      "weekday": 2,
+      "dayName": "יום שלישי",
+      "saturday": "2026-12-05",
+      "tags": [
+        "Vayeshev"
+      ],
+      "parsha": "Vayeshev",
+      "heParsha": "וישב",
+      "kind": "reading",
+      "sheetIds": [
+        389781
+      ],
+      "hebrewDay": 21,
+      "hebrewMonth": "כסלו",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2026-12-02",
+      "weekday": 3,
+      "dayName": "יום רביעי",
+      "saturday": "2026-12-05",
+      "tags": [
+        "Vayeshev"
+      ],
+      "parsha": "Vayeshev",
+      "heParsha": "וישב",
+      "kind": "reading",
+      "sheetIds": [
+        389780
+      ],
+      "hebrewDay": 22,
+      "hebrewMonth": "כסלו",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2026-12-03",
+      "weekday": 4,
+      "dayName": "יום חמישי",
+      "saturday": "2026-12-05",
+      "tags": [
+        "Vayeshev"
+      ],
+      "parsha": "Vayeshev",
+      "heParsha": "וישב",
+      "kind": "reading",
+      "sheetIds": [
+        389779,
+        389778
+      ],
+      "hebrewDay": 23,
+      "hebrewMonth": "כסלו",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2026-12-04",
+      "weekday": 5,
+      "dayName": "יום שישי",
+      "saturday": "2026-12-05",
+      "tags": [
+        "Vayeshev"
+      ],
+      "parsha": "Vayeshev",
+      "heParsha": "וישב",
+      "kind": "reading",
+      "sheetIds": [
+        389777
+      ],
+      "hebrewDay": 24,
+      "hebrewMonth": "כסלו",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2026-12-05",
+      "weekday": 6,
+      "dayName": "שבת",
+      "saturday": "2026-12-05",
+      "tags": [
+        "Vayeshev"
+      ],
+      "parsha": "Vayeshev",
+      "heParsha": "וישב",
+      "kind": "shabbos",
+      "sheetIds": [],
+      "hebrewDay": 25,
+      "hebrewMonth": "כסלו",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2026-12-06",
+      "weekday": 0,
+      "dayName": "יום ראשון",
+      "saturday": "2026-12-12",
+      "tags": [
+        "Miketz"
+      ],
+      "parsha": "Miketz",
+      "heParsha": "מקץ",
+      "kind": "reading",
+      "sheetIds": [
+        389790
+      ],
+      "hebrewDay": 26,
+      "hebrewMonth": "כסלו",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2026-12-07",
+      "weekday": 1,
+      "dayName": "יום שני",
+      "saturday": "2026-12-12",
+      "tags": [
+        "Miketz"
+      ],
+      "parsha": "Miketz",
+      "heParsha": "מקץ",
+      "kind": "reading",
+      "sheetIds": [
+        389789
+      ],
+      "hebrewDay": 27,
+      "hebrewMonth": "כסלו",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2026-12-08",
+      "weekday": 2,
+      "dayName": "יום שלישי",
+      "saturday": "2026-12-12",
+      "tags": [
+        "Miketz"
+      ],
+      "parsha": "Miketz",
+      "heParsha": "מקץ",
+      "kind": "reading",
+      "sheetIds": [
+        389788
+      ],
+      "hebrewDay": 28,
+      "hebrewMonth": "כסלו",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2026-12-09",
+      "weekday": 3,
+      "dayName": "יום רביעי",
+      "saturday": "2026-12-12",
+      "tags": [
+        "Miketz"
+      ],
+      "parsha": "Miketz",
+      "heParsha": "מקץ",
+      "kind": "reading",
+      "sheetIds": [
+        389787
+      ],
+      "hebrewDay": 29,
+      "hebrewMonth": "כסלו",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2026-12-10",
+      "weekday": 4,
+      "dayName": "יום חמישי",
+      "saturday": "2026-12-12",
+      "tags": [
+        "Miketz"
+      ],
+      "parsha": "Miketz",
+      "heParsha": "מקץ",
+      "kind": "reading",
+      "sheetIds": [
+        389786,
+        389785
+      ],
+      "hebrewDay": 30,
+      "hebrewMonth": "כסלו",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2026-12-11",
+      "weekday": 5,
+      "dayName": "יום שישי",
+      "saturday": "2026-12-12",
+      "tags": [
+        "Miketz"
+      ],
+      "parsha": "Miketz",
+      "heParsha": "מקץ",
+      "kind": "reading",
+      "sheetIds": [
+        389784
+      ],
+      "hebrewDay": 1,
+      "hebrewMonth": "טבת",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2026-12-12",
+      "weekday": 6,
+      "dayName": "שבת",
+      "saturday": "2026-12-12",
+      "tags": [
+        "Miketz"
+      ],
+      "parsha": "Miketz",
+      "heParsha": "מקץ",
+      "kind": "shabbos",
+      "sheetIds": [],
+      "hebrewDay": 2,
+      "hebrewMonth": "טבת",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2026-12-13",
+      "weekday": 0,
+      "dayName": "יום ראשון",
+      "saturday": "2026-12-19",
+      "tags": [
+        "Vayigash"
+      ],
+      "parsha": "Vayigash",
+      "heParsha": "ויגש",
+      "kind": "reading",
+      "sheetIds": [
+        389797
+      ],
+      "hebrewDay": 3,
+      "hebrewMonth": "טבת",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2026-12-14",
+      "weekday": 1,
+      "dayName": "יום שני",
+      "saturday": "2026-12-19",
+      "tags": [
+        "Vayigash"
+      ],
+      "parsha": "Vayigash",
+      "heParsha": "ויגש",
+      "kind": "reading",
+      "sheetIds": [
+        389796
+      ],
+      "hebrewDay": 4,
+      "hebrewMonth": "טבת",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2026-12-15",
+      "weekday": 2,
+      "dayName": "יום שלישי",
+      "saturday": "2026-12-19",
+      "tags": [
+        "Vayigash"
+      ],
+      "parsha": "Vayigash",
+      "heParsha": "ויגש",
+      "kind": "reading",
+      "sheetIds": [
+        389795
+      ],
+      "hebrewDay": 5,
+      "hebrewMonth": "טבת",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2026-12-16",
+      "weekday": 3,
+      "dayName": "יום רביעי",
+      "saturday": "2026-12-19",
+      "tags": [
+        "Vayigash"
+      ],
+      "parsha": "Vayigash",
+      "heParsha": "ויגש",
+      "kind": "reading",
+      "sheetIds": [
+        389794
+      ],
+      "hebrewDay": 6,
+      "hebrewMonth": "טבת",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2026-12-17",
+      "weekday": 4,
+      "dayName": "יום חמישי",
+      "saturday": "2026-12-19",
+      "tags": [
+        "Vayigash"
+      ],
+      "parsha": "Vayigash",
+      "heParsha": "ויגש",
+      "kind": "reading",
+      "sheetIds": [
+        389793,
+        389792
+      ],
+      "hebrewDay": 7,
+      "hebrewMonth": "טבת",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2026-12-18",
+      "weekday": 5,
+      "dayName": "יום שישי",
+      "saturday": "2026-12-19",
+      "tags": [
+        "Vayigash"
+      ],
+      "parsha": "Vayigash",
+      "heParsha": "ויגש",
+      "kind": "reading",
+      "sheetIds": [
+        389791
+      ],
+      "hebrewDay": 8,
+      "hebrewMonth": "טבת",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2026-12-19",
+      "weekday": 6,
+      "dayName": "שבת",
+      "saturday": "2026-12-19",
+      "tags": [
+        "Vayigash"
+      ],
+      "parsha": "Vayigash",
+      "heParsha": "ויגש",
+      "kind": "shabbos",
+      "sheetIds": [],
+      "hebrewDay": 9,
+      "hebrewMonth": "טבת",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2026-12-20",
+      "weekday": 0,
+      "dayName": "יום ראשון",
+      "saturday": "2026-12-26",
+      "tags": [
+        "Vayechi"
+      ],
+      "parsha": "Vayechi",
+      "heParsha": "ויחי",
+      "kind": "reading",
+      "sheetIds": [
+        389804
+      ],
+      "hebrewDay": 10,
+      "hebrewMonth": "טבת",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2026-12-21",
+      "weekday": 1,
+      "dayName": "יום שני",
+      "saturday": "2026-12-26",
+      "tags": [
+        "Vayechi"
+      ],
+      "parsha": "Vayechi",
+      "heParsha": "ויחי",
+      "kind": "reading",
+      "sheetIds": [
+        389803
+      ],
+      "hebrewDay": 11,
+      "hebrewMonth": "טבת",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2026-12-22",
+      "weekday": 2,
+      "dayName": "יום שלישי",
+      "saturday": "2026-12-26",
+      "tags": [
+        "Vayechi"
+      ],
+      "parsha": "Vayechi",
+      "heParsha": "ויחי",
+      "kind": "reading",
+      "sheetIds": [
+        389802
+      ],
+      "hebrewDay": 12,
+      "hebrewMonth": "טבת",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2026-12-23",
+      "weekday": 3,
+      "dayName": "יום רביעי",
+      "saturday": "2026-12-26",
+      "tags": [
+        "Vayechi"
+      ],
+      "parsha": "Vayechi",
+      "heParsha": "ויחי",
+      "kind": "reading",
+      "sheetIds": [
+        389801
+      ],
+      "hebrewDay": 13,
+      "hebrewMonth": "טבת",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2026-12-24",
+      "weekday": 4,
+      "dayName": "יום חמישי",
+      "saturday": "2026-12-26",
+      "tags": [
+        "Vayechi"
+      ],
+      "parsha": "Vayechi",
+      "heParsha": "ויחי",
+      "kind": "reading",
+      "sheetIds": [
+        389800,
+        389799
+      ],
+      "hebrewDay": 14,
+      "hebrewMonth": "טבת",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2026-12-25",
+      "weekday": 5,
+      "dayName": "יום שישי",
+      "saturday": "2026-12-26",
+      "tags": [
+        "Vayechi"
+      ],
+      "parsha": "Vayechi",
+      "heParsha": "ויחי",
+      "kind": "reading",
+      "sheetIds": [
+        389798
+      ],
+      "hebrewDay": 15,
+      "hebrewMonth": "טבת",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2026-12-26",
+      "weekday": 6,
+      "dayName": "שבת",
+      "saturday": "2026-12-26",
+      "tags": [
+        "Vayechi"
+      ],
+      "parsha": "Vayechi",
+      "heParsha": "ויחי",
+      "kind": "shabbos",
+      "sheetIds": [],
+      "hebrewDay": 16,
+      "hebrewMonth": "טבת",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2026-12-27",
+      "weekday": 0,
+      "dayName": "יום ראשון",
+      "saturday": "2027-01-02",
+      "tags": [
+        "Shemot"
+      ],
+      "parsha": "Shemot",
+      "heParsha": "שמות",
+      "kind": "reading",
+      "sheetIds": [
+        389811
+      ],
+      "hebrewDay": 17,
+      "hebrewMonth": "טבת",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2026-12-28",
+      "weekday": 1,
+      "dayName": "יום שני",
+      "saturday": "2027-01-02",
+      "tags": [
+        "Shemot"
+      ],
+      "parsha": "Shemot",
+      "heParsha": "שמות",
+      "kind": "reading",
+      "sheetIds": [
+        389810
+      ],
+      "hebrewDay": 18,
+      "hebrewMonth": "טבת",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2026-12-29",
+      "weekday": 2,
+      "dayName": "יום שלישי",
+      "saturday": "2027-01-02",
+      "tags": [
+        "Shemot"
+      ],
+      "parsha": "Shemot",
+      "heParsha": "שמות",
+      "kind": "reading",
+      "sheetIds": [
+        389809
+      ],
+      "hebrewDay": 19,
+      "hebrewMonth": "טבת",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2026-12-30",
+      "weekday": 3,
+      "dayName": "יום רביעי",
+      "saturday": "2027-01-02",
+      "tags": [
+        "Shemot"
+      ],
+      "parsha": "Shemot",
+      "heParsha": "שמות",
+      "kind": "reading",
+      "sheetIds": [
+        389808
+      ],
+      "hebrewDay": 20,
+      "hebrewMonth": "טבת",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2026-12-31",
+      "weekday": 4,
+      "dayName": "יום חמישי",
+      "saturday": "2027-01-02",
+      "tags": [
+        "Shemot"
+      ],
+      "parsha": "Shemot",
+      "heParsha": "שמות",
+      "kind": "reading",
+      "sheetIds": [
+        389807,
+        389806
+      ],
+      "hebrewDay": 21,
+      "hebrewMonth": "טבת",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-01-01",
+      "weekday": 5,
+      "dayName": "יום שישי",
+      "saturday": "2027-01-02",
+      "tags": [
+        "Shemot"
+      ],
+      "parsha": "Shemot",
+      "heParsha": "שמות",
+      "kind": "reading",
+      "sheetIds": [
+        389805
+      ],
+      "hebrewDay": 22,
+      "hebrewMonth": "טבת",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-01-02",
+      "weekday": 6,
+      "dayName": "שבת",
+      "saturday": "2027-01-02",
+      "tags": [
+        "Shemot"
+      ],
+      "parsha": "Shemot",
+      "heParsha": "שמות",
+      "kind": "shabbos",
+      "sheetIds": [],
+      "hebrewDay": 23,
+      "hebrewMonth": "טבת",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-01-03",
+      "weekday": 0,
+      "dayName": "יום ראשון",
+      "saturday": "2027-01-09",
+      "tags": [
+        "Vaera"
+      ],
+      "parsha": "Vaera",
+      "heParsha": "וארא",
+      "kind": "reading",
+      "sheetIds": [
+        389818
+      ],
+      "hebrewDay": 24,
+      "hebrewMonth": "טבת",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-01-04",
+      "weekday": 1,
+      "dayName": "יום שני",
+      "saturday": "2027-01-09",
+      "tags": [
+        "Vaera"
+      ],
+      "parsha": "Vaera",
+      "heParsha": "וארא",
+      "kind": "reading",
+      "sheetIds": [
+        389817
+      ],
+      "hebrewDay": 25,
+      "hebrewMonth": "טבת",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-01-05",
+      "weekday": 2,
+      "dayName": "יום שלישי",
+      "saturday": "2027-01-09",
+      "tags": [
+        "Vaera"
+      ],
+      "parsha": "Vaera",
+      "heParsha": "וארא",
+      "kind": "reading",
+      "sheetIds": [
+        389816
+      ],
+      "hebrewDay": 26,
+      "hebrewMonth": "טבת",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-01-06",
+      "weekday": 3,
+      "dayName": "יום רביעי",
+      "saturday": "2027-01-09",
+      "tags": [
+        "Vaera"
+      ],
+      "parsha": "Vaera",
+      "heParsha": "וארא",
+      "kind": "reading",
+      "sheetIds": [
+        389815
+      ],
+      "hebrewDay": 27,
+      "hebrewMonth": "טבת",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-01-07",
+      "weekday": 4,
+      "dayName": "יום חמישי",
+      "saturday": "2027-01-09",
+      "tags": [
+        "Vaera"
+      ],
+      "parsha": "Vaera",
+      "heParsha": "וארא",
+      "kind": "reading",
+      "sheetIds": [
+        389814,
+        389813
+      ],
+      "hebrewDay": 28,
+      "hebrewMonth": "טבת",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-01-08",
+      "weekday": 5,
+      "dayName": "יום שישי",
+      "saturday": "2027-01-09",
+      "tags": [
+        "Vaera"
+      ],
+      "parsha": "Vaera",
+      "heParsha": "וארא",
+      "kind": "reading",
+      "sheetIds": [
+        389812
+      ],
+      "hebrewDay": 29,
+      "hebrewMonth": "טבת",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-01-09",
+      "weekday": 6,
+      "dayName": "שבת",
+      "saturday": "2027-01-09",
+      "tags": [
+        "Vaera"
+      ],
+      "parsha": "Vaera",
+      "heParsha": "וארא",
+      "kind": "shabbos",
+      "sheetIds": [],
+      "hebrewDay": 1,
+      "hebrewMonth": "שבט",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-01-10",
+      "weekday": 0,
+      "dayName": "יום ראשון",
+      "saturday": "2027-01-16",
+      "tags": [
+        "Bo"
+      ],
+      "parsha": "Bo",
+      "heParsha": "בא",
+      "kind": "reading",
+      "sheetIds": [
+        389825
+      ],
+      "hebrewDay": 2,
+      "hebrewMonth": "שבט",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-01-11",
+      "weekday": 1,
+      "dayName": "יום שני",
+      "saturday": "2027-01-16",
+      "tags": [
+        "Bo"
+      ],
+      "parsha": "Bo",
+      "heParsha": "בא",
+      "kind": "reading",
+      "sheetIds": [
+        389824
+      ],
+      "hebrewDay": 3,
+      "hebrewMonth": "שבט",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-01-12",
+      "weekday": 2,
+      "dayName": "יום שלישי",
+      "saturday": "2027-01-16",
+      "tags": [
+        "Bo"
+      ],
+      "parsha": "Bo",
+      "heParsha": "בא",
+      "kind": "reading",
+      "sheetIds": [
+        389823
+      ],
+      "hebrewDay": 4,
+      "hebrewMonth": "שבט",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-01-13",
+      "weekday": 3,
+      "dayName": "יום רביעי",
+      "saturday": "2027-01-16",
+      "tags": [
+        "Bo"
+      ],
+      "parsha": "Bo",
+      "heParsha": "בא",
+      "kind": "reading",
+      "sheetIds": [
+        389822
+      ],
+      "hebrewDay": 5,
+      "hebrewMonth": "שבט",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-01-14",
+      "weekday": 4,
+      "dayName": "יום חמישי",
+      "saturday": "2027-01-16",
+      "tags": [
+        "Bo"
+      ],
+      "parsha": "Bo",
+      "heParsha": "בא",
+      "kind": "reading",
+      "sheetIds": [
+        389821,
+        389820
+      ],
+      "hebrewDay": 6,
+      "hebrewMonth": "שבט",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-01-15",
+      "weekday": 5,
+      "dayName": "יום שישי",
+      "saturday": "2027-01-16",
+      "tags": [
+        "Bo"
+      ],
+      "parsha": "Bo",
+      "heParsha": "בא",
+      "kind": "reading",
+      "sheetIds": [
+        389819
+      ],
+      "hebrewDay": 7,
+      "hebrewMonth": "שבט",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-01-16",
+      "weekday": 6,
+      "dayName": "שבת",
+      "saturday": "2027-01-16",
+      "tags": [
+        "Bo"
+      ],
+      "parsha": "Bo",
+      "heParsha": "בא",
+      "kind": "shabbos",
+      "sheetIds": [],
+      "hebrewDay": 8,
+      "hebrewMonth": "שבט",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-01-17",
+      "weekday": 0,
+      "dayName": "יום ראשון",
+      "saturday": "2027-01-23",
+      "tags": [
+        "Beshalach"
+      ],
+      "parsha": "Beshalach",
+      "heParsha": "בשלח",
+      "kind": "reading",
+      "sheetIds": [
+        389832
+      ],
+      "hebrewDay": 9,
+      "hebrewMonth": "שבט",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-01-18",
+      "weekday": 1,
+      "dayName": "יום שני",
+      "saturday": "2027-01-23",
+      "tags": [
+        "Beshalach"
+      ],
+      "parsha": "Beshalach",
+      "heParsha": "בשלח",
+      "kind": "reading",
+      "sheetIds": [
+        389831
+      ],
+      "hebrewDay": 10,
+      "hebrewMonth": "שבט",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-01-19",
+      "weekday": 2,
+      "dayName": "יום שלישי",
+      "saturday": "2027-01-23",
+      "tags": [
+        "Beshalach"
+      ],
+      "parsha": "Beshalach",
+      "heParsha": "בשלח",
+      "kind": "reading",
+      "sheetIds": [
+        389830
+      ],
+      "hebrewDay": 11,
+      "hebrewMonth": "שבט",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-01-20",
+      "weekday": 3,
+      "dayName": "יום רביעי",
+      "saturday": "2027-01-23",
+      "tags": [
+        "Beshalach"
+      ],
+      "parsha": "Beshalach",
+      "heParsha": "בשלח",
+      "kind": "reading",
+      "sheetIds": [
+        389829
+      ],
+      "hebrewDay": 12,
+      "hebrewMonth": "שבט",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-01-21",
+      "weekday": 4,
+      "dayName": "יום חמישי",
+      "saturday": "2027-01-23",
+      "tags": [
+        "Beshalach"
+      ],
+      "parsha": "Beshalach",
+      "heParsha": "בשלח",
+      "kind": "reading",
+      "sheetIds": [
+        389828,
+        389827
+      ],
+      "hebrewDay": 13,
+      "hebrewMonth": "שבט",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-01-22",
+      "weekday": 5,
+      "dayName": "יום שישי",
+      "saturday": "2027-01-23",
+      "tags": [
+        "Beshalach"
+      ],
+      "parsha": "Beshalach",
+      "heParsha": "בשלח",
+      "kind": "reading",
+      "sheetIds": [
+        389826
+      ],
+      "hebrewDay": 14,
+      "hebrewMonth": "שבט",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-01-23",
+      "weekday": 6,
+      "dayName": "שבת",
+      "saturday": "2027-01-23",
+      "tags": [
+        "Beshalach"
+      ],
+      "parsha": "Beshalach",
+      "heParsha": "בשלח",
+      "kind": "shabbos",
+      "sheetIds": [],
+      "hebrewDay": 15,
+      "hebrewMonth": "שבט",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-01-24",
+      "weekday": 0,
+      "dayName": "יום ראשון",
+      "saturday": "2027-01-30",
+      "tags": [
+        "Yitro"
+      ],
+      "parsha": "Yitro",
+      "heParsha": "יתרו",
+      "kind": "reading",
+      "sheetIds": [
+        389839
+      ],
+      "hebrewDay": 16,
+      "hebrewMonth": "שבט",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-01-25",
+      "weekday": 1,
+      "dayName": "יום שני",
+      "saturday": "2027-01-30",
+      "tags": [
+        "Yitro"
+      ],
+      "parsha": "Yitro",
+      "heParsha": "יתרו",
+      "kind": "reading",
+      "sheetIds": [
+        389838
+      ],
+      "hebrewDay": 17,
+      "hebrewMonth": "שבט",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-01-26",
+      "weekday": 2,
+      "dayName": "יום שלישי",
+      "saturday": "2027-01-30",
+      "tags": [
+        "Yitro"
+      ],
+      "parsha": "Yitro",
+      "heParsha": "יתרו",
+      "kind": "reading",
+      "sheetIds": [
+        389837
+      ],
+      "hebrewDay": 18,
+      "hebrewMonth": "שבט",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-01-27",
+      "weekday": 3,
+      "dayName": "יום רביעי",
+      "saturday": "2027-01-30",
+      "tags": [
+        "Yitro"
+      ],
+      "parsha": "Yitro",
+      "heParsha": "יתרו",
+      "kind": "reading",
+      "sheetIds": [
+        389836
+      ],
+      "hebrewDay": 19,
+      "hebrewMonth": "שבט",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-01-28",
+      "weekday": 4,
+      "dayName": "יום חמישי",
+      "saturday": "2027-01-30",
+      "tags": [
+        "Yitro"
+      ],
+      "parsha": "Yitro",
+      "heParsha": "יתרו",
+      "kind": "reading",
+      "sheetIds": [
+        389835,
+        389834
+      ],
+      "hebrewDay": 20,
+      "hebrewMonth": "שבט",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-01-29",
+      "weekday": 5,
+      "dayName": "יום שישי",
+      "saturday": "2027-01-30",
+      "tags": [
+        "Yitro"
+      ],
+      "parsha": "Yitro",
+      "heParsha": "יתרו",
+      "kind": "reading",
+      "sheetIds": [
+        389833
+      ],
+      "hebrewDay": 21,
+      "hebrewMonth": "שבט",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-01-30",
+      "weekday": 6,
+      "dayName": "שבת",
+      "saturday": "2027-01-30",
+      "tags": [
+        "Yitro"
+      ],
+      "parsha": "Yitro",
+      "heParsha": "יתרו",
+      "kind": "shabbos",
+      "sheetIds": [],
+      "hebrewDay": 22,
+      "hebrewMonth": "שבט",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-01-31",
+      "weekday": 0,
+      "dayName": "יום ראשון",
+      "saturday": "2027-02-06",
+      "tags": [
+        "Mishpatim"
+      ],
+      "parsha": "Mishpatim",
+      "heParsha": "משפטים",
+      "kind": "reading",
+      "sheetIds": [
+        389846
+      ],
+      "hebrewDay": 23,
+      "hebrewMonth": "שבט",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-02-01",
+      "weekday": 1,
+      "dayName": "יום שני",
+      "saturday": "2027-02-06",
+      "tags": [
+        "Mishpatim"
+      ],
+      "parsha": "Mishpatim",
+      "heParsha": "משפטים",
+      "kind": "reading",
+      "sheetIds": [
+        389845
+      ],
+      "hebrewDay": 24,
+      "hebrewMonth": "שבט",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-02-02",
+      "weekday": 2,
+      "dayName": "יום שלישי",
+      "saturday": "2027-02-06",
+      "tags": [
+        "Mishpatim"
+      ],
+      "parsha": "Mishpatim",
+      "heParsha": "משפטים",
+      "kind": "reading",
+      "sheetIds": [
+        389844
+      ],
+      "hebrewDay": 25,
+      "hebrewMonth": "שבט",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-02-03",
+      "weekday": 3,
+      "dayName": "יום רביעי",
+      "saturday": "2027-02-06",
+      "tags": [
+        "Mishpatim"
+      ],
+      "parsha": "Mishpatim",
+      "heParsha": "משפטים",
+      "kind": "reading",
+      "sheetIds": [
+        389843
+      ],
+      "hebrewDay": 26,
+      "hebrewMonth": "שבט",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-02-04",
+      "weekday": 4,
+      "dayName": "יום חמישי",
+      "saturday": "2027-02-06",
+      "tags": [
+        "Mishpatim"
+      ],
+      "parsha": "Mishpatim",
+      "heParsha": "משפטים",
+      "kind": "reading",
+      "sheetIds": [
+        389842,
+        389841
+      ],
+      "hebrewDay": 27,
+      "hebrewMonth": "שבט",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-02-05",
+      "weekday": 5,
+      "dayName": "יום שישי",
+      "saturday": "2027-02-06",
+      "tags": [
+        "Mishpatim"
+      ],
+      "parsha": "Mishpatim",
+      "heParsha": "משפטים",
+      "kind": "reading",
+      "sheetIds": [
+        389840
+      ],
+      "hebrewDay": 28,
+      "hebrewMonth": "שבט",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-02-06",
+      "weekday": 6,
+      "dayName": "שבת",
+      "saturday": "2027-02-06",
+      "tags": [
+        "Mishpatim"
+      ],
+      "parsha": "Mishpatim",
+      "heParsha": "משפטים",
+      "kind": "shabbos",
+      "sheetIds": [],
+      "hebrewDay": 29,
+      "hebrewMonth": "שבט",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-02-07",
+      "weekday": 0,
+      "dayName": "יום ראשון",
+      "saturday": "2027-02-13",
+      "tags": [
+        "Terumah"
+      ],
+      "parsha": "Terumah",
+      "heParsha": "תרומה",
+      "kind": "reading",
+      "sheetIds": [
+        389853
+      ],
+      "hebrewDay": 30,
+      "hebrewMonth": "שבט",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-02-08",
+      "weekday": 1,
+      "dayName": "יום שני",
+      "saturday": "2027-02-13",
+      "tags": [
+        "Terumah"
+      ],
+      "parsha": "Terumah",
+      "heParsha": "תרומה",
+      "kind": "reading",
+      "sheetIds": [
+        389852
+      ],
+      "hebrewDay": 1,
+      "hebrewMonth": "אדר א׳",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-02-09",
+      "weekday": 2,
+      "dayName": "יום שלישי",
+      "saturday": "2027-02-13",
+      "tags": [
+        "Terumah"
+      ],
+      "parsha": "Terumah",
+      "heParsha": "תרומה",
+      "kind": "reading",
+      "sheetIds": [
+        389851
+      ],
+      "hebrewDay": 2,
+      "hebrewMonth": "אדר א׳",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-02-10",
+      "weekday": 3,
+      "dayName": "יום רביעי",
+      "saturday": "2027-02-13",
+      "tags": [
+        "Terumah"
+      ],
+      "parsha": "Terumah",
+      "heParsha": "תרומה",
+      "kind": "reading",
+      "sheetIds": [
+        389850
+      ],
+      "hebrewDay": 3,
+      "hebrewMonth": "אדר א׳",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-02-11",
+      "weekday": 4,
+      "dayName": "יום חמישי",
+      "saturday": "2027-02-13",
+      "tags": [
+        "Terumah"
+      ],
+      "parsha": "Terumah",
+      "heParsha": "תרומה",
+      "kind": "reading",
+      "sheetIds": [
+        389849,
+        389848
+      ],
+      "hebrewDay": 4,
+      "hebrewMonth": "אדר א׳",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-02-12",
+      "weekday": 5,
+      "dayName": "יום שישי",
+      "saturday": "2027-02-13",
+      "tags": [
+        "Terumah"
+      ],
+      "parsha": "Terumah",
+      "heParsha": "תרומה",
+      "kind": "reading",
+      "sheetIds": [
+        389847
+      ],
+      "hebrewDay": 5,
+      "hebrewMonth": "אדר א׳",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-02-13",
+      "weekday": 6,
+      "dayName": "שבת",
+      "saturday": "2027-02-13",
+      "tags": [
+        "Terumah"
+      ],
+      "parsha": "Terumah",
+      "heParsha": "תרומה",
+      "kind": "shabbos",
+      "sheetIds": [],
+      "hebrewDay": 6,
+      "hebrewMonth": "אדר א׳",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-02-14",
+      "weekday": 0,
+      "dayName": "יום ראשון",
+      "saturday": "2027-02-20",
+      "tags": [
+        "Tetzaveh"
+      ],
+      "parsha": "Tetzaveh",
+      "heParsha": "תצוה",
+      "kind": "reading",
+      "sheetIds": [
+        389860
+      ],
+      "hebrewDay": 7,
+      "hebrewMonth": "אדר א׳",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-02-15",
+      "weekday": 1,
+      "dayName": "יום שני",
+      "saturday": "2027-02-20",
+      "tags": [
+        "Tetzaveh"
+      ],
+      "parsha": "Tetzaveh",
+      "heParsha": "תצוה",
+      "kind": "reading",
+      "sheetIds": [
+        389859
+      ],
+      "hebrewDay": 8,
+      "hebrewMonth": "אדר א׳",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-02-16",
+      "weekday": 2,
+      "dayName": "יום שלישי",
+      "saturday": "2027-02-20",
+      "tags": [
+        "Tetzaveh"
+      ],
+      "parsha": "Tetzaveh",
+      "heParsha": "תצוה",
+      "kind": "reading",
+      "sheetIds": [
+        389858
+      ],
+      "hebrewDay": 9,
+      "hebrewMonth": "אדר א׳",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-02-17",
+      "weekday": 3,
+      "dayName": "יום רביעי",
+      "saturday": "2027-02-20",
+      "tags": [
+        "Tetzaveh"
+      ],
+      "parsha": "Tetzaveh",
+      "heParsha": "תצוה",
+      "kind": "reading",
+      "sheetIds": [
+        389857
+      ],
+      "hebrewDay": 10,
+      "hebrewMonth": "אדר א׳",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-02-18",
+      "weekday": 4,
+      "dayName": "יום חמישי",
+      "saturday": "2027-02-20",
+      "tags": [
+        "Tetzaveh"
+      ],
+      "parsha": "Tetzaveh",
+      "heParsha": "תצוה",
+      "kind": "reading",
+      "sheetIds": [
+        389856,
+        389855
+      ],
+      "hebrewDay": 11,
+      "hebrewMonth": "אדר א׳",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-02-19",
+      "weekday": 5,
+      "dayName": "יום שישי",
+      "saturday": "2027-02-20",
+      "tags": [
+        "Tetzaveh"
+      ],
+      "parsha": "Tetzaveh",
+      "heParsha": "תצוה",
+      "kind": "reading",
+      "sheetIds": [
+        389854
+      ],
+      "hebrewDay": 12,
+      "hebrewMonth": "אדר א׳",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-02-20",
+      "weekday": 6,
+      "dayName": "שבת",
+      "saturday": "2027-02-20",
+      "tags": [
+        "Tetzaveh"
+      ],
+      "parsha": "Tetzaveh",
+      "heParsha": "תצוה",
+      "kind": "shabbos",
+      "sheetIds": [],
+      "hebrewDay": 13,
+      "hebrewMonth": "אדר א׳",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-02-21",
+      "weekday": 0,
+      "dayName": "יום ראשון",
+      "saturday": "2027-02-27",
+      "tags": [
+        "Ki Tisa"
+      ],
+      "parsha": "Ki Tisa",
+      "heParsha": "כי תשא",
+      "kind": "reading",
+      "sheetIds": [
+        389867
+      ],
+      "hebrewDay": 14,
+      "hebrewMonth": "אדר א׳",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-02-22",
+      "weekday": 1,
+      "dayName": "יום שני",
+      "saturday": "2027-02-27",
+      "tags": [
+        "Ki Tisa"
+      ],
+      "parsha": "Ki Tisa",
+      "heParsha": "כי תשא",
+      "kind": "reading",
+      "sheetIds": [
+        389866
+      ],
+      "hebrewDay": 15,
+      "hebrewMonth": "אדר א׳",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-02-23",
+      "weekday": 2,
+      "dayName": "יום שלישי",
+      "saturday": "2027-02-27",
+      "tags": [
+        "Ki Tisa"
+      ],
+      "parsha": "Ki Tisa",
+      "heParsha": "כי תשא",
+      "kind": "reading",
+      "sheetIds": [
+        389865
+      ],
+      "hebrewDay": 16,
+      "hebrewMonth": "אדר א׳",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-02-24",
+      "weekday": 3,
+      "dayName": "יום רביעי",
+      "saturday": "2027-02-27",
+      "tags": [
+        "Ki Tisa"
+      ],
+      "parsha": "Ki Tisa",
+      "heParsha": "כי תשא",
+      "kind": "reading",
+      "sheetIds": [
+        389864
+      ],
+      "hebrewDay": 17,
+      "hebrewMonth": "אדר א׳",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-02-25",
+      "weekday": 4,
+      "dayName": "יום חמישי",
+      "saturday": "2027-02-27",
+      "tags": [
+        "Ki Tisa"
+      ],
+      "parsha": "Ki Tisa",
+      "heParsha": "כי תשא",
+      "kind": "reading",
+      "sheetIds": [
+        389863,
+        389862
+      ],
+      "hebrewDay": 18,
+      "hebrewMonth": "אדר א׳",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-02-26",
+      "weekday": 5,
+      "dayName": "יום שישי",
+      "saturday": "2027-02-27",
+      "tags": [
+        "Ki Tisa"
+      ],
+      "parsha": "Ki Tisa",
+      "heParsha": "כי תשא",
+      "kind": "reading",
+      "sheetIds": [
+        389861
+      ],
+      "hebrewDay": 19,
+      "hebrewMonth": "אדר א׳",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-02-27",
+      "weekday": 6,
+      "dayName": "שבת",
+      "saturday": "2027-02-27",
+      "tags": [
+        "Ki Tisa"
+      ],
+      "parsha": "Ki Tisa",
+      "heParsha": "כי תשא",
+      "kind": "shabbos",
+      "sheetIds": [],
+      "hebrewDay": 20,
+      "hebrewMonth": "אדר א׳",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-02-28",
+      "weekday": 0,
+      "dayName": "יום ראשון",
+      "saturday": "2027-03-06",
+      "tags": [
+        "Vayakhel"
+      ],
+      "parsha": "Vayakhel",
+      "heParsha": "ויקהל",
+      "kind": "reading",
+      "sheetIds": [
+        389874
+      ],
+      "hebrewDay": 21,
+      "hebrewMonth": "אדר א׳",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-03-01",
+      "weekday": 1,
+      "dayName": "יום שני",
+      "saturday": "2027-03-06",
+      "tags": [
+        "Vayakhel"
+      ],
+      "parsha": "Vayakhel",
+      "heParsha": "ויקהל",
+      "kind": "reading",
+      "sheetIds": [
+        389873
+      ],
+      "hebrewDay": 22,
+      "hebrewMonth": "אדר א׳",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-03-02",
+      "weekday": 2,
+      "dayName": "יום שלישי",
+      "saturday": "2027-03-06",
+      "tags": [
+        "Vayakhel"
+      ],
+      "parsha": "Vayakhel",
+      "heParsha": "ויקהל",
+      "kind": "reading",
+      "sheetIds": [
+        389872
+      ],
+      "hebrewDay": 23,
+      "hebrewMonth": "אדר א׳",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-03-03",
+      "weekday": 3,
+      "dayName": "יום רביעי",
+      "saturday": "2027-03-06",
+      "tags": [
+        "Vayakhel"
+      ],
+      "parsha": "Vayakhel",
+      "heParsha": "ויקהל",
+      "kind": "reading",
+      "sheetIds": [
+        389871
+      ],
+      "hebrewDay": 24,
+      "hebrewMonth": "אדר א׳",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-03-04",
+      "weekday": 4,
+      "dayName": "יום חמישי",
+      "saturday": "2027-03-06",
+      "tags": [
+        "Vayakhel"
+      ],
+      "parsha": "Vayakhel",
+      "heParsha": "ויקהל",
+      "kind": "reading",
+      "sheetIds": [
+        389870,
+        389869
+      ],
+      "hebrewDay": 25,
+      "hebrewMonth": "אדר א׳",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-03-05",
+      "weekday": 5,
+      "dayName": "יום שישי",
+      "saturday": "2027-03-06",
+      "tags": [
+        "Vayakhel"
+      ],
+      "parsha": "Vayakhel",
+      "heParsha": "ויקהל",
+      "kind": "reading",
+      "sheetIds": [
+        389868
+      ],
+      "hebrewDay": 26,
+      "hebrewMonth": "אדר א׳",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-03-06",
+      "weekday": 6,
+      "dayName": "שבת",
+      "saturday": "2027-03-06",
+      "tags": [
+        "Vayakhel"
+      ],
+      "parsha": "Vayakhel",
+      "heParsha": "ויקהל",
+      "kind": "shabbos",
+      "sheetIds": [],
+      "hebrewDay": 27,
+      "hebrewMonth": "אדר א׳",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-03-07",
+      "weekday": 0,
+      "dayName": "יום ראשון",
+      "saturday": "2027-03-13",
+      "tags": [
+        "Pekudei"
+      ],
+      "parsha": "Pekudei",
+      "heParsha": "פקודי",
+      "kind": "reading",
+      "sheetIds": [
+        389881
+      ],
+      "hebrewDay": 28,
+      "hebrewMonth": "אדר א׳",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-03-08",
+      "weekday": 1,
+      "dayName": "יום שני",
+      "saturday": "2027-03-13",
+      "tags": [
+        "Pekudei"
+      ],
+      "parsha": "Pekudei",
+      "heParsha": "פקודי",
+      "kind": "reading",
+      "sheetIds": [
+        389880
+      ],
+      "hebrewDay": 29,
+      "hebrewMonth": "אדר א׳",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-03-09",
+      "weekday": 2,
+      "dayName": "יום שלישי",
+      "saturday": "2027-03-13",
+      "tags": [
+        "Pekudei"
+      ],
+      "parsha": "Pekudei",
+      "heParsha": "פקודי",
+      "kind": "reading",
+      "sheetIds": [
+        389879
+      ],
+      "hebrewDay": 30,
+      "hebrewMonth": "אדר א׳",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-03-10",
+      "weekday": 3,
+      "dayName": "יום רביעי",
+      "saturday": "2027-03-13",
+      "tags": [
+        "Pekudei"
+      ],
+      "parsha": "Pekudei",
+      "heParsha": "פקודי",
+      "kind": "reading",
+      "sheetIds": [
+        389878
+      ],
+      "hebrewDay": 1,
+      "hebrewMonth": "אדר ב׳",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-03-11",
+      "weekday": 4,
+      "dayName": "יום חמישי",
+      "saturday": "2027-03-13",
+      "tags": [
+        "Pekudei"
+      ],
+      "parsha": "Pekudei",
+      "heParsha": "פקודי",
+      "kind": "reading",
+      "sheetIds": [
+        389877,
+        389876
+      ],
+      "hebrewDay": 2,
+      "hebrewMonth": "אדר ב׳",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-03-12",
+      "weekday": 5,
+      "dayName": "יום שישי",
+      "saturday": "2027-03-13",
+      "tags": [
+        "Pekudei"
+      ],
+      "parsha": "Pekudei",
+      "heParsha": "פקודי",
+      "kind": "reading",
+      "sheetIds": [
+        389875
+      ],
+      "hebrewDay": 3,
+      "hebrewMonth": "אדר ב׳",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-03-13",
+      "weekday": 6,
+      "dayName": "שבת",
+      "saturday": "2027-03-13",
+      "tags": [
+        "Pekudei"
+      ],
+      "parsha": "Pekudei",
+      "heParsha": "פקודי",
+      "kind": "shabbos",
+      "sheetIds": [],
+      "hebrewDay": 4,
+      "hebrewMonth": "אדר ב׳",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-03-14",
+      "weekday": 0,
+      "dayName": "יום ראשון",
+      "saturday": "2027-03-20",
+      "tags": [
+        "Vayikra"
+      ],
+      "parsha": "Vayikra",
+      "heParsha": "ויקרא",
+      "kind": "reading",
+      "sheetIds": [
+        389888
+      ],
+      "hebrewDay": 5,
+      "hebrewMonth": "אדר ב׳",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-03-15",
+      "weekday": 1,
+      "dayName": "יום שני",
+      "saturday": "2027-03-20",
+      "tags": [
+        "Vayikra"
+      ],
+      "parsha": "Vayikra",
+      "heParsha": "ויקרא",
+      "kind": "reading",
+      "sheetIds": [
+        389887
+      ],
+      "hebrewDay": 6,
+      "hebrewMonth": "אדר ב׳",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-03-16",
+      "weekday": 2,
+      "dayName": "יום שלישי",
+      "saturday": "2027-03-20",
+      "tags": [
+        "Vayikra"
+      ],
+      "parsha": "Vayikra",
+      "heParsha": "ויקרא",
+      "kind": "reading",
+      "sheetIds": [
+        389886
+      ],
+      "hebrewDay": 7,
+      "hebrewMonth": "אדר ב׳",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-03-17",
+      "weekday": 3,
+      "dayName": "יום רביעי",
+      "saturday": "2027-03-20",
+      "tags": [
+        "Vayikra"
+      ],
+      "parsha": "Vayikra",
+      "heParsha": "ויקרא",
+      "kind": "reading",
+      "sheetIds": [
+        389885
+      ],
+      "hebrewDay": 8,
+      "hebrewMonth": "אדר ב׳",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-03-18",
+      "weekday": 4,
+      "dayName": "יום חמישי",
+      "saturday": "2027-03-20",
+      "tags": [
+        "Vayikra"
+      ],
+      "parsha": "Vayikra",
+      "heParsha": "ויקרא",
+      "kind": "reading",
+      "sheetIds": [
+        389884,
+        389883
+      ],
+      "hebrewDay": 9,
+      "hebrewMonth": "אדר ב׳",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-03-19",
+      "weekday": 5,
+      "dayName": "יום שישי",
+      "saturday": "2027-03-20",
+      "tags": [
+        "Vayikra"
+      ],
+      "parsha": "Vayikra",
+      "heParsha": "ויקרא",
+      "kind": "reading",
+      "sheetIds": [
+        389882
+      ],
+      "hebrewDay": 10,
+      "hebrewMonth": "אדר ב׳",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-03-20",
+      "weekday": 6,
+      "dayName": "שבת",
+      "saturday": "2027-03-20",
+      "tags": [
+        "Vayikra"
+      ],
+      "parsha": "Vayikra",
+      "heParsha": "ויקרא",
+      "kind": "shabbos",
+      "sheetIds": [],
+      "hebrewDay": 11,
+      "hebrewMonth": "אדר ב׳",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-03-21",
+      "weekday": 0,
+      "dayName": "יום ראשון",
+      "saturday": "2027-03-27",
+      "tags": [
+        "Tzav"
+      ],
+      "parsha": "Tzav",
+      "heParsha": "צו",
+      "kind": "reading",
+      "sheetIds": [
+        389895
+      ],
+      "hebrewDay": 12,
+      "hebrewMonth": "אדר ב׳",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-03-22",
+      "weekday": 1,
+      "dayName": "יום שני",
+      "saturday": "2027-03-27",
+      "tags": [
+        "Tzav"
+      ],
+      "parsha": "Tzav",
+      "heParsha": "צו",
+      "kind": "reading",
+      "sheetIds": [
+        389894
+      ],
+      "hebrewDay": 13,
+      "hebrewMonth": "אדר ב׳",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-03-23",
+      "weekday": 2,
+      "dayName": "יום שלישי",
+      "saturday": "2027-03-27",
+      "tags": [
+        "Tzav"
+      ],
+      "parsha": "Tzav",
+      "heParsha": "צו",
+      "kind": "reading",
+      "sheetIds": [
+        389893
+      ],
+      "hebrewDay": 14,
+      "hebrewMonth": "אדר ב׳",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-03-24",
+      "weekday": 3,
+      "dayName": "יום רביעי",
+      "saturday": "2027-03-27",
+      "tags": [
+        "Tzav"
+      ],
+      "parsha": "Tzav",
+      "heParsha": "צו",
+      "kind": "reading",
+      "sheetIds": [
+        389892
+      ],
+      "hebrewDay": 15,
+      "hebrewMonth": "אדר ב׳",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-03-25",
+      "weekday": 4,
+      "dayName": "יום חמישי",
+      "saturday": "2027-03-27",
+      "tags": [
+        "Tzav"
+      ],
+      "parsha": "Tzav",
+      "heParsha": "צו",
+      "kind": "reading",
+      "sheetIds": [
+        389891,
+        389890
+      ],
+      "hebrewDay": 16,
+      "hebrewMonth": "אדר ב׳",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-03-26",
+      "weekday": 5,
+      "dayName": "יום שישי",
+      "saturday": "2027-03-27",
+      "tags": [
+        "Tzav"
+      ],
+      "parsha": "Tzav",
+      "heParsha": "צו",
+      "kind": "reading",
+      "sheetIds": [
+        389889
+      ],
+      "hebrewDay": 17,
+      "hebrewMonth": "אדר ב׳",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-03-27",
+      "weekday": 6,
+      "dayName": "שבת",
+      "saturday": "2027-03-27",
+      "tags": [
+        "Tzav"
+      ],
+      "parsha": "Tzav",
+      "heParsha": "צו",
+      "kind": "shabbos",
+      "sheetIds": [],
+      "hebrewDay": 18,
+      "hebrewMonth": "אדר ב׳",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-03-28",
+      "weekday": 0,
+      "dayName": "יום ראשון",
+      "saturday": "2027-04-03",
+      "tags": [
+        "Shmini"
+      ],
+      "parsha": "Shmini",
+      "heParsha": "שמיני",
+      "kind": "reading",
+      "sheetIds": [
+        389902
+      ],
+      "hebrewDay": 19,
+      "hebrewMonth": "אדר ב׳",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-03-29",
+      "weekday": 1,
+      "dayName": "יום שני",
+      "saturday": "2027-04-03",
+      "tags": [
+        "Shmini"
+      ],
+      "parsha": "Shmini",
+      "heParsha": "שמיני",
+      "kind": "reading",
+      "sheetIds": [
+        389901
+      ],
+      "hebrewDay": 20,
+      "hebrewMonth": "אדר ב׳",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-03-30",
+      "weekday": 2,
+      "dayName": "יום שלישי",
+      "saturday": "2027-04-03",
+      "tags": [
+        "Shmini"
+      ],
+      "parsha": "Shmini",
+      "heParsha": "שמיני",
+      "kind": "reading",
+      "sheetIds": [
+        389900
+      ],
+      "hebrewDay": 21,
+      "hebrewMonth": "אדר ב׳",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-03-31",
+      "weekday": 3,
+      "dayName": "יום רביעי",
+      "saturday": "2027-04-03",
+      "tags": [
+        "Shmini"
+      ],
+      "parsha": "Shmini",
+      "heParsha": "שמיני",
+      "kind": "reading",
+      "sheetIds": [
+        389899
+      ],
+      "hebrewDay": 22,
+      "hebrewMonth": "אדר ב׳",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-04-01",
+      "weekday": 4,
+      "dayName": "יום חמישי",
+      "saturday": "2027-04-03",
+      "tags": [
+        "Shmini"
+      ],
+      "parsha": "Shmini",
+      "heParsha": "שמיני",
+      "kind": "reading",
+      "sheetIds": [
+        389898,
+        389897
+      ],
+      "hebrewDay": 23,
+      "hebrewMonth": "אדר ב׳",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-04-02",
+      "weekday": 5,
+      "dayName": "יום שישי",
+      "saturday": "2027-04-03",
+      "tags": [
+        "Shmini"
+      ],
+      "parsha": "Shmini",
+      "heParsha": "שמיני",
+      "kind": "reading",
+      "sheetIds": [
+        389896
+      ],
+      "hebrewDay": 24,
+      "hebrewMonth": "אדר ב׳",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-04-03",
+      "weekday": 6,
+      "dayName": "שבת",
+      "saturday": "2027-04-03",
+      "tags": [
+        "Shmini"
+      ],
+      "parsha": "Shmini",
+      "heParsha": "שמיני",
+      "kind": "shabbos",
+      "sheetIds": [],
+      "hebrewDay": 25,
+      "hebrewMonth": "אדר ב׳",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-04-04",
+      "weekday": 0,
+      "dayName": "יום ראשון",
+      "saturday": "2027-04-10",
+      "tags": [
+        "Tazria"
+      ],
+      "parsha": "Tazria",
+      "heParsha": "תזריע",
+      "kind": "reading",
+      "sheetIds": [
+        389909
+      ],
+      "hebrewDay": 26,
+      "hebrewMonth": "אדר ב׳",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-04-05",
+      "weekday": 1,
+      "dayName": "יום שני",
+      "saturday": "2027-04-10",
+      "tags": [
+        "Tazria"
+      ],
+      "parsha": "Tazria",
+      "heParsha": "תזריע",
+      "kind": "reading",
+      "sheetIds": [
+        389908
+      ],
+      "hebrewDay": 27,
+      "hebrewMonth": "אדר ב׳",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-04-06",
+      "weekday": 2,
+      "dayName": "יום שלישי",
+      "saturday": "2027-04-10",
+      "tags": [
+        "Tazria"
+      ],
+      "parsha": "Tazria",
+      "heParsha": "תזריע",
+      "kind": "reading",
+      "sheetIds": [
+        389907
+      ],
+      "hebrewDay": 28,
+      "hebrewMonth": "אדר ב׳",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-04-07",
+      "weekday": 3,
+      "dayName": "יום רביעי",
+      "saturday": "2027-04-10",
+      "tags": [
+        "Tazria"
+      ],
+      "parsha": "Tazria",
+      "heParsha": "תזריע",
+      "kind": "reading",
+      "sheetIds": [
+        389906
+      ],
+      "hebrewDay": 29,
+      "hebrewMonth": "אדר ב׳",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-04-08",
+      "weekday": 4,
+      "dayName": "יום חמישי",
+      "saturday": "2027-04-10",
+      "tags": [
+        "Tazria"
+      ],
+      "parsha": "Tazria",
+      "heParsha": "תזריע",
+      "kind": "reading",
+      "sheetIds": [
+        389905,
+        389904
+      ],
+      "hebrewDay": 1,
+      "hebrewMonth": "ניסן",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-04-09",
+      "weekday": 5,
+      "dayName": "יום שישי",
+      "saturday": "2027-04-10",
+      "tags": [
+        "Tazria"
+      ],
+      "parsha": "Tazria",
+      "heParsha": "תזריע",
+      "kind": "reading",
+      "sheetIds": [
+        389903
+      ],
+      "hebrewDay": 2,
+      "hebrewMonth": "ניסן",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-04-10",
+      "weekday": 6,
+      "dayName": "שבת",
+      "saturday": "2027-04-10",
+      "tags": [
+        "Tazria"
+      ],
+      "parsha": "Tazria",
+      "heParsha": "תזריע",
+      "kind": "shabbos",
+      "sheetIds": [],
+      "hebrewDay": 3,
+      "hebrewMonth": "ניסן",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-04-11",
+      "weekday": 0,
+      "dayName": "יום ראשון",
+      "saturday": "2027-04-17",
+      "tags": [
+        "Metzora"
+      ],
+      "parsha": "Metzora",
+      "heParsha": "מצורע",
+      "kind": "reading",
+      "sheetIds": [
+        389916
+      ],
+      "hebrewDay": 4,
+      "hebrewMonth": "ניסן",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-04-12",
+      "weekday": 1,
+      "dayName": "יום שני",
+      "saturday": "2027-04-17",
+      "tags": [
+        "Metzora"
+      ],
+      "parsha": "Metzora",
+      "heParsha": "מצורע",
+      "kind": "reading",
+      "sheetIds": [
+        389915
+      ],
+      "hebrewDay": 5,
+      "hebrewMonth": "ניסן",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-04-13",
+      "weekday": 2,
+      "dayName": "יום שלישי",
+      "saturday": "2027-04-17",
+      "tags": [
+        "Metzora"
+      ],
+      "parsha": "Metzora",
+      "heParsha": "מצורע",
+      "kind": "reading",
+      "sheetIds": [
+        389914
+      ],
+      "hebrewDay": 6,
+      "hebrewMonth": "ניסן",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-04-14",
+      "weekday": 3,
+      "dayName": "יום רביעי",
+      "saturday": "2027-04-17",
+      "tags": [
+        "Metzora"
+      ],
+      "parsha": "Metzora",
+      "heParsha": "מצורע",
+      "kind": "reading",
+      "sheetIds": [
+        389913
+      ],
+      "hebrewDay": 7,
+      "hebrewMonth": "ניסן",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-04-15",
+      "weekday": 4,
+      "dayName": "יום חמישי",
+      "saturday": "2027-04-17",
+      "tags": [
+        "Metzora"
+      ],
+      "parsha": "Metzora",
+      "heParsha": "מצורע",
+      "kind": "reading",
+      "sheetIds": [
+        389912,
+        389911
+      ],
+      "hebrewDay": 8,
+      "hebrewMonth": "ניסן",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-04-16",
+      "weekday": 5,
+      "dayName": "יום שישי",
+      "saturday": "2027-04-17",
+      "tags": [
+        "Metzora"
+      ],
+      "parsha": "Metzora",
+      "heParsha": "מצורע",
+      "kind": "reading",
+      "sheetIds": [
+        389910
+      ],
+      "hebrewDay": 9,
+      "hebrewMonth": "ניסן",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-04-17",
+      "weekday": 6,
+      "dayName": "שבת",
+      "saturday": "2027-04-17",
+      "tags": [
+        "Metzora"
+      ],
+      "parsha": "Metzora",
+      "heParsha": "מצורע",
+      "kind": "shabbos",
+      "sheetIds": [],
+      "hebrewDay": 10,
+      "hebrewMonth": "ניסן",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-04-18",
+      "weekday": 0,
+      "dayName": "יום ראשון",
+      "saturday": "2027-04-24",
+      "tags": [],
+      "parsha": "",
+      "heParsha": "",
+      "kind": "festival-week",
+      "sheetIds": [],
+      "hebrewDay": 11,
+      "hebrewMonth": "ניסן",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-04-19",
+      "weekday": 1,
+      "dayName": "יום שני",
+      "saturday": "2027-04-24",
+      "tags": [],
+      "parsha": "",
+      "heParsha": "",
+      "kind": "festival-week",
+      "sheetIds": [],
+      "hebrewDay": 12,
+      "hebrewMonth": "ניסן",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-04-20",
+      "weekday": 2,
+      "dayName": "יום שלישי",
+      "saturday": "2027-04-24",
+      "tags": [],
+      "parsha": "",
+      "heParsha": "",
+      "kind": "festival-week",
+      "sheetIds": [],
+      "hebrewDay": 13,
+      "hebrewMonth": "ניסן",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-04-21",
+      "weekday": 3,
+      "dayName": "יום רביעי",
+      "saturday": "2027-04-24",
+      "tags": [],
+      "parsha": "",
+      "heParsha": "",
+      "kind": "festival-week",
+      "sheetIds": [],
+      "hebrewDay": 14,
+      "hebrewMonth": "ניסן",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-04-22",
+      "weekday": 4,
+      "dayName": "יום חמישי",
+      "saturday": "2027-04-24",
+      "tags": [],
+      "parsha": "",
+      "heParsha": "",
+      "kind": "holiday",
+      "sheetIds": [],
+      "hebrewDay": 15,
+      "hebrewMonth": "ניסן",
+      "hebrewYear": 5787,
+      "holiday": "Pesach I",
+      "heHoliday": "פסח א׳",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-04-23",
+      "weekday": 5,
+      "dayName": "יום שישי",
+      "saturday": "2027-04-24",
+      "tags": [],
+      "parsha": "",
+      "heParsha": "",
+      "kind": "holiday",
+      "sheetIds": [],
+      "hebrewDay": 16,
+      "hebrewMonth": "ניסן",
+      "hebrewYear": 5787,
+      "holiday": "Pesach II",
+      "heHoliday": "פסח ב׳",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-04-24",
+      "weekday": 6,
+      "dayName": "שבת",
+      "saturday": "2027-04-24",
+      "tags": [],
+      "parsha": "",
+      "heParsha": "",
+      "kind": "shabbos",
+      "sheetIds": [],
+      "hebrewDay": 17,
+      "hebrewMonth": "ניסן",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-04-25",
+      "weekday": 0,
+      "dayName": "יום ראשון",
+      "saturday": "2027-05-01",
+      "tags": [
+        "Achrei Mot"
+      ],
+      "parsha": "Achrei Mot",
+      "heParsha": "אחרי מות",
+      "kind": "reading",
+      "sheetIds": [
+        389923
+      ],
+      "hebrewDay": 18,
+      "hebrewMonth": "ניסן",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-04-26",
+      "weekday": 1,
+      "dayName": "יום שני",
+      "saturday": "2027-05-01",
+      "tags": [
+        "Achrei Mot"
+      ],
+      "parsha": "Achrei Mot",
+      "heParsha": "אחרי מות",
+      "kind": "reading",
+      "sheetIds": [
+        389922
+      ],
+      "hebrewDay": 19,
+      "hebrewMonth": "ניסן",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-04-27",
+      "weekday": 2,
+      "dayName": "יום שלישי",
+      "saturday": "2027-05-01",
+      "tags": [
+        "Achrei Mot"
+      ],
+      "parsha": "Achrei Mot",
+      "heParsha": "אחרי מות",
+      "kind": "reading",
+      "sheetIds": [
+        389921
+      ],
+      "hebrewDay": 20,
+      "hebrewMonth": "ניסן",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-04-28",
+      "weekday": 3,
+      "dayName": "יום רביעי",
+      "saturday": "2027-05-01",
+      "tags": [
+        "Achrei Mot"
+      ],
+      "parsha": "Achrei Mot",
+      "heParsha": "אחרי מות",
+      "kind": "holiday",
+      "sheetIds": [],
+      "hebrewDay": 21,
+      "hebrewMonth": "ניסן",
+      "hebrewYear": 5787,
+      "holiday": "Pesach VII",
+      "heHoliday": "פסח ז׳",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-04-29",
+      "weekday": 4,
+      "dayName": "יום חמישי",
+      "saturday": "2027-05-01",
+      "tags": [
+        "Achrei Mot"
+      ],
+      "parsha": "Achrei Mot",
+      "heParsha": "אחרי מות",
+      "kind": "holiday",
+      "sheetIds": [],
+      "hebrewDay": 22,
+      "hebrewMonth": "ניסן",
+      "hebrewYear": 5787,
+      "holiday": "Pesach VIII",
+      "heHoliday": "פסח ח׳",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-04-30",
+      "weekday": 5,
+      "dayName": "יום שישי",
+      "saturday": "2027-05-01",
+      "tags": [
+        "Achrei Mot"
+      ],
+      "parsha": "Achrei Mot",
+      "heParsha": "אחרי מות",
+      "kind": "reading",
+      "sheetIds": [
+        389917
+      ],
+      "hebrewDay": 23,
+      "hebrewMonth": "ניסן",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-05-01",
+      "weekday": 6,
+      "dayName": "שבת",
+      "saturday": "2027-05-01",
+      "tags": [
+        "Achrei Mot"
+      ],
+      "parsha": "Achrei Mot",
+      "heParsha": "אחרי מות",
+      "kind": "shabbos",
+      "sheetIds": [],
+      "hebrewDay": 24,
+      "hebrewMonth": "ניסן",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-05-02",
+      "weekday": 0,
+      "dayName": "יום ראשון",
+      "saturday": "2027-05-08",
+      "tags": [
+        "Kedoshim"
+      ],
+      "parsha": "Kedoshim",
+      "heParsha": "קדושים",
+      "kind": "reading",
+      "sheetIds": [
+        389930
+      ],
+      "hebrewDay": 25,
+      "hebrewMonth": "ניסן",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-05-03",
+      "weekday": 1,
+      "dayName": "יום שני",
+      "saturday": "2027-05-08",
+      "tags": [
+        "Kedoshim"
+      ],
+      "parsha": "Kedoshim",
+      "heParsha": "קדושים",
+      "kind": "reading",
+      "sheetIds": [
+        389929
+      ],
+      "hebrewDay": 26,
+      "hebrewMonth": "ניסן",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-05-04",
+      "weekday": 2,
+      "dayName": "יום שלישי",
+      "saturday": "2027-05-08",
+      "tags": [
+        "Kedoshim"
+      ],
+      "parsha": "Kedoshim",
+      "heParsha": "קדושים",
+      "kind": "reading",
+      "sheetIds": [
+        389928
+      ],
+      "hebrewDay": 27,
+      "hebrewMonth": "ניסן",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-05-05",
+      "weekday": 3,
+      "dayName": "יום רביעי",
+      "saturday": "2027-05-08",
+      "tags": [
+        "Kedoshim"
+      ],
+      "parsha": "Kedoshim",
+      "heParsha": "קדושים",
+      "kind": "reading",
+      "sheetIds": [
+        389927
+      ],
+      "hebrewDay": 28,
+      "hebrewMonth": "ניסן",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-05-06",
+      "weekday": 4,
+      "dayName": "יום חמישי",
+      "saturday": "2027-05-08",
+      "tags": [
+        "Kedoshim"
+      ],
+      "parsha": "Kedoshim",
+      "heParsha": "קדושים",
+      "kind": "reading",
+      "sheetIds": [
+        389926,
+        389925
+      ],
+      "hebrewDay": 29,
+      "hebrewMonth": "ניסן",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-05-07",
+      "weekday": 5,
+      "dayName": "יום שישי",
+      "saturday": "2027-05-08",
+      "tags": [
+        "Kedoshim"
+      ],
+      "parsha": "Kedoshim",
+      "heParsha": "קדושים",
+      "kind": "reading",
+      "sheetIds": [
+        389924
+      ],
+      "hebrewDay": 30,
+      "hebrewMonth": "ניסן",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-05-08",
+      "weekday": 6,
+      "dayName": "שבת",
+      "saturday": "2027-05-08",
+      "tags": [
+        "Kedoshim"
+      ],
+      "parsha": "Kedoshim",
+      "heParsha": "קדושים",
+      "kind": "shabbos",
+      "sheetIds": [],
+      "hebrewDay": 1,
+      "hebrewMonth": "אייר",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-05-09",
+      "weekday": 0,
+      "dayName": "יום ראשון",
+      "saturday": "2027-05-15",
+      "tags": [
+        "Emor"
+      ],
+      "parsha": "Emor",
+      "heParsha": "אמור",
+      "kind": "reading",
+      "sheetIds": [
+        389937
+      ],
+      "hebrewDay": 2,
+      "hebrewMonth": "אייר",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-05-10",
+      "weekday": 1,
+      "dayName": "יום שני",
+      "saturday": "2027-05-15",
+      "tags": [
+        "Emor"
+      ],
+      "parsha": "Emor",
+      "heParsha": "אמור",
+      "kind": "reading",
+      "sheetIds": [
+        389936
+      ],
+      "hebrewDay": 3,
+      "hebrewMonth": "אייר",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-05-11",
+      "weekday": 2,
+      "dayName": "יום שלישי",
+      "saturday": "2027-05-15",
+      "tags": [
+        "Emor"
+      ],
+      "parsha": "Emor",
+      "heParsha": "אמור",
+      "kind": "reading",
+      "sheetIds": [
+        389935
+      ],
+      "hebrewDay": 4,
+      "hebrewMonth": "אייר",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-05-12",
+      "weekday": 3,
+      "dayName": "יום רביעי",
+      "saturday": "2027-05-15",
+      "tags": [
+        "Emor"
+      ],
+      "parsha": "Emor",
+      "heParsha": "אמור",
+      "kind": "reading",
+      "sheetIds": [
+        389934
+      ],
+      "hebrewDay": 5,
+      "hebrewMonth": "אייר",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-05-13",
+      "weekday": 4,
+      "dayName": "יום חמישי",
+      "saturday": "2027-05-15",
+      "tags": [
+        "Emor"
+      ],
+      "parsha": "Emor",
+      "heParsha": "אמור",
+      "kind": "reading",
+      "sheetIds": [
+        389933,
+        389932
+      ],
+      "hebrewDay": 6,
+      "hebrewMonth": "אייר",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-05-14",
+      "weekday": 5,
+      "dayName": "יום שישי",
+      "saturday": "2027-05-15",
+      "tags": [
+        "Emor"
+      ],
+      "parsha": "Emor",
+      "heParsha": "אמור",
+      "kind": "reading",
+      "sheetIds": [
+        389931
+      ],
+      "hebrewDay": 7,
+      "hebrewMonth": "אייר",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-05-15",
+      "weekday": 6,
+      "dayName": "שבת",
+      "saturday": "2027-05-15",
+      "tags": [
+        "Emor"
+      ],
+      "parsha": "Emor",
+      "heParsha": "אמור",
+      "kind": "shabbos",
+      "sheetIds": [],
+      "hebrewDay": 8,
+      "hebrewMonth": "אייר",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-05-16",
+      "weekday": 0,
+      "dayName": "יום ראשון",
+      "saturday": "2027-05-22",
+      "tags": [
+        "Behar"
+      ],
+      "parsha": "Behar",
+      "heParsha": "בהר",
+      "kind": "reading",
+      "sheetIds": [
+        389944
+      ],
+      "hebrewDay": 9,
+      "hebrewMonth": "אייר",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-05-17",
+      "weekday": 1,
+      "dayName": "יום שני",
+      "saturday": "2027-05-22",
+      "tags": [
+        "Behar"
+      ],
+      "parsha": "Behar",
+      "heParsha": "בהר",
+      "kind": "reading",
+      "sheetIds": [
+        389943
+      ],
+      "hebrewDay": 10,
+      "hebrewMonth": "אייר",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-05-18",
+      "weekday": 2,
+      "dayName": "יום שלישי",
+      "saturday": "2027-05-22",
+      "tags": [
+        "Behar"
+      ],
+      "parsha": "Behar",
+      "heParsha": "בהר",
+      "kind": "reading",
+      "sheetIds": [
+        389942
+      ],
+      "hebrewDay": 11,
+      "hebrewMonth": "אייר",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-05-19",
+      "weekday": 3,
+      "dayName": "יום רביעי",
+      "saturday": "2027-05-22",
+      "tags": [
+        "Behar"
+      ],
+      "parsha": "Behar",
+      "heParsha": "בהר",
+      "kind": "reading",
+      "sheetIds": [
+        389941
+      ],
+      "hebrewDay": 12,
+      "hebrewMonth": "אייר",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-05-20",
+      "weekday": 4,
+      "dayName": "יום חמישי",
+      "saturday": "2027-05-22",
+      "tags": [
+        "Behar"
+      ],
+      "parsha": "Behar",
+      "heParsha": "בהר",
+      "kind": "reading",
+      "sheetIds": [
+        389940,
+        389939
+      ],
+      "hebrewDay": 13,
+      "hebrewMonth": "אייר",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-05-21",
+      "weekday": 5,
+      "dayName": "יום שישי",
+      "saturday": "2027-05-22",
+      "tags": [
+        "Behar"
+      ],
+      "parsha": "Behar",
+      "heParsha": "בהר",
+      "kind": "reading",
+      "sheetIds": [
+        389938
+      ],
+      "hebrewDay": 14,
+      "hebrewMonth": "אייר",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-05-22",
+      "weekday": 6,
+      "dayName": "שבת",
+      "saturday": "2027-05-22",
+      "tags": [
+        "Behar"
+      ],
+      "parsha": "Behar",
+      "heParsha": "בהר",
+      "kind": "shabbos",
+      "sheetIds": [],
+      "hebrewDay": 15,
+      "hebrewMonth": "אייר",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-05-23",
+      "weekday": 0,
+      "dayName": "יום ראשון",
+      "saturday": "2027-05-29",
+      "tags": [
+        "Bechukotai"
+      ],
+      "parsha": "Bechukotai",
+      "heParsha": "בחוקותי",
+      "kind": "reading",
+      "sheetIds": [
+        389951
+      ],
+      "hebrewDay": 16,
+      "hebrewMonth": "אייר",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-05-24",
+      "weekday": 1,
+      "dayName": "יום שני",
+      "saturday": "2027-05-29",
+      "tags": [
+        "Bechukotai"
+      ],
+      "parsha": "Bechukotai",
+      "heParsha": "בחוקותי",
+      "kind": "reading",
+      "sheetIds": [
+        389950
+      ],
+      "hebrewDay": 17,
+      "hebrewMonth": "אייר",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-05-25",
+      "weekday": 2,
+      "dayName": "יום שלישי",
+      "saturday": "2027-05-29",
+      "tags": [
+        "Bechukotai"
+      ],
+      "parsha": "Bechukotai",
+      "heParsha": "בחוקותי",
+      "kind": "reading",
+      "sheetIds": [
+        389949
+      ],
+      "hebrewDay": 18,
+      "hebrewMonth": "אייר",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-05-26",
+      "weekday": 3,
+      "dayName": "יום רביעי",
+      "saturday": "2027-05-29",
+      "tags": [
+        "Bechukotai"
+      ],
+      "parsha": "Bechukotai",
+      "heParsha": "בחוקותי",
+      "kind": "reading",
+      "sheetIds": [
+        389948
+      ],
+      "hebrewDay": 19,
+      "hebrewMonth": "אייר",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-05-27",
+      "weekday": 4,
+      "dayName": "יום חמישי",
+      "saturday": "2027-05-29",
+      "tags": [
+        "Bechukotai"
+      ],
+      "parsha": "Bechukotai",
+      "heParsha": "בחוקותי",
+      "kind": "reading",
+      "sheetIds": [
+        389947,
+        389946
+      ],
+      "hebrewDay": 20,
+      "hebrewMonth": "אייר",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-05-28",
+      "weekday": 5,
+      "dayName": "יום שישי",
+      "saturday": "2027-05-29",
+      "tags": [
+        "Bechukotai"
+      ],
+      "parsha": "Bechukotai",
+      "heParsha": "בחוקותי",
+      "kind": "reading",
+      "sheetIds": [
+        389945
+      ],
+      "hebrewDay": 21,
+      "hebrewMonth": "אייר",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-05-29",
+      "weekday": 6,
+      "dayName": "שבת",
+      "saturday": "2027-05-29",
+      "tags": [
+        "Bechukotai"
+      ],
+      "parsha": "Bechukotai",
+      "heParsha": "בחוקותי",
+      "kind": "shabbos",
+      "sheetIds": [],
+      "hebrewDay": 22,
+      "hebrewMonth": "אייר",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-05-30",
+      "weekday": 0,
+      "dayName": "יום ראשון",
+      "saturday": "2027-06-05",
+      "tags": [
+        "Bamidbar"
+      ],
+      "parsha": "Bamidbar",
+      "heParsha": "במדבר",
+      "kind": "reading",
+      "sheetIds": [
+        389958
+      ],
+      "hebrewDay": 23,
+      "hebrewMonth": "אייר",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-05-31",
+      "weekday": 1,
+      "dayName": "יום שני",
+      "saturday": "2027-06-05",
+      "tags": [
+        "Bamidbar"
+      ],
+      "parsha": "Bamidbar",
+      "heParsha": "במדבר",
+      "kind": "reading",
+      "sheetIds": [
+        389957
+      ],
+      "hebrewDay": 24,
+      "hebrewMonth": "אייר",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-06-01",
+      "weekday": 2,
+      "dayName": "יום שלישי",
+      "saturday": "2027-06-05",
+      "tags": [
+        "Bamidbar"
+      ],
+      "parsha": "Bamidbar",
+      "heParsha": "במדבר",
+      "kind": "reading",
+      "sheetIds": [
+        389956
+      ],
+      "hebrewDay": 25,
+      "hebrewMonth": "אייר",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-06-02",
+      "weekday": 3,
+      "dayName": "יום רביעי",
+      "saturday": "2027-06-05",
+      "tags": [
+        "Bamidbar"
+      ],
+      "parsha": "Bamidbar",
+      "heParsha": "במדבר",
+      "kind": "reading",
+      "sheetIds": [
+        389955
+      ],
+      "hebrewDay": 26,
+      "hebrewMonth": "אייר",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-06-03",
+      "weekday": 4,
+      "dayName": "יום חמישי",
+      "saturday": "2027-06-05",
+      "tags": [
+        "Bamidbar"
+      ],
+      "parsha": "Bamidbar",
+      "heParsha": "במדבר",
+      "kind": "reading",
+      "sheetIds": [
+        389954,
+        389953
+      ],
+      "hebrewDay": 27,
+      "hebrewMonth": "אייר",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-06-04",
+      "weekday": 5,
+      "dayName": "יום שישי",
+      "saturday": "2027-06-05",
+      "tags": [
+        "Bamidbar"
+      ],
+      "parsha": "Bamidbar",
+      "heParsha": "במדבר",
+      "kind": "reading",
+      "sheetIds": [
+        389952
+      ],
+      "hebrewDay": 28,
+      "hebrewMonth": "אייר",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-06-05",
+      "weekday": 6,
+      "dayName": "שבת",
+      "saturday": "2027-06-05",
+      "tags": [
+        "Bamidbar"
+      ],
+      "parsha": "Bamidbar",
+      "heParsha": "במדבר",
+      "kind": "shabbos",
+      "sheetIds": [],
+      "hebrewDay": 29,
+      "hebrewMonth": "אייר",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-06-06",
+      "weekday": 0,
+      "dayName": "יום ראשון",
+      "saturday": "2027-06-12",
+      "tags": [],
+      "parsha": "",
+      "heParsha": "",
+      "kind": "festival-week",
+      "sheetIds": [],
+      "hebrewDay": 1,
+      "hebrewMonth": "סיוון",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-06-07",
+      "weekday": 1,
+      "dayName": "יום שני",
+      "saturday": "2027-06-12",
+      "tags": [],
+      "parsha": "",
+      "heParsha": "",
+      "kind": "festival-week",
+      "sheetIds": [],
+      "hebrewDay": 2,
+      "hebrewMonth": "סיוון",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-06-08",
+      "weekday": 2,
+      "dayName": "יום שלישי",
+      "saturday": "2027-06-12",
+      "tags": [],
+      "parsha": "",
+      "heParsha": "",
+      "kind": "festival-week",
+      "sheetIds": [],
+      "hebrewDay": 3,
+      "hebrewMonth": "סיוון",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-06-09",
+      "weekday": 3,
+      "dayName": "יום רביעי",
+      "saturday": "2027-06-12",
+      "tags": [],
+      "parsha": "",
+      "heParsha": "",
+      "kind": "festival-week",
+      "sheetIds": [],
+      "hebrewDay": 4,
+      "hebrewMonth": "סיוון",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-06-10",
+      "weekday": 4,
+      "dayName": "יום חמישי",
+      "saturday": "2027-06-12",
+      "tags": [],
+      "parsha": "",
+      "heParsha": "",
+      "kind": "festival-week",
+      "sheetIds": [],
+      "hebrewDay": 5,
+      "hebrewMonth": "סיוון",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-06-11",
+      "weekday": 5,
+      "dayName": "יום שישי",
+      "saturday": "2027-06-12",
+      "tags": [],
+      "parsha": "",
+      "heParsha": "",
+      "kind": "holiday",
+      "sheetIds": [],
+      "hebrewDay": 6,
+      "hebrewMonth": "סיוון",
+      "hebrewYear": 5787,
+      "holiday": "Shavuot I",
+      "heHoliday": "שבועות א׳",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-06-12",
+      "weekday": 6,
+      "dayName": "שבת",
+      "saturday": "2027-06-12",
+      "tags": [],
+      "parsha": "",
+      "heParsha": "",
+      "kind": "shabbos",
+      "sheetIds": [],
+      "hebrewDay": 7,
+      "hebrewMonth": "סיוון",
+      "hebrewYear": 5787,
+      "holiday": "Shavuot II",
+      "heHoliday": "שבועות ב׳",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-06-13",
+      "weekday": 0,
+      "dayName": "יום ראשון",
+      "saturday": "2027-06-19",
+      "tags": [
+        "Nasso"
+      ],
+      "parsha": "Nasso",
+      "heParsha": "נשא",
+      "kind": "reading",
+      "sheetIds": [
+        389965
+      ],
+      "hebrewDay": 8,
+      "hebrewMonth": "סיוון",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-06-14",
+      "weekday": 1,
+      "dayName": "יום שני",
+      "saturday": "2027-06-19",
+      "tags": [
+        "Nasso"
+      ],
+      "parsha": "Nasso",
+      "heParsha": "נשא",
+      "kind": "reading",
+      "sheetIds": [
+        389964
+      ],
+      "hebrewDay": 9,
+      "hebrewMonth": "סיוון",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-06-15",
+      "weekday": 2,
+      "dayName": "יום שלישי",
+      "saturday": "2027-06-19",
+      "tags": [
+        "Nasso"
+      ],
+      "parsha": "Nasso",
+      "heParsha": "נשא",
+      "kind": "reading",
+      "sheetIds": [
+        389963
+      ],
+      "hebrewDay": 10,
+      "hebrewMonth": "סיוון",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-06-16",
+      "weekday": 3,
+      "dayName": "יום רביעי",
+      "saturday": "2027-06-19",
+      "tags": [
+        "Nasso"
+      ],
+      "parsha": "Nasso",
+      "heParsha": "נשא",
+      "kind": "reading",
+      "sheetIds": [
+        389962
+      ],
+      "hebrewDay": 11,
+      "hebrewMonth": "סיוון",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-06-17",
+      "weekday": 4,
+      "dayName": "יום חמישי",
+      "saturday": "2027-06-19",
+      "tags": [
+        "Nasso"
+      ],
+      "parsha": "Nasso",
+      "heParsha": "נשא",
+      "kind": "reading",
+      "sheetIds": [
+        389961,
+        389960
+      ],
+      "hebrewDay": 12,
+      "hebrewMonth": "סיוון",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-06-18",
+      "weekday": 5,
+      "dayName": "יום שישי",
+      "saturday": "2027-06-19",
+      "tags": [
+        "Nasso"
+      ],
+      "parsha": "Nasso",
+      "heParsha": "נשא",
+      "kind": "reading",
+      "sheetIds": [
+        389959
+      ],
+      "hebrewDay": 13,
+      "hebrewMonth": "סיוון",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-06-19",
+      "weekday": 6,
+      "dayName": "שבת",
+      "saturday": "2027-06-19",
+      "tags": [
+        "Nasso"
+      ],
+      "parsha": "Nasso",
+      "heParsha": "נשא",
+      "kind": "shabbos",
+      "sheetIds": [],
+      "hebrewDay": 14,
+      "hebrewMonth": "סיוון",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-06-20",
+      "weekday": 0,
+      "dayName": "יום ראשון",
+      "saturday": "2027-06-26",
+      "tags": [
+        "Beha'alotcha"
+      ],
+      "parsha": "Beha'alotcha",
+      "heParsha": "בהעלותך",
+      "kind": "reading",
+      "sheetIds": [
+        389972
+      ],
+      "hebrewDay": 15,
+      "hebrewMonth": "סיוון",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-06-21",
+      "weekday": 1,
+      "dayName": "יום שני",
+      "saturday": "2027-06-26",
+      "tags": [
+        "Beha'alotcha"
+      ],
+      "parsha": "Beha'alotcha",
+      "heParsha": "בהעלותך",
+      "kind": "reading",
+      "sheetIds": [
+        389971
+      ],
+      "hebrewDay": 16,
+      "hebrewMonth": "סיוון",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-06-22",
+      "weekday": 2,
+      "dayName": "יום שלישי",
+      "saturday": "2027-06-26",
+      "tags": [
+        "Beha'alotcha"
+      ],
+      "parsha": "Beha'alotcha",
+      "heParsha": "בהעלותך",
+      "kind": "reading",
+      "sheetIds": [
+        389970
+      ],
+      "hebrewDay": 17,
+      "hebrewMonth": "סיוון",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-06-23",
+      "weekday": 3,
+      "dayName": "יום רביעי",
+      "saturday": "2027-06-26",
+      "tags": [
+        "Beha'alotcha"
+      ],
+      "parsha": "Beha'alotcha",
+      "heParsha": "בהעלותך",
+      "kind": "reading",
+      "sheetIds": [
+        389969
+      ],
+      "hebrewDay": 18,
+      "hebrewMonth": "סיוון",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-06-24",
+      "weekday": 4,
+      "dayName": "יום חמישי",
+      "saturday": "2027-06-26",
+      "tags": [
+        "Beha'alotcha"
+      ],
+      "parsha": "Beha'alotcha",
+      "heParsha": "בהעלותך",
+      "kind": "reading",
+      "sheetIds": [
+        389968,
+        389967
+      ],
+      "hebrewDay": 19,
+      "hebrewMonth": "סיוון",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-06-25",
+      "weekday": 5,
+      "dayName": "יום שישי",
+      "saturday": "2027-06-26",
+      "tags": [
+        "Beha'alotcha"
+      ],
+      "parsha": "Beha'alotcha",
+      "heParsha": "בהעלותך",
+      "kind": "reading",
+      "sheetIds": [
+        389966
+      ],
+      "hebrewDay": 20,
+      "hebrewMonth": "סיוון",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-06-26",
+      "weekday": 6,
+      "dayName": "שבת",
+      "saturday": "2027-06-26",
+      "tags": [
+        "Beha'alotcha"
+      ],
+      "parsha": "Beha'alotcha",
+      "heParsha": "בהעלותך",
+      "kind": "shabbos",
+      "sheetIds": [],
+      "hebrewDay": 21,
+      "hebrewMonth": "סיוון",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-06-27",
+      "weekday": 0,
+      "dayName": "יום ראשון",
+      "saturday": "2027-07-03",
+      "tags": [
+        "Sh'lach"
+      ],
+      "parsha": "Sh'lach",
+      "heParsha": "שלח",
+      "kind": "reading",
+      "sheetIds": [
+        389979
+      ],
+      "hebrewDay": 22,
+      "hebrewMonth": "סיוון",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-06-28",
+      "weekday": 1,
+      "dayName": "יום שני",
+      "saturday": "2027-07-03",
+      "tags": [
+        "Sh'lach"
+      ],
+      "parsha": "Sh'lach",
+      "heParsha": "שלח",
+      "kind": "reading",
+      "sheetIds": [
+        389978
+      ],
+      "hebrewDay": 23,
+      "hebrewMonth": "סיוון",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-06-29",
+      "weekday": 2,
+      "dayName": "יום שלישי",
+      "saturday": "2027-07-03",
+      "tags": [
+        "Sh'lach"
+      ],
+      "parsha": "Sh'lach",
+      "heParsha": "שלח",
+      "kind": "reading",
+      "sheetIds": [
+        389977
+      ],
+      "hebrewDay": 24,
+      "hebrewMonth": "סיוון",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-06-30",
+      "weekday": 3,
+      "dayName": "יום רביעי",
+      "saturday": "2027-07-03",
+      "tags": [
+        "Sh'lach"
+      ],
+      "parsha": "Sh'lach",
+      "heParsha": "שלח",
+      "kind": "reading",
+      "sheetIds": [
+        389976
+      ],
+      "hebrewDay": 25,
+      "hebrewMonth": "סיוון",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-07-01",
+      "weekday": 4,
+      "dayName": "יום חמישי",
+      "saturday": "2027-07-03",
+      "tags": [
+        "Sh'lach"
+      ],
+      "parsha": "Sh'lach",
+      "heParsha": "שלח",
+      "kind": "reading",
+      "sheetIds": [
+        389975,
+        389974
+      ],
+      "hebrewDay": 26,
+      "hebrewMonth": "סיוון",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-07-02",
+      "weekday": 5,
+      "dayName": "יום שישי",
+      "saturday": "2027-07-03",
+      "tags": [
+        "Sh'lach"
+      ],
+      "parsha": "Sh'lach",
+      "heParsha": "שלח",
+      "kind": "reading",
+      "sheetIds": [
+        389973
+      ],
+      "hebrewDay": 27,
+      "hebrewMonth": "סיוון",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-07-03",
+      "weekday": 6,
+      "dayName": "שבת",
+      "saturday": "2027-07-03",
+      "tags": [
+        "Sh'lach"
+      ],
+      "parsha": "Sh'lach",
+      "heParsha": "שלח",
+      "kind": "shabbos",
+      "sheetIds": [],
+      "hebrewDay": 28,
+      "hebrewMonth": "סיוון",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-07-04",
+      "weekday": 0,
+      "dayName": "יום ראשון",
+      "saturday": "2027-07-10",
+      "tags": [
+        "Korach"
+      ],
+      "parsha": "Korach",
+      "heParsha": "קורח",
+      "kind": "reading",
+      "sheetIds": [
+        389986
+      ],
+      "hebrewDay": 29,
+      "hebrewMonth": "סיוון",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-07-05",
+      "weekday": 1,
+      "dayName": "יום שני",
+      "saturday": "2027-07-10",
+      "tags": [
+        "Korach"
+      ],
+      "parsha": "Korach",
+      "heParsha": "קורח",
+      "kind": "reading",
+      "sheetIds": [
+        389985
+      ],
+      "hebrewDay": 30,
+      "hebrewMonth": "סיוון",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-07-06",
+      "weekday": 2,
+      "dayName": "יום שלישי",
+      "saturday": "2027-07-10",
+      "tags": [
+        "Korach"
+      ],
+      "parsha": "Korach",
+      "heParsha": "קורח",
+      "kind": "reading",
+      "sheetIds": [
+        389984
+      ],
+      "hebrewDay": 1,
+      "hebrewMonth": "תמוז",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-07-07",
+      "weekday": 3,
+      "dayName": "יום רביעי",
+      "saturday": "2027-07-10",
+      "tags": [
+        "Korach"
+      ],
+      "parsha": "Korach",
+      "heParsha": "קורח",
+      "kind": "reading",
+      "sheetIds": [
+        389983
+      ],
+      "hebrewDay": 2,
+      "hebrewMonth": "תמוז",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-07-08",
+      "weekday": 4,
+      "dayName": "יום חמישי",
+      "saturday": "2027-07-10",
+      "tags": [
+        "Korach"
+      ],
+      "parsha": "Korach",
+      "heParsha": "קורח",
+      "kind": "reading",
+      "sheetIds": [
+        389982,
+        389981
+      ],
+      "hebrewDay": 3,
+      "hebrewMonth": "תמוז",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-07-09",
+      "weekday": 5,
+      "dayName": "יום שישי",
+      "saturday": "2027-07-10",
+      "tags": [
+        "Korach"
+      ],
+      "parsha": "Korach",
+      "heParsha": "קורח",
+      "kind": "reading",
+      "sheetIds": [
+        389980
+      ],
+      "hebrewDay": 4,
+      "hebrewMonth": "תמוז",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-07-10",
+      "weekday": 6,
+      "dayName": "שבת",
+      "saturday": "2027-07-10",
+      "tags": [
+        "Korach"
+      ],
+      "parsha": "Korach",
+      "heParsha": "קורח",
+      "kind": "shabbos",
+      "sheetIds": [],
+      "hebrewDay": 5,
+      "hebrewMonth": "תמוז",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-07-11",
+      "weekday": 0,
+      "dayName": "יום ראשון",
+      "saturday": "2027-07-17",
+      "tags": [
+        "Chukat",
+        "Balak"
+      ],
+      "parsha": "Chukat / Balak",
+      "heParsha": "חוקת־בלק",
+      "kind": "reading",
+      "sheetIds": [
+        389993,
+        390000
+      ],
+      "hebrewDay": 6,
+      "hebrewMonth": "תמוז",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-07-12",
+      "weekday": 1,
+      "dayName": "יום שני",
+      "saturday": "2027-07-17",
+      "tags": [
+        "Chukat",
+        "Balak"
+      ],
+      "parsha": "Chukat / Balak",
+      "heParsha": "חוקת־בלק",
+      "kind": "reading",
+      "sheetIds": [
+        389992,
+        389999
+      ],
+      "hebrewDay": 7,
+      "hebrewMonth": "תמוז",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-07-13",
+      "weekday": 2,
+      "dayName": "יום שלישי",
+      "saturday": "2027-07-17",
+      "tags": [
+        "Chukat",
+        "Balak"
+      ],
+      "parsha": "Chukat / Balak",
+      "heParsha": "חוקת־בלק",
+      "kind": "reading",
+      "sheetIds": [
+        389991,
+        389998
+      ],
+      "hebrewDay": 8,
+      "hebrewMonth": "תמוז",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-07-14",
+      "weekday": 3,
+      "dayName": "יום רביעי",
+      "saturday": "2027-07-17",
+      "tags": [
+        "Chukat",
+        "Balak"
+      ],
+      "parsha": "Chukat / Balak",
+      "heParsha": "חוקת־בלק",
+      "kind": "reading",
+      "sheetIds": [
+        389990,
+        389997
+      ],
+      "hebrewDay": 9,
+      "hebrewMonth": "תמוז",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-07-15",
+      "weekday": 4,
+      "dayName": "יום חמישי",
+      "saturday": "2027-07-17",
+      "tags": [
+        "Chukat",
+        "Balak"
+      ],
+      "parsha": "Chukat / Balak",
+      "heParsha": "חוקת־בלק",
+      "kind": "reading",
+      "sheetIds": [
+        389989,
+        389988,
+        389996,
+        389995
+      ],
+      "hebrewDay": 10,
+      "hebrewMonth": "תמוז",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-07-16",
+      "weekday": 5,
+      "dayName": "יום שישי",
+      "saturday": "2027-07-17",
+      "tags": [
+        "Chukat",
+        "Balak"
+      ],
+      "parsha": "Chukat / Balak",
+      "heParsha": "חוקת־בלק",
+      "kind": "reading",
+      "sheetIds": [
+        389987,
+        389994
+      ],
+      "hebrewDay": 11,
+      "hebrewMonth": "תמוז",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-07-17",
+      "weekday": 6,
+      "dayName": "שבת",
+      "saturday": "2027-07-17",
+      "tags": [
+        "Chukat",
+        "Balak"
+      ],
+      "parsha": "Chukat / Balak",
+      "heParsha": "חוקת־בלק",
+      "kind": "shabbos",
+      "sheetIds": [],
+      "hebrewDay": 12,
+      "hebrewMonth": "תמוז",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-07-18",
+      "weekday": 0,
+      "dayName": "יום ראשון",
+      "saturday": "2027-07-24",
+      "tags": [
+        "Pinchas"
+      ],
+      "parsha": "Pinchas",
+      "heParsha": "פינחס",
+      "kind": "reading",
+      "sheetIds": [
+        390007
+      ],
+      "hebrewDay": 13,
+      "hebrewMonth": "תמוז",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-07-19",
+      "weekday": 1,
+      "dayName": "יום שני",
+      "saturday": "2027-07-24",
+      "tags": [
+        "Pinchas"
+      ],
+      "parsha": "Pinchas",
+      "heParsha": "פינחס",
+      "kind": "reading",
+      "sheetIds": [
+        390006
+      ],
+      "hebrewDay": 14,
+      "hebrewMonth": "תמוז",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-07-20",
+      "weekday": 2,
+      "dayName": "יום שלישי",
+      "saturday": "2027-07-24",
+      "tags": [
+        "Pinchas"
+      ],
+      "parsha": "Pinchas",
+      "heParsha": "פינחס",
+      "kind": "reading",
+      "sheetIds": [
+        390005
+      ],
+      "hebrewDay": 15,
+      "hebrewMonth": "תמוז",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-07-21",
+      "weekday": 3,
+      "dayName": "יום רביעי",
+      "saturday": "2027-07-24",
+      "tags": [
+        "Pinchas"
+      ],
+      "parsha": "Pinchas",
+      "heParsha": "פינחס",
+      "kind": "reading",
+      "sheetIds": [
+        390004
+      ],
+      "hebrewDay": 16,
+      "hebrewMonth": "תמוז",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-07-22",
+      "weekday": 4,
+      "dayName": "יום חמישי",
+      "saturday": "2027-07-24",
+      "tags": [
+        "Pinchas"
+      ],
+      "parsha": "Pinchas",
+      "heParsha": "פינחס",
+      "kind": "reading",
+      "sheetIds": [
+        390003,
+        390002
+      ],
+      "hebrewDay": 17,
+      "hebrewMonth": "תמוז",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-07-23",
+      "weekday": 5,
+      "dayName": "יום שישי",
+      "saturday": "2027-07-24",
+      "tags": [
+        "Pinchas"
+      ],
+      "parsha": "Pinchas",
+      "heParsha": "פינחס",
+      "kind": "reading",
+      "sheetIds": [
+        390001
+      ],
+      "hebrewDay": 18,
+      "hebrewMonth": "תמוז",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-07-24",
+      "weekday": 6,
+      "dayName": "שבת",
+      "saturday": "2027-07-24",
+      "tags": [
+        "Pinchas"
+      ],
+      "parsha": "Pinchas",
+      "heParsha": "פינחס",
+      "kind": "shabbos",
+      "sheetIds": [],
+      "hebrewDay": 19,
+      "hebrewMonth": "תמוז",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-07-25",
+      "weekday": 0,
+      "dayName": "יום ראשון",
+      "saturday": "2027-07-31",
+      "tags": [
+        "Matot",
+        "Masei"
+      ],
+      "parsha": "Matot / Masei",
+      "heParsha": "מטות־מסעי",
+      "kind": "reading",
+      "sheetIds": [
+        390014,
+        390021
+      ],
+      "hebrewDay": 20,
+      "hebrewMonth": "תמוז",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-07-26",
+      "weekday": 1,
+      "dayName": "יום שני",
+      "saturday": "2027-07-31",
+      "tags": [
+        "Matot",
+        "Masei"
+      ],
+      "parsha": "Matot / Masei",
+      "heParsha": "מטות־מסעי",
+      "kind": "reading",
+      "sheetIds": [
+        390013,
+        390020
+      ],
+      "hebrewDay": 21,
+      "hebrewMonth": "תמוז",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-07-27",
+      "weekday": 2,
+      "dayName": "יום שלישי",
+      "saturday": "2027-07-31",
+      "tags": [
+        "Matot",
+        "Masei"
+      ],
+      "parsha": "Matot / Masei",
+      "heParsha": "מטות־מסעי",
+      "kind": "reading",
+      "sheetIds": [
+        390012,
+        390019
+      ],
+      "hebrewDay": 22,
+      "hebrewMonth": "תמוז",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-07-28",
+      "weekday": 3,
+      "dayName": "יום רביעי",
+      "saturday": "2027-07-31",
+      "tags": [
+        "Matot",
+        "Masei"
+      ],
+      "parsha": "Matot / Masei",
+      "heParsha": "מטות־מסעי",
+      "kind": "reading",
+      "sheetIds": [
+        390011,
+        390018
+      ],
+      "hebrewDay": 23,
+      "hebrewMonth": "תמוז",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-07-29",
+      "weekday": 4,
+      "dayName": "יום חמישי",
+      "saturday": "2027-07-31",
+      "tags": [
+        "Matot",
+        "Masei"
+      ],
+      "parsha": "Matot / Masei",
+      "heParsha": "מטות־מסעי",
+      "kind": "reading",
+      "sheetIds": [
+        390010,
+        390009,
+        390017,
+        390016
+      ],
+      "hebrewDay": 24,
+      "hebrewMonth": "תמוז",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-07-30",
+      "weekday": 5,
+      "dayName": "יום שישי",
+      "saturday": "2027-07-31",
+      "tags": [
+        "Matot",
+        "Masei"
+      ],
+      "parsha": "Matot / Masei",
+      "heParsha": "מטות־מסעי",
+      "kind": "reading",
+      "sheetIds": [
+        390008,
+        390015
+      ],
+      "hebrewDay": 25,
+      "hebrewMonth": "תמוז",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-07-31",
+      "weekday": 6,
+      "dayName": "שבת",
+      "saturday": "2027-07-31",
+      "tags": [
+        "Matot",
+        "Masei"
+      ],
+      "parsha": "Matot / Masei",
+      "heParsha": "מטות־מסעי",
+      "kind": "shabbos",
+      "sheetIds": [],
+      "hebrewDay": 26,
+      "hebrewMonth": "תמוז",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-08-01",
+      "weekday": 0,
+      "dayName": "יום ראשון",
+      "saturday": "2027-08-07",
+      "tags": [
+        "Devarim"
+      ],
+      "parsha": "Devarim",
+      "heParsha": "דברים",
+      "kind": "reading",
+      "sheetIds": [
+        390028
+      ],
+      "hebrewDay": 27,
+      "hebrewMonth": "תמוז",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-08-02",
+      "weekday": 1,
+      "dayName": "יום שני",
+      "saturday": "2027-08-07",
+      "tags": [
+        "Devarim"
+      ],
+      "parsha": "Devarim",
+      "heParsha": "דברים",
+      "kind": "reading",
+      "sheetIds": [
+        390027
+      ],
+      "hebrewDay": 28,
+      "hebrewMonth": "תמוז",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-08-03",
+      "weekday": 2,
+      "dayName": "יום שלישי",
+      "saturday": "2027-08-07",
+      "tags": [
+        "Devarim"
+      ],
+      "parsha": "Devarim",
+      "heParsha": "דברים",
+      "kind": "reading",
+      "sheetIds": [
+        390026
+      ],
+      "hebrewDay": 29,
+      "hebrewMonth": "תמוז",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-08-04",
+      "weekday": 3,
+      "dayName": "יום רביעי",
+      "saturday": "2027-08-07",
+      "tags": [
+        "Devarim"
+      ],
+      "parsha": "Devarim",
+      "heParsha": "דברים",
+      "kind": "reading",
+      "sheetIds": [
+        390025
+      ],
+      "hebrewDay": 1,
+      "hebrewMonth": "אב",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-08-05",
+      "weekday": 4,
+      "dayName": "יום חמישי",
+      "saturday": "2027-08-07",
+      "tags": [
+        "Devarim"
+      ],
+      "parsha": "Devarim",
+      "heParsha": "דברים",
+      "kind": "reading",
+      "sheetIds": [
+        390024,
+        390023
+      ],
+      "hebrewDay": 2,
+      "hebrewMonth": "אב",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-08-06",
+      "weekday": 5,
+      "dayName": "יום שישי",
+      "saturday": "2027-08-07",
+      "tags": [
+        "Devarim"
+      ],
+      "parsha": "Devarim",
+      "heParsha": "דברים",
+      "kind": "reading",
+      "sheetIds": [
+        390022
+      ],
+      "hebrewDay": 3,
+      "hebrewMonth": "אב",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-08-07",
+      "weekday": 6,
+      "dayName": "שבת",
+      "saturday": "2027-08-07",
+      "tags": [
+        "Devarim"
+      ],
+      "parsha": "Devarim",
+      "heParsha": "דברים",
+      "kind": "shabbos",
+      "sheetIds": [],
+      "hebrewDay": 4,
+      "hebrewMonth": "אב",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-08-08",
+      "weekday": 0,
+      "dayName": "יום ראשון",
+      "saturday": "2027-08-14",
+      "tags": [
+        "Vaetchanan"
+      ],
+      "parsha": "Vaetchanan",
+      "heParsha": "ואתחנן",
+      "kind": "reading",
+      "sheetIds": [
+        390035
+      ],
+      "hebrewDay": 5,
+      "hebrewMonth": "אב",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-08-09",
+      "weekday": 1,
+      "dayName": "יום שני",
+      "saturday": "2027-08-14",
+      "tags": [
+        "Vaetchanan"
+      ],
+      "parsha": "Vaetchanan",
+      "heParsha": "ואתחנן",
+      "kind": "reading",
+      "sheetIds": [
+        390034
+      ],
+      "hebrewDay": 6,
+      "hebrewMonth": "אב",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-08-10",
+      "weekday": 2,
+      "dayName": "יום שלישי",
+      "saturday": "2027-08-14",
+      "tags": [
+        "Vaetchanan"
+      ],
+      "parsha": "Vaetchanan",
+      "heParsha": "ואתחנן",
+      "kind": "reading",
+      "sheetIds": [
+        390033
+      ],
+      "hebrewDay": 7,
+      "hebrewMonth": "אב",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-08-11",
+      "weekday": 3,
+      "dayName": "יום רביעי",
+      "saturday": "2027-08-14",
+      "tags": [
+        "Vaetchanan"
+      ],
+      "parsha": "Vaetchanan",
+      "heParsha": "ואתחנן",
+      "kind": "reading",
+      "sheetIds": [
+        390032
+      ],
+      "hebrewDay": 8,
+      "hebrewMonth": "אב",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-08-12",
+      "weekday": 4,
+      "dayName": "יום חמישי",
+      "saturday": "2027-08-14",
+      "tags": [
+        "Vaetchanan"
+      ],
+      "parsha": "Vaetchanan",
+      "heParsha": "ואתחנן",
+      "kind": "holiday",
+      "sheetIds": [],
+      "hebrewDay": 9,
+      "hebrewMonth": "אב",
+      "hebrewYear": 5787,
+      "holiday": "Tish’a B’Av",
+      "heHoliday": "תשעה באב",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-08-13",
+      "weekday": 5,
+      "dayName": "יום שישי",
+      "saturday": "2027-08-14",
+      "tags": [
+        "Vaetchanan"
+      ],
+      "parsha": "Vaetchanan",
+      "heParsha": "ואתחנן",
+      "kind": "reading",
+      "sheetIds": [
+        390029
+      ],
+      "hebrewDay": 10,
+      "hebrewMonth": "אב",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-08-14",
+      "weekday": 6,
+      "dayName": "שבת",
+      "saturday": "2027-08-14",
+      "tags": [
+        "Vaetchanan"
+      ],
+      "parsha": "Vaetchanan",
+      "heParsha": "ואתחנן",
+      "kind": "shabbos",
+      "sheetIds": [],
+      "hebrewDay": 11,
+      "hebrewMonth": "אב",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-08-15",
+      "weekday": 0,
+      "dayName": "יום ראשון",
+      "saturday": "2027-08-21",
+      "tags": [
+        "Eikev"
+      ],
+      "parsha": "Eikev",
+      "heParsha": "עקב",
+      "kind": "reading",
+      "sheetIds": [
+        390043
+      ],
+      "hebrewDay": 12,
+      "hebrewMonth": "אב",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-08-16",
+      "weekday": 1,
+      "dayName": "יום שני",
+      "saturday": "2027-08-21",
+      "tags": [
+        "Eikev"
+      ],
+      "parsha": "Eikev",
+      "heParsha": "עקב",
+      "kind": "reading",
+      "sheetIds": [
+        390042
+      ],
+      "hebrewDay": 13,
+      "hebrewMonth": "אב",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-08-17",
+      "weekday": 2,
+      "dayName": "יום שלישי",
+      "saturday": "2027-08-21",
+      "tags": [
+        "Eikev"
+      ],
+      "parsha": "Eikev",
+      "heParsha": "עקב",
+      "kind": "reading",
+      "sheetIds": [
+        390041
+      ],
+      "hebrewDay": 14,
+      "hebrewMonth": "אב",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-08-18",
+      "weekday": 3,
+      "dayName": "יום רביעי",
+      "saturday": "2027-08-21",
+      "tags": [
+        "Eikev"
+      ],
+      "parsha": "Eikev",
+      "heParsha": "עקב",
+      "kind": "reading",
+      "sheetIds": [
+        390040
+      ],
+      "hebrewDay": 15,
+      "hebrewMonth": "אב",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-08-19",
+      "weekday": 4,
+      "dayName": "יום חמישי",
+      "saturday": "2027-08-21",
+      "tags": [
+        "Eikev"
+      ],
+      "parsha": "Eikev",
+      "heParsha": "עקב",
+      "kind": "reading",
+      "sheetIds": [
+        390039,
+        390037
+      ],
+      "hebrewDay": 16,
+      "hebrewMonth": "אב",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-08-20",
+      "weekday": 5,
+      "dayName": "יום שישי",
+      "saturday": "2027-08-21",
+      "tags": [
+        "Eikev"
+      ],
+      "parsha": "Eikev",
+      "heParsha": "עקב",
+      "kind": "reading",
+      "sheetIds": [
+        390036
+      ],
+      "hebrewDay": 17,
+      "hebrewMonth": "אב",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-08-21",
+      "weekday": 6,
+      "dayName": "שבת",
+      "saturday": "2027-08-21",
+      "tags": [
+        "Eikev"
+      ],
+      "parsha": "Eikev",
+      "heParsha": "עקב",
+      "kind": "shabbos",
+      "sheetIds": [],
+      "hebrewDay": 18,
+      "hebrewMonth": "אב",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-08-22",
+      "weekday": 0,
+      "dayName": "יום ראשון",
+      "saturday": "2027-08-28",
+      "tags": [
+        "Re'eh"
+      ],
+      "parsha": "Re'eh",
+      "heParsha": "ראה",
+      "kind": "reading",
+      "sheetIds": [
+        390050
+      ],
+      "hebrewDay": 19,
+      "hebrewMonth": "אב",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-08-23",
+      "weekday": 1,
+      "dayName": "יום שני",
+      "saturday": "2027-08-28",
+      "tags": [
+        "Re'eh"
+      ],
+      "parsha": "Re'eh",
+      "heParsha": "ראה",
+      "kind": "reading",
+      "sheetIds": [
+        390049
+      ],
+      "hebrewDay": 20,
+      "hebrewMonth": "אב",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-08-24",
+      "weekday": 2,
+      "dayName": "יום שלישי",
+      "saturday": "2027-08-28",
+      "tags": [
+        "Re'eh"
+      ],
+      "parsha": "Re'eh",
+      "heParsha": "ראה",
+      "kind": "reading",
+      "sheetIds": [
+        390048
+      ],
+      "hebrewDay": 21,
+      "hebrewMonth": "אב",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-08-25",
+      "weekday": 3,
+      "dayName": "יום רביעי",
+      "saturday": "2027-08-28",
+      "tags": [
+        "Re'eh"
+      ],
+      "parsha": "Re'eh",
+      "heParsha": "ראה",
+      "kind": "reading",
+      "sheetIds": [
+        390047
+      ],
+      "hebrewDay": 22,
+      "hebrewMonth": "אב",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-08-26",
+      "weekday": 4,
+      "dayName": "יום חמישי",
+      "saturday": "2027-08-28",
+      "tags": [
+        "Re'eh"
+      ],
+      "parsha": "Re'eh",
+      "heParsha": "ראה",
+      "kind": "reading",
+      "sheetIds": [
+        390046,
+        390045
+      ],
+      "hebrewDay": 23,
+      "hebrewMonth": "אב",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-08-27",
+      "weekday": 5,
+      "dayName": "יום שישי",
+      "saturday": "2027-08-28",
+      "tags": [
+        "Re'eh"
+      ],
+      "parsha": "Re'eh",
+      "heParsha": "ראה",
+      "kind": "reading",
+      "sheetIds": [
+        390044
+      ],
+      "hebrewDay": 24,
+      "hebrewMonth": "אב",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-08-28",
+      "weekday": 6,
+      "dayName": "שבת",
+      "saturday": "2027-08-28",
+      "tags": [
+        "Re'eh"
+      ],
+      "parsha": "Re'eh",
+      "heParsha": "ראה",
+      "kind": "shabbos",
+      "sheetIds": [],
+      "hebrewDay": 25,
+      "hebrewMonth": "אב",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-08-29",
+      "weekday": 0,
+      "dayName": "יום ראשון",
+      "saturday": "2027-09-04",
+      "tags": [
+        "Shoftim"
+      ],
+      "parsha": "Shoftim",
+      "heParsha": "שופטים",
+      "kind": "reading",
+      "sheetIds": [
+        390057
+      ],
+      "hebrewDay": 26,
+      "hebrewMonth": "אב",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-08-30",
+      "weekday": 1,
+      "dayName": "יום שני",
+      "saturday": "2027-09-04",
+      "tags": [
+        "Shoftim"
+      ],
+      "parsha": "Shoftim",
+      "heParsha": "שופטים",
+      "kind": "reading",
+      "sheetIds": [
+        390056
+      ],
+      "hebrewDay": 27,
+      "hebrewMonth": "אב",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-08-31",
+      "weekday": 2,
+      "dayName": "יום שלישי",
+      "saturday": "2027-09-04",
+      "tags": [
+        "Shoftim"
+      ],
+      "parsha": "Shoftim",
+      "heParsha": "שופטים",
+      "kind": "reading",
+      "sheetIds": [
+        390055
+      ],
+      "hebrewDay": 28,
+      "hebrewMonth": "אב",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-09-01",
+      "weekday": 3,
+      "dayName": "יום רביעי",
+      "saturday": "2027-09-04",
+      "tags": [
+        "Shoftim"
+      ],
+      "parsha": "Shoftim",
+      "heParsha": "שופטים",
+      "kind": "reading",
+      "sheetIds": [
+        390054
+      ],
+      "hebrewDay": 29,
+      "hebrewMonth": "אב",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-09-02",
+      "weekday": 4,
+      "dayName": "יום חמישי",
+      "saturday": "2027-09-04",
+      "tags": [
+        "Shoftim"
+      ],
+      "parsha": "Shoftim",
+      "heParsha": "שופטים",
+      "kind": "reading",
+      "sheetIds": [
+        390053,
+        390052
+      ],
+      "hebrewDay": 30,
+      "hebrewMonth": "אב",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-09-03",
+      "weekday": 5,
+      "dayName": "יום שישי",
+      "saturday": "2027-09-04",
+      "tags": [
+        "Shoftim"
+      ],
+      "parsha": "Shoftim",
+      "heParsha": "שופטים",
+      "kind": "reading",
+      "sheetIds": [
+        390051
+      ],
+      "hebrewDay": 1,
+      "hebrewMonth": "אלול",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-09-04",
+      "weekday": 6,
+      "dayName": "שבת",
+      "saturday": "2027-09-04",
+      "tags": [
+        "Shoftim"
+      ],
+      "parsha": "Shoftim",
+      "heParsha": "שופטים",
+      "kind": "shabbos",
+      "sheetIds": [],
+      "hebrewDay": 2,
+      "hebrewMonth": "אלול",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-09-05",
+      "weekday": 0,
+      "dayName": "יום ראשון",
+      "saturday": "2027-09-11",
+      "tags": [
+        "Ki Teitzei"
+      ],
+      "parsha": "Ki Teitzei",
+      "heParsha": "כי תצא",
+      "kind": "reading",
+      "sheetIds": [
+        390064
+      ],
+      "hebrewDay": 3,
+      "hebrewMonth": "אלול",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-09-06",
+      "weekday": 1,
+      "dayName": "יום שני",
+      "saturday": "2027-09-11",
+      "tags": [
+        "Ki Teitzei"
+      ],
+      "parsha": "Ki Teitzei",
+      "heParsha": "כי תצא",
+      "kind": "reading",
+      "sheetIds": [
+        390063
+      ],
+      "hebrewDay": 4,
+      "hebrewMonth": "אלול",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-09-07",
+      "weekday": 2,
+      "dayName": "יום שלישי",
+      "saturday": "2027-09-11",
+      "tags": [
+        "Ki Teitzei"
+      ],
+      "parsha": "Ki Teitzei",
+      "heParsha": "כי תצא",
+      "kind": "reading",
+      "sheetIds": [
+        390062
+      ],
+      "hebrewDay": 5,
+      "hebrewMonth": "אלול",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-09-08",
+      "weekday": 3,
+      "dayName": "יום רביעי",
+      "saturday": "2027-09-11",
+      "tags": [
+        "Ki Teitzei"
+      ],
+      "parsha": "Ki Teitzei",
+      "heParsha": "כי תצא",
+      "kind": "reading",
+      "sheetIds": [
+        390061
+      ],
+      "hebrewDay": 6,
+      "hebrewMonth": "אלול",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-09-09",
+      "weekday": 4,
+      "dayName": "יום חמישי",
+      "saturday": "2027-09-11",
+      "tags": [
+        "Ki Teitzei"
+      ],
+      "parsha": "Ki Teitzei",
+      "heParsha": "כי תצא",
+      "kind": "reading",
+      "sheetIds": [
+        390060,
+        390059
+      ],
+      "hebrewDay": 7,
+      "hebrewMonth": "אלול",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-09-10",
+      "weekday": 5,
+      "dayName": "יום שישי",
+      "saturday": "2027-09-11",
+      "tags": [
+        "Ki Teitzei"
+      ],
+      "parsha": "Ki Teitzei",
+      "heParsha": "כי תצא",
+      "kind": "reading",
+      "sheetIds": [
+        390058
+      ],
+      "hebrewDay": 8,
+      "hebrewMonth": "אלול",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-09-11",
+      "weekday": 6,
+      "dayName": "שבת",
+      "saturday": "2027-09-11",
+      "tags": [
+        "Ki Teitzei"
+      ],
+      "parsha": "Ki Teitzei",
+      "heParsha": "כי תצא",
+      "kind": "shabbos",
+      "sheetIds": [],
+      "hebrewDay": 9,
+      "hebrewMonth": "אלול",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-09-12",
+      "weekday": 0,
+      "dayName": "יום ראשון",
+      "saturday": "2027-09-18",
+      "tags": [
+        "Ki Tavo"
+      ],
+      "parsha": "Ki Tavo",
+      "heParsha": "כי תבוא",
+      "kind": "reading",
+      "sheetIds": [
+        390071
+      ],
+      "hebrewDay": 10,
+      "hebrewMonth": "אלול",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-09-13",
+      "weekday": 1,
+      "dayName": "יום שני",
+      "saturday": "2027-09-18",
+      "tags": [
+        "Ki Tavo"
+      ],
+      "parsha": "Ki Tavo",
+      "heParsha": "כי תבוא",
+      "kind": "reading",
+      "sheetIds": [
+        390070
+      ],
+      "hebrewDay": 11,
+      "hebrewMonth": "אלול",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-09-14",
+      "weekday": 2,
+      "dayName": "יום שלישי",
+      "saturday": "2027-09-18",
+      "tags": [
+        "Ki Tavo"
+      ],
+      "parsha": "Ki Tavo",
+      "heParsha": "כי תבוא",
+      "kind": "reading",
+      "sheetIds": [
+        390069
+      ],
+      "hebrewDay": 12,
+      "hebrewMonth": "אלול",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-09-15",
+      "weekday": 3,
+      "dayName": "יום רביעי",
+      "saturday": "2027-09-18",
+      "tags": [
+        "Ki Tavo"
+      ],
+      "parsha": "Ki Tavo",
+      "heParsha": "כי תבוא",
+      "kind": "reading",
+      "sheetIds": [
+        390068
+      ],
+      "hebrewDay": 13,
+      "hebrewMonth": "אלול",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-09-16",
+      "weekday": 4,
+      "dayName": "יום חמישי",
+      "saturday": "2027-09-18",
+      "tags": [
+        "Ki Tavo"
+      ],
+      "parsha": "Ki Tavo",
+      "heParsha": "כי תבוא",
+      "kind": "reading",
+      "sheetIds": [
+        390067,
+        390066
+      ],
+      "hebrewDay": 14,
+      "hebrewMonth": "אלול",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-09-17",
+      "weekday": 5,
+      "dayName": "יום שישי",
+      "saturday": "2027-09-18",
+      "tags": [
+        "Ki Tavo"
+      ],
+      "parsha": "Ki Tavo",
+      "heParsha": "כי תבוא",
+      "kind": "reading",
+      "sheetIds": [
+        390065
+      ],
+      "hebrewDay": 15,
+      "hebrewMonth": "אלול",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-09-18",
+      "weekday": 6,
+      "dayName": "שבת",
+      "saturday": "2027-09-18",
+      "tags": [
+        "Ki Tavo"
+      ],
+      "parsha": "Ki Tavo",
+      "heParsha": "כי תבוא",
+      "kind": "shabbos",
+      "sheetIds": [],
+      "hebrewDay": 16,
+      "hebrewMonth": "אלול",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-09-19",
+      "weekday": 0,
+      "dayName": "יום ראשון",
+      "saturday": "2027-09-25",
+      "tags": [
+        "Nitzavim",
+        "Vayeilech"
+      ],
+      "parsha": "Nitzavim / Vayeilech",
+      "heParsha": "נצבים־וילך",
+      "kind": "reading",
+      "sheetIds": [
+        390078,
+        390085
+      ],
+      "hebrewDay": 17,
+      "hebrewMonth": "אלול",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-09-20",
+      "weekday": 1,
+      "dayName": "יום שני",
+      "saturday": "2027-09-25",
+      "tags": [
+        "Nitzavim",
+        "Vayeilech"
+      ],
+      "parsha": "Nitzavim / Vayeilech",
+      "heParsha": "נצבים־וילך",
+      "kind": "reading",
+      "sheetIds": [
+        390077,
+        390084
+      ],
+      "hebrewDay": 18,
+      "hebrewMonth": "אלול",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-09-21",
+      "weekday": 2,
+      "dayName": "יום שלישי",
+      "saturday": "2027-09-25",
+      "tags": [
+        "Nitzavim",
+        "Vayeilech"
+      ],
+      "parsha": "Nitzavim / Vayeilech",
+      "heParsha": "נצבים־וילך",
+      "kind": "reading",
+      "sheetIds": [
+        390076,
+        390083
+      ],
+      "hebrewDay": 19,
+      "hebrewMonth": "אלול",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-09-22",
+      "weekday": 3,
+      "dayName": "יום רביעי",
+      "saturday": "2027-09-25",
+      "tags": [
+        "Nitzavim",
+        "Vayeilech"
+      ],
+      "parsha": "Nitzavim / Vayeilech",
+      "heParsha": "נצבים־וילך",
+      "kind": "reading",
+      "sheetIds": [
+        390075,
+        390082
+      ],
+      "hebrewDay": 20,
+      "hebrewMonth": "אלול",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-09-23",
+      "weekday": 4,
+      "dayName": "יום חמישי",
+      "saturday": "2027-09-25",
+      "tags": [
+        "Nitzavim",
+        "Vayeilech"
+      ],
+      "parsha": "Nitzavim / Vayeilech",
+      "heParsha": "נצבים־וילך",
+      "kind": "reading",
+      "sheetIds": [
+        390074,
+        390073,
+        390081,
+        390080
+      ],
+      "hebrewDay": 21,
+      "hebrewMonth": "אלול",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-09-24",
+      "weekday": 5,
+      "dayName": "יום שישי",
+      "saturday": "2027-09-25",
+      "tags": [
+        "Nitzavim",
+        "Vayeilech"
+      ],
+      "parsha": "Nitzavim / Vayeilech",
+      "heParsha": "נצבים־וילך",
+      "kind": "reading",
+      "sheetIds": [
+        390072,
+        390079
+      ],
+      "hebrewDay": 22,
+      "hebrewMonth": "אלול",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-09-25",
+      "weekday": 6,
+      "dayName": "שבת",
+      "saturday": "2027-09-25",
+      "tags": [
+        "Nitzavim",
+        "Vayeilech"
+      ],
+      "parsha": "Nitzavim / Vayeilech",
+      "heParsha": "נצבים־וילך",
+      "kind": "shabbos",
+      "sheetIds": [],
+      "hebrewDay": 23,
+      "hebrewMonth": "אלול",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-09-26",
+      "weekday": 0,
+      "dayName": "יום ראשון",
+      "saturday": "2027-10-02",
+      "tags": [],
+      "parsha": "",
+      "heParsha": "",
+      "kind": "festival-week",
+      "sheetIds": [],
+      "hebrewDay": 24,
+      "hebrewMonth": "אלול",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-09-27",
+      "weekday": 1,
+      "dayName": "יום שני",
+      "saturday": "2027-10-02",
+      "tags": [],
+      "parsha": "",
+      "heParsha": "",
+      "kind": "festival-week",
+      "sheetIds": [],
+      "hebrewDay": 25,
+      "hebrewMonth": "אלול",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-09-28",
+      "weekday": 2,
+      "dayName": "יום שלישי",
+      "saturday": "2027-10-02",
+      "tags": [],
+      "parsha": "",
+      "heParsha": "",
+      "kind": "festival-week",
+      "sheetIds": [],
+      "hebrewDay": 26,
+      "hebrewMonth": "אלול",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-09-29",
+      "weekday": 3,
+      "dayName": "יום רביעי",
+      "saturday": "2027-10-02",
+      "tags": [],
+      "parsha": "",
+      "heParsha": "",
+      "kind": "festival-week",
+      "sheetIds": [],
+      "hebrewDay": 27,
+      "hebrewMonth": "אלול",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-09-30",
+      "weekday": 4,
+      "dayName": "יום חמישי",
+      "saturday": "2027-10-02",
+      "tags": [],
+      "parsha": "",
+      "heParsha": "",
+      "kind": "festival-week",
+      "sheetIds": [],
+      "hebrewDay": 28,
+      "hebrewMonth": "אלול",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-10-01",
+      "weekday": 5,
+      "dayName": "יום שישי",
+      "saturday": "2027-10-02",
+      "tags": [],
+      "parsha": "",
+      "heParsha": "",
+      "kind": "festival-week",
+      "sheetIds": [],
+      "hebrewDay": 29,
+      "hebrewMonth": "אלול",
+      "hebrewYear": 5787,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5787,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-10-02",
+      "weekday": 6,
+      "dayName": "שבת",
+      "saturday": "2027-10-02",
+      "tags": [],
+      "parsha": "",
+      "heParsha": "",
+      "kind": "shabbos",
+      "sheetIds": [],
+      "hebrewDay": 1,
+      "hebrewMonth": "תשרי",
+      "hebrewYear": 5788,
+      "holiday": "Rosh Hashana 5788",
+      "heHoliday": "ראש השנה תשפ״ח",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-10-03",
+      "weekday": 0,
+      "dayName": "יום ראשון",
+      "saturday": "2027-10-09",
+      "tags": [
+        "Ha'Azinu"
+      ],
+      "parsha": "Ha'Azinu",
+      "heParsha": "האזינו",
+      "kind": "holiday",
+      "sheetIds": [],
+      "hebrewDay": 2,
+      "hebrewMonth": "תשרי",
+      "hebrewYear": 5788,
+      "holiday": "Rosh Hashana II",
+      "heHoliday": "ראש השנה ב׳",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-10-04",
+      "weekday": 1,
+      "dayName": "יום שני",
+      "saturday": "2027-10-09",
+      "tags": [
+        "Ha'Azinu"
+      ],
+      "parsha": "Ha'Azinu",
+      "heParsha": "האזינו",
+      "kind": "reading",
+      "sheetIds": [
+        390091
+      ],
+      "hebrewDay": 3,
+      "hebrewMonth": "תשרי",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-10-05",
+      "weekday": 2,
+      "dayName": "יום שלישי",
+      "saturday": "2027-10-09",
+      "tags": [
+        "Ha'Azinu"
+      ],
+      "parsha": "Ha'Azinu",
+      "heParsha": "האזינו",
+      "kind": "reading",
+      "sheetIds": [
+        390090
+      ],
+      "hebrewDay": 4,
+      "hebrewMonth": "תשרי",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-10-06",
+      "weekday": 3,
+      "dayName": "יום רביעי",
+      "saturday": "2027-10-09",
+      "tags": [
+        "Ha'Azinu"
+      ],
+      "parsha": "Ha'Azinu",
+      "heParsha": "האזינו",
+      "kind": "reading",
+      "sheetIds": [
+        390089
+      ],
+      "hebrewDay": 5,
+      "hebrewMonth": "תשרי",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-10-07",
+      "weekday": 4,
+      "dayName": "יום חמישי",
+      "saturday": "2027-10-09",
+      "tags": [
+        "Ha'Azinu"
+      ],
+      "parsha": "Ha'Azinu",
+      "heParsha": "האזינו",
+      "kind": "reading",
+      "sheetIds": [
+        390088,
+        390087
+      ],
+      "hebrewDay": 6,
+      "hebrewMonth": "תשרי",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-10-08",
+      "weekday": 5,
+      "dayName": "יום שישי",
+      "saturday": "2027-10-09",
+      "tags": [
+        "Ha'Azinu"
+      ],
+      "parsha": "Ha'Azinu",
+      "heParsha": "האזינו",
+      "kind": "reading",
+      "sheetIds": [
+        390086
+      ],
+      "hebrewDay": 7,
+      "hebrewMonth": "תשרי",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-10-09",
+      "weekday": 6,
+      "dayName": "שבת",
+      "saturday": "2027-10-09",
+      "tags": [
+        "Ha'Azinu"
+      ],
+      "parsha": "Ha'Azinu",
+      "heParsha": "האזינו",
+      "kind": "shabbos",
+      "sheetIds": [],
+      "hebrewDay": 8,
+      "hebrewMonth": "תשרי",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-10-10",
+      "weekday": 0,
+      "dayName": "יום ראשון",
+      "saturday": "2027-10-16",
+      "tags": [],
+      "parsha": "",
+      "heParsha": "",
+      "kind": "festival-week",
+      "sheetIds": [],
+      "hebrewDay": 9,
+      "hebrewMonth": "תשרי",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-10-11",
+      "weekday": 1,
+      "dayName": "יום שני",
+      "saturday": "2027-10-16",
+      "tags": [],
+      "parsha": "",
+      "heParsha": "",
+      "kind": "holiday",
+      "sheetIds": [],
+      "hebrewDay": 10,
+      "hebrewMonth": "תשרי",
+      "hebrewYear": 5788,
+      "holiday": "Yom Kippur",
+      "heHoliday": "יום כיפור",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-10-12",
+      "weekday": 2,
+      "dayName": "יום שלישי",
+      "saturday": "2027-10-16",
+      "tags": [],
+      "parsha": "",
+      "heParsha": "",
+      "kind": "festival-week",
+      "sheetIds": [],
+      "hebrewDay": 11,
+      "hebrewMonth": "תשרי",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-10-13",
+      "weekday": 3,
+      "dayName": "יום רביעי",
+      "saturday": "2027-10-16",
+      "tags": [],
+      "parsha": "",
+      "heParsha": "",
+      "kind": "festival-week",
+      "sheetIds": [],
+      "hebrewDay": 12,
+      "hebrewMonth": "תשרי",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-10-14",
+      "weekday": 4,
+      "dayName": "יום חמישי",
+      "saturday": "2027-10-16",
+      "tags": [],
+      "parsha": "",
+      "heParsha": "",
+      "kind": "festival-week",
+      "sheetIds": [],
+      "hebrewDay": 13,
+      "hebrewMonth": "תשרי",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-10-15",
+      "weekday": 5,
+      "dayName": "יום שישי",
+      "saturday": "2027-10-16",
+      "tags": [],
+      "parsha": "",
+      "heParsha": "",
+      "kind": "festival-week",
+      "sheetIds": [],
+      "hebrewDay": 14,
+      "hebrewMonth": "תשרי",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-10-16",
+      "weekday": 6,
+      "dayName": "שבת",
+      "saturday": "2027-10-16",
+      "tags": [],
+      "parsha": "",
+      "heParsha": "",
+      "kind": "shabbos",
+      "sheetIds": [],
+      "hebrewDay": 15,
+      "hebrewMonth": "תשרי",
+      "hebrewYear": 5788,
+      "holiday": "Sukkot I",
+      "heHoliday": "סוכות א׳",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-10-17",
+      "weekday": 0,
+      "dayName": "יום ראשון",
+      "saturday": "2027-10-23",
+      "tags": [],
+      "parsha": "",
+      "heParsha": "",
+      "kind": "holiday",
+      "sheetIds": [],
+      "hebrewDay": 16,
+      "hebrewMonth": "תשרי",
+      "hebrewYear": 5788,
+      "holiday": "Sukkot II",
+      "heHoliday": "סוכות ב׳",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-10-18",
+      "weekday": 1,
+      "dayName": "יום שני",
+      "saturday": "2027-10-23",
+      "tags": [],
+      "parsha": "",
+      "heParsha": "",
+      "kind": "festival-week",
+      "sheetIds": [],
+      "hebrewDay": 17,
+      "hebrewMonth": "תשרי",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-10-19",
+      "weekday": 2,
+      "dayName": "יום שלישי",
+      "saturday": "2027-10-23",
+      "tags": [],
+      "parsha": "",
+      "heParsha": "",
+      "kind": "festival-week",
+      "sheetIds": [],
+      "hebrewDay": 18,
+      "hebrewMonth": "תשרי",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-10-20",
+      "weekday": 3,
+      "dayName": "יום רביעי",
+      "saturday": "2027-10-23",
+      "tags": [],
+      "parsha": "",
+      "heParsha": "",
+      "kind": "festival-week",
+      "sheetIds": [],
+      "hebrewDay": 19,
+      "hebrewMonth": "תשרי",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-10-21",
+      "weekday": 4,
+      "dayName": "יום חמישי",
+      "saturday": "2027-10-23",
+      "tags": [],
+      "parsha": "",
+      "heParsha": "",
+      "kind": "festival-week",
+      "sheetIds": [],
+      "hebrewDay": 20,
+      "hebrewMonth": "תשרי",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-10-22",
+      "weekday": 5,
+      "dayName": "יום שישי",
+      "saturday": "2027-10-23",
+      "tags": [],
+      "parsha": "",
+      "heParsha": "",
+      "kind": "festival-week",
+      "sheetIds": [],
+      "hebrewDay": 21,
+      "hebrewMonth": "תשרי",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-10-23",
+      "weekday": 6,
+      "dayName": "שבת",
+      "saturday": "2027-10-23",
+      "tags": [],
+      "parsha": "",
+      "heParsha": "",
+      "kind": "shabbos",
+      "sheetIds": [],
+      "hebrewDay": 22,
+      "hebrewMonth": "תשרי",
+      "hebrewYear": 5788,
+      "holiday": "Shmini Atzeret",
+      "heHoliday": "שמיני עצרת",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-10-24",
+      "weekday": 0,
+      "dayName": "יום ראשון",
+      "saturday": "2027-10-30",
+      "tags": [
+        "Bereshit"
+      ],
+      "parsha": "Bereshit",
+      "heParsha": "בראשית",
+      "kind": "holiday",
+      "sheetIds": [],
+      "hebrewDay": 23,
+      "hebrewMonth": "תשרי",
+      "hebrewYear": 5788,
+      "holiday": "Simchat Torah",
+      "heHoliday": "שמחת תורה",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-10-25",
+      "weekday": 1,
+      "dayName": "יום שני",
+      "saturday": "2027-10-30",
+      "tags": [
+        "Bereshit"
+      ],
+      "parsha": "Bereshit",
+      "heParsha": "בראשית",
+      "kind": "reading",
+      "sheetIds": [
+        389721
+      ],
+      "hebrewDay": 24,
+      "hebrewMonth": "תשרי",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": true
+    },
+    {
+      "date": "2027-10-26",
+      "weekday": 2,
+      "dayName": "יום שלישי",
+      "saturday": "2027-10-30",
+      "tags": [
+        "Bereshit"
+      ],
+      "parsha": "Bereshit",
+      "heParsha": "בראשית",
+      "kind": "reading",
+      "sheetIds": [
+        389715
+      ],
+      "hebrewDay": 25,
+      "hebrewMonth": "תשרי",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-10-27",
+      "weekday": 3,
+      "dayName": "יום רביעי",
+      "saturday": "2027-10-30",
+      "tags": [
+        "Bereshit"
+      ],
+      "parsha": "Bereshit",
+      "heParsha": "בראשית",
+      "kind": "reading",
+      "sheetIds": [
+        389714
+      ],
+      "hebrewDay": 26,
+      "hebrewMonth": "תשרי",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-10-28",
+      "weekday": 4,
+      "dayName": "יום חמישי",
+      "saturday": "2027-10-30",
+      "tags": [
+        "Bereshit"
+      ],
+      "parsha": "Bereshit",
+      "heParsha": "בראשית",
+      "kind": "reading",
+      "sheetIds": [
+        389713,
+        389712
+      ],
+      "hebrewDay": 27,
+      "hebrewMonth": "תשרי",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-10-29",
+      "weekday": 5,
+      "dayName": "יום שישי",
+      "saturday": "2027-10-30",
+      "tags": [
+        "Bereshit"
+      ],
+      "parsha": "Bereshit",
+      "heParsha": "בראשית",
+      "kind": "reading",
+      "sheetIds": [
+        389711
+      ],
+      "hebrewDay": 28,
+      "hebrewMonth": "תשרי",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-10-30",
+      "weekday": 6,
+      "dayName": "שבת",
+      "saturday": "2027-10-30",
+      "tags": [
+        "Bereshit"
+      ],
+      "parsha": "Bereshit",
+      "heParsha": "בראשית",
+      "kind": "shabbos",
+      "sheetIds": [],
+      "hebrewDay": 29,
+      "hebrewMonth": "תשרי",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-10-31",
+      "weekday": 0,
+      "dayName": "יום ראשון",
+      "saturday": "2027-11-06",
+      "tags": [
+        "Noach"
+      ],
+      "parsha": "Noach",
+      "heParsha": "נח",
+      "kind": "reading",
+      "sheetIds": [
+        389729
+      ],
+      "hebrewDay": 30,
+      "hebrewMonth": "תשרי",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-11-01",
+      "weekday": 1,
+      "dayName": "יום שני",
+      "saturday": "2027-11-06",
+      "tags": [
+        "Noach"
+      ],
+      "parsha": "Noach",
+      "heParsha": "נח",
+      "kind": "reading",
+      "sheetIds": [
+        389728
+      ],
+      "hebrewDay": 1,
+      "hebrewMonth": "חשוון",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-11-02",
+      "weekday": 2,
+      "dayName": "יום שלישי",
+      "saturday": "2027-11-06",
+      "tags": [
+        "Noach"
+      ],
+      "parsha": "Noach",
+      "heParsha": "נח",
+      "kind": "reading",
+      "sheetIds": [
+        389727
+      ],
+      "hebrewDay": 2,
+      "hebrewMonth": "חשוון",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-11-03",
+      "weekday": 3,
+      "dayName": "יום רביעי",
+      "saturday": "2027-11-06",
+      "tags": [
+        "Noach"
+      ],
+      "parsha": "Noach",
+      "heParsha": "נח",
+      "kind": "reading",
+      "sheetIds": [
+        389726
+      ],
+      "hebrewDay": 3,
+      "hebrewMonth": "חשוון",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-11-04",
+      "weekday": 4,
+      "dayName": "יום חמישי",
+      "saturday": "2027-11-06",
+      "tags": [
+        "Noach"
+      ],
+      "parsha": "Noach",
+      "heParsha": "נח",
+      "kind": "reading",
+      "sheetIds": [
+        389725,
+        389724
+      ],
+      "hebrewDay": 4,
+      "hebrewMonth": "חשוון",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-11-05",
+      "weekday": 5,
+      "dayName": "יום שישי",
+      "saturday": "2027-11-06",
+      "tags": [
+        "Noach"
+      ],
+      "parsha": "Noach",
+      "heParsha": "נח",
+      "kind": "reading",
+      "sheetIds": [
+        389723
+      ],
+      "hebrewDay": 5,
+      "hebrewMonth": "חשוון",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-11-06",
+      "weekday": 6,
+      "dayName": "שבת",
+      "saturday": "2027-11-06",
+      "tags": [
+        "Noach"
+      ],
+      "parsha": "Noach",
+      "heParsha": "נח",
+      "kind": "shabbos",
+      "sheetIds": [],
+      "hebrewDay": 6,
+      "hebrewMonth": "חשוון",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-11-07",
+      "weekday": 0,
+      "dayName": "יום ראשון",
+      "saturday": "2027-11-13",
+      "tags": [
+        "Lech Lecha"
+      ],
+      "parsha": "Lech Lecha",
+      "heParsha": "לך לך",
+      "kind": "reading",
+      "sheetIds": [
+        389736
+      ],
+      "hebrewDay": 7,
+      "hebrewMonth": "חשוון",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-11-08",
+      "weekday": 1,
+      "dayName": "יום שני",
+      "saturday": "2027-11-13",
+      "tags": [
+        "Lech Lecha"
+      ],
+      "parsha": "Lech Lecha",
+      "heParsha": "לך לך",
+      "kind": "reading",
+      "sheetIds": [
+        389735
+      ],
+      "hebrewDay": 8,
+      "hebrewMonth": "חשוון",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-11-09",
+      "weekday": 2,
+      "dayName": "יום שלישי",
+      "saturday": "2027-11-13",
+      "tags": [
+        "Lech Lecha"
+      ],
+      "parsha": "Lech Lecha",
+      "heParsha": "לך לך",
+      "kind": "reading",
+      "sheetIds": [
+        389734
+      ],
+      "hebrewDay": 9,
+      "hebrewMonth": "חשוון",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-11-10",
+      "weekday": 3,
+      "dayName": "יום רביעי",
+      "saturday": "2027-11-13",
+      "tags": [
+        "Lech Lecha"
+      ],
+      "parsha": "Lech Lecha",
+      "heParsha": "לך לך",
+      "kind": "reading",
+      "sheetIds": [
+        389733
+      ],
+      "hebrewDay": 10,
+      "hebrewMonth": "חשוון",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-11-11",
+      "weekday": 4,
+      "dayName": "יום חמישי",
+      "saturday": "2027-11-13",
+      "tags": [
+        "Lech Lecha"
+      ],
+      "parsha": "Lech Lecha",
+      "heParsha": "לך לך",
+      "kind": "reading",
+      "sheetIds": [
+        389732,
+        389731
+      ],
+      "hebrewDay": 11,
+      "hebrewMonth": "חשוון",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-11-12",
+      "weekday": 5,
+      "dayName": "יום שישי",
+      "saturday": "2027-11-13",
+      "tags": [
+        "Lech Lecha"
+      ],
+      "parsha": "Lech Lecha",
+      "heParsha": "לך לך",
+      "kind": "reading",
+      "sheetIds": [
+        389730
+      ],
+      "hebrewDay": 12,
+      "hebrewMonth": "חשוון",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-11-13",
+      "weekday": 6,
+      "dayName": "שבת",
+      "saturday": "2027-11-13",
+      "tags": [
+        "Lech Lecha"
+      ],
+      "parsha": "Lech Lecha",
+      "heParsha": "לך לך",
+      "kind": "shabbos",
+      "sheetIds": [],
+      "hebrewDay": 13,
+      "hebrewMonth": "חשוון",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-11-14",
+      "weekday": 0,
+      "dayName": "יום ראשון",
+      "saturday": "2027-11-20",
+      "tags": [
+        "Vayera"
+      ],
+      "parsha": "Vayera",
+      "heParsha": "וירא",
+      "kind": "reading",
+      "sheetIds": [
+        389748
+      ],
+      "hebrewDay": 14,
+      "hebrewMonth": "חשוון",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-11-15",
+      "weekday": 1,
+      "dayName": "יום שני",
+      "saturday": "2027-11-20",
+      "tags": [
+        "Vayera"
+      ],
+      "parsha": "Vayera",
+      "heParsha": "וירא",
+      "kind": "reading",
+      "sheetIds": [
+        389742
+      ],
+      "hebrewDay": 15,
+      "hebrewMonth": "חשוון",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-11-16",
+      "weekday": 2,
+      "dayName": "יום שלישי",
+      "saturday": "2027-11-20",
+      "tags": [
+        "Vayera"
+      ],
+      "parsha": "Vayera",
+      "heParsha": "וירא",
+      "kind": "reading",
+      "sheetIds": [
+        389741
+      ],
+      "hebrewDay": 16,
+      "hebrewMonth": "חשוון",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-11-17",
+      "weekday": 3,
+      "dayName": "יום רביעי",
+      "saturday": "2027-11-20",
+      "tags": [
+        "Vayera"
+      ],
+      "parsha": "Vayera",
+      "heParsha": "וירא",
+      "kind": "reading",
+      "sheetIds": [
+        389740
+      ],
+      "hebrewDay": 17,
+      "hebrewMonth": "חשוון",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-11-18",
+      "weekday": 4,
+      "dayName": "יום חמישי",
+      "saturday": "2027-11-20",
+      "tags": [
+        "Vayera"
+      ],
+      "parsha": "Vayera",
+      "heParsha": "וירא",
+      "kind": "reading",
+      "sheetIds": [
+        389739,
+        389738
+      ],
+      "hebrewDay": 18,
+      "hebrewMonth": "חשוון",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-11-19",
+      "weekday": 5,
+      "dayName": "יום שישי",
+      "saturday": "2027-11-20",
+      "tags": [
+        "Vayera"
+      ],
+      "parsha": "Vayera",
+      "heParsha": "וירא",
+      "kind": "reading",
+      "sheetIds": [
+        389737
+      ],
+      "hebrewDay": 19,
+      "hebrewMonth": "חשוון",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-11-20",
+      "weekday": 6,
+      "dayName": "שבת",
+      "saturday": "2027-11-20",
+      "tags": [
+        "Vayera"
+      ],
+      "parsha": "Vayera",
+      "heParsha": "וירא",
+      "kind": "shabbos",
+      "sheetIds": [],
+      "hebrewDay": 20,
+      "hebrewMonth": "חשוון",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-11-21",
+      "weekday": 0,
+      "dayName": "יום ראשון",
+      "saturday": "2027-11-27",
+      "tags": [
+        "Chayei Sara"
+      ],
+      "parsha": "Chayei Sara",
+      "heParsha": "חיי שרה",
+      "kind": "reading",
+      "sheetIds": [
+        389755
+      ],
+      "hebrewDay": 21,
+      "hebrewMonth": "חשוון",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-11-22",
+      "weekday": 1,
+      "dayName": "יום שני",
+      "saturday": "2027-11-27",
+      "tags": [
+        "Chayei Sara"
+      ],
+      "parsha": "Chayei Sara",
+      "heParsha": "חיי שרה",
+      "kind": "reading",
+      "sheetIds": [
+        389754
+      ],
+      "hebrewDay": 22,
+      "hebrewMonth": "חשוון",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-11-23",
+      "weekday": 2,
+      "dayName": "יום שלישי",
+      "saturday": "2027-11-27",
+      "tags": [
+        "Chayei Sara"
+      ],
+      "parsha": "Chayei Sara",
+      "heParsha": "חיי שרה",
+      "kind": "reading",
+      "sheetIds": [
+        389753
+      ],
+      "hebrewDay": 23,
+      "hebrewMonth": "חשוון",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-11-24",
+      "weekday": 3,
+      "dayName": "יום רביעי",
+      "saturday": "2027-11-27",
+      "tags": [
+        "Chayei Sara"
+      ],
+      "parsha": "Chayei Sara",
+      "heParsha": "חיי שרה",
+      "kind": "reading",
+      "sheetIds": [
+        389752
+      ],
+      "hebrewDay": 24,
+      "hebrewMonth": "חשוון",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-11-25",
+      "weekday": 4,
+      "dayName": "יום חמישי",
+      "saturday": "2027-11-27",
+      "tags": [
+        "Chayei Sara"
+      ],
+      "parsha": "Chayei Sara",
+      "heParsha": "חיי שרה",
+      "kind": "reading",
+      "sheetIds": [
+        389751,
+        389750
+      ],
+      "hebrewDay": 25,
+      "hebrewMonth": "חשוון",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-11-26",
+      "weekday": 5,
+      "dayName": "יום שישי",
+      "saturday": "2027-11-27",
+      "tags": [
+        "Chayei Sara"
+      ],
+      "parsha": "Chayei Sara",
+      "heParsha": "חיי שרה",
+      "kind": "reading",
+      "sheetIds": [
+        389749
+      ],
+      "hebrewDay": 26,
+      "hebrewMonth": "חשוון",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-11-27",
+      "weekday": 6,
+      "dayName": "שבת",
+      "saturday": "2027-11-27",
+      "tags": [
+        "Chayei Sara"
+      ],
+      "parsha": "Chayei Sara",
+      "heParsha": "חיי שרה",
+      "kind": "shabbos",
+      "sheetIds": [],
+      "hebrewDay": 27,
+      "hebrewMonth": "חשוון",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-11-28",
+      "weekday": 0,
+      "dayName": "יום ראשון",
+      "saturday": "2027-12-04",
+      "tags": [
+        "Toldot"
+      ],
+      "parsha": "Toldot",
+      "heParsha": "תולדות",
+      "kind": "reading",
+      "sheetIds": [
+        389762
+      ],
+      "hebrewDay": 28,
+      "hebrewMonth": "חשוון",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-11-29",
+      "weekday": 1,
+      "dayName": "יום שני",
+      "saturday": "2027-12-04",
+      "tags": [
+        "Toldot"
+      ],
+      "parsha": "Toldot",
+      "heParsha": "תולדות",
+      "kind": "reading",
+      "sheetIds": [
+        389761
+      ],
+      "hebrewDay": 29,
+      "hebrewMonth": "חשוון",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-11-30",
+      "weekday": 2,
+      "dayName": "יום שלישי",
+      "saturday": "2027-12-04",
+      "tags": [
+        "Toldot"
+      ],
+      "parsha": "Toldot",
+      "heParsha": "תולדות",
+      "kind": "reading",
+      "sheetIds": [
+        389760
+      ],
+      "hebrewDay": 30,
+      "hebrewMonth": "חשוון",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-12-01",
+      "weekday": 3,
+      "dayName": "יום רביעי",
+      "saturday": "2027-12-04",
+      "tags": [
+        "Toldot"
+      ],
+      "parsha": "Toldot",
+      "heParsha": "תולדות",
+      "kind": "reading",
+      "sheetIds": [
+        389759
+      ],
+      "hebrewDay": 1,
+      "hebrewMonth": "כסלו",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-12-02",
+      "weekday": 4,
+      "dayName": "יום חמישי",
+      "saturday": "2027-12-04",
+      "tags": [
+        "Toldot"
+      ],
+      "parsha": "Toldot",
+      "heParsha": "תולדות",
+      "kind": "reading",
+      "sheetIds": [
+        389758,
+        389757
+      ],
+      "hebrewDay": 2,
+      "hebrewMonth": "כסלו",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-12-03",
+      "weekday": 5,
+      "dayName": "יום שישי",
+      "saturday": "2027-12-04",
+      "tags": [
+        "Toldot"
+      ],
+      "parsha": "Toldot",
+      "heParsha": "תולדות",
+      "kind": "reading",
+      "sheetIds": [
+        389756
+      ],
+      "hebrewDay": 3,
+      "hebrewMonth": "כסלו",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-12-04",
+      "weekday": 6,
+      "dayName": "שבת",
+      "saturday": "2027-12-04",
+      "tags": [
+        "Toldot"
+      ],
+      "parsha": "Toldot",
+      "heParsha": "תולדות",
+      "kind": "shabbos",
+      "sheetIds": [],
+      "hebrewDay": 4,
+      "hebrewMonth": "כסלו",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-12-05",
+      "weekday": 0,
+      "dayName": "יום ראשון",
+      "saturday": "2027-12-11",
+      "tags": [
+        "Vayetzei"
+      ],
+      "parsha": "Vayetzei",
+      "heParsha": "ויצא",
+      "kind": "reading",
+      "sheetIds": [
+        389769
+      ],
+      "hebrewDay": 5,
+      "hebrewMonth": "כסלו",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-12-06",
+      "weekday": 1,
+      "dayName": "יום שני",
+      "saturday": "2027-12-11",
+      "tags": [
+        "Vayetzei"
+      ],
+      "parsha": "Vayetzei",
+      "heParsha": "ויצא",
+      "kind": "reading",
+      "sheetIds": [
+        389768
+      ],
+      "hebrewDay": 6,
+      "hebrewMonth": "כסלו",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-12-07",
+      "weekday": 2,
+      "dayName": "יום שלישי",
+      "saturday": "2027-12-11",
+      "tags": [
+        "Vayetzei"
+      ],
+      "parsha": "Vayetzei",
+      "heParsha": "ויצא",
+      "kind": "reading",
+      "sheetIds": [
+        389767
+      ],
+      "hebrewDay": 7,
+      "hebrewMonth": "כסלו",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-12-08",
+      "weekday": 3,
+      "dayName": "יום רביעי",
+      "saturday": "2027-12-11",
+      "tags": [
+        "Vayetzei"
+      ],
+      "parsha": "Vayetzei",
+      "heParsha": "ויצא",
+      "kind": "reading",
+      "sheetIds": [
+        389766
+      ],
+      "hebrewDay": 8,
+      "hebrewMonth": "כסלו",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-12-09",
+      "weekday": 4,
+      "dayName": "יום חמישי",
+      "saturday": "2027-12-11",
+      "tags": [
+        "Vayetzei"
+      ],
+      "parsha": "Vayetzei",
+      "heParsha": "ויצא",
+      "kind": "reading",
+      "sheetIds": [
+        389765,
+        389764
+      ],
+      "hebrewDay": 9,
+      "hebrewMonth": "כסלו",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-12-10",
+      "weekday": 5,
+      "dayName": "יום שישי",
+      "saturday": "2027-12-11",
+      "tags": [
+        "Vayetzei"
+      ],
+      "parsha": "Vayetzei",
+      "heParsha": "ויצא",
+      "kind": "reading",
+      "sheetIds": [
+        389763
+      ],
+      "hebrewDay": 10,
+      "hebrewMonth": "כסלו",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-12-11",
+      "weekday": 6,
+      "dayName": "שבת",
+      "saturday": "2027-12-11",
+      "tags": [
+        "Vayetzei"
+      ],
+      "parsha": "Vayetzei",
+      "heParsha": "ויצא",
+      "kind": "shabbos",
+      "sheetIds": [],
+      "hebrewDay": 11,
+      "hebrewMonth": "כסלו",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    },
+    {
+      "date": "2027-12-12",
+      "weekday": 0,
+      "dayName": "יום ראשון",
+      "saturday": "2027-12-18",
+      "tags": [
+        "Vayishlach"
+      ],
+      "parsha": "Vayishlach",
+      "heParsha": "וישלח",
+      "kind": "reading",
+      "sheetIds": [
+        389776
+      ],
+      "hebrewDay": 12,
+      "hebrewMonth": "כסלו",
+      "hebrewYear": 5788,
+      "holiday": "",
+      "heHoliday": "",
+      "cycle": 5788,
+      "cycleStart": false
+    }
+  ]
+}

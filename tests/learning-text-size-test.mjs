@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {BASE,launch} from './pw.mjs';
 const browser=await launch(),KEY='cjLearningTextSizeV1',errors=[];
 const watch=p=>{p.setDefaultTimeout(15000);p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error')errors.push(m.text());});};
-const routes=[['rambam','2027-01-15'],['rambam/one','2027-01-08'],['kitzur','2026-10-06']];
+const routes=[['rambam','2027-01-15'],['rambam/one','2027-01-08'],['kitzur','2026-10-06'],['chok','2026-12-01']];
 const open=async(p,route,date)=>{await p.goto(BASE+'/'+route+'/?date='+date+'&detail=1');await p.locator('#read-text').click();await p.locator('#text-content:not([hidden])').waitFor();};
 const size=p=>p.locator('#text-content').evaluate(e=>parseFloat(getComputedStyle(e).fontSize));
 const close=async p=>{await p.locator('#close-text').click();await p.locator('#close-day').click();};
@@ -26,5 +26,5 @@ try{
  }
  const bounds=await browser.newContext({reducedMotion:'reduce'}),r=await bounds.newPage();watch(r);await open(r,...routes[0]);for(let i=0;i<4;i++)await r.locator('#text-larger').click();assert.equal(await size(r),28);assert.equal(await r.locator('#text-larger').isDisabled(),true);for(let i=0;i<6;i++)await r.locator('#text-smaller').click();assert.equal(await size(r),16);assert.equal(await r.locator('#text-smaller').isDisabled(),true);await bounds.close();
  const failed=await browser.newContext({reducedMotion:'reduce'});await failed.addInitScript(key=>{const set=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k===key)throw new DOMException('Full','QuotaExceededError');return set.call(this,k,v);};},KEY);const f=await failed.newPage();watch(f);await open(f,...routes[0]);await f.locator('#text-larger').click();assert.equal(await size(f),22);assert.match(await f.locator('#bookmark-status').textContent(),/could not remember/);assert.equal(await f.evaluate(k=>localStorage.getItem(k),KEY),null);await failed.close();
- assert.deepEqual(errors,[]);console.log('Reading text size persists across popup/calendar refresh, fresh tabs and reopened browser data; shared across both Rambam tracks and Kitzur, wins over stale recovery sizes, preserves learning records, validates bounds and handles malformed/blocked storage.');
+ assert.deepEqual(errors,[]);console.log('Reading text size persists across popup/calendar refresh, fresh tabs and reopened browser data; shared across both Rambam tracks, Kitzur and Chok, wins over stale recovery sizes, preserves learning records, validates bounds and handles malformed/blocked storage.');
 }finally{await browser.close();}

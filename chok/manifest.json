@@ -1,0 +1,11 @@
+{
+  "name": "Chok L’Yisrael",
+  "short_name": "Chok",
+  "description": "Daily Chok L’Yisrael by the Diaspora weekly parsha, with reading, bookmarks and saved progress.",
+  "start_url": "/chok/",
+  "scope": "/chok/",
+  "display": "standalone",
+  "background_color": "#faf7f0",
+  "theme_color": "#faf7f0",
+  "icons": [{"src":"/chok/icon.png?v=1","sizes":"512x512","type":"image/png","purpose":"any"}]
+}

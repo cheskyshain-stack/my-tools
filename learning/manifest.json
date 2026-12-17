@@ -1,7 +1,7 @@
 {
   "name": "Learning Calendars",
   "short_name": "Learning",
-  "description": "Choose Rambam Yomi or Kitzur Shulchan Aruch, with daily text and saved progress.",
+  "description": "Choose Rambam, Kitzur Shulchan Aruch, or Chok L’Yisrael, with daily text and saved progress.",
   "start_url": "/learning/",
   "scope": "/learning/",
   "display": "standalone",
