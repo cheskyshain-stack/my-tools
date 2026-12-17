@@ -323,6 +323,7 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
 .bilingual-headings{font:700 .7rem/1.5 var(--cj-body);color:#657080;margin-bottom:12px}
 .bilingual-headings .hebrew-label{grid-area:hebrew;text-align:right}
 .bilingual-headings .english-label{grid-area:english;text-align:left}
+.translation-hidden .english-unit,.translation-hidden .english-column,.translation-hidden .english-label,.translation-hidden .text-alignment-note,.translation-hidden .english-unavailable,.translation-hidden #english-credit{visibility:hidden;pointer-events:none}
 @media(max-width:450px){.bilingual-paragraph,.bilingual-columns,.bilingual-headings{gap:8px}}
 .text-notes{direction:ltr;text-align:left;font:400 .78em/1.6 var(--cj-body);margin:-.4em 0 1.4em}
 .text-notes summary{font-size:.9em;padding:4px 0}
@@ -403,7 +404,7 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
 </dialog>
 <dialog id="text-dialog" aria-labelledby="text-date">
  <div class="dialog-top"><div><p>Daily Rambam text</p><h2 id="text-date"></h2></div><button type="button" id="close-text" aria-label="Close reading" autofocus>×</button></div>
- <div class="text-languages" role="group" aria-label="Reading language"><button type="button" id="language-he" aria-pressed="true">Hebrew</button><button type="button" id="language-en" aria-pressed="false">English</button><button type="button" id="language-both" aria-pressed="false">Both</button></div>
+ <div class="text-languages"><button type="button" id="toggle-english" aria-pressed="false" aria-controls="text-segments">Show English</button></div>
  <div class="text-tools"><label for="text-part">Reading <select id="text-part" disabled></select></label><div role="group" aria-label="Text size"><button id="text-smaller" type="button" aria-label="Smaller text">A−</button><button id="text-larger" type="button" aria-label="Larger text">A+</button></div></div>
  <div id="text-scroll" tabindex="0" aria-label="Daily reading">
   <p id="text-loading" role="status">Loading text…</p>
@@ -4364,7 +4365,7 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
  let textLanguage='he',englishPayload=null,englishGeneration=0,englishBusy=false,englishFailed=false;
  const BOOKMARK_KEY='cjRambamBookmarkV1';
  let readingBookmark=null,pendingReadingPosition=null,readerResumeBookmark=null,readingColumn='he',positionFrame=0;
- try{const savedLanguage=localStorage.getItem(READING_LANGUAGE_KEY);if(['he','en','both'].includes(savedLanguage))textLanguage=savedLanguage;}catch{}
+ try{const savedLanguage=localStorage.getItem(READING_LANGUAGE_KEY);if(['he','en','both'].includes(savedLanguage))textLanguage=savedLanguage==='he'?'he':'both';}catch{}
  const sefariaUrl=(ref,version,language='he')=>'https://www.sefaria.org/'+encodeURIComponent(ref.replaceAll(' ','_'))+'?lang='+language+(version?'&v'+language+'='+encodeURIComponent(version.replaceAll(' ','_')):'');
  async function dailyEnglish(date){
   const entry=byDate.get(date),key=entry.equivalentPdfDate||date;
@@ -4421,7 +4422,13 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
   if(s.notes.length){const details=node('details',undefined,'text-notes'),list=node('div');details.append(node('summary','Translator’s notes ('+s.notes.length+')'));list.append(...s.notes.map(note=>{const p=node('p');p.append(node('b','['+note.label+'] '),document.createTextNode(note.text));return p;}));details.append(list);section.append(details);}
   return section;
  }
- function refreshLanguageButtons(){for(const mode of ['he','en','both'])$('language-'+mode).setAttribute('aria-pressed',String(textLanguage===mode));}
+ function refreshLanguageButtons(){
+  const shown=textLanguage==='both';$('toggle-english').textContent=shown?'Hide English':'Show English';$('toggle-english').setAttribute('aria-pressed',String(shown));textDialog.classList.toggle('translation-hidden',!shown);
+  $('text-content').lang=shown?'mul':'he';
+  for(const e of textDialog.querySelectorAll('.english-unit,.english-column,.english-label,.text-alignment-note,.english-unavailable,#english-credit')){e.inert=!shown;e.setAttribute('aria-hidden',String(!shown));}
+  $('english-loading').hidden=!shown||!englishBusy;$('english-failure').hidden=!shown||!englishFailed;
+ }
+
  function validBookmark(value){
   if(!value||value.version!==1||!byDate.has(value.date)||typeof value.ref!=='string'||!value.ref.startsWith('Mishneh Torah, ')||value.ref.length>250||!Number.isInteger(value.paragraph)||value.paragraph<1||value.paragraph>1000||!['he','en','both'].includes(value.language)||!['he','en'].includes(value.column)||!Number.isFinite(value.fraction)||value.fraction<0||value.fraction>.95)throw new Error('Invalid reading bookmark');
   const entry=byDate.get(value.date),file=JSON.parse($('english-catalog').textContent).files[entry.equivalentPdfDate||value.date];if(!file?.refs.includes(value.ref))throw new Error('Unknown bookmarked chapter');
@@ -4436,13 +4443,13 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
   highlightBookmark();
  }
  function updateReadButton(){$('read-text').textContent=readingBookmark?.date===selected?'Continue reading':'Read text';}
- function readingTargets(){return [...$('text-segments').querySelectorAll('[data-reading-language]')].filter(e=>e.getClientRects().length);}
+ function readingTargets(){return [...$('text-segments').querySelectorAll('[data-reading-language]')].filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden');}
  function captureReadingPosition(){
   if(!textPayload||!textDialog.open)return null;
   const bounds=$('text-scroll').getBoundingClientRect(),line=bounds.top+8,preferred=textLanguage==='both'?readingColumn:textLanguage;
   const targets=readingTargets().map(element=>({element,rect:element.getBoundingClientRect()}));
   const covers=targets.filter(t=>t.rect.top<=line&&t.rect.bottom>line),visible=targets.filter(t=>t.rect.bottom>line&&t.rect.top<bounds.bottom);
-  const target=covers.find(t=>t.element.dataset.readingLanguage===preferred)||covers[0]||visible.find(t=>t.element.dataset.readingLanguage===preferred)||visible[0]||targets.at(-1);
+  const target=covers.find(t=>t.element.dataset.readingLanguage===preferred)||covers[0]||visible.find(t=>t.element.dataset.readingLanguage===preferred)||visible[0]||[...targets].reverse().find(t=>t.rect.top<=line)||targets[0];
   if(!target)return null;
   return {version:1,date:textDate,ref:textPayload.units[textPart].ref,paragraph:Number(target.element.dataset.number),language:textLanguage,column:target.element.dataset.readingLanguage,fraction:Math.max(0,Math.min(.95,(line-target.rect.top)/Math.max(1,target.rect.height)))};
  }
@@ -4481,44 +4488,40 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
   if(!textPayload)return;
   const top=$('text-scroll').scrollTop,part=textPayload.units[textPart],translated=englishPayload?.units[textPart],wantEnglish=textLanguage!=='he';
   if(pendingReadingPosition&&(pendingReadingPosition.date!==textDate||pendingReadingPosition.ref!==part.ref))pendingReadingPosition=null;
-  $('text-content').lang=textLanguage==='en'?'en':textLanguage==='he'?'he':'mul';$('text-content').dir=textLanguage==='en'?'ltr':'rtl';
-  $('text-heading').textContent=textLanguage==='en'?part.ref.replace('Mishneh Torah, ',''):part.heRef;
+  $('text-content').lang=wantEnglish?'mul':'he';$('text-content').dir='rtl';$('text-heading').textContent=part.heRef;
   const pieces=[];
-  if(textLanguage==='he')pieces.push(...part.segments.map(hebrewParagraph));
-  else if(textLanguage==='en'){
-   if(translated)pieces.push(...translated.segments.map(englishParagraph));
-  }else if(translated&&translated.segments.length===part.segments.length&&translated.segments.every((s,i)=>s.n===part.segments[i].n)){
+  if(translated&&translated.segments.length===part.segments.length&&translated.segments.every((s,i)=>s.n===part.segments[i].n)){
    pieces.push(bilingualHeadings(),...part.segments.map((s,i)=>{const pair=node('section',undefined,'bilingual-paragraph');pair.append(hebrewParagraph(s),englishParagraph(translated.segments[i]));return pair;}));
+  }else if(translated?.segments.length){
+   const note=node('p','These editions divide some paragraphs differently. Each column keeps its own original numbering.','text-alignment-note');note.lang='en';note.dir='ltr';
+   const columns=node('div',undefined,'bilingual-columns'),he=node('section',undefined,'hebrew-column'),en=node('section',undefined,'english-column');he.lang='he';he.dir='rtl';en.lang='en';en.dir='ltr';he.append(...part.segments.map(hebrewParagraph));en.append(...translated.segments.map(englishParagraph));columns.append(he,en);pieces.push(note,bilingualHeadings(),columns);
   }else{
-   if(translated?.segments.length){
-    const note=node('p','These editions divide some paragraphs differently. Each column keeps its own original numbering.','text-alignment-note');note.lang='en';note.dir='ltr';
-    const columns=node('div',undefined,'bilingual-columns'),he=node('section',undefined,'hebrew-column'),en=node('section',undefined,'english-column');he.lang='he';he.dir='rtl';en.lang='en';en.dir='ltr';he.append(...part.segments.map(hebrewParagraph));en.append(...translated.segments.map(englishParagraph));columns.append(he,en);pieces.push(note,bilingualHeadings(),columns);
-   }else pieces.push(...part.segments.map(hebrewParagraph));
+   pieces.push(bilingualHeadings(),...part.segments.map((s,i)=>{const pair=node('section',undefined,'bilingual-paragraph');pair.append(hebrewParagraph(s));if(i===0&&translated){const missing=node('p','An English translation of this part is not available in the selected Sefaria edition. You can still read the Hebrew.','text-gap english-unavailable');missing.lang='en';missing.dir='ltr';missing.style.gridArea='english';pair.append(missing);}return pair;}));
   }
-  if(wantEnglish&&translated&&!translated.segments.some(s=>s.text)){const missing=node('p','An English translation of this part is not available in the selected Sefaria edition. You can still read the Hebrew.','text-gap');missing.lang='en';missing.dir='ltr';pieces.push(missing);}
   $('text-segments').replaceChildren(...pieces);
   $('english-loading').hidden=!wantEnglish||!englishBusy;$('english-failure').hidden=!wantEnglish||!englishFailed;
   let expectedVersion=translated?.versionTitle;
-  if(wantEnglish&&!expectedVersion)try{const entry=byDate.get(textDate);expectedVersion=JSON.parse($('english-catalog').textContent).files[entry.equivalentPdfDate||textDate].versions[textPart];}catch{}
+  if(!expectedVersion)try{const entry=byDate.get(textDate);expectedVersion=JSON.parse($('english-catalog').textContent).files[entry.equivalentPdfDate||textDate].versions[textPart];}catch{}
   $('english-fallback').href=sefariaUrl(part.ref,expectedVersion,'en');
   if(document.activeElement!==$('text-part'))$('text-part').value=String(textPart);$('text-previous').disabled=textPart===0;$('text-next').disabled=textPart===textPayload.units.length-1;
-  for(let i=0;i<textPayload.units.length;i++)$('text-part').options[i].textContent='Part '+(i+1)+' of '+textPayload.units.length+' · '+(textLanguage==='en'?textPayload.units[i].ref.replace('Mishneh Torah, ',''):textPayload.units[i].heRef);
+  for(let i=0;i<textPayload.units.length;i++)$('text-part').options[i].textContent='Part '+(i+1)+' of '+textPayload.units.length+' · '+textPayload.units[i].heRef;
   $('text-source').href=sefariaUrl(part.ref,part.versionTitle);$('text-edition').textContent=part.versionTitle;$('text-license').textContent=part.license.replaceAll('-',' ');$('text-license').href=part.license==='CC-BY-SA'?'https://creativecommons.org/licenses/by-sa/':'https://creativecommons.org/licenses/by-nc/';
-  $('text-credit').hidden=textLanguage==='en';$('english-credit').hidden=!wantEnglish||!translated;
+  $('text-credit').hidden=false;$('english-credit').hidden=!translated;
   if(translated){$('english-source').href=sefariaUrl(part.ref,translated.versionTitle,'en');$('english-attribution').textContent=translated.credit;$('english-license').textContent=translated.license.replaceAll('-',' ');$('english-license').href=translated.license==='CC-BY-NC'?'https://creativecommons.org/licenses/by-nc/':'https://creativecommons.org/publicdomain/zero/1.0/';if(translated.license==='Public Domain')$('english-license').href='https://creativecommons.org/publicdomain/mark/1.0/';}
   $('text-scroll').scrollTop=resetScroll?0:top;
-  $('save-bookmark').disabled=textLanguage==='en'&&!englishPayload;highlightBookmark();queueReadingPosition();
+  $('save-bookmark').disabled=false;refreshLanguageButtons();highlightBookmark();queueReadingPosition();
  }
  async function loadEnglish(){
   if(!textPayload||englishBusy||englishPayload)return;
-  const generation=++englishGeneration,date=textDate;englishBusy=true;englishFailed=false;renderTextPart({resetScroll:false});
+  const generation=++englishGeneration,date=textDate;englishBusy=true;englishFailed=false;refreshLanguageButtons();
   try{
    const data=await dailyEnglish(date);
    if(generation!==englishGeneration||!textDialog.open||textDate!==date)return;
    if(data.units.length!==textPayload.units.length||data.units.some((p,i)=>p.ref!==textPayload.units[i].ref)||JSON.stringify(data.assignedRefs)!==JSON.stringify(textPayload.assignedRefs))throw new Error('Translation references do not match');
+   if(!pendingReadingPosition&&$('text-scroll').scrollTop>0)pendingReadingPosition=captureReadingPosition();
    englishPayload=data;
   }catch{if(generation===englishGeneration&&textDialog.open&&textDate===date)englishFailed=true;}
-  finally{if(generation===englishGeneration){englishBusy=false;if(textDialog.open&&textLanguage!=='he')renderTextPart({resetScroll:false});}}
+  finally{if(generation===englishGeneration){englishBusy=false;if(textDialog.open)renderTextPart({resetScroll:false});}}
  }
  function resizeText(){
   $('text-content').style.setProperty('--reading-font',textSize+'px');$('text-smaller').disabled=textSize<=16;$('text-larger').disabled=textSize>=28;
@@ -4536,7 +4539,7 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
    textPayload=payload;
    if(resume?.version===1){const index=payload.units.findIndex(p=>p.ref===resume.ref);if(index>=0){textPart=index;pendingReadingPosition={...resume,resume:true};}else bookmarkMessage('The bookmarked chapter is not available in this reading. Your bookmark has been kept.');}
    $('text-part').replaceChildren(...payload.units.map((p,i)=>{const o=node('option','Part '+(i+1)+' of '+payload.units.length+' · '+p.heRef);o.value=String(i);return o;}));$('text-part').disabled=false;
-   renderTextPart();$('text-content').hidden=false;if(textLanguage!=='he')loadEnglish();
+   renderTextPart();$('text-content').hidden=false;loadEnglish();
   }catch{
    if(generation!==textGeneration||!textDialog.open||textDate!==date)return;
    $('text-failure').hidden=false;
@@ -4544,11 +4547,15 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
    $('text-fallback').replaceChildren(...refs.map(ref=>{const a=node('a','Read on Sefaria: '+ref);a.href=sefariaUrl(ref);a.target='_blank';a.rel='noopener';return a;}));
   }finally{if(generation===textGeneration){$('text-loading').hidden=true;$('text-scroll').removeAttribute('aria-busy');}}
  }
- function openReading(resume=null){readerResumeBookmark=resume;textDate=selected;if(resume){textLanguage=resume.language;readingColumn=resume.column;}const e=byDate.get(textDate),hebrew=node('bdi',e.hebrew+' '+e.hebrewYear);hebrew.dir='rtl';hebrew.lang='he';$('text-date').replaceChildren(node('span',dayFormat.format(asDate(textDate))),node('span',' · '),hebrew);if(!textDialog.open)textDialog.showModal();resizeText();renderProgress();loadText(resume);}
+ function openReading(resume=null){readerResumeBookmark=resume;textDate=selected;if(resume){textLanguage=resume.language==='he'?'he':'both';readingColumn=resume.column;}const e=byDate.get(textDate),hebrew=node('bdi',e.hebrew+' '+e.hebrewYear);hebrew.dir='rtl';hebrew.lang='he';$('text-date').replaceChildren(node('span',dayFormat.format(asDate(textDate))),node('span',' · '),hebrew);if(!textDialog.open)textDialog.showModal();resizeText();renderProgress();loadText(resume);}
  $('read-text').addEventListener('click',()=>openReading(readingBookmark?.date===selected?{...readingBookmark}:null));
  $('text-retry').addEventListener('click',()=>loadText(readerResumeBookmark));
  $('english-retry').addEventListener('click',loadEnglish);
- for(const mode of ['he','en','both'])$('language-'+mode).addEventListener('click',()=>{pendingReadingPosition=pendingReadingPosition||captureReadingPosition();if(mode!=='both')readingColumn=mode;textLanguage=mode;try{localStorage.setItem(READING_LANGUAGE_KEY,mode);}catch{}refreshLanguageButtons();renderTextPart({resetScroll:false});if(mode!=='he')loadEnglish();});
+ $('toggle-english').addEventListener('click',()=>{
+  const shown=textLanguage!=='both';if(shown&&!englishPayload)pendingReadingPosition=pendingReadingPosition||captureReadingPosition();
+  textLanguage=shown?'both':'he';if(!shown)readingColumn='he';try{localStorage.setItem(READING_LANGUAGE_KEY,textLanguage);}catch{}
+  refreshLanguageButtons();highlightBookmark();if(shown)loadEnglish();
+ });
  $('text-part').addEventListener('change',()=>{const index=Number($('text-part').value);if(textPayload&&Number.isInteger(index)&&index>=0&&index<textPayload.units.length){textPart=index;renderTextPart();}});
  for(const[id,step]of [['text-previous',-1],['text-next',1]])$(id).addEventListener('click',()=>{if(textPayload&&textPart+step>=0&&textPart+step<textPayload.units.length){textPart+=step;renderTextPart();}});
  for(const[id,step]of [['text-smaller',-2],['text-larger',2]])$(id).addEventListener('click',()=>{pendingReadingPosition=pendingReadingPosition||captureReadingPosition();textSize=Math.max(16,Math.min(28,textSize+step));resizeText();queueReadingPosition();});

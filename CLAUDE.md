@@ -241,23 +241,26 @@ verified reading payloads while keeping their actual date/progress. The reader
 identifies Torat Emet or Wikisource and its license for each part. This necessary
 text attribution is an exception scoped to the reader, not permission to restore
 PDF/source footers elsewhere. Preserve the explicit source numbering-gap note
-at Torah Study 7:8. The reader also offers Hebrew/English/Both, remembering only
-the language preference in cjRambamReadingLanguageV1. English snapshots load on
-demand with independent hashes, retry and stale-response protection. Most use
-Eliyahu Touger / Moznaim (CC BY-NC, keep the copyright credit); the contents
-outline uses Hyamson (public domain) and Order of Prayer uses the explicit
-English community translation (CC0). Identify source gaps and differing paragraph
-divisions; never mix translations or introduce machine rewriting silently.
-Keep source notes collapsed and retain paragraph selection when switching.
-Both uses side-by-side paragraph rows, English left and Hebrew right, even on
-phones, with normal text-size controls. Different source divisions use independent
-columns and a visible explanation, never false paragraph pairing. Language and
-font-size changes retain the visible source paragraph, including delayed English
-loads. Save bookmark explicitly stores one current reading place in the separate
-cjRambamBookmarkV1 record; Continue reading restores the actual date/chapter,
-language and paragraph after refresh. No automatic bookmarking or completion.
-Validate records and loaded targets, preserve failed/unreadable stored data,
-and keep cross-tab bookmark updates from moving the active reader.
+at Torah Study 7:8. The reader uses one Show English / Hide English toggle,
+always keeping Hebrew on the right and optionally English on the left. Reserve
+both columns and row heights even when English is hidden; toggling changes only
+visibility/inert/aria state, never the Hebrew nodes, width, wrapping or scroll.
+Prepare and verify the English snapshot in the background when a reading opens,
+with independent retry and stale-response protection. Preserve the current
+Hebrew paragraph during that first preparation. Keep open notes across toggles.
+The language preference stays in cjRambamReadingLanguageV1 (`he` or `both`);
+older `en` preferences/bookmarks enable the English side without rewriting saved
+records on load. Most English uses Eliyahu Touger / Moznaim (CC BY-NC, keep its
+copyright credit); the contents outline uses Hyamson (public domain) and Order
+of Prayer uses the explicit English community translation (CC0). Identify source
+gaps and differing paragraph divisions; use independent columns for different
+divisions, never false pairing, silent edition mixing or machine rewriting.
+Font-size changes retain the visible source paragraph. Save bookmark explicitly
+stores one reading place in cjRambamBookmarkV1; Continue reading restores the
+actual date/chapter, translation state and paragraph after refresh. Preserve
+legacy English paragraph anchors and existing records. No automatic bookmarking
+or completion. Validate records and loaded targets, preserve failed/unreadable
+stored data, and keep cross-tab bookmark updates from moving the active reader.
 Read rambam/README.md, texts/LICENSE.md and english/LICENSE.md before source updates.
 Test standalone, mobile, printing, .ics and navigation with
 `npm run test:rambam` and `node home-directory-test.mjs` from `tests/`.

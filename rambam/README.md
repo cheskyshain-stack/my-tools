@@ -176,22 +176,27 @@ of PDF/source footers. Do not add an All apps/home entry point.
 
 ## English reading option
 
-The reader has Hebrew, English and Both buttons. The language choice is kept
-separately in `cjRambamReadingLanguageV1`; it never alters learning progress or
-chapter selection. Both shows matching paragraphs side by side, English on the
-left and Hebrew on the right, including on phones. Paired rows start together,
-with an 8px phone gap and 12px on wider screens. Font controls keep their normal
-16px to 28px range; the text is never shrunk to fit the columns. Where source
-editions have different paragraph divisions, it shows two independent complete
-columns and explains the difference instead of claiming a one-to-one match.
-Text-size controls apply to both languages. Translator notes are collapsed by
-default, keeping their original bracketed marker labels and full wording.
+The reader has one **Show English / Hide English** button. Hebrew remains on
+the right and English appears beside it on the left. The two columns and row
+heights stay reserved when English is hidden, so toggling does not move,
+resize, rewrap or recreate any Hebrew paragraphs. Collapsed/open translator
+notes keep their state too. Hidden English is inert and excluded from the
+accessibility tree and bookmark capture. Text-size controls retain the normal
+16px to 28px range. Different paragraph divisions keep independent columns and
+a clear explanation; they are never paired falsely.
+
+`cjRambamReadingLanguageV1` remembers `he` or `both`. Earlier `en` preferences
+are displayed with English enabled, without rewriting storage on load. Legacy
+English-only bookmarks remain valid and resume their original English paragraph
+beside the Hebrew; their saved records are preserved.
 
 `python3 scripts/rambam/build-english.py` builds 339 separate English snapshots
 and an inline `english-catalog`. The existing Hebrew payloads stay byte-for-byte
-unchanged. English files are requested only when English or Both is selected,
+unchanged. English files are prepared in the background when a reading opens,
 verified against their SHA-256 hashes, cached in memory and matched to the same
-exact daily references. Retry and late-response protection are independent of
+exact daily references. Preparing the hidden translation establishes its row
+heights before toggling; the first preparation retains the current Hebrew
+paragraph if reading has already started. Retry and late-response protection are independent of
 Hebrew loading. A translation download failure leaves Hebrew usable.
 
 Most English chapters use Rabbi Eliyahu Touger's Moznaim translation, CC BY-NC,
@@ -212,16 +217,16 @@ wording and source paragraph numbers are preserved. `english/LICENSE.md` gives
 the separate source credits and reuse conditions.
 
 The English suite checks all file hashes and date/reference mappings, source
-credits, known gaps, language/part persistence, six viewport sizes, bilingual
-alignment, notes, actual-date progress, retries, late replies and mobile iframe
-use. Parser fixtures check nested notes, marker labels, entities and line breaks.
+credits, known gaps, toggle/part persistence, six viewport sizes, identical
+Hebrew coordinates and node identity across toggles, retained open notes,
+actual-date progress, retries, late replies and mobile iframe use. Parser fixtures check nested notes, marker labels, entities and line breaks.
 An independent import check counted the letters and digits from all 15,866 raw
 source segments, including their 30,392 notes, against the extracted text.
 
 ## Reading position and bookmark
 
-Switching Hebrew, English or Both keeps the current paragraph, including when
-English must finish loading first. Font-size changes keep that paragraph too.
+Showing or hiding English keeps the Hebrew in place, including when English
+must finish loading first. Font-size changes keep that paragraph too.
 The anchor records a source reference, paragraph number, language column and
 relative position within the paragraph, rather than a raw scroll distance.
 Manual scrolling cancels a pending automatic move. A missing paragraph number
