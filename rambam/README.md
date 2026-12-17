@@ -59,8 +59,9 @@ two or one column. List remains available.
 The user's latest instruction prioritizes full readable information over fitting
 the month into one viewport. This supersedes the handoff's compact-height rule.
 The user then preferred the earlier compact spacing and supplied a June 2027
-screenshot as the reference. Rows start at 72px and grow only when their full
-contents need it. Reading text is smaller and bold (9px to 11px depending on
+screenshot as the reference. Every month now has six week rows and 42 cells, including complete gray filler
+rows. Rows start at 72px. All months at the current width share the tallest
+natural six-row grid height, preserving every full reading. Reading text is smaller and bold (9px to 11px depending on
 width), with tighter line spacing. The page can scroll vertically in short
 windows; JavaScript never shrinks or hides a reading to fit a cell. Keep whole
 Hebrew words, normal line wrapping, centered readings and no horizontal page
@@ -313,7 +314,10 @@ unchanged progress/automatic recovery.
 
 ## Continue learning or start over
 
-When a bookmark exists, the calendar offers **Continue learning** and **Start over**.
+The calendar always offers compact **Continue learning** and **Start over** buttons
+in the existing top toolbar. Continue learning is disabled when that calendar has
+no valid bookmark; Start over remains available. The saved-place description is
+accessible through the button description/title, without a large visible panel.
 Continue learning restores the saved actual date, part and paragraph. Start over
 opens the beginning of today's assigned reading, regardless of the displayed date
 or a same-day bookmark. It leaves the bookmark and every Done mark unchanged.
@@ -321,3 +325,15 @@ The tab's automatic refresh position can follow the newly opened reading without
 changing the separate manual bookmark. Outside the saved date range, show a clear
 inline notice and keep all saved data. Kitzur inherits these choices; its review
 and appendix dates open their day details without requesting unassigned text.
+
+## Stable calendar height
+
+Every month has 42 cells, including gray leading/trailing filler cells and any
+fully empty sixth week. At each width/view, fitReader measures all saved month
+grids in an inert, hidden offscreen clone. It shares the maximum natural grid
+height with every month, keeping six rows, a 72px row minimum and complete bold
+readings. The clone has no IDs and is always removed. No source spelling, label
+font reduction, clipping or saved state change is used to hold the calendar steady.
+Resize/font changes recalculate geometry; month browsing keeps the same size.
+`learning-calendar-layout-test.mjs` checks every saved month at six viewport sizes,
+with and without bookmarks, including gray filler rows, complete labels and Year.

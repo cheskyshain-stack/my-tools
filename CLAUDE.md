@@ -214,8 +214,10 @@ The month follows the user's shul calendar palette and gestures: cream, navy,
 gold selection and Shabbos tint. Their latest instruction overrides viewport
 fitting: center readings, never hide learning, and allow scrolling if needed.
 English dates stay top left and Hebrew dates bottom right, as the user clarified.
-Their latest reference uses compact 72px rows and smaller bold reading text;
-only fuller days grow beyond that base. Preserve the June 2027 screenshot's density.
+Their latest request uses exactly six week rows and 42 cells for every month,
+including fully gray empty last weeks. Preserve the smaller bold full readings
+and 72px row minimum. All months share the maximum natural six-row grid height
+at the current width, measured offscreen without hiding or shrinking learning.
 Gold marks the true cycle start. New sections at Perek 1 use only a subtle plum
 color on the section name, with no purple stripe or shaded box, including
 mixed readings. Preserve complete names containing commas and exclude intro lists.
@@ -265,7 +267,10 @@ clears only cjRambamBookmarkV1, its marker and Continue learning shortcut; prese
 Done marks and per-tab refresh recovery. On remove failure retain the record.
 Compare the raw saved bookmark with the menu's review snapshot and reject stale
 removal if another tab changed it. Keep menu keyboard/outside-close/focus behavior.
-Above the calendar, saved bookmarks offer Continue learning and Start over.
+The existing top toolbar always shows small Continue learning and Start over
+buttons on both calendars. Continue learning is disabled without a valid saved
+bookmark in that calendar; Start over is available. Keep the saved place in the
+button description/title and remove the large bookmark panel.
 Continue learning restores the manual bookmark. Start over selects today and
 opens its first assigned part/seif without modifying the bookmark or Done marks.
 Automatic tab recovery may follow the newly opened reading independently. Outside

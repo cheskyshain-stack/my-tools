@@ -70,7 +70,14 @@ six viewport sizes, split-siman boundaries, text/translation, source gaps, revie
 bookmark/remove, refresh, separate storage, cross-tab Done, failed-hash retry,
 385-date ICS, print and navigation through the portal iframe.
 
-When a bookmark exists, **Continue learning** restores it. **Start over** opens
+**Continue learning** and **Start over** are always visible as compact buttons
+in the top toolbar. Continue learning is enabled when this calendar has a valid
+bookmark. **Start over** opens
 today's first assigned seif while keeping the manual bookmark and Done marks.
 Review and appendix dates open their day details, and an out-of-range Today is
 identified explicitly. Refresh recovery follows the current reading separately.
+
+Every month has six rows and 42 cells, with gray filler cells including fully empty
+last weeks. All months share a measured grid height at the current width, preserving
+complete readings. This comes from the common Rambam template. No large bookmark
+panel appears, and saved marks/bookmarks stay separate between calendars.

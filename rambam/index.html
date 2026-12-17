@@ -264,11 +264,14 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
 @media(max-width:350px){.page{padding-left:3px;padding-right:3px}.one-month{padding-left:1px;padding-right:1px}}
 @media print{.reader,.toolbar,.calendar-note{display:none!important}}
 
-/* Compact bold readings, with extra height only when the full text needs it. */
+/* Six weeks with a shared height that preserves every full reading. */
 .reader{height:auto;overflow:visible}
 .one-month{flex:none}
 .one-month .calendar-month,.year-grid:not(.one-month) .calendar-month{height:auto}
-.one-month .days,.year-grid:not(.one-month) .days{grid-template-rows:repeat(var(--cal-weeks),minmax(72px,auto));grid-auto-rows:minmax(72px,auto);min-height:auto}
+.one-month .days,.year-grid:not(.one-month) .days{flex:none;height:var(--calendar-grid-height,auto);grid-template-rows:repeat(6,minmax(72px,auto));grid-auto-rows:minmax(72px,auto);min-height:auto}
+.day:disabled,.empty-day{background:#e6e8ed}
+.calendar-measure{position:fixed!important;top:-100000px!important;left:0!important;display:block!important;visibility:hidden!important;pointer-events:none!important;padding:0!important;margin:0!important;border:0!important}
+.calendar-measure .calendar-month,.calendar-measure .days{height:auto!important}
 .day,.one-month .day,.year-grid:not(.one-month) .day{grid-template-columns:minmax(0,1fr);grid-template-rows:16px minmax(min-content,1fr) 11px;justify-content:stretch;min-height:72px;padding:2px 1px;gap:1px;overflow-wrap:normal}
 .empty-day,.one-month .empty-day,.year-grid:not(.one-month) .empty-day{min-height:72px}
 .cell-reading,.year-grid:not(.one-month) .cell-reading{font-size:clamp(9px,2.5cqw,11px);font-weight:700;line-height:1.1;overflow:visible;visibility:visible;align-items:center;text-align:center}
@@ -350,10 +353,17 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
 #bookmark-menu-message{color:#9f2030}
 #bookmark-status{font-size:.7rem;line-height:1.5;margin:12px 0 0;color:#596476}
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.learning-options{width:100%;max-width:860px;margin:0 auto 9px;padding:9px;background:#f4f1e7;border:1px solid #deded5;border-radius:7px}
-.learning-option-buttons{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.toolbar{flex-wrap:nowrap;gap:5px}
+.toolbar .views{flex:none;padding:2px}
+.toolbar .views button{font-size:.68rem;padding:5px 6px}
+.learning-options{margin-left:auto;min-width:0}
+.learning-option-buttons{display:flex;gap:4px}
+.learning-option-buttons button{min-height:44px;min-width:0;padding:4px 6px;font-size:.65rem;line-height:1.2}
+#resume-bookmark{width:77px}
+#start-over{width:64px}
+#today{flex:none;font-size:.68rem;padding:5px 7px}
 #resume-bookmark{background:#142b46;color:#fff;border-color:#142b46}
-#resume-bookmark:hover{background:#203d5d;color:#fff}
+#resume-bookmark:hover:not(:disabled){background:#203d5d;color:#fff}
 #bookmark-description{font-size:.7rem;font-weight:400;overflow-wrap:anywhere;margin:7px 0 0;color:#596476}
 #learning-options-note{font-size:.68rem;color:#596476;line-height:1.5;margin:5px 0 0}
 .reading-bookmarked .text-number::after{content:"🔖";position:absolute;inset-inline-start:-13px;top:0;font-size:12px}
@@ -375,12 +385,12 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
  <div id="app" hidden>
   <div class="toolbar">
    <div class="views" role="group" aria-label="Calendar view"><button type="button" id="grid-view" aria-pressed="true">Month</button><button type="button" id="year-view" aria-pressed="false">Year</button><button type="button" id="list-view" aria-pressed="false">List</button></div>
+   <div class="learning-options" id="learning-options" role="group" aria-label="Learning options">
+    <div class="learning-option-buttons"><button id="resume-bookmark" type="button" aria-describedby="bookmark-description">Continue learning</button><button id="start-over" type="button" aria-describedby="learning-options-note">Start over</button></div>
+   </div>
    <button id="today" type="button">Today</button>
   </div>
-  <section class="learning-options" id="learning-options" aria-label="Learning options" hidden>
-   <div class="learning-option-buttons"><button id="resume-bookmark" type="button" hidden>Continue learning</button><button id="start-over" type="button" aria-describedby="learning-options-note">Start over</button></div>
-   <p id="bookmark-description"></p><p id="learning-options-note" role="status">Start over opens today’s reading. Your bookmark stays saved.</p>
-  </section>
+  <p id="bookmark-description" class="sr-only"></p><p id="learning-options-note" class="sr-only" role="status">Start over opens today’s reading. Your bookmark stays saved.</p>
   <section class="reader" id="calendar-reader" aria-labelledby="month-title">
    <div class="reader-chrome" id="reader-chrome">
     <div class="month-nav"><button class="arrow" id="previous-month" type="button" aria-label="Previous month">‹</button><div class="reader-heading"><h2 id="month-title"></h2><p id="hebrew-months" lang="he" dir="rtl"></p></div><button class="arrow" id="next-month" type="button" aria-label="Next month">›</button></div>
@@ -4479,8 +4489,9 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
  function loadBookmark(){
   try{const raw=localStorage.getItem(BOOKMARK_KEY);readingBookmark=raw===null?null:validBookmark(JSON.parse(raw));}
   catch{readingBookmark=null;}
-  $('learning-options').hidden=!readingBookmark;$('resume-bookmark').hidden=!readingBookmark;updateReadButton();$('bookmark-menu-button').textContent=readingBookmark?'Bookmark ✓':'Bookmark';
-  if(readingBookmark)$('bookmark-description').textContent=dayFormat.format(asDate(readingBookmark.date))+' · '+readingBookmark.ref.replace('Mishneh Torah, ','')+' · Paragraph '+readingBookmark.paragraph;
+  $('resume-bookmark').disabled=!readingBookmark;updateReadButton();$('bookmark-menu-button').textContent=readingBookmark?'Bookmark ✓':'Bookmark';
+  $('bookmark-description').textContent=readingBookmark?dayFormat.format(asDate(readingBookmark.date))+' · '+readingBookmark.ref.replace('Mishneh Torah, ','')+' · Paragraph '+readingBookmark.paragraph:'No saved bookmark in this calendar yet. Save a bookmark in the reader to continue learning.';
+  $('resume-bookmark').title=$('bookmark-description').textContent;
   highlightBookmark();
  }
  function updateReadButton(){$('read-text').textContent=readingBookmark?.date===selected?'Continue learning':'Read text';}
@@ -4542,7 +4553,8 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
  $('resume-bookmark').addEventListener('click',()=>{loadBookmark();if(!readingBookmark)return;const saved={...readingBookmark};selectDate(saved.date,{open:true});openReading(saved);});
  $('start-over').addEventListener('click',()=>{
   const date=todayKey();
-  if(!byDate.has(date)){$('learning-options-note').textContent='Today is outside this saved calendar. Your bookmark stays saved.';return;}
+  if(!byDate.has(date)){$('learning-options-note').classList.remove('sr-only');$('learning-options-note').textContent='Today is outside this saved calendar. Your bookmark stays saved.';return;}
+  $('learning-options-note').classList.add('sr-only');
   $('learning-options-note').textContent='Start over opens today’s reading. Your bookmark stays saved.';
   selectDate(date,{open:true});
   const entry=byDate.get(date),key=entry.equivalentPdfDate||date;
@@ -4743,7 +4755,7 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
  function labelFor(e){return dayFormat.format(asDate(e.date))+', '+e.hebrew+', '+e.reading.join(' ')+(e.cycleStart?', Cycle '+e.cycle+' begins':'')+(e.sectionStarts.length?', Perek 1 begins: '+e.sectionStarts.map(part=>part.name).join(', '):'');}
  function buildMonths(){
   for(const key of months){
-   const[y,m]=key.split('-').map(Number),first=new Date(y,m-1,1,12),total=new Date(y,m,0,12).getDate(),weeks=Math.ceil((first.getDay()+total)/7);
+   const[y,m]=key.split('-').map(Number),first=new Date(y,m-1,1,12),total=new Date(y,m,0,12).getDate(),weeks=6;
    const card=node('section',undefined,'calendar-month');card.dataset.month=key;card.id='month-'+key;card.setAttribute('aria-label',monthFormat.format(first));
    const heading=node('div',undefined,'month-heading');heading.append(node('h2',first.toLocaleDateString('en-US',{month:'long'})),node('p',hebrewMonths(key)));heading.lastChild.lang='he';heading.lastChild.dir='rtl';
    const weekdays=node('div',undefined,'weekdays');weekdays.setAttribute('aria-hidden','true');['Sun','Mon','Tue','Wed','Thu','Fri','Shabbos'].forEach(day=>weekdays.append(node('span',day)));
@@ -4759,7 +4771,7 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
     }else button.setAttribute('aria-label',dayFormat.format(date)+', outside this saved calendar');
     grid.append(button);
    }
-   while(grid.children.length%7)grid.append(node('span',undefined,'empty-day'));
+   while(grid.children.length<42)grid.append(node('span',undefined,'empty-day'));
    card.append(heading,weekdays,grid);$('calendar-months').append(card);wireGestures(grid);
   }
  }
@@ -4831,6 +4843,15 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
  function fitReader(){
   reader.style.removeProperty('--cal-reader-height');$('calendar-months').classList.remove('hide-facts');
   document.querySelectorAll('.cell-reading').forEach(label=>{label.style.fontSize='';label.style.visibility='';});
+  if(view==='list')return;
+  const calendar=$('calendar-months'),visible=[...calendar.children].find(card=>!card.hidden),width=visible?.getBoundingClientRect().width;
+  if(!width)return;
+  const measure=calendar.cloneNode(true);measure.removeAttribute('id');measure.classList.add('calendar-measure');measure.style.width=width+'px';measure.inert=true;measure.setAttribute('aria-hidden','true');
+  measure.querySelectorAll('[id]').forEach(element=>element.removeAttribute('id'));measure.querySelectorAll('.calendar-month').forEach(card=>{card.hidden=false;});
+  let height;
+  try{document.body.append(measure);height=Math.ceil(Math.max(...[...measure.querySelectorAll('.days')].map(grid=>grid.getBoundingClientRect().height)));}
+  finally{measure.remove();}
+  if(Number.isFinite(height)&&height>=432)calendar.style.setProperty('--calendar-grid-height',height+'px');
  }
  window.addEventListener('resize',scheduleFit);window.addEventListener('orientationchange',scheduleFit);window.visualViewport?.addEventListener('resize',scheduleFit);
  if(window.ResizeObserver){let width=0;new ResizeObserver(()=>{const next=Math.round(reader.getBoundingClientRect().width);if(next!==width){width=next;scheduleFit();}}).observe(reader);}

@@ -555,3 +555,8 @@ page. It verifies Kitzur changes leave Rambam's saved keys intact.
 Start over on both calendars. It checks the saved paragraph, today's actual first
 assigned seif, exact bookmark and Done preservation, refresh, same-day bookmarks,
 review/appendix dates, out-of-range Today and 375/393/412px layouts.
+
+The learning suite also checks the compact toolbar with and without bookmarks.
+Every saved month must have 42 cells and six rows, identical overall/grid heights,
+gray filler rows and no clipped full labels across 320px to desktop widths. The
+calendar's screen position stays stable when a bookmark is added.
