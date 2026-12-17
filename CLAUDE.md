@@ -260,6 +260,16 @@ Save bookmark keeps a separate cjRambamBookmarkV1 reading place. Identify it
 with a small bookmark symbol by the paragraph number, never a yellow text/page
 background. Continue reading restores the actual date/chapter and paragraph.
 Keep legacy English anchors and preserve malformed/failed saved records.
+The Bookmark action menu contains Save this place and Remove bookmark. Removal
+clears only cjRambamBookmarkV1, its marker and Continue reading shortcut; preserve
+Done marks and per-tab refresh recovery. On remove failure retain the record.
+Compare the raw saved bookmark with the menu's review snapshot and reject stale
+removal if another tab changed it. Keep menu keyboard/outside-close/focus behavior.
+Reader controls fit one top row (English, part, A−, A+) and one bottom row
+(Previous, Next, Bookmark, Mark done), with 44px touch heights. Use smaller date
+and chapter headings, abbreviate the selector, and remove redundant Mishneh Torah
+prefix from the displayed heading only. Keep the body font controls and full
+source refs intact. Avoid fixed help/status rows that take reading space.
 
 Refresh recovery uses cjRambamReadingSessionV1 in per-tab sessionStorage,
 separate from manual bookmarks and Done marks. Restore open reader/day popups,

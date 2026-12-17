@@ -44,7 +44,11 @@ malformed records, legacy English-only bookmark migration and source gaps. The r
 directions, reduced-motion behavior, no yellow bookmark background, and refresh
 recovery of open reader/day popups, chapter/paragraph, translation, font, open
 notes, day scroll, main view/options, explicit-date precedence and portal reload.
-It verifies that automatic recovery leaves the manual bookmark unchanged. Also run
+It verifies that automatic recovery leaves the manual bookmark unchanged.
+The compact-reader suite measures one top/bottom control row, reading area,
+smaller headings and touch targets across six viewports. It checks bookmark
+menu keyboard/focus/geometry, remove/persistence, failure and stale-tab protection,
+marker/shortcut cleanup, preserved Done marks and unchanged refresh recovery. Also run
 `node home-directory-test.mjs` after changing the portal catalog.
 
 ## Care Log

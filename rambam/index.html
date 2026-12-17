@@ -295,18 +295,20 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
 #text-dialog .dialog-top{flex:none;gap:10px}
 #text-dialog .dialog-top h2{font:600 .9rem/1.4 var(--cj-body);margin:4px 0 0;color:white}
 #text-dialog .dialog-top button{flex:none}
-.text-languages{display:flex;gap:3px;padding:6px 12px 0;flex:none}
-.text-languages button{flex:1;background:#f7f6f2;border-color:transparent;min-width:0;min-height:44px}
-.text-languages button[aria-pressed=true]{background:#142b46;color:white}
-.text-languages button[aria-pressed=true]:hover{background:#203d5d;color:white}
-.text-tools{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid #e1e2dc;flex:none}
-.text-tools label{font-size:.73rem;min-width:0;display:flex;align-items:center;gap:5px;flex:1}
-.text-tools select{min-width:0;width:100%;max-width:240px;min-height:44px;border:1px solid #deded5;border-radius:7px;background:#fff;padding:5px;font-size:.76rem}
-.text-tools [role=group]{display:flex;gap:5px;flex:none}
-.text-tools button{padding:5px 9px;min-width:44px}
+.text-tools{display:grid;grid-template-columns:auto minmax(0,1fr) 44px 44px;gap:4px;padding:5px 8px;border-bottom:1px solid #e1e2dc;flex:none;align-items:center}
+.text-tools label{min-width:0;font-size:0}
+.text-tools select{width:100%;min-width:0;min-height:44px;border:1px solid #deded5;border-radius:6px;background:#fff;padding:4px;font-size:.7rem}
+.text-tools button{padding:4px;min-height:44px;font-size:.75rem}
+#toggle-english{min-width:84px;font-size:.68rem;background:#f7f6f2;border-color:transparent}
+#toggle-english[aria-pressed=true]{background:#142b46;color:white}
+#toggle-english[aria-pressed=true]:hover{background:#203d5d;color:white}
+#text-dialog .dialog-top{padding:4px 8px;gap:6px}
+#text-dialog .dialog-top p{display:none}
+#text-dialog .dialog-top h2{font:600 .72rem/1.3 var(--cj-body);margin:0}
+#text-dialog .dialog-top button{min-width:44px;min-height:44px;font-size:1.15rem}
 #text-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:16px 20px;scrollbar-gutter:stable;overflow-anchor:none}
 #text-content{font:var(--reading-font,20px)/1.85 Arial,sans-serif;overflow-wrap:break-word}
-#text-heading{font-size:1.12em;line-height:1.5;margin:0 0 20px}
+#text-heading{font-size:.92em;line-height:1.35;margin:0 0 13px}
 .text-paragraph{margin:0 0 1em;white-space:pre-line}
 .text-gap{font:400 .75rem/1.6 var(--cj-body);background:#f5f3ef;padding:10px;border-radius:5px;color:#526070}
 .text-number{position:relative;font-size:.8em;font-weight:700;color:#6c5a7c;margin-inline-end:.5em}
@@ -335,18 +337,22 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
 .text-notes ol{padding-inline-start:22px}
 .text-notes li{white-space:pre-line;margin:.6em 0}
 #text-fallback{font-size:.78rem;display:grid;gap:10px;margin-top:18px;overflow-wrap:anywhere}
-.text-bottom{flex:none;padding:8px 12px;border-top:1px solid #e1e2dc;background:#faf8f3}
-.text-bottom .mark-done{margin-top:8px;min-height:44px;font-size:.82rem}
-.text-bottom .save-note{margin:4px 0 0;font-size:.65rem}
-.text-bottom .error{margin:4px 0 0}
-.text-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-.text-actions .mark-done{margin-top:0}
-#save-bookmark{min-height:44px;font-size:.78rem}
-#bookmark-status{font-size:.68rem;line-height:1.5;margin:5px 0 0;color:#596476}
+.text-bottom{flex:none;padding:6px 8px;border-top:1px solid #e1e2dc;background:#faf8f3}
+.reader-bottom-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;align-items:stretch}
+.reader-bottom-row>button,.reader-bottom-row .bookmark-control>button{min-height:44px;width:100%;min-width:0;padding:5px 2px;font-size:clamp(.65rem,2.8vw,.75rem);line-height:1.2}
+.reader-bottom-row .mark-done{margin:0}
+.bookmark-control{position:relative;min-width:0}
+.bookmark-menu{position:absolute;bottom:calc(100% + 7px);right:0;width:min(220px,calc(75vw - 32px));padding:6px;z-index:5;background:#fff;border:1px solid #c7d4df;border-radius:9px;box-shadow:0 5px 25px #142b4630;text-align:left}
+.bookmark-menu button{display:flex;justify-content:flex-start;min-height:44px;width:100%;padding:8px;font-size:.78rem;border:0;background:#fff}
+.bookmark-menu button:hover:not(:disabled){background:#edf3f7}
+.bookmark-menu p{margin:5px 8px;font-size:.68rem;color:#596476;line-height:1.5;overflow-wrap:anywhere}
+#bookmark-menu-message{color:#9f2030}
+#bookmark-status{font-size:.7rem;line-height:1.5;margin:12px 0 0;color:#596476}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 #resume-bookmark{width:100%;max-width:860px;margin:0 auto 9px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;background:#f4f1e7;text-align:left}
 #bookmark-description{font-size:.7rem;font-weight:400;overflow-wrap:anywhere}
 .reading-bookmarked .text-number::after{content:"🔖";position:absolute;inset-inline-start:-13px;top:0;font-size:12px}
-@media(max-width:450px){#text-scroll{padding:12px 14px}.text-tools{padding:6px 10px}.text-tools label{font-size:0}.text-tools select{font-size:.72rem}}
+@media(max-width:450px){#text-scroll{padding:12px 14px}.text-tools{padding:4px 6px}.text-tools select{font-size:.68rem}}
 @media print{#text-dialog{display:none!important}}
 @media(max-width:450px){.page{padding-left:3px;padding-right:3px}.one-month{padding-left:1px;padding-right:1px}}
 </style>
@@ -409,18 +415,17 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
 </dialog>
 <dialog id="text-dialog" aria-labelledby="text-date">
  <div class="dialog-top"><div><p>Daily Rambam text</p><h2 id="text-date"></h2></div><button type="button" id="close-text" aria-label="Close reading" autofocus>×</button></div>
- <div class="text-languages"><button type="button" id="toggle-english" aria-pressed="false" aria-controls="text-segments">Show English</button></div>
- <div class="text-tools"><label for="text-part">Reading <select id="text-part" disabled></select></label><div role="group" aria-label="Text size"><button id="text-smaller" type="button" aria-label="Smaller text">A−</button><button id="text-larger" type="button" aria-label="Larger text">A+</button></div></div>
+ <div class="text-tools" role="group" aria-label="Reading controls"><button type="button" id="toggle-english" aria-pressed="false" aria-controls="text-segments">Show English</button><label for="text-part">Reading<select id="text-part" disabled></select></label><button id="text-smaller" type="button" aria-label="Smaller text">A−</button><button id="text-larger" type="button" aria-label="Larger text">A+</button></div>
  <div id="text-scroll" tabindex="0" aria-label="Daily reading">
   <p id="text-loading" role="status">Loading text…</p>
   <div id="text-failure" hidden><p class="error" role="alert">Couldn’t load this day’s text. Try again.</p><button id="text-retry" type="button">Try again</button><div id="text-fallback"></div></div>
   <p id="english-loading" role="status" hidden>Loading English translation…</p>
   <div id="english-failure" hidden><p class="error" role="alert">Couldn’t load the English translation. The Hebrew reading is still available.</p><button id="english-retry" type="button">Try English again</button> <a id="english-fallback" target="_blank" rel="noopener">Read English on Sefaria</a></div>
-  <article id="text-content" lang="he" dir="rtl" hidden><h3 id="text-heading"></h3><div id="text-segments"></div></article>
+  <article id="text-content" lang="he" dir="rtl" hidden><h3 id="text-heading"></h3><div id="text-segments"></div></article><p id="bookmark-status" role="status" hidden></p>
   <p id="text-credit" hidden><a id="text-source" target="_blank" rel="noopener">Read on Sefaria</a> · <span id="text-edition"></span> · <a id="text-license" target="_blank" rel="noopener">License</a><br>Hebrew text via Sefaria. Source wording and paragraph numbers preserved; formatting simplified.</p>
   <div class="translation-reveal"><div class="translation-inner"><p id="english-credit" hidden><a id="english-source" target="_blank" rel="noopener">English on Sefaria</a> · <a id="english-license" target="_blank" rel="noopener">License</a><br><span id="english-attribution"></span></p></div></div>
  </div>
- <div class="text-bottom"><nav class="daily-nav" aria-label="Reading parts"><button id="text-previous" type="button" disabled>‹ Previous part</button><button id="text-next" type="button" disabled>Next part ›</button></nav><div class="text-actions"><button id="save-bookmark" type="button" title="Save the paragraph at the top of the reading area" disabled>Save bookmark</button><button id="text-mark-done" type="button" class="mark-done" aria-pressed="false">Mark day done</button></div><p id="bookmark-status" role="status" hidden></p><p id="text-save-note" class="save-note"></p><p id="text-progress-error" class="error" role="alert" hidden></p></div>
+ <div class="text-bottom"><div class="reader-bottom-row" role="group" aria-label="Reading actions"><button id="text-previous" type="button" aria-label="Previous part" disabled>‹ Prev</button><button id="text-next" type="button" aria-label="Next part" disabled>Next ›</button><div class="bookmark-control" id="bookmark-control"><button id="bookmark-menu-button" type="button" aria-haspopup="menu" aria-controls="bookmark-menu" aria-expanded="false" disabled>Bookmark</button><div id="bookmark-menu" class="bookmark-menu" role="menu" aria-label="Bookmark options" aria-describedby="bookmark-menu-place" hidden><p id="bookmark-menu-place"></p><button id="save-bookmark" type="button" role="menuitem" disabled>Save this place</button><button id="remove-bookmark" type="button" role="menuitem" disabled>Remove bookmark</button><p id="bookmark-menu-message" role="alert" hidden></p></div></div><button id="text-mark-done" type="button" class="mark-done" aria-pressed="false">Mark done</button></div><p id="text-save-note" class="sr-only"></p><p id="text-progress-error" class="error" role="alert" hidden></p></div>
 </dialog>
 <dialog id="restore-dialog" aria-labelledby="restore-title">
  <div class="restore-body"><h2 id="restore-title">Restore progress?</h2><p id="restore-description"></p><p>Your existing checkmarks will be kept. The backup adds completed days; it does not clear any days.</p><p class="error" id="restore-error" role="alert" hidden></p><div class="restore-buttons"><button id="cancel-restore" type="button" autofocus>Cancel</button><button id="confirm-restore" type="button">Add saved progress</button></div></div>
@@ -4373,7 +4378,7 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
  const englishCache=new Map(),englishPending=new Map(),READING_LANGUAGE_KEY='cjRambamReadingLanguageV1';
  let textLanguage='he',englishPayload=null,englishGeneration=0,englishBusy=false,englishFailed=false;
  const BOOKMARK_KEY='cjRambamBookmarkV1';
- let readingBookmark=null,pendingReadingPosition=null,readerResumeBookmark=null,readingColumn='he',positionFrame=0,translationMotionFrame=0,englishAnimateWhenReady=false;
+ let bookmarkMenuSnapshot=null,readingBookmark=null,pendingReadingPosition=null,readerResumeBookmark=null,readingColumn='he',positionFrame=0,translationMotionFrame=0,englishAnimateWhenReady=false;
  let restoringReadingSession=Boolean(reloadReadingSession),sessionSaveTimer=0,readerSessionResume=false,readerResumeNotes=[];
  try{const savedLanguage=localStorage.getItem(READING_LANGUAGE_KEY);if(['he','en','both'].includes(savedLanguage))textLanguage=savedLanguage==='he'?'he':'both';}catch{}
  const sefariaUrl=(ref,version,language='he')=>'https://www.sefaria.org/'+encodeURIComponent(ref.replaceAll(' ','_'))+'?lang='+language+(version?'&v'+language+'='+encodeURIComponent(version.replaceAll(' ','_')):'');
@@ -4466,7 +4471,7 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
  function loadBookmark(){
   try{const raw=localStorage.getItem(BOOKMARK_KEY);readingBookmark=raw===null?null:validBookmark(JSON.parse(raw));}
   catch{readingBookmark=null;}
-  $('resume-bookmark').hidden=!readingBookmark;updateReadButton();
+  $('resume-bookmark').hidden=!readingBookmark;updateReadButton();$('bookmark-menu-button').textContent=readingBookmark?'Bookmark ✓':'Bookmark';
   if(readingBookmark)$('bookmark-description').textContent=dayFormat.format(asDate(readingBookmark.date))+' · '+readingBookmark.ref.replace('Mishneh Torah, ','')+' · Paragraph '+readingBookmark.paragraph;
   highlightBookmark();
  }
@@ -4501,14 +4506,30 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
    const scroll=$('text-scroll'),rect=target.getBoundingClientRect();scroll.scrollTop+=rect.top-(scroll.getBoundingClientRect().top+8)+rect.height*position.fraction;
    pendingReadingPosition=null;highlightBookmark();
    if(position.sessionRestore)finishReadingRestore();
-   if(position.resume)bookmarkMessage('Resumed at paragraph '+position.paragraph+'. Bookmark saved on this browser.');
+   if(position.resume&&readingBookmark?.date===position.date&&readingBookmark.ref===position.ref&&readingBookmark.paragraph===position.paragraph)bookmarkMessage('Resumed at paragraph '+position.paragraph+'. Bookmark saved on this browser.');
   });
  }
  for(const type of ['wheel','pointerdown','keydown'])$('text-scroll').addEventListener(type,event=>{if(type==='keydown'&&!['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(event.key))return;pendingReadingPosition=null;cancelAnimationFrame(positionFrame);cancelAnimationFrame(translationMotionFrame);finishReadingRestore();},{passive:true});
+ function closeBookmarkMenu(focus=true){$('bookmark-menu').hidden=true;$('bookmark-menu-button').setAttribute('aria-expanded','false');bookmarkMenuSnapshot=null;if(focus&&textDialog.open)$('bookmark-menu-button').focus({preventScroll:true});}
+ function openBookmarkMenu(){
+  loadBookmark();bookmarkMenuSnapshot=null;try{const raw=localStorage.getItem(BOOKMARK_KEY);if(raw!==null){validBookmark(JSON.parse(raw));bookmarkMenuSnapshot=raw;}}catch{}
+  $('remove-bookmark').disabled=bookmarkMenuSnapshot===null;$('bookmark-menu-place').textContent=readingBookmark?dayFormat.format(asDate(readingBookmark.date))+' · '+readingBookmark.ref.replace('Mishneh Torah, ','')+' · Paragraph '+readingBookmark.paragraph:'No bookmark saved.';$('bookmark-menu-message').hidden=true;
+  $('bookmark-menu').hidden=false;$('bookmark-menu-button').setAttribute('aria-expanded','true');$('save-bookmark').focus({preventScroll:true});
+ }
+ $('bookmark-menu-button').addEventListener('click',()=>{if($('bookmark-menu').hidden)openBookmarkMenu();else closeBookmarkMenu();});
+ $('bookmark-control').addEventListener('keydown',event=>{if($('bookmark-menu').hidden){if(event.key==='ArrowDown'){event.preventDefault();openBookmarkMenu();}return;}const items=[...$('bookmark-menu').querySelectorAll('button:not(:disabled)')],index=items.indexOf(document.activeElement);if(event.key==='Escape'){event.preventDefault();event.stopPropagation();closeBookmarkMenu();}else if(['ArrowDown','ArrowUp','Home','End'].includes(event.key)){event.preventDefault();const next=event.key==='Home'?0:event.key==='End'?items.length-1:(index+(event.key==='ArrowDown'?1:-1)+items.length)%items.length;items[next]?.focus();}});
+ $('bookmark-control').addEventListener('focusout',event=>{if(event.relatedTarget&&!$('bookmark-control').contains(event.relatedTarget))closeBookmarkMenu(false);});
+ document.addEventListener('pointerdown',event=>{if(!$('bookmark-menu').hidden&&!$('bookmark-control').contains(event.target))closeBookmarkMenu(false);});
+ function bookmarkMenuError(message){bookmarkMessage(message);$('bookmark-menu-message').textContent=message;$('bookmark-menu-message').hidden=false;}
  $('save-bookmark').addEventListener('click',()=>{
-  const position=captureReadingPosition();if(!position){bookmarkMessage('Open a paragraph before saving a bookmark.');return;}
-  try{const saved=validBookmark(position);localStorage.setItem(BOOKMARK_KEY,JSON.stringify(saved));readingBookmark=saved;loadBookmark();bookmarkMessage('Bookmark saved on this browser: paragraph '+saved.paragraph+'.');}
-  catch{bookmarkMessage('Bookmark was not saved. Your existing bookmark has been kept.');}
+  const position=captureReadingPosition();if(!position){bookmarkMenuError('Open a paragraph before saving a bookmark.');return;}
+  try{const saved=validBookmark(position);localStorage.setItem(BOOKMARK_KEY,JSON.stringify(saved));readingBookmark=saved;loadBookmark();bookmarkMessage('Bookmark saved on this browser: paragraph '+saved.paragraph+'.');closeBookmarkMenu();}
+  catch{bookmarkMenuError('Bookmark was not saved. Your existing bookmark has been kept.');}
+ });
+ $('remove-bookmark').addEventListener('click',()=>{
+  try{const latest=localStorage.getItem(BOOKMARK_KEY);if(latest===null){loadBookmark();bookmarkMessage('Bookmark removed.');closeBookmarkMenu();return;}if(bookmarkMenuSnapshot===null||latest!==bookmarkMenuSnapshot){loadBookmark();bookmarkMenuError('The bookmark changed in another tab. Reopen Bookmark to review it.');return;}
+   validBookmark(JSON.parse(latest));localStorage.removeItem(BOOKMARK_KEY);readingBookmark=null;loadBookmark();bookmarkMessage('Bookmark removed.');closeBookmarkMenu();
+  }catch{bookmarkMenuError('Bookmark could not be removed. Your saved place has been kept.');}
  });
  $('resume-bookmark').addEventListener('click',()=>{loadBookmark();if(!readingBookmark)return;const saved={...readingBookmark};selectDate(saved.date,{open:true});openReading(saved);});
  window.addEventListener('storage',event=>{if(event.key===BOOKMARK_KEY||event.key===null)loadBookmark();});
@@ -4527,7 +4548,7 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
   if(!textPayload)return;
   const top=$('text-scroll').scrollTop,part=textPayload.units[textPart],translated=englishPayload?.units[textPart],wantEnglish=textLanguage!=='he';
   if(pendingReadingPosition&&(pendingReadingPosition.date!==textDate||pendingReadingPosition.ref!==part.ref))pendingReadingPosition=null;
-  $('text-content').lang=wantEnglish?'mul':'he';$('text-content').dir='rtl';$('text-heading').textContent=part.heRef;
+  $('text-content').lang=wantEnglish?'mul':'he';$('text-content').dir='rtl';$('text-heading').textContent=part.heRef.replace(/^משנה תורה,\s*/,'');
   const pieces=[];
   if(translated&&translated.segments.length===part.segments.length&&translated.segments.every((s,i)=>s.n===part.segments[i].n)){
    pieces.push(...part.segments.map((s,i)=>{const pair=node('section',undefined,'bilingual-paragraph');pair.append(hebrewParagraph(s),translationReveal(englishParagraph(translated.segments[i])));return pair;}));
@@ -4544,12 +4565,12 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
   if(!expectedVersion)try{const entry=byDate.get(textDate);expectedVersion=JSON.parse($('english-catalog').textContent).files[entry.equivalentPdfDate||textDate].versions[textPart];}catch{}
   $('english-fallback').href=sefariaUrl(part.ref,expectedVersion,'en');
   if(document.activeElement!==$('text-part'))$('text-part').value=String(textPart);$('text-previous').disabled=textPart===0;$('text-next').disabled=textPart===textPayload.units.length-1;
-  for(let i=0;i<textPayload.units.length;i++)$('text-part').options[i].textContent='Part '+(i+1)+' of '+textPayload.units.length+' · '+textPayload.units[i].heRef;
+  for(let i=0;i<textPayload.units.length;i++)$('text-part').options[i].textContent='Part '+(i+1)+' of '+textPayload.units.length;
   $('text-source').href=sefariaUrl(part.ref,part.versionTitle);$('text-edition').textContent=part.versionTitle;$('text-license').textContent=part.license.replaceAll('-',' ');$('text-license').href=part.license==='CC-BY-SA'?'https://creativecommons.org/licenses/by-sa/':'https://creativecommons.org/licenses/by-nc/';
   $('text-credit').hidden=false;$('english-credit').hidden=!translated;
   if(translated){$('english-source').href=sefariaUrl(part.ref,translated.versionTitle,'en');$('english-attribution').textContent=translated.credit;$('english-license').textContent=translated.license.replaceAll('-',' ');$('english-license').href=translated.license==='CC-BY-NC'?'https://creativecommons.org/licenses/by-nc/':'https://creativecommons.org/publicdomain/zero/1.0/';if(translated.license==='Public Domain')$('english-license').href='https://creativecommons.org/publicdomain/mark/1.0/';}
   $('text-scroll').scrollTop=resetScroll?0:top;
-  $('save-bookmark').disabled=false;refreshLanguageButtons();highlightBookmark();queueReadingPosition();
+  $('save-bookmark').disabled=false;$('bookmark-menu-button').disabled=false;refreshLanguageButtons();highlightBookmark();queueReadingPosition();
   if(restoringReadingSession&&!pendingReadingPosition)requestAnimationFrame(finishReadingRestore);
   if(animateEnglish&&textLanguage==='both'&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const reveals=[...$('text-segments').querySelectorAll('.translation-reveal')];reveals.forEach(e=>e.classList.add('reveal-start'));$('text-segments').getBoundingClientRect();const anchor=translationAnchor(),generation=textGeneration;requestAnimationFrame(()=>{if(!textDialog.open||generation!==textGeneration||!reveals[0]?.isConnected)return;reveals.forEach(e=>e.classList.remove('reveal-start'));followTranslationMotion(anchor);});}
  }
@@ -4570,7 +4591,7 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
  }
  async function loadText(resume=null){
   const generation=++textGeneration,date=textDate; textPayload=null;textPart=0;++englishGeneration;englishPayload=null;englishBusy=false;englishFailed=false;
-  pendingReadingPosition=null;cancelAnimationFrame(positionFrame);cancelAnimationFrame(translationMotionFrame);englishAnimateWhenReady=false;$('save-bookmark').disabled=true;bookmarkMessage('');
+  pendingReadingPosition=null;cancelAnimationFrame(positionFrame);cancelAnimationFrame(translationMotionFrame);englishAnimateWhenReady=false;closeBookmarkMenu(false);$('bookmark-menu-button').disabled=true;$('save-bookmark').disabled=true;bookmarkMessage('');
   $('english-loading').hidden=true;$('english-failure').hidden=true;$('english-credit').hidden=true;refreshLanguageButtons();
   $('text-loading').hidden=false;$('text-failure').hidden=true;$('text-content').hidden=true;$('text-credit').hidden=true;
   $('text-part').replaceChildren(node('option','Loading…'));$('text-part').disabled=true;$('text-previous').disabled=true;$('text-next').disabled=true;
@@ -4580,7 +4601,7 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
    if(generation!==textGeneration||!textDialog.open||textDate!==date)return;
    textPayload=payload;
    if(resume?.version===1){const index=payload.units.findIndex(p=>p.ref===resume.ref);if(index>=0){textPart=index;pendingReadingPosition={...resume,resume:!readerSessionResume,sessionRestore:readerSessionResume};}else{bookmarkMessage('The saved chapter is not available in this reading. Your bookmark has been kept.');finishReadingRestore();}}
-   $('text-part').replaceChildren(...payload.units.map((p,i)=>{const o=node('option','Part '+(i+1)+' of '+payload.units.length+' · '+p.heRef);o.value=String(i);return o;}));$('text-part').disabled=false;
+   $('text-part').replaceChildren(...payload.units.map((p,i)=>{const o=node('option','Part '+(i+1)+' of '+payload.units.length);o.value=String(i);return o;}));$('text-part').disabled=false;
    renderTextPart();$('text-content').hidden=false;loadEnglish();
   }catch{
    if(generation!==textGeneration||!textDialog.open||textDate!==date)return;
@@ -4589,7 +4610,7 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
    $('text-fallback').replaceChildren(...refs.map(ref=>{const a=node('a','Read on Sefaria: '+ref);a.href=sefariaUrl(ref);a.target='_blank';a.rel='noopener';return a;}));
   }finally{if(generation===textGeneration){$('text-loading').hidden=true;$('text-scroll').removeAttribute('aria-busy');}}
  }
- function openReading(resume=null,options={}){readerSessionResume=Boolean(options.sessionRestore);readerResumeNotes=options.notes||[];if(options.font)textSize=options.font;if(options.translation)textLanguage=options.translation;readerResumeBookmark=resume;textDate=selected;if(resume){textLanguage=resume.language==='he'?'he':'both';readingColumn=resume.column;}const e=byDate.get(textDate),hebrew=node('bdi',e.hebrew+' '+e.hebrewYear);hebrew.dir='rtl';hebrew.lang='he';$('text-date').replaceChildren(node('span',dayFormat.format(asDate(textDate))),node('span',' · '),hebrew);if(!textDialog.open)textDialog.showModal();resizeText();renderProgress();loadText(resume);}
+ function openReading(resume=null,options={}){readerSessionResume=Boolean(options.sessionRestore);readerResumeNotes=options.notes||[];if(options.font)textSize=options.font;if(options.translation)textLanguage=options.translation;readerResumeBookmark=resume;textDate=selected;if(resume){textLanguage=resume.language==='he'?'he':'both';readingColumn=resume.column;}const e=byDate.get(textDate),hebrew=node('bdi',e.hebrew+' '+e.hebrewYear);hebrew.dir='rtl';hebrew.lang='he';$('text-date').replaceChildren(node('span',asDate(textDate).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'})),node('span',' · '),hebrew);if(!textDialog.open)textDialog.showModal();resizeText();renderProgress();loadText(resume);}
  $('read-text').addEventListener('click',()=>openReading(readingBookmark?.date===selected?{...readingBookmark}:null));
  $('text-retry').addEventListener('click',()=>loadText(readerResumeBookmark));
  $('english-retry').addEventListener('click',loadEnglish);
@@ -4609,7 +4630,7 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
  textDialog.addEventListener('pointerdown',event=>{textBackdropDown=event.isPrimary&&event.target===textDialog&&outsideText(event);});
  textDialog.addEventListener('pointercancel',()=>{textBackdropDown=false;});
  textDialog.addEventListener('click',event=>{const dismiss=textBackdropDown&&event.target===textDialog&&outsideText(event);textBackdropDown=false;if(dismiss){event.preventDefault();event.stopPropagation();closeText();}});
- textDialog.addEventListener('close',()=>{++textGeneration;++englishGeneration;pendingReadingPosition=null;cancelAnimationFrame(positionFrame);cancelAnimationFrame(translationMotionFrame);textBackdropDown=false;if(dialog.open)$('read-text').focus({preventScroll:true});});
+ textDialog.addEventListener('close',()=>{closeBookmarkMenu(false);++textGeneration;++englishGeneration;pendingReadingPosition=null;cancelAnimationFrame(positionFrame);cancelAnimationFrame(translationMotionFrame);textBackdropDown=false;if(dialog.open)$('read-text').focus({preventScroll:true});});
  function remember(){try{localStorage.setItem(VIEW_KEY,JSON.stringify({version:1,view,date:selected,month:months[monthIndex]}));}catch{}}
  function writeUrl(){const url=new URL(location.href);url.searchParams.set('date',selected);url.searchParams.delete('detail');if(dialog.open)url.searchParams.set('detail','1');try{history.replaceState(null,'',url);}catch{}}
  function validateProgress(value){
@@ -4633,7 +4654,7 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
   const marked=done.has(selected),button=$('mark-done');
   button.textContent=marked?'✓ Done':'Mark done';button.setAttribute('aria-pressed',String(marked));button.disabled=progressBusy||!readable;
   $('save-note').textContent=!readable?'Checkmarks cannot be saved right now.':marked?'Saved on this browser. Tap Done to mark it not done.':'Saved on this browser.';
-  const textMarked=done.has(textDate),textButton=$('text-mark-done');textButton.textContent=textMarked?'✓ Day done':'Mark day done';textButton.setAttribute('aria-pressed',String(textMarked));textButton.disabled=progressBusy||!readable||!byDate.has(textDate);
+  const textMarked=done.has(textDate),textButton=$('text-mark-done');textButton.textContent=textMarked?'✓ Done':'Mark done';textButton.title=textMarked?'Mark this day not done':'Mark the entire day done';textButton.setAttribute('aria-label',textButton.title);textButton.setAttribute('aria-pressed',String(textMarked));textButton.disabled=progressBusy||!readable||!byDate.has(textDate);
   $('text-save-note').textContent=!readable?'Checkmarks cannot be saved right now.':textMarked?'Saved on this browser. Tap Day done to undo.':'Marks the whole day. Reading does not mark it automatically.';
   for(const id of ['progress-error','dialog-error','text-progress-error']){$(id).textContent=progressProblem;$(id).hidden=!progressProblem;}
  }

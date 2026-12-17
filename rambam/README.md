@@ -238,14 +238,14 @@ Manual scrolling cancels a pending automatic move. A missing paragraph number
 is explained explicitly; switching back can restore the original Hebrew place.
 Different source divisions retain their existing visible notice.
 
-**Save bookmark** stores the paragraph at the top of the reading area. A small
+**Bookmark → Save this place** stores the paragraph at the top of the reading area. A small
 bookmark symbol beside its number and the status message identify it. No yellow
 background or persistent paragraph/page coloring is applied. **Continue reading** on
 the calendar returns to its actual date, assigned chapter, language and paragraph
 after a refresh or break, including earlier Cycle 46 dates. The bookmarked day’s
 Read text button also becomes Continue reading, so a refresh into its open
 details can resume directly. One current bookmark
-is kept per browser; an explicit Save bookmark replaces it. No bookmark is saved
+is kept per browser; Save this place replaces it. No bookmark is saved
 on scrolling, reading, language changes or Done. Bookmarks never complete a day.
 
 `cjRambamBookmarkV1` is separate from progress and shared links:
@@ -280,3 +280,33 @@ directions, verifies reduced-motion behavior and a transparent bookmark marker,
 and checks refresh recovery of reader/day popups, chapter, paragraph, font,
 translation, expanded notes, day scroll, main view and options. It also checks
 explicit new-date navigation, portal reloads and an unchanged manual bookmark.
+
+## Compact reading controls and bookmark removal
+
+The reader uses one row for Show/Hide English, part selection, A− and A+, and
+one row for Previous, Next, Bookmark and Mark done. Keep all touch targets at
+least 44px high and fit 320px to 393px without horizontal overflow. The date
+bar uses a shorter weekday and smaller type; the chapter heading omits the
+redundant Mishneh Torah prefix and uses smaller text. The reading body keeps
+its normal font controls. Persistent help/status text stays in the reading
+flow or accessible helper, not a fixed footer. The part selector shows Part N
+of M; the chapter heading and source links retain the full chapter context.
+
+Bookmark opens a small action menu with Save this place and Remove bookmark.
+Show the saved date/reference/paragraph inside the menu for review. The menu
+supports keyboard arrows, Home/End, Escape, outside dismissal and focus return.
+It closes on reader close/reload rather than restoring a pending command.
+
+Remove bookmark deletes only `cjRambamBookmarkV1`. Clear the paragraph marker,
+calendar Continue reading shortcut and saved-day button label after a successful
+remove. Do not alter Done marks, the current reading, translation/font/part,
+or automatic per-tab refresh recovery. Failed removes retain the stored record
+and show an error in the open menu. Compare the raw bookmark with the snapshot
+shown when the menu opened; if another tab changed it, require reopening the
+menu to review the new bookmark before removing it. Cross-tab storage events
+clear other tabs' markers without moving their reading.
+
+`rambam-compact-reader-test.mjs` measures both rows and the reading area at six
+viewport sizes, checks menu fit, keyboard dismissal/removal, marker/shortcut
+clearing, persistence after refresh, failed remove, stale menu protection and
+unchanged progress/automatic recovery.
