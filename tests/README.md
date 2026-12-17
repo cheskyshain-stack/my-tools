@@ -33,8 +33,13 @@ examples, 15,866 source segments, source copyright/license credits, separate
 notes, four missing parts and source numbering/division gaps. Browser checks
 cover language persistence, retained chapter, independent retry and hash errors,
 late replies after closing/switching, six viewport sizes, original-date progress,
-bilingual alignment notices and touch iframe use. Independent Python fixtures
-verify nested source footnotes, preserved labels, entities and malformed notes. Also run
+measured side-by-side paragraph alignment and Hebrew/English column order,
+independent columns for different source divisions, and touch iframe use. Independent Python fixtures
+verify nested source footnotes, preserved labels, entities and malformed notes.
+The bookmark suite checks paragraph retention across delayed language switches,
+text-size changes, explicit save, refresh/resize resume, chapter and actual-date
+restoration, no automatic completion, failed writes, cross-tab preservation,
+malformed records and explicit missing-paragraph behavior. Also run
 `node home-directory-test.mjs` after changing the portal catalog.
 
 ## Care Log

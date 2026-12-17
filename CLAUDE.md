@@ -249,6 +249,15 @@ outline uses Hyamson (public domain) and Order of Prayer uses the explicit
 English community translation (CC0). Identify source gaps and differing paragraph
 divisions; never mix translations or introduce machine rewriting silently.
 Keep source notes collapsed and retain paragraph selection when switching.
+Both uses side-by-side paragraph rows, English left and Hebrew right, even on
+phones, with normal text-size controls. Different source divisions use independent
+columns and a visible explanation, never false paragraph pairing. Language and
+font-size changes retain the visible source paragraph, including delayed English
+loads. Save bookmark explicitly stores one current reading place in the separate
+cjRambamBookmarkV1 record; Continue reading restores the actual date/chapter,
+language and paragraph after refresh. No automatic bookmarking or completion.
+Validate records and loaded targets, preserve failed/unreadable stored data,
+and keep cross-tab bookmark updates from moving the active reader.
 Read rambam/README.md, texts/LICENSE.md and english/LICENSE.md before source updates.
 Test standalone, mobile, printing, .ics and navigation with
 `npm run test:rambam` and `node home-directory-test.mjs` from `tests/`.

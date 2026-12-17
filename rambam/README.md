@@ -178,9 +178,12 @@ of PDF/source footers. Do not add an All apps/home entry point.
 
 The reader has Hebrew, English and Both buttons. The language choice is kept
 separately in `cjRambamReadingLanguageV1`; it never alters learning progress or
-chapter selection. Both stacks matching paragraphs on phones. Where source
-editions have different paragraph divisions, it shows each complete part in
-sequence and explains the difference instead of claiming a one-to-one match.
+chapter selection. Both shows matching paragraphs side by side, English on the
+left and Hebrew on the right, including on phones. Paired rows start together,
+with an 8px phone gap and 12px on wider screens. Font controls keep their normal
+16px to 28px range; the text is never shrunk to fit the columns. Where source
+editions have different paragraph divisions, it shows two independent complete
+columns and explains the difference instead of claiming a one-to-one match.
 Text-size controls apply to both languages. Translator notes are collapsed by
 default, keeping their original bracketed marker labels and full wording.
 
@@ -202,7 +205,7 @@ Never use a Portuguese version merely because Sefaria lists it under `en`.
 Current English gaps: Torah Study 7:8 and Order of Prayer 2:30 are empty source
 slots; Order of Prayer 3, 4 and 5 and the Haggadah supplement have no translation
 in these editions. Identify missing text explicitly. Order of Prayer 2 has
-33 English slots and 37 Hebrew slots, so Both shows the two full texts separately.
+33 English slots and 37 Hebrew slots, so Both shows independent columns.
 No automatic translation, simplified rewrite or silent edition fallback is used.
 Only HTML formatting, footnote placement and long dash punctuation are adapted;
 wording and source paragraph numbers are preserved. `english/LICENSE.md` gives
@@ -214,3 +217,31 @@ alignment, notes, actual-date progress, retries, late replies and mobile iframe
 use. Parser fixtures check nested notes, marker labels, entities and line breaks.
 An independent import check counted the letters and digits from all 15,866 raw
 source segments, including their 30,392 notes, against the extracted text.
+
+## Reading position and bookmark
+
+Switching Hebrew, English or Both keeps the current paragraph, including when
+English must finish loading first. Font-size changes keep that paragraph too.
+The anchor records a source reference, paragraph number, language column and
+relative position within the paragraph, rather than a raw scroll distance.
+Manual scrolling cancels a pending automatic move. A missing paragraph number
+is explained explicitly; switching back can restore the original Hebrew place.
+Different source divisions retain their existing visible notice.
+
+**Save bookmark** stores the paragraph at the top of the reading area. A subtle
+gold highlight and the status message show its number. **Continue reading** on
+the calendar returns to its actual date, assigned chapter, language and paragraph
+after a refresh or break, including earlier Cycle 46 dates. The bookmarked day’s
+Read text button also becomes Continue reading, so a refresh into its open
+details can resume directly. One current bookmark
+is kept per browser; an explicit Save bookmark replaces it. No bookmark is saved
+on scrolling, reading, language changes or Done. Bookmarks never complete a day.
+
+`cjRambamBookmarkV1` is separate from progress and shared links:
+`{version:1,date,ref,paragraph,language,column,fraction}`. Validate known dates
+and assigned references, language choices, integer paragraph and finite fraction
+before writing or using a record. Recheck the paragraph in the hash-verified
+payload before moving to it. Preserve malformed records on browsing, and show
+failed writes without replacing the old bookmark. Cross-tab changes update the
+resume shortcut and highlight without moving the active reading. Bookmarks are
+local to this browser; progress backups retain their existing checkmark schema.

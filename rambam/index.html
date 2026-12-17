@@ -314,8 +314,16 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
 #english-credit{font-size:.68rem;color:#5b6776;line-height:1.7;margin:24px 0 0}
 #english-loading,#english-failure,.text-alignment-note{font:400 .75rem/1.6 var(--cj-body);direction:ltr;text-align:left}
 .text-english{direction:ltr;text-align:left;font-family:var(--cj-body);line-height:1.7}
-.bilingual-paragraph{margin:0 0 1.6em;border-bottom:1px solid #eeeae1}
-.bilingual-paragraph .text-english{margin-top:.7em}
+.bilingual-paragraph,.bilingual-columns,.bilingual-headings{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"english hebrew";gap:12px;direction:ltr;align-items:start}
+.bilingual-paragraph{margin:0 0 1em;padding-bottom:1em;border-bottom:1px solid #eeeae1}
+.bilingual-paragraph>.text-paragraph,.hebrew-column{grid-area:hebrew;min-width:0}
+.bilingual-paragraph>.english-unit,.english-column{grid-area:english;min-width:0}
+.bilingual-paragraph .text-paragraph{margin:0}
+.bilingual-paragraph .text-notes{margin:8px 0 0}
+.bilingual-headings{font:700 .7rem/1.5 var(--cj-body);color:#657080;margin-bottom:12px}
+.bilingual-headings .hebrew-label{grid-area:hebrew;text-align:right}
+.bilingual-headings .english-label{grid-area:english;text-align:left}
+@media(max-width:450px){.bilingual-paragraph,.bilingual-columns,.bilingual-headings{gap:8px}}
 .text-notes{direction:ltr;text-align:left;font:400 .78em/1.6 var(--cj-body);margin:-.4em 0 1.4em}
 .text-notes summary{font-size:.9em;padding:4px 0}
 .text-notes ol{padding-inline-start:22px}
@@ -325,6 +333,13 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
 .text-bottom .mark-done{margin-top:8px;min-height:44px;font-size:.82rem}
 .text-bottom .save-note{margin:4px 0 0;font-size:.65rem}
 .text-bottom .error{margin:4px 0 0}
+.text-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.text-actions .mark-done{margin-top:0}
+#save-bookmark{min-height:44px;font-size:.78rem}
+#bookmark-status{font-size:.68rem;line-height:1.5;margin:5px 0 0;color:#596476}
+#resume-bookmark{width:100%;max-width:860px;margin:0 auto 9px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;background:#f4f1e7;text-align:left}
+#bookmark-description{font-size:.7rem;font-weight:400;overflow-wrap:anywhere}
+.reading-bookmarked{background:#fff6d8;outline:1px solid #d8bd71;outline-offset:2px;border-radius:3px}
 @media(max-width:450px){#text-scroll{padding:12px 14px}.text-tools{padding:6px 10px}.text-tools label{font-size:0}.text-tools select{font-size:.72rem}}
 @media print{#text-dialog{display:none!important}}
 @media(max-width:450px){.page{padding-left:3px;padding-right:3px}.one-month{padding-left:1px;padding-right:1px}}
@@ -345,6 +360,7 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
    <div class="views" role="group" aria-label="Calendar view"><button type="button" id="grid-view" aria-pressed="true">Month</button><button type="button" id="year-view" aria-pressed="false">Year</button><button type="button" id="list-view" aria-pressed="false">List</button></div>
    <button id="today" type="button">Today</button>
   </div>
+  <button id="resume-bookmark" type="button" hidden><span>Continue reading</span><span id="bookmark-description"></span></button>
   <section class="reader" id="calendar-reader" aria-labelledby="month-title">
    <div class="reader-chrome" id="reader-chrome">
     <div class="month-nav"><button class="arrow" id="previous-month" type="button" aria-label="Previous month">‹</button><div class="reader-heading"><h2 id="month-title"></h2><p id="hebrew-months" lang="he" dir="rtl"></p></div><button class="arrow" id="next-month" type="button" aria-label="Next month">›</button></div>
@@ -398,7 +414,7 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
   <p id="text-credit" hidden><a id="text-source" target="_blank" rel="noopener">Read on Sefaria</a> · <span id="text-edition"></span> · <a id="text-license" target="_blank" rel="noopener">License</a><br>Hebrew text via Sefaria. Source wording and paragraph numbers preserved; formatting simplified.</p>
   <p id="english-credit" hidden><a id="english-source" target="_blank" rel="noopener">English on Sefaria</a> · <a id="english-license" target="_blank" rel="noopener">License</a><br><span id="english-attribution"></span></p>
  </div>
- <div class="text-bottom"><nav class="daily-nav" aria-label="Reading parts"><button id="text-previous" type="button" disabled>‹ Previous part</button><button id="text-next" type="button" disabled>Next part ›</button></nav><button id="text-mark-done" type="button" class="mark-done" aria-pressed="false">Mark day done</button><p id="text-save-note" class="save-note"></p><p id="text-progress-error" class="error" role="alert" hidden></p></div>
+ <div class="text-bottom"><nav class="daily-nav" aria-label="Reading parts"><button id="text-previous" type="button" disabled>‹ Previous part</button><button id="text-next" type="button" disabled>Next part ›</button></nav><div class="text-actions"><button id="save-bookmark" type="button" title="Save the paragraph at the top of the reading area" disabled>Save bookmark</button><button id="text-mark-done" type="button" class="mark-done" aria-pressed="false">Mark day done</button></div><p id="bookmark-status" role="status" hidden></p><p id="text-save-note" class="save-note"></p><p id="text-progress-error" class="error" role="alert" hidden></p></div>
 </dialog>
 <dialog id="restore-dialog" aria-labelledby="restore-title">
  <div class="restore-body"><h2 id="restore-title">Restore progress?</h2><p id="restore-description"></p><p>Your existing checkmarks will be kept. The backup adds completed days; it does not clear any days.</p><p class="error" id="restore-error" role="alert" hidden></p><div class="restore-buttons"><button id="cancel-restore" type="button" autofocus>Cancel</button><button id="confirm-restore" type="button">Add saved progress</button></div></div>
@@ -4346,6 +4362,8 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
  let textDate='',textGeneration=0,textPayload=null,textPart=0,textSize=20;
  const englishCache=new Map(),englishPending=new Map(),READING_LANGUAGE_KEY='cjRambamReadingLanguageV1';
  let textLanguage='he',englishPayload=null,englishGeneration=0,englishBusy=false,englishFailed=false;
+ const BOOKMARK_KEY='cjRambamBookmarkV1';
+ let readingBookmark=null,pendingReadingPosition=null,readerResumeBookmark=null,readingColumn='he',positionFrame=0;
  try{const savedLanguage=localStorage.getItem(READING_LANGUAGE_KEY);if(['he','en','both'].includes(savedLanguage))textLanguage=savedLanguage;}catch{}
  const sefariaUrl=(ref,version,language='he')=>'https://www.sefaria.org/'+encodeURIComponent(ref.replaceAll(' ','_'))+'?lang='+language+(version?'&v'+language+'='+encodeURIComponent(version.replaceAll(' ','_')):'');
  async function dailyEnglish(date){
@@ -4389,13 +4407,13 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
   try{return await task;}finally{textPending.delete(key);}
  }
  function hebrewParagraph(s){
-  const p=node('p',undefined,'text-paragraph');p.dataset.number=s.n;p.lang='he';p.dir='rtl';
+  const p=node('p',undefined,'text-paragraph');p.dataset.number=s.n;p.dataset.readingLanguage='he';p.lang='he';p.dir='rtl';
   if(s.text)p.append(node('span',s.label,'text-number'),document.createTextNode(s.text));
   else{p.classList.add('text-gap');p.dir='ltr';p.lang='en';p.textContent='Source numbering note: Sefaria has no separate text at paragraph '+s.label+' in this edition. Original numbering is kept.';}
   return p;
  }
  function englishParagraph(s){
-  const section=node('div',undefined,'english-unit');section.lang='en';section.dir='ltr';
+  const section=node('div',undefined,'english-unit');section.dataset.number=s.n;section.dataset.readingLanguage='en';section.lang='en';section.dir='ltr';
   const p=node('p',undefined,'text-paragraph text-english');p.dataset.number=s.n;
   if(s.text)p.append(node('span',s.n+'.','text-number'),document.createTextNode(s.text));
   else{p.classList.add('text-gap');p.textContent='English translation is not available at paragraph '+s.n+' in this edition.';}
@@ -4404,9 +4422,65 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
   return section;
  }
  function refreshLanguageButtons(){for(const mode of ['he','en','both'])$('language-'+mode).setAttribute('aria-pressed',String(textLanguage===mode));}
+ function validBookmark(value){
+  if(!value||value.version!==1||!byDate.has(value.date)||typeof value.ref!=='string'||!value.ref.startsWith('Mishneh Torah, ')||value.ref.length>250||!Number.isInteger(value.paragraph)||value.paragraph<1||value.paragraph>1000||!['he','en','both'].includes(value.language)||!['he','en'].includes(value.column)||!Number.isFinite(value.fraction)||value.fraction<0||value.fraction>.95)throw new Error('Invalid reading bookmark');
+  const entry=byDate.get(value.date),file=JSON.parse($('english-catalog').textContent).files[entry.equivalentPdfDate||value.date];if(!file?.refs.includes(value.ref))throw new Error('Unknown bookmarked chapter');
+  return {version:1,date:value.date,ref:value.ref,paragraph:value.paragraph,language:value.language,column:value.column,fraction:value.fraction};
+ }
+ function bookmarkMessage(message){$('bookmark-status').textContent=message;$('bookmark-status').hidden=!message;}
+ function loadBookmark(){
+  try{const raw=localStorage.getItem(BOOKMARK_KEY);readingBookmark=raw===null?null:validBookmark(JSON.parse(raw));}
+  catch{readingBookmark=null;}
+  $('resume-bookmark').hidden=!readingBookmark;updateReadButton();
+  if(readingBookmark)$('bookmark-description').textContent=dayFormat.format(asDate(readingBookmark.date))+' · '+readingBookmark.ref.replace('Mishneh Torah, ','')+' · Paragraph '+readingBookmark.paragraph;
+  highlightBookmark();
+ }
+ function updateReadButton(){$('read-text').textContent=readingBookmark?.date===selected?'Continue reading':'Read text';}
+ function readingTargets(){return [...$('text-segments').querySelectorAll('[data-reading-language]')].filter(e=>e.getClientRects().length);}
+ function captureReadingPosition(){
+  if(!textPayload||!textDialog.open)return null;
+  const bounds=$('text-scroll').getBoundingClientRect(),line=bounds.top+8,preferred=textLanguage==='both'?readingColumn:textLanguage;
+  const targets=readingTargets().map(element=>({element,rect:element.getBoundingClientRect()}));
+  const covers=targets.filter(t=>t.rect.top<=line&&t.rect.bottom>line),visible=targets.filter(t=>t.rect.bottom>line&&t.rect.top<bounds.bottom);
+  const target=covers.find(t=>t.element.dataset.readingLanguage===preferred)||covers[0]||visible.find(t=>t.element.dataset.readingLanguage===preferred)||visible[0]||targets.at(-1);
+  if(!target)return null;
+  return {version:1,date:textDate,ref:textPayload.units[textPart].ref,paragraph:Number(target.element.dataset.number),language:textLanguage,column:target.element.dataset.readingLanguage,fraction:Math.max(0,Math.min(.95,(line-target.rect.top)/Math.max(1,target.rect.height)))};
+ }
+ function positionTarget(position){
+  const language=textLanguage==='both'?position.column:textLanguage;
+  return readingTargets().find(e=>Number(e.dataset.number)===position.paragraph&&e.dataset.readingLanguage===language);
+ }
+ function highlightBookmark(){
+  $('text-segments').querySelectorAll('.reading-bookmarked').forEach(e=>e.classList.remove('reading-bookmarked'));
+  if(!readingBookmark||readingBookmark.date!==textDate||!textPayload||readingBookmark.ref!==textPayload.units[textPart].ref)return;
+  const target=positionTarget(readingBookmark);if(target)(target.closest('.bilingual-paragraph')||target).classList.add('reading-bookmarked');
+ }
+ function queueReadingPosition(){
+  cancelAnimationFrame(positionFrame);if(!pendingReadingPosition)return;
+  positionFrame=requestAnimationFrame(()=>{
+   const position=pendingReadingPosition;if(!position||!textDialog.open||!textPayload)return;
+   if(position.date!==textDate||position.ref!==textPayload.units[textPart].ref){pendingReadingPosition=null;return;}
+   if(textLanguage!=='he'&&!englishPayload)return;
+   const target=positionTarget(position);
+   if(!target){bookmarkMessage('Paragraph '+position.paragraph+' is not available in this edition. Try Hebrew or Both.');return;}
+   const scroll=$('text-scroll'),rect=target.getBoundingClientRect();scroll.scrollTop+=rect.top-(scroll.getBoundingClientRect().top+8)+rect.height*position.fraction;
+   pendingReadingPosition=null;highlightBookmark();
+   if(position.resume)bookmarkMessage('Resumed at paragraph '+position.paragraph+'. Bookmark saved on this browser.');
+  });
+ }
+ for(const type of ['wheel','pointerdown','keydown'])$('text-scroll').addEventListener(type,event=>{if(type==='keydown'&&!['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(event.key))return;pendingReadingPosition=null;cancelAnimationFrame(positionFrame);},{passive:true});
+ $('save-bookmark').addEventListener('click',()=>{
+  const position=captureReadingPosition();if(!position){bookmarkMessage('Open a paragraph before saving a bookmark.');return;}
+  try{const saved=validBookmark(position);localStorage.setItem(BOOKMARK_KEY,JSON.stringify(saved));readingBookmark=saved;loadBookmark();bookmarkMessage('Bookmark saved on this browser: paragraph '+saved.paragraph+'.');}
+  catch{bookmarkMessage('Bookmark was not saved. Your existing bookmark has been kept.');}
+ });
+ $('resume-bookmark').addEventListener('click',()=>{loadBookmark();if(!readingBookmark)return;const saved={...readingBookmark};selectDate(saved.date,{open:true});openReading(saved);});
+ window.addEventListener('storage',event=>{if(event.key===BOOKMARK_KEY||event.key===null)loadBookmark();});
+ function bilingualHeadings(){const headings=node('div',undefined,'bilingual-headings'),he=node('span','עברית','hebrew-label'),en=node('span','English','english-label');he.lang='he';he.dir='rtl';en.lang='en';en.dir='ltr';headings.append(he,en);return headings;}
  function renderTextPart({resetScroll=true}={}){
   if(!textPayload)return;
   const top=$('text-scroll').scrollTop,part=textPayload.units[textPart],translated=englishPayload?.units[textPart],wantEnglish=textLanguage!=='he';
+  if(pendingReadingPosition&&(pendingReadingPosition.date!==textDate||pendingReadingPosition.ref!==part.ref))pendingReadingPosition=null;
   $('text-content').lang=textLanguage==='en'?'en':textLanguage==='he'?'he':'mul';$('text-content').dir=textLanguage==='en'?'ltr':'rtl';
   $('text-heading').textContent=textLanguage==='en'?part.ref.replace('Mishneh Torah, ',''):part.heRef;
   const pieces=[];
@@ -4414,11 +4488,12 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
   else if(textLanguage==='en'){
    if(translated)pieces.push(...translated.segments.map(englishParagraph));
   }else if(translated&&translated.segments.length===part.segments.length&&translated.segments.every((s,i)=>s.n===part.segments[i].n)){
-   pieces.push(...part.segments.map((s,i)=>{const pair=node('section',undefined,'bilingual-paragraph');pair.append(hebrewParagraph(s),englishParagraph(translated.segments[i]));return pair;}));
+   pieces.push(bilingualHeadings(),...part.segments.map((s,i)=>{const pair=node('section',undefined,'bilingual-paragraph');pair.append(hebrewParagraph(s),englishParagraph(translated.segments[i]));return pair;}));
   }else{
-   if(translated&&translated.segments.length){const note=node('p','These editions divide some paragraphs differently. Both texts are shown in full below, with their original numbers.','text-alignment-note');note.lang='en';note.dir='ltr';pieces.push(note);}
-   pieces.push(...part.segments.map(hebrewParagraph));
-   if(translated?.segments.length)pieces.push(node('h4','English translation','text-english'),...translated.segments.map(englishParagraph));
+   if(translated?.segments.length){
+    const note=node('p','These editions divide some paragraphs differently. Each column keeps its own original numbering.','text-alignment-note');note.lang='en';note.dir='ltr';
+    const columns=node('div',undefined,'bilingual-columns'),he=node('section',undefined,'hebrew-column'),en=node('section',undefined,'english-column');he.lang='he';he.dir='rtl';en.lang='en';en.dir='ltr';he.append(...part.segments.map(hebrewParagraph));en.append(...translated.segments.map(englishParagraph));columns.append(he,en);pieces.push(note,bilingualHeadings(),columns);
+   }else pieces.push(...part.segments.map(hebrewParagraph));
   }
   if(wantEnglish&&translated&&!translated.segments.some(s=>s.text)){const missing=node('p','An English translation of this part is not available in the selected Sefaria edition. You can still read the Hebrew.','text-gap');missing.lang='en';missing.dir='ltr';pieces.push(missing);}
   $('text-segments').replaceChildren(...pieces);
@@ -4432,6 +4507,7 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
   $('text-credit').hidden=textLanguage==='en';$('english-credit').hidden=!wantEnglish||!translated;
   if(translated){$('english-source').href=sefariaUrl(part.ref,translated.versionTitle,'en');$('english-attribution').textContent=translated.credit;$('english-license').textContent=translated.license.replaceAll('-',' ');$('english-license').href=translated.license==='CC-BY-NC'?'https://creativecommons.org/licenses/by-nc/':'https://creativecommons.org/publicdomain/zero/1.0/';if(translated.license==='Public Domain')$('english-license').href='https://creativecommons.org/publicdomain/mark/1.0/';}
   $('text-scroll').scrollTop=resetScroll?0:top;
+  $('save-bookmark').disabled=textLanguage==='en'&&!englishPayload;highlightBookmark();queueReadingPosition();
  }
  async function loadEnglish(){
   if(!textPayload||englishBusy||englishPayload)return;
@@ -4447,8 +4523,9 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
  function resizeText(){
   $('text-content').style.setProperty('--reading-font',textSize+'px');$('text-smaller').disabled=textSize<=16;$('text-larger').disabled=textSize>=28;
  }
- async function loadText(){
+ async function loadText(resume=null){
   const generation=++textGeneration,date=textDate; textPayload=null;textPart=0;++englishGeneration;englishPayload=null;englishBusy=false;englishFailed=false;
+  pendingReadingPosition=null;cancelAnimationFrame(positionFrame);$('save-bookmark').disabled=true;bookmarkMessage('');
   $('english-loading').hidden=true;$('english-failure').hidden=true;$('english-credit').hidden=true;refreshLanguageButtons();
   $('text-loading').hidden=false;$('text-failure').hidden=true;$('text-content').hidden=true;$('text-credit').hidden=true;
   $('text-part').replaceChildren(node('option','Loading…'));$('text-part').disabled=true;$('text-previous').disabled=true;$('text-next').disabled=true;
@@ -4456,7 +4533,9 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
   try{
    const payload=await dailyText(date);
    if(generation!==textGeneration||!textDialog.open||textDate!==date)return;
-   textPayload=payload;$('text-part').replaceChildren(...payload.units.map((p,i)=>{const o=node('option','Part '+(i+1)+' of '+payload.units.length+' · '+p.heRef);o.value=String(i);return o;}));$('text-part').disabled=false;
+   textPayload=payload;
+   if(resume?.version===1){const index=payload.units.findIndex(p=>p.ref===resume.ref);if(index>=0){textPart=index;pendingReadingPosition={...resume,resume:true};}else bookmarkMessage('The bookmarked chapter is not available in this reading. Your bookmark has been kept.');}
+   $('text-part').replaceChildren(...payload.units.map((p,i)=>{const o=node('option','Part '+(i+1)+' of '+payload.units.length+' · '+p.heRef);o.value=String(i);return o;}));$('text-part').disabled=false;
    renderTextPart();$('text-content').hidden=false;if(textLanguage!=='he')loadEnglish();
   }catch{
    if(generation!==textGeneration||!textDialog.open||textDate!==date)return;
@@ -4465,13 +4544,14 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
    $('text-fallback').replaceChildren(...refs.map(ref=>{const a=node('a','Read on Sefaria: '+ref);a.href=sefariaUrl(ref);a.target='_blank';a.rel='noopener';return a;}));
   }finally{if(generation===textGeneration){$('text-loading').hidden=true;$('text-scroll').removeAttribute('aria-busy');}}
  }
- $('read-text').addEventListener('click',()=>{textDate=selected;const e=byDate.get(textDate),hebrew=node('bdi',e.hebrew+' '+e.hebrewYear);hebrew.dir='rtl';hebrew.lang='he';$('text-date').replaceChildren(node('span',dayFormat.format(asDate(textDate))),node('span',' · '),hebrew);textDialog.showModal();resizeText();renderProgress();loadText();});
- $('text-retry').addEventListener('click',loadText);
+ function openReading(resume=null){readerResumeBookmark=resume;textDate=selected;if(resume){textLanguage=resume.language;readingColumn=resume.column;}const e=byDate.get(textDate),hebrew=node('bdi',e.hebrew+' '+e.hebrewYear);hebrew.dir='rtl';hebrew.lang='he';$('text-date').replaceChildren(node('span',dayFormat.format(asDate(textDate))),node('span',' · '),hebrew);if(!textDialog.open)textDialog.showModal();resizeText();renderProgress();loadText(resume);}
+ $('read-text').addEventListener('click',()=>openReading(readingBookmark?.date===selected?{...readingBookmark}:null));
+ $('text-retry').addEventListener('click',()=>loadText(readerResumeBookmark));
  $('english-retry').addEventListener('click',loadEnglish);
- for(const mode of ['he','en','both'])$('language-'+mode).addEventListener('click',()=>{textLanguage=mode;try{localStorage.setItem(READING_LANGUAGE_KEY,mode);}catch{}refreshLanguageButtons();renderTextPart();if(mode!=='he')loadEnglish();});
+ for(const mode of ['he','en','both'])$('language-'+mode).addEventListener('click',()=>{pendingReadingPosition=pendingReadingPosition||captureReadingPosition();if(mode!=='both')readingColumn=mode;textLanguage=mode;try{localStorage.setItem(READING_LANGUAGE_KEY,mode);}catch{}refreshLanguageButtons();renderTextPart({resetScroll:false});if(mode!=='he')loadEnglish();});
  $('text-part').addEventListener('change',()=>{const index=Number($('text-part').value);if(textPayload&&Number.isInteger(index)&&index>=0&&index<textPayload.units.length){textPart=index;renderTextPart();}});
  for(const[id,step]of [['text-previous',-1],['text-next',1]])$(id).addEventListener('click',()=>{if(textPayload&&textPart+step>=0&&textPart+step<textPayload.units.length){textPart+=step;renderTextPart();}});
- for(const[id,step]of [['text-smaller',-2],['text-larger',2]])$(id).addEventListener('click',()=>{textSize=Math.max(16,Math.min(28,textSize+step));resizeText();});
+ for(const[id,step]of [['text-smaller',-2],['text-larger',2]])$(id).addEventListener('click',()=>{pendingReadingPosition=pendingReadingPosition||captureReadingPosition();textSize=Math.max(16,Math.min(28,textSize+step));resizeText();queueReadingPosition();});
  function closeText(){++textGeneration;textDialog.close();}
  $('close-text').addEventListener('click',closeText);
  textDialog.addEventListener('cancel',event=>{event.preventDefault();closeText();});
@@ -4480,7 +4560,7 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
  textDialog.addEventListener('pointerdown',event=>{textBackdropDown=event.isPrimary&&event.target===textDialog&&outsideText(event);});
  textDialog.addEventListener('pointercancel',()=>{textBackdropDown=false;});
  textDialog.addEventListener('click',event=>{const dismiss=textBackdropDown&&event.target===textDialog&&outsideText(event);textBackdropDown=false;if(dismiss){event.preventDefault();event.stopPropagation();closeText();}});
- textDialog.addEventListener('close',()=>{++textGeneration;++englishGeneration;textBackdropDown=false;if(dialog.open)$('read-text').focus({preventScroll:true});});
+ textDialog.addEventListener('close',()=>{++textGeneration;++englishGeneration;pendingReadingPosition=null;cancelAnimationFrame(positionFrame);textBackdropDown=false;if(dialog.open)$('read-text').focus({preventScroll:true});});
  function remember(){try{localStorage.setItem(VIEW_KEY,JSON.stringify({version:1,view,date:selected,month:months[monthIndex]}));}catch{}}
  function writeUrl(){const url=new URL(location.href);url.searchParams.set('date',selected);url.searchParams.delete('detail');if(dialog.open)url.searchParams.set('detail','1');try{history.replaceState(null,'',url);}catch{}}
  function validateProgress(value){
@@ -4546,7 +4626,7 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
   $('confirm-restore').disabled=false;
  });
  function renderLesson(){
-  const e=byDate.get(selected);$('selected-date').textContent=dayFormat.format(asDate(selected));$('lesson-label').textContent=selected===todayKey()?"Today’s learning":'Daily learning';
+  updateReadButton();const e=byDate.get(selected);$('selected-date').textContent=dayFormat.format(asDate(selected));$('lesson-label').textContent=selected===todayKey()?"Today’s learning":'Daily learning';
   $('hebrew-date').textContent=e.hebrew+' '+e.hebrewYear;$('reading').replaceChildren(...e.reading.map(line=>readingLine(line,e,'p')));
   $('day-number').textContent='Cycle '+e.cycle+' · 3 chapters a day';$('lesson-english').textContent=e.english;
   const milestones=[];
@@ -4685,7 +4765,7 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
  window.addEventListener('popstate',()=>{const url=new URL(location.href),date=url.searchParams.get('date');if(byDate.has(date))selectDate(date,{open:url.searchParams.get('detail')==='1'});});
  function checkDay(){if(todayKey()!==observedToday){observedToday=todayKey();render();}}
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkDay();});window.addEventListener('pageshow',checkDay);setInterval(checkDay,30000);
- buildMonths();$('app').hidden=false;loadProgress();render();
+ buildMonths();$('app').hidden=false;loadProgress();loadBookmark();render();
  if(byDate.has(urlDate)&&initialUrl.searchParams.get('detail')==='1')dialog.showModal();
 })();
 </script>
