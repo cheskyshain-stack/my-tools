@@ -21,17 +21,18 @@
 <h2>What are you learning?</h2>
 <p>Choose a calendar to open its daily learning.</p>
 <nav class="choices" aria-label="Choose a learning calendar">
-<a href="/rambam/"><strong>Rambam Yomi</strong><span lang="he" dir="rtl">רמב״ם יומי</span></a>
+<a id="rambam-option" href="/rambam/"><strong>Rambam Yomi</strong><span lang="he" dir="rtl">רמב״ם יומי</span></a>
 <a href="/kitzur/"><strong>Kitzur Shulchan Aruch</strong><span lang="he" dir="rtl">קיצור שולחן ערוך</span></a>
 </nav>
 <div class="details">
-<p><b>Rambam:</b> Three chapters a day, with Hebrew and English text.</p>
+<p><b>Rambam:</b> Choose one or three chapters a day, with Hebrew and English text.</p>
 <p><b>Kitzur:</b> ArtScroll’s 2026–2027 yearly schedule, with Hebrew and Metsudah English text from Sefaria.</p>
 <p>Both have bookmarks, Done marks, calendar downloads and reading recovery after refreshing.</p>
 </div>
 <p class="note">Each calendar keeps its own progress on this browser.</p>
 </main>
 </div>
+<script>try{if(localStorage.getItem('cjRambamTrackV1')==='1')document.getElementById('rambam-option').href='/rambam/one/';}catch{}</script>
 <script src="/assets/cj-refresh.js" defer></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 {
   "name": "Rambam Yomi",
   "short_name": "Rambam Yomi",
-  "description": "Daily Rambam calendar and saved progress, three chapters a day, 2026 to 2027.",
+  "description": "Daily Rambam calendar, one or three chapters a day, with daily text and saved progress.",
   "start_url": "/rambam/",
   "scope": "/rambam/",
   "display": "standalone",

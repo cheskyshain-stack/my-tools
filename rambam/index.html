@@ -171,6 +171,12 @@ header .cj-brand{display:flex;align-items:center;justify-content:center;width:44
 header .cj-brand img{width:35px;height:35px}
 header.cj-page-header h1{color:white;font:600 1.1rem/1.2 var(--cj-display);margin:0}
 header.cj-page-header p{font:400 .72rem/1.2 Arial,sans-serif;color:#e1dfd3;margin:3px 0 0;text-align:left}
+header.cj-page-header.rambam-header{grid-template-columns:44px minmax(0,1fr) auto}
+.rambam-track{display:flex;gap:2px;padding:2px;border:1px solid #718398;border-radius:7px}
+.rambam-track a{display:flex;align-items:center;justify-content:center;min-height:44px;width:59px;padding:3px;color:#fff;text-decoration:none;text-align:center;font-size:.62rem;font-weight:700;line-height:1.2;border-radius:4px;touch-action:manipulation}
+.rambam-track a[aria-current=page]{background:#f4f1e7;color:#142b46}
+.rambam-track a:hover{background:#29435e;color:#fff}
+.rambam-track a[aria-current=page]:hover{background:#f4f1e7;color:#142b46}
 .toolbar{max-width:860px;margin:auto;padding:9px 0;display:flex;justify-content:space-between;gap:8px}
 .views{border-color:#e1dfd3;background:#f3efe4}
 .views button[aria-pressed=true]{background:#142b46}
@@ -375,9 +381,12 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
 </head>
 <body>
 <div class="page">
-<header class="cj-page-header">
+<header class="cj-page-header rambam-header">
  <a class="cj-brand" href="/learning/" aria-label="Learning calendars"><img src="/rambam/icon.png?v=1" alt=""></a>
  <div><h1>Rambam Yomi</h1><p lang="he" dir="rtl">לוח לימוד הרמב״ם היומי</p></div>
+ <!-- rambam-track-start -->
+ <nav class="rambam-track" id="rambam-track" aria-label="Daily Rambam track"><a href="/rambam/" data-track="3" aria-current="page" aria-label="Three chapters a day">3 chapters</a><a href="/rambam/one/" data-track="1" aria-label="One chapter a day">1 chapter</a></nav>
+ <!-- rambam-track-end -->
 </header>
 <main>
  <noscript><p>Enable JavaScript to browse this calendar.</p></noscript>
@@ -4344,6 +4353,9 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
  const monthFormat=new Intl.DateTimeFormat('en-US',{month:'long',year:'numeric'});
  const node=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
  let pdf,earlier,entries;
+ if((performance.getEntriesByType('navigation')[0]?.type||'navigate')==='navigate'&&!new URL(location.href).searchParams.has('date')){
+  try{if(localStorage.getItem('cjRambamTrackV1')==='1'){location.replace('/rambam/one/'+location.search+location.hash);return;}}catch{}
+ }
  try{
   pdf=JSON.parse($('schedule-data').textContent);earlier=JSON.parse($('earlier-data').textContent);
   if(pdf.entries.length!==339||earlier.entries.length!==38||pdf.cycle!==47)throw new Error('Invalid calendar');
@@ -4377,6 +4389,16 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
   result.append(document.createTextNode(line.slice(cursor)));return result;
  }
  const byDate=new Map(entries.map((e,i)=>[e.date,{...e,index:i}]));
+ // rambam-track-start
+ const rememberTrack=()=>{try{localStorage.setItem('cjRambamTrackV1',document.querySelector('#rambam-track [aria-current=page]').dataset.track);}catch{}};
+ rememberTrack();window.addEventListener('pageshow',rememberTrack);
+ $('rambam-track').addEventListener('click',event=>{
+  const link=event.target.closest('a[data-track]');if(!link)return;
+  try{localStorage.setItem('cjRambamTrackV1',link.dataset.track);}catch{}
+  if(link.hasAttribute('aria-current')&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey){event.preventDefault();return;}
+  const url=new URL(link.href);url.searchParams.set('date',selected);link.href=url.href;
+ });
+ // rambam-track-end
  const months=[...new Set(entries.map(e=>e.date.slice(0,7)))],years=[...new Set(months.map(m=>m.slice(0,4)))];
  const clamp=s=>s<entries[0].date?entries[0].date:s>entries.at(-1).date?entries.at(-1).date:s;
  const todayKey=()=>iso(new Date()),VIEW_KEY='cjRambamViewV2',PROGRESS_KEY='cjRambamProgressV1';

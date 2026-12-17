@@ -337,3 +337,19 @@ font reduction, clipping or saved state change is used to hold the calendar stea
 Resize/font changes recalculate geometry; month browsing keeps the same size.
 `learning-calendar-layout-test.mjs` checks every saved month at six viewport sizes,
 with and without bookmarks, including gray filler rows, complete labels and Year.
+
+## One-chapter option
+
+A small blue-header control switches between **3 chapters** and **1 chapter**.
+`/rambam/one/` is the one-chapter view of the same app, using the same manifest.
+It follows the independently pinned Hebcal one-chapter schedule for the same
+377 dates and copies the exact assigned source units. It does not truncate a
+three-chapter day's reading. Existing three-chapter data and saved keys remain
+unchanged. Each track has its own progress, bookmark, view, language preference
+and per-tab recovery. See `one/README.md` for source, keys and build details.
+
+`cjRambamTrackV1` remembers the selected track. The chooser and fresh bare app
+launches honor it. Legacy dated `/rambam/` links stay three-chapter links; one
+chapter links use `/rambam/one/`. Back/Forward and refresh keep the current mode.
+After changing this reader template, rebuild both one chapter and Kitzur, and run
+their suites too. The track switch is removed from Kitzur by its builder.

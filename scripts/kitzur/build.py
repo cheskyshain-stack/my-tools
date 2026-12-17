@@ -59,6 +59,9 @@ write(OUT/'schedule.json',schedule)
 for cat,folder in [(catalog,'texts'),(english,'english')]:cat['build']=sha256(encoded(cat)).hexdigest()[:16];write(OUT/folder/'index.json',cat)
 write(OUT/'sources/text-provenance.json',{'hebrewVersion':HE,'hebrewLicense':'CC-BY-NC','englishVersion':EN,'englishLicense':'CC-BY','chunks':sources,'gaps':gaps,'appendix':'Klalim is not present in the selected Sefaria text. No substitute assignment or text is supplied.'})
 html=(ROOT/'rambam/index.html').read_text()
+html=re.sub(r'[ \t]*<!-- rambam-track-start -->.*?<!-- rambam-track-end -->\n?','',html,flags=re.S)
+html=re.sub(r' // rambam-track-start.*? // rambam-track-end','',html,flags=re.S)
+html=html.replace('cj-page-header rambam-header','cj-page-header')
 for id,data in [('schedule-data',schedule),('earlier-data',{}),('text-catalog',catalog),('english-catalog',english)]:
  html=re.sub(r'(<script type="application/json" id="'+id+r'">).*?(</script>)',lambda m:m[1]+encoded(data).decode().strip()+m[2],html,flags=re.S)
 # Isolate storage, URLs, backup identity and accessible names.

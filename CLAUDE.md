@@ -293,6 +293,29 @@ Read rambam/README.md, texts/LICENSE.md and english/LICENSE.md before source upd
 Test standalone, mobile, printing, .ics and navigation with
 `npm run test:rambam` and `node home-directory-test.mjs` from `tests/`.
 
+## Rambam one-chapter track
+
+The blue Rambam header has a small 3 chapters / 1 chapter control. The same app's
+one-chapter view is `/rambam/one/`, sharing the existing manifest/PWA identity.
+Its 377 dates use the separately pinned Hebcal one-chapter calendar, never the
+first chapter of that day's three-chapter reading or a calculated date offset.
+`scripts/rambam/build-one.py` copies the exact assigned Hebrew/English units from
+existing hash-verified snapshots. Preserve paragraph numbers, notes and licenses.
+Read `rambam/one/README.md` before changing its schedule or source mapping.
+
+All one-chapter saved keys use `cjRambamOne`, with progress calendar ID
+`rambam-yomi-1` and its own Web Lock. Keep the original three-chapter records
+unchanged and reject the other track's progress backups. The global
+`cjRambamTrackV1` preference only selects the last-used track. Fresh bare launches
+and the study chooser honor it; explicit legacy dated `/rambam/` links remain
+three-chapter links. Never redirect Back/Forward or reloads to another track.
+The switch preserves the selected calendar date; each track retains its own view
+and reading state. One-chapter ICS has distinct UIDs and `/rambam/one/` URLs.
+
+Rebuild one chapter and Kitzur after changing the common Rambam template. The
+Kitzur builder strips the Rambam track markup and preference code. Run the new
+`test:rambam-one`, existing Rambam/Kitzur/learning suites and home directory test.
+
 ## Learning calendars and Kitzur
 
 `/learning/` opens separate `/rambam/` and `/kitzur/` calendars. The portal's

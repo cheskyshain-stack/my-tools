@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {BASE,launch} from './pw.mjs';
 const b=await launch(),errors=[];
 try{
- for(const [route,prefix,bookmark] of [['rambam','cjRambam',{date:'2027-01-12',ref:'Mishneh Torah, Foundations of the Torah 2',paragraph:5}],['kitzur','cjKitzur',{date:'2026-10-06',ref:'Kitzur Shulchan Arukh 2:1-4',paragraph:3}]]){
+ for(const [route,prefix,bookmark] of [['rambam','cjRambam',{date:'2027-01-12',ref:'Mishneh Torah, Foundations of the Torah 2',paragraph:5}],['kitzur','cjKitzur',{date:'2026-10-06',ref:'Kitzur Shulchan Arukh 2:1-4',paragraph:3}],['rambam/one','cjRambamOne',{date:'2027-01-08',ref:'Mishneh Torah, Nazariteship 3',paragraph:2}]]){
   const c=await b.newContext({reducedMotion:'reduce'}),p=await c.newPage();p.setDefaultTimeout(15000);p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
   const key=prefix+'BookmarkV1';
   for(const [width,height] of [[320,667],[375,667],[393,760],[412,839],[844,390],[1280,900]]){
@@ -22,5 +22,5 @@ try{
   }
   await p.setViewportSize({width:375,height:667});await p.goto(BASE+'/'+route+'/?date=2026-12-01');await p.locator('#grid-view').click();await p.waitForFunction(()=>parseFloat(document.getElementById('calendar-months').style.getPropertyValue('--calendar-grid-height'))>=432);const before=await p.locator('#calendar-reader').evaluate(e=>e.getBoundingClientRect().top),saved=JSON.stringify({version:1,...bookmark,language:'he',column:'he',fraction:0});await p.evaluate(({key,saved})=>localStorage.setItem(key,saved),{key,saved});await p.goto(BASE+'/'+route+'/?date=2026-12-01');await p.locator('#grid-view').click();await p.waitForFunction(()=>parseFloat(document.getElementById('calendar-months').style.getPropertyValue('--calendar-grid-height'))>=432);assert.equal(await p.locator('#resume-bookmark').isEnabled(),true);assert(Math.abs(await p.locator('#calendar-reader').evaluate(e=>e.getBoundingClientRect().top)-before)<1,'A bookmark does not add a large panel');assert.equal(await p.evaluate(k=>localStorage.getItem(k),key),saved);await c.close();
  }
- assert.deepEqual(errors,[]);console.log('Both calendars: compact actions always visible with/without a bookmark, all saved months stay at one height with 42 cells, blank sixth weeks are gray, complete labels fit, and phone/desktop/year layouts remain usable.');
+ assert.deepEqual(errors,[]);console.log('Learning calendars: compact actions always visible with/without a bookmark, all saved months stay at one height with 42 cells, blank sixth weeks are gray, complete labels fit, and phone/desktop/year layouts remain usable.');
 }finally{await b.close();}

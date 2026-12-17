@@ -171,6 +171,12 @@ header .cj-brand{display:flex;align-items:center;justify-content:center;width:44
 header .cj-brand img{width:35px;height:35px}
 header.cj-page-header h1{color:white;font:600 1.1rem/1.2 var(--cj-display);margin:0}
 header.cj-page-header p{font:400 .72rem/1.2 Arial,sans-serif;color:#e1dfd3;margin:3px 0 0;text-align:left}
+header.cj-page-header.kitzur-header{grid-template-columns:44px minmax(0,1fr) auto}
+.kitzur-track{display:flex;gap:2px;padding:2px;border:1px solid #718398;border-radius:7px}
+.kitzur-track a{display:flex;align-items:center;justify-content:center;min-height:44px;width:59px;padding:3px;color:#fff;text-decoration:none;text-align:center;font-size:.62rem;font-weight:700;line-height:1.2;border-radius:4px;touch-action:manipulation}
+.kitzur-track a[aria-current=page]{background:#f4f1e7;color:#142b46}
+.kitzur-track a:hover{background:#29435e;color:#fff}
+.kitzur-track a[aria-current=page]:hover{background:#f4f1e7;color:#142b46}
 .toolbar{max-width:860px;margin:auto;padding:9px 0;display:flex;justify-content:space-between;gap:8px}
 .views{border-color:#e1dfd3;background:#f3efe4}
 .views button[aria-pressed=true]{background:#142b46}
@@ -480,6 +486,7 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
   result.append(document.createTextNode(line.slice(cursor)));return result;
  }
  const byDate=new Map(entries.map((e,i)=>[e.date,{...e,index:i}]));
+
  const months=[...new Set(entries.map(e=>e.date.slice(0,7)))],years=[...new Set(months.map(m=>m.slice(0,4)))];
  const clamp=s=>s<entries[0].date?entries[0].date:s>entries.at(-1).date?entries.at(-1).date:s;
  const todayKey=()=>iso(new Date()),VIEW_KEY='cjKitzurViewV2',PROGRESS_KEY='cjKitzurProgressV1';

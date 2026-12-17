@@ -560,3 +560,13 @@ The learning suite also checks the compact toolbar with and without bookmarks.
 Every saved month must have 42 cells and six rows, identical overall/grid heights,
 gray filler rows and no clipped full labels across 320px to desktop widths. The
 calendar's screen position stays stable when a bookmark is added.
+
+## Rambam one chapter
+
+`npm run test:rambam-one` independently parses the pinned published schedule for
+all 377 dates, checks 754 daily file hashes and compares every copied Hebrew and
+English unit with its original snapshot. Browser checks cover the header switch,
+actual assignments, independent saved records, refresh/start-over, translation,
+cross-tab progress, incompatible backup rejection, ICS/share/print, six viewport
+sizes, integrity retry, remembered selection and native portal Back/Forward. The
+learning layout suite includes the one-chapter mode and checks its full date range.
