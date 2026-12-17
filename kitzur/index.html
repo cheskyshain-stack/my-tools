@@ -166,8 +166,9 @@ html:root{--cj-bg:#faf7f0;--cj-text:#142b46;--cj-line:#e1e2dc;--cj-accent:#142b4
 html:root,html:root body{background:#faf7f0;color:#142b46}
 body{font-family:var(--cj-body);}
 .page{min-height:100dvh;padding:0 max(12px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
-header.cj-page-header{grid-template-columns:35px 1fr;background:#142b46;color:white;padding:9px 12px;gap:10px;min-height:58px}
-header .cj-brand{width:35px;height:35px;border-radius:8px}
+header.cj-page-header{grid-template-columns:44px 1fr;background:#142b46;color:white;padding:9px 12px;gap:10px;min-height:58px}
+header .cj-brand{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:8px}
+header .cj-brand img{width:35px;height:35px}
 header.cj-page-header h1{color:white;font:600 1.1rem/1.2 var(--cj-display);margin:0}
 header.cj-page-header p{font:400 .72rem/1.2 Arial,sans-serif;color:#e1dfd3;margin:3px 0 0;text-align:left}
 .toolbar{max-width:860px;margin:auto;padding:9px 0;display:flex;justify-content:space-between;gap:8px}
@@ -243,8 +244,8 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
 .lesson-source{font-size:.72rem;color:#757966;margin:0 0 16px}
 .lesson-source a{color:#66582d}
 @media(max-height:460px){
- header.cj-page-header{min-height:44px;padding:3px 9px;grid-template-columns:29px 1fr}
- header .cj-brand{width:29px;height:29px}
+ header.cj-page-header{min-height:44px;padding:3px 9px;grid-template-columns:44px 1fr}
+ header .cj-brand img{width:29px;height:29px}
  header.cj-page-header p{display:none}
  .toolbar{padding:4px 0}
  .views{padding:1px}
@@ -362,7 +363,7 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
 <body>
 <div class="page">
 <header class="cj-page-header">
- <div class="cj-brand"><img src="/kitzur/icon.png?v=1" alt=""></div>
+ <a class="cj-brand" href="/learning/" aria-label="Learning calendars"><img src="/kitzur/icon.png?v=1" alt=""></a>
  <div><h1>Kitzur Shulchan Aruch</h1><p lang="he" dir="rtl">לוח לימוד קיצור שולחן ערוך</p></div>
 </header>
 <main>

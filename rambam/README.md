@@ -104,8 +104,8 @@ Outside the saved range, the notice is explicit and Today selects the nearest
 boundary.
 
 The user explicitly requested no direct access to All apps from this calendar.
-There is no portal/home link and the header icon is noninteractive. Keep this
-exception to the portal's usual clickable-brand convention.
+There is no portal/home link. The header logo links to `/learning/`, the chooser
+for Rambam and Kitzur, as the user subsequently requested.
 
 ## Progress
 

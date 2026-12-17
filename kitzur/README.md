@@ -37,7 +37,8 @@ calendar gestures, Month/Year/List and validated tab recovery are carried over.
 Independent keys: `cjKitzurProgressV1`, `cjKitzurViewV2`,
 `cjKitzurReadingLanguageV1`, `cjKitzurBookmarkV1`, and per-tab
 `cjKitzurReadingSessionV1`. Progress calendar ID: `kitzur-artscroll-5787`.
-There is no All apps/home shortcut inside either study calendar.
+The header logo in both calendars links to `/learning/`. There is no All apps/home
+shortcut inside either study calendar.
 
 Rebuild offline from pinned sources, from the repository root:
 

@@ -231,8 +231,8 @@ updates and confirmed merge backups. Failed writes and unreadable records must
 not clear progress. View/month/date persist separately in `cjRambamViewV2`.
 Keep both source datasets inlined, their reproducible scripts and hash checks.
 Hebrew dates are daytime labels; .ics exports all 377 readings as all-day dates,
-without private checkmarks. The user explicitly removed All apps and the clickable
-home/logo shortcut from this calendar; do not restore those entry points.
+without private checkmarks. The user removed All apps and the home shortcut. Their
+latest request makes the header logo link to `/learning/`, the study chooser.
 Each day's Read text opens the assigned Hebrew chapters in a separate reader,
 with part navigation, font controls and the existing whole-day Done toggle.
 Use pinned same-origin Sefaria Hebrew snapshots, verify hashes before display,
@@ -287,7 +287,8 @@ Test standalone, mobile, printing, .ics and navigation with
 `/learning/` opens separate `/rambam/` and `/kitzur/` calendars. The portal's
 Learning Calendars card keeps the original `rambam` pin ID for existing users.
 Do not merge the two studies' state or replace Rambam's saved records. There is
-still no All apps/home shortcut inside either calendar.
+still no All apps/home shortcut inside either calendar. The logo in both calendars
+links to `/learning/`, as the user requested.
 
 Kitzur follows the pinned official ArtScroll 2026–2027 schedule: 355 assignments,
 plus 30 explicit Adar I catch-up/review dates, October 5, 2026 to October 24,
