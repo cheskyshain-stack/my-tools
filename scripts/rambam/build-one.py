@@ -59,7 +59,7 @@ html=html[:start]+''' let pdf,earlier,entries;
   if(entries.some((e,i)=>e.date!==new Date(Date.parse('2026-12-01T12:00Z')+i*DAY).toISOString().slice(0,10)))throw new Error('Calendar gap');
  }catch{$('load-error').textContent='The calendar could not load. Please reload and try again.';$('load-error').hidden=false;$('options').hidden=true;return;}
 '''+html[end:]
-for key in ['ViewV2','ProgressV1','ReadingSessionV1','ReadingLanguageV1','BookmarkV1']:
+for key in ['ViewV2','ProgressV1','ReadingSessionV1','ReadingLanguageV1','BookmarkV1','AutoPlaceV1']:
  html=html.replace('cjRambam'+key,'cjRambamOne'+key)
 html=html.replace('rambam-yomi-3','rambam-yomi-1').replace('cj-rambam-progress-v1','cj-rambam-one-progress-v1')
 html=html.replace("'/rambam/texts/", "'/rambam/one/texts/").replace("'/rambam/english/", "'/rambam/one/english/")

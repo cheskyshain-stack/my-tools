@@ -1,5 +1,11 @@
 # Kitzur Shulchan Aruch Yomi
 
+The Bookmark menu includes an optional automatic bookmark for each date. The
+on/off setting `cjLearningAutoBookmarkV1` is shared across the learning readers;
+positions use `cjKitzurAutoPlaceV1:DATE`, calendar `kitzur-artscroll-5787`.
+Read text resumes that day's last part/paragraph. Manual Continue learning and
+Start over remain separate. Manual bookmarks and Done marks are not changed.
+
 Separate from `/rambam/`, reached through `/learning/`. The portal's original
 `rambam` pin identifier is retained for Learning Calendars so existing pins survive.
 The Rambam route, text and saved records remain unchanged.

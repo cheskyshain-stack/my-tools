@@ -110,6 +110,15 @@ for Rambam and Kitzur, as the user subsequently requested.
 
 ## Progress
 
+Bookmark also offers **Automatic bookmark: Off/On**. This opt-in remembers each
+date's last part, paragraph and position. Read text resumes that day's place;
+explicit Continue learning uses the manual bookmark and Start over bypasses
+automatic resume. Automatic saving never changes manual bookmarks or Done marks.
+The other readers share the setting, while this track uses separate
+`cjRambamAutoPlaceV1:DATE` records. Corrupt records and newer cross-tab places
+are retained. These browser-local places are separate from the progress backup
+and per-tab refresh recovery.
+
 `cjRambamProgressV1` stores `{version:1, calendar:"rambam-yomi-3", done:[dates]}`.
 Only explicit user actions mark/unmark a day. Browsing and time never mark it.
 Completed days have a navy check and the counter covers all 377 readings.

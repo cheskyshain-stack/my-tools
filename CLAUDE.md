@@ -292,6 +292,18 @@ writes leave reading usable and show an actual save-failure message. Font change
 must not modify bookmarks, Done marks or reading text. Rebuild the one-chapter,
 Kitzur and Chok readers after changing this logic, and run `test:learning-size`.
 
+The Bookmark menu includes an opt-in automatic bookmark, shared across the four
+readers through `cjLearningAutoBookmarkV1` (`{version:1,enabled}`). Each reader
+stores its own last place per date under `cjRambamAutoPlaceV1:YYYY-MM-DD`, with
+prefix `cjRambamOne`, `cjKitzur` or `cjChok` for the other tracks. Each record has
+version, calendar identity, savedAt and a validated bookmark-shaped position.
+Read text resumes this day's automatic place. Explicit Continue learning still
+uses the manual bookmark; Start over bypasses automatic resume. Never change
+manual bookmarks or Done marks. Save on reading movement, before closing and on
+refresh/pagehide/hide. Separate keys preserve other dates; retain corrupt records
+and newer cross-tab places without moving this reader. Turning off keeps places.
+Run `test:learning-auto`, existing reader suites and rebuild all three derivatives.
+
 Refresh recovery uses cjRambamReadingSessionV1 in per-tab sessionStorage,
 separate from manual bookmarks and Done marks. Restore open reader/day popups,
 chapter/paragraph, translation, font, expanded notes, day/main scroll, view and

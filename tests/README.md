@@ -578,6 +578,11 @@ unchanged learning records, size limits and malformed/blocked browser storage.
 
 ## Chok L’Yisrael
 
+`npm run test:learning-auto` checks the optional per-day automatic bookmark in
+both Rambam tracks, Kitzur and Chok: independent dates, reopen/refresh, manual
+bookmark and Done preservation, Start over, on/off, phone menu geometry, corrupt
+or blocked storage, and newer cross-tab places without moving the active reader.
+
 `npm run test:chok` independently checks all 377 dates against the reference
 Hebrew calendar, the published Diaspora parshiyos, exact sheet selections, daily
 hashes, Hebrew/Targum source words and licenses. Zohar excerpts must appear in the
