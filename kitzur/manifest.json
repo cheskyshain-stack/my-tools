@@ -1,0 +1,18 @@
+{
+  "name": "Kitzur Shulchan Aruch",
+  "short_name": "Kitzur",
+  "description": "ArtScroll yearly Kitzur calendar with daily Hebrew and English reading and saved progress.",
+  "start_url": "/kitzur/",
+  "scope": "/kitzur/",
+  "display": "standalone",
+  "background_color": "#faf7f0",
+  "theme_color": "#faf7f0",
+  "icons": [
+    {
+      "src": "/kitzur/icon.png?v=1",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

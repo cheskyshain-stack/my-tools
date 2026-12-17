@@ -282,6 +282,31 @@ Read rambam/README.md, texts/LICENSE.md and english/LICENSE.md before source upd
 Test standalone, mobile, printing, .ics and navigation with
 `npm run test:rambam` and `node home-directory-test.mjs` from `tests/`.
 
+## Learning calendars and Kitzur
+
+`/learning/` opens separate `/rambam/` and `/kitzur/` calendars. The portal's
+Learning Calendars card keeps the original `rambam` pin ID for existing users.
+Do not merge the two studies' state or replace Rambam's saved records. There is
+still no All apps/home shortcut inside either calendar.
+
+Kitzur follows the pinned official ArtScroll 2026–2027 schedule: 355 assignments,
+plus 30 explicit Adar I catch-up/review dates, October 5, 2026 to October 24,
+2027. No extrapolation or Hebcal leap-year substitution. Read `kitzur/README.md`
+for the documented printed Gregorian date correction and source pipeline.
+Hebrew is Torat Emet 357 (CC BY-NC); English is Rabbi Avrohom Davis / Metsudah,
+1996 (CC BY), via Sefaria. Preserve attribution, seif numbers and translator notes.
+English Siman 32 and the Klalim appendix are absent in these editions; keep the
+explicit gap messages and never generate replacement text silently.
+
+`scripts/kitzur/build.py` uses the unchanged Rambam page as a template and adapts
+its reference validation, licenses, URLs, schedule and independent saved keys.
+Regenerate Kitzur deliberately after shared reader improvements. Progress uses
+`cjKitzurProgressV1` and calendar ID `kitzur-artscroll-5787`; all view, bookmark,
+language and per-tab reading recovery keys use `cjKitzur`, never `cjRambam`.
+Review days offer earlier assigned readings and independent Done marks.
+Run `npm run test:kitzur`, `npm run test:rambam` and the home directory test after
+changing this integration. Pinned text archives allow source verification offline.
+
 ## The school calendar
 
 `school/` is the family's school calendar for 2026 to 2027, a hidden tool. It holds two

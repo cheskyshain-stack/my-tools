@@ -8,7 +8,7 @@ const expected = {
   money:['/rental-cash-flow/','https://caretrace-ownership.cheskyshain.chatgpt.site/','/finances/','/budget/','/prospr/','/market-edge/'],
   family:['/shain-family/','/birthday/','/school/','/rewards/','/care-log/','/qwikpen/'],
   work:['/hours/','/label-cropper/','/simcha-king/','/catering/'],
-  jewish:['/rambam/','/horizon/','/sunset-weather/','/torah-codes/'],
+  jewish:['/learning/','/horizon/','/sunset-weather/','/torah-codes/'],
   play:['/music/','https://suno.com/@cjaffa','/chess/','/sudoku/','/tic-tac-toe/','/dreidel/']
 };
 

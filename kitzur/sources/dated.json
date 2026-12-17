@@ -1,0 +1,3795 @@
+{
+  "schema": 1,
+  "entries": [
+    {
+      "date": "2026-10-05",
+      "hebrewDay": 24,
+      "hebrewMonth": "תשרי",
+      "hebrewYear": 5787,
+      "printedDay": "5",
+      "weekday": "M",
+      "printedHebrew": "כד תשרי",
+      "assignment": "1:1-4"
+    },
+    {
+      "date": "2026-10-06",
+      "hebrewDay": 25,
+      "hebrewMonth": "תשרי",
+      "hebrewYear": 5787,
+      "printedDay": "6",
+      "weekday": "T",
+      "printedHebrew": "כה תשרי",
+      "assignment": "1:5-2:4"
+    },
+    {
+      "date": "2026-10-07",
+      "hebrewDay": 26,
+      "hebrewMonth": "תשרי",
+      "hebrewYear": 5787,
+      "printedDay": "7",
+      "weekday": "W",
+      "printedHebrew": "כו תשרי",
+      "assignment": "2:5-3:1"
+    },
+    {
+      "date": "2026-10-08",
+      "hebrewDay": 27,
+      "hebrewMonth": "תשרי",
+      "hebrewYear": 5787,
+      "printedDay": "8",
+      "weekday": "T",
+      "printedHebrew": "כז תשרי",
+      "assignment": "3:2-End"
+    },
+    {
+      "date": "2026-10-09",
+      "hebrewDay": 28,
+      "hebrewMonth": "תשרי",
+      "hebrewYear": 5787,
+      "printedDay": "9",
+      "weekday": "F",
+      "printedHebrew": "כח תשרי",
+      "assignment": "4:1-5:1"
+    },
+    {
+      "date": "2026-10-10",
+      "hebrewDay": 29,
+      "hebrewMonth": "תשרי",
+      "hebrewYear": 5787,
+      "printedDay": "10",
+      "weekday": "SH",
+      "printedHebrew": "כט תשרי",
+      "assignment": "5:2-8"
+    },
+    {
+      "date": "2026-10-11",
+      "hebrewDay": 30,
+      "hebrewMonth": "תשרי",
+      "hebrewYear": 5787,
+      "printedDay": "11",
+      "weekday": "S",
+      "printedHebrew": "ל תשרי",
+      "assignment": "5:9-16"
+    },
+    {
+      "date": "2026-10-12",
+      "hebrewDay": 1,
+      "hebrewMonth": "חשוון",
+      "hebrewYear": 5787,
+      "printedDay": "12",
+      "weekday": "M",
+      "printedHebrew": "א חשון",
+      "assignment": "5:17-6:3"
+    },
+    {
+      "date": "2026-10-13",
+      "hebrewDay": 2,
+      "hebrewMonth": "חשוון",
+      "hebrewYear": 5787,
+      "printedDay": "13",
+      "weekday": "T",
+      "printedHebrew": "ב חשון",
+      "assignment": "6:4-9"
+    },
+    {
+      "date": "2026-10-14",
+      "hebrewDay": 3,
+      "hebrewMonth": "חשוון",
+      "hebrewYear": 5787,
+      "printedDay": "14",
+      "weekday": "W",
+      "printedHebrew": "ג חשון",
+      "assignment": "6:10-7:End"
+    },
+    {
+      "date": "2026-10-15",
+      "hebrewDay": 4,
+      "hebrewMonth": "חשוון",
+      "hebrewYear": 5787,
+      "printedDay": "15",
+      "weekday": "T",
+      "printedHebrew": "ד חשון",
+      "assignment": "8:1-5"
+    },
+    {
+      "date": "2026-10-16",
+      "hebrewDay": 5,
+      "hebrewMonth": "חשוון",
+      "hebrewYear": 5787,
+      "printedDay": "16",
+      "weekday": "F",
+      "printedHebrew": "ה חשון",
+      "assignment": "8:6-9:3"
+    },
+    {
+      "date": "2026-10-17",
+      "hebrewDay": 6,
+      "hebrewMonth": "חשוון",
+      "hebrewYear": 5787,
+      "printedDay": "17",
+      "weekday": "SH",
+      "printedHebrew": "ו חשון",
+      "assignment": "9:4-9"
+    },
+    {
+      "date": "2026-10-18",
+      "hebrewDay": 7,
+      "hebrewMonth": "חשוון",
+      "hebrewYear": 5787,
+      "printedDay": "18",
+      "weekday": "S",
+      "printedHebrew": "ז חשון",
+      "assignment": "9:10-13"
+    },
+    {
+      "date": "2026-10-19",
+      "hebrewDay": 8,
+      "hebrewMonth": "חשוון",
+      "hebrewYear": 5787,
+      "printedDay": "19",
+      "weekday": "M",
+      "printedHebrew": "ח חשון",
+      "assignment": "9:14-End"
+    },
+    {
+      "date": "2026-10-20",
+      "hebrewDay": 9,
+      "hebrewMonth": "חשוון",
+      "hebrewYear": 5787,
+      "printedDay": "20",
+      "weekday": "T",
+      "printedHebrew": "ט חשון",
+      "assignment": "10:1-3"
+    },
+    {
+      "date": "2026-10-21",
+      "hebrewDay": 10,
+      "hebrewMonth": "חשוון",
+      "hebrewYear": 5787,
+      "printedDay": "21",
+      "weekday": "W",
+      "printedHebrew": "י חשון",
+      "assignment": "10:4-12"
+    },
+    {
+      "date": "2026-10-22",
+      "hebrewDay": 11,
+      "hebrewMonth": "חשוון",
+      "hebrewYear": 5787,
+      "printedDay": "22",
+      "weekday": "T",
+      "printedHebrew": "יא חשון",
+      "assignment": "10:13-19"
+    },
+    {
+      "date": "2026-10-23",
+      "hebrewDay": 12,
+      "hebrewMonth": "חשוון",
+      "hebrewYear": 5787,
+      "printedDay": "23",
+      "weekday": "F",
+      "printedHebrew": "יב חשון",
+      "assignment": "10:20-End"
+    },
+    {
+      "date": "2026-10-24",
+      "hebrewDay": 13,
+      "hebrewMonth": "חשוון",
+      "hebrewYear": 5787,
+      "printedDay": "24",
+      "weekday": "SH",
+      "printedHebrew": "יג חשון",
+      "assignment": "11:1-11"
+    },
+    {
+      "date": "2026-10-25",
+      "hebrewDay": 14,
+      "hebrewMonth": "חשוון",
+      "hebrewYear": 5787,
+      "printedDay": "25",
+      "weekday": "S",
+      "printedHebrew": "יד חשון",
+      "assignment": "11:12-20"
+    },
+    {
+      "date": "2026-10-26",
+      "hebrewDay": 15,
+      "hebrewMonth": "חשוון",
+      "hebrewYear": 5787,
+      "printedDay": "26",
+      "weekday": "M",
+      "printedHebrew": "טו חשון",
+      "assignment": "11:21-12:4"
+    },
+    {
+      "date": "2026-10-27",
+      "hebrewDay": 16,
+      "hebrewMonth": "חשוון",
+      "hebrewYear": 5787,
+      "printedDay": "27",
+      "weekday": "T",
+      "printedHebrew": "טז חשון",
+      "assignment": "12:5-10"
+    },
+    {
+      "date": "2026-10-28",
+      "hebrewDay": 17,
+      "hebrewMonth": "חשוון",
+      "hebrewYear": 5787,
+      "printedDay": "28",
+      "weekday": "W",
+      "printedHebrew": "יז חשון",
+      "assignment": "12:11-13:1"
+    },
+    {
+      "date": "2026-10-29",
+      "hebrewDay": 18,
+      "hebrewMonth": "חשוון",
+      "hebrewYear": 5787,
+      "printedDay": "29",
+      "weekday": "T",
+      "printedHebrew": "יח חשון",
+      "assignment": "13:2-14:3"
+    },
+    {
+      "date": "2026-10-30",
+      "hebrewDay": 19,
+      "hebrewMonth": "חשוון",
+      "hebrewYear": 5787,
+      "printedDay": "30",
+      "weekday": "F",
+      "printedHebrew": "יט חשון",
+      "assignment": "14:4-End"
+    },
+    {
+      "date": "2026-10-31",
+      "hebrewDay": 20,
+      "hebrewMonth": "חשוון",
+      "hebrewYear": 5787,
+      "printedDay": "31",
+      "weekday": "SH",
+      "printedHebrew": "כ חשון",
+      "assignment": "15:1-6"
+    },
+    {
+      "date": "2026-11-01",
+      "hebrewDay": 21,
+      "hebrewMonth": "חשוון",
+      "hebrewYear": 5787,
+      "printedDay": "1",
+      "weekday": "S",
+      "printedHebrew": "כא חשון",
+      "assignment": "15:7-End"
+    },
+    {
+      "date": "2026-11-02",
+      "hebrewDay": 22,
+      "hebrewMonth": "חשוון",
+      "hebrewYear": 5787,
+      "printedDay": "2",
+      "weekday": "M",
+      "printedHebrew": "כב חשון",
+      "assignment": "16:1-End"
+    },
+    {
+      "date": "2026-11-03",
+      "hebrewDay": 23,
+      "hebrewMonth": "חשוון",
+      "hebrewYear": 5787,
+      "printedDay": "3",
+      "weekday": "T",
+      "printedHebrew": "כג חשון",
+      "assignment": "17:1-7"
+    },
+    {
+      "date": "2026-11-04",
+      "hebrewDay": 24,
+      "hebrewMonth": "חשוון",
+      "hebrewYear": 5787,
+      "printedDay": "4",
+      "weekday": "W",
+      "printedHebrew": "כד חשון",
+      "assignment": "17:8-18:2"
+    },
+    {
+      "date": "2026-11-05",
+      "hebrewDay": 25,
+      "hebrewMonth": "חשוון",
+      "hebrewYear": 5787,
+      "printedDay": "5",
+      "weekday": "T",
+      "printedHebrew": "כה חשון",
+      "assignment": "18:3-9"
+    },
+    {
+      "date": "2026-11-06",
+      "hebrewDay": 26,
+      "hebrewMonth": "חשוון",
+      "hebrewYear": 5787,
+      "printedDay": "6",
+      "weekday": "F",
+      "printedHebrew": "כו חשון",
+      "assignment": "18:10-14"
+    },
+    {
+      "date": "2026-11-07",
+      "hebrewDay": 27,
+      "hebrewMonth": "חשוון",
+      "hebrewYear": 5787,
+      "printedDay": "7",
+      "weekday": "SH",
+      "printedHebrew": "כז חשון",
+      "assignment": "18:15-End"
+    },
+    {
+      "date": "2026-11-08",
+      "hebrewDay": 28,
+      "hebrewMonth": "חשוון",
+      "hebrewYear": 5787,
+      "printedDay": "8",
+      "weekday": "S",
+      "printedHebrew": "כח חשון",
+      "assignment": "19:1-7"
+    },
+    {
+      "date": "2026-11-09",
+      "hebrewDay": 29,
+      "hebrewMonth": "חשוון",
+      "hebrewYear": 5787,
+      "printedDay": "9",
+      "weekday": "M",
+      "printedHebrew": "כט חשון",
+      "assignment": "19:8-10"
+    },
+    {
+      "date": "2026-11-10",
+      "hebrewDay": 30,
+      "hebrewMonth": "חשוון",
+      "hebrewYear": 5787,
+      "printedDay": "10",
+      "weekday": "T",
+      "printedHebrew": "ל חשון",
+      "assignment": "19:11-13"
+    },
+    {
+      "date": "2026-11-11",
+      "hebrewDay": 1,
+      "hebrewMonth": "כסלו",
+      "hebrewYear": 5787,
+      "printedDay": "11",
+      "weekday": "W",
+      "printedHebrew": "א כסלו",
+      "assignment": "19:14-20:7"
+    },
+    {
+      "date": "2026-11-12",
+      "hebrewDay": 2,
+      "hebrewMonth": "כסלו",
+      "hebrewYear": 5787,
+      "printedDay": "12",
+      "weekday": "T",
+      "printedHebrew": "ב כסלו",
+      "assignment": "20:8-21:2"
+    },
+    {
+      "date": "2026-11-13",
+      "hebrewDay": 3,
+      "hebrewMonth": "כסלו",
+      "hebrewYear": 5787,
+      "printedDay": "13",
+      "weekday": "F",
+      "printedHebrew": "ג כסלו",
+      "assignment": "21:3-8"
+    },
+    {
+      "date": "2026-11-14",
+      "hebrewDay": 4,
+      "hebrewMonth": "כסלו",
+      "hebrewYear": 5787,
+      "printedDay": "14",
+      "weekday": "SH",
+      "printedHebrew": "ד כסלו",
+      "assignment": "21:9-22:End"
+    },
+    {
+      "date": "2026-11-15",
+      "hebrewDay": 5,
+      "hebrewMonth": "כסלו",
+      "hebrewYear": 5787,
+      "printedDay": "15",
+      "weekday": "S",
+      "printedHebrew": "ה כסלו",
+      "assignment": "23:1-9"
+    },
+    {
+      "date": "2026-11-16",
+      "hebrewDay": 6,
+      "hebrewMonth": "כסלו",
+      "hebrewYear": 5787,
+      "printedDay": "16",
+      "weekday": "M",
+      "printedHebrew": "ו כסלו",
+      "assignment": "23:10-15"
+    },
+    {
+      "date": "2026-11-17",
+      "hebrewDay": 7,
+      "hebrewMonth": "כסלו",
+      "hebrewYear": 5787,
+      "printedDay": "17",
+      "weekday": "T",
+      "printedHebrew": "ז כסלו",
+      "assignment": "23:16-22"
+    },
+    {
+      "date": "2026-11-18",
+      "hebrewDay": 8,
+      "hebrewMonth": "כסלו",
+      "hebrewYear": 5787,
+      "printedDay": "18",
+      "weekday": "W",
+      "printedHebrew": "ח כסלו",
+      "assignment": "23:23-End"
+    },
+    {
+      "date": "2026-11-19",
+      "hebrewDay": 9,
+      "hebrewMonth": "כסלו",
+      "hebrewYear": 5787,
+      "printedDay": "19",
+      "weekday": "T",
+      "printedHebrew": "ט כסלו",
+      "assignment": "24:1-6"
+    },
+    {
+      "date": "2026-11-20",
+      "hebrewDay": 10,
+      "hebrewMonth": "כסלו",
+      "hebrewYear": 5787,
+      "printedDay": "20",
+      "weekday": "F",
+      "printedHebrew": "י כסלו",
+      "assignment": "24:7-End"
+    },
+    {
+      "date": "2026-11-21",
+      "hebrewDay": 11,
+      "hebrewMonth": "כסלו",
+      "hebrewYear": 5787,
+      "printedDay": "21",
+      "weekday": "SH",
+      "printedHebrew": "יא כסלו",
+      "assignment": "25:1-26:2"
+    },
+    {
+      "date": "2026-11-22",
+      "hebrewDay": 12,
+      "hebrewMonth": "כסלו",
+      "hebrewYear": 5787,
+      "printedDay": "22",
+      "weekday": "S",
+      "printedHebrew": "יב כסלו",
+      "assignment": "26:3-12"
+    },
+    {
+      "date": "2026-11-23",
+      "hebrewDay": 13,
+      "hebrewMonth": "כסלו",
+      "hebrewYear": 5787,
+      "printedDay": "23",
+      "weekday": "M",
+      "printedHebrew": "יג כסלו",
+      "assignment": "26:13-21"
+    },
+    {
+      "date": "2026-11-24",
+      "hebrewDay": 14,
+      "hebrewMonth": "כסלו",
+      "hebrewYear": 5787,
+      "printedDay": "24",
+      "weekday": "T",
+      "printedHebrew": "יד כסלו",
+      "assignment": "26:22-27:End"
+    },
+    {
+      "date": "2026-11-25",
+      "hebrewDay": 15,
+      "hebrewMonth": "כסלו",
+      "hebrewYear": 5787,
+      "printedDay": "25",
+      "weekday": "W",
+      "printedHebrew": "טו כסלו",
+      "assignment": "28:1-9"
+    },
+    {
+      "date": "2026-11-26",
+      "hebrewDay": 16,
+      "hebrewMonth": "כסלו",
+      "hebrewYear": 5787,
+      "printedDay": "30",
+      "weekday": "T",
+      "printedHebrew": "טז כסלו",
+      "assignment": "28:10-29:3"
+    },
+    {
+      "date": "2026-11-27",
+      "hebrewDay": 17,
+      "hebrewMonth": "כסלו",
+      "hebrewYear": 5787,
+      "printedDay": "27",
+      "weekday": "F",
+      "printedHebrew": "יז כסלו",
+      "assignment": "29:4-10"
+    },
+    {
+      "date": "2026-11-28",
+      "hebrewDay": 18,
+      "hebrewMonth": "כסלו",
+      "hebrewYear": 5787,
+      "printedDay": "28",
+      "weekday": "SH",
+      "printedHebrew": "יח כסלו",
+      "assignment": "29:11-17"
+    },
+    {
+      "date": "2026-11-29",
+      "hebrewDay": 19,
+      "hebrewMonth": "כסלו",
+      "hebrewYear": 5787,
+      "printedDay": "29",
+      "weekday": "S",
+      "printedHebrew": "יט כסלו",
+      "assignment": "29:18-30:3"
+    },
+    {
+      "date": "2026-11-30",
+      "hebrewDay": 20,
+      "hebrewMonth": "כסלו",
+      "hebrewYear": 5787,
+      "printedDay": "30",
+      "weekday": "M",
+      "printedHebrew": "כ כסלו",
+      "assignment": "30:4-31:1"
+    },
+    {
+      "date": "2026-12-01",
+      "hebrewDay": 21,
+      "hebrewMonth": "כסלו",
+      "hebrewYear": 5787,
+      "printedDay": "1",
+      "weekday": "T",
+      "printedHebrew": "כא כסלו",
+      "assignment": "31:2-32:1"
+    },
+    {
+      "date": "2026-12-02",
+      "hebrewDay": 22,
+      "hebrewMonth": "כסלו",
+      "hebrewYear": 5787,
+      "printedDay": "2",
+      "weekday": "W",
+      "printedHebrew": "כב כסלו",
+      "assignment": "32:2-7"
+    },
+    {
+      "date": "2026-12-03",
+      "hebrewDay": 23,
+      "hebrewMonth": "כסלו",
+      "hebrewYear": 5787,
+      "printedDay": "3",
+      "weekday": "T",
+      "printedHebrew": "כג כסלו",
+      "assignment": "32:8-15"
+    },
+    {
+      "date": "2026-12-04",
+      "hebrewDay": 24,
+      "hebrewMonth": "כסלו",
+      "hebrewYear": 5787,
+      "printedDay": "4",
+      "weekday": "F",
+      "printedHebrew": "כד כסלו",
+      "assignment": "32:16-22"
+    },
+    {
+      "date": "2026-12-05",
+      "hebrewDay": 25,
+      "hebrewMonth": "כסלו",
+      "hebrewYear": 5787,
+      "printedDay": "5",
+      "weekday": "SH",
+      "printedHebrew": "כה כסלו",
+      "assignment": "139:1-4"
+    },
+    {
+      "date": "2026-12-06",
+      "hebrewDay": 26,
+      "hebrewMonth": "כסלו",
+      "hebrewYear": 5787,
+      "printedDay": "6",
+      "weekday": "S",
+      "printedHebrew": "כו כסלו",
+      "assignment": "139:5-11"
+    },
+    {
+      "date": "2026-12-07",
+      "hebrewDay": 27,
+      "hebrewMonth": "כסלו",
+      "hebrewYear": 5787,
+      "printedDay": "7",
+      "weekday": "M",
+      "printedHebrew": "כז כסלו",
+      "assignment": "139:12-19"
+    },
+    {
+      "date": "2026-12-08",
+      "hebrewDay": 28,
+      "hebrewMonth": "כסלו",
+      "hebrewYear": 5787,
+      "printedDay": "8",
+      "weekday": "T",
+      "printedHebrew": "כח כסלו",
+      "assignment": "139:20-End"
+    },
+    {
+      "date": "2026-12-09",
+      "hebrewDay": 29,
+      "hebrewMonth": "כסלו",
+      "hebrewYear": 5787,
+      "printedDay": "9",
+      "weekday": "W",
+      "printedHebrew": "כט כסלו",
+      "assignment": "32:23-End"
+    },
+    {
+      "date": "2026-12-10",
+      "hebrewDay": 30,
+      "hebrewMonth": "כסלו",
+      "hebrewYear": 5787,
+      "printedDay": "10",
+      "weekday": "T",
+      "printedHebrew": "ל כסלו",
+      "assignment": "33:1-6"
+    },
+    {
+      "date": "2026-12-11",
+      "hebrewDay": 1,
+      "hebrewMonth": "טבת",
+      "hebrewYear": 5787,
+      "printedDay": "11",
+      "weekday": "F",
+      "printedHebrew": "א טבת",
+      "assignment": "33:7-End"
+    },
+    {
+      "date": "2026-12-12",
+      "hebrewDay": 2,
+      "hebrewMonth": "טבת",
+      "hebrewYear": 5787,
+      "printedDay": "12",
+      "weekday": "SH",
+      "printedHebrew": "ב טבת",
+      "assignment": "34:1-4"
+    },
+    {
+      "date": "2026-12-13",
+      "hebrewDay": 3,
+      "hebrewMonth": "טבת",
+      "hebrewYear": 5787,
+      "printedDay": "13",
+      "weekday": "S",
+      "printedHebrew": "ג טבת",
+      "assignment": "34:5-13"
+    },
+    {
+      "date": "2026-12-14",
+      "hebrewDay": 4,
+      "hebrewMonth": "טבת",
+      "hebrewYear": 5787,
+      "printedDay": "14",
+      "weekday": "M",
+      "printedHebrew": "ד טבת",
+      "assignment": "34:14-35:7"
+    },
+    {
+      "date": "2026-12-15",
+      "hebrewDay": 5,
+      "hebrewMonth": "טבת",
+      "hebrewYear": 5787,
+      "printedDay": "15",
+      "weekday": "T",
+      "printedHebrew": "ה טבת",
+      "assignment": "35:8-36:10"
+    },
+    {
+      "date": "2026-12-16",
+      "hebrewDay": 6,
+      "hebrewMonth": "טבת",
+      "hebrewYear": 5787,
+      "printedDay": "16",
+      "weekday": "W",
+      "printedHebrew": "ו טבת",
+      "assignment": "36:11-26"
+    },
+    {
+      "date": "2026-12-17",
+      "hebrewDay": 7,
+      "hebrewMonth": "טבת",
+      "hebrewYear": 5787,
+      "printedDay": "17",
+      "weekday": "T",
+      "printedHebrew": "ז טבת",
+      "assignment": "36:27-37:9"
+    },
+    {
+      "date": "2026-12-18",
+      "hebrewDay": 8,
+      "hebrewMonth": "טבת",
+      "hebrewYear": 5787,
+      "printedDay": "18",
+      "weekday": "F",
+      "printedHebrew": "ח טבת",
+      "assignment": "37:10-38:8"
+    },
+    {
+      "date": "2026-12-19",
+      "hebrewDay": 9,
+      "hebrewMonth": "טבת",
+      "hebrewYear": 5787,
+      "printedDay": "19",
+      "weekday": "SH",
+      "printedHebrew": "ט טבת",
+      "assignment": "38:9-39:1"
+    },
+    {
+      "date": "2026-12-20",
+      "hebrewDay": 10,
+      "hebrewMonth": "טבת",
+      "hebrewYear": 5787,
+      "printedDay": "20",
+      "weekday": "S",
+      "printedHebrew": "י טבת",
+      "assignment": "121:1-5"
+    },
+    {
+      "date": "2026-12-21",
+      "hebrewDay": 11,
+      "hebrewMonth": "טבת",
+      "hebrewYear": 5787,
+      "printedDay": "21",
+      "weekday": "M",
+      "printedHebrew": "יא טבת",
+      "assignment": "39:2-40:4"
+    },
+    {
+      "date": "2026-12-22",
+      "hebrewDay": 12,
+      "hebrewMonth": "טבת",
+      "hebrewYear": 5787,
+      "printedDay": "22",
+      "weekday": "T",
+      "printedHebrew": "יב טבת",
+      "assignment": "40:5-13"
+    },
+    {
+      "date": "2026-12-23",
+      "hebrewDay": 13,
+      "hebrewMonth": "טבת",
+      "hebrewYear": 5787,
+      "printedDay": "23",
+      "weekday": "W",
+      "printedHebrew": "יג טבת",
+      "assignment": "40:14-End"
+    },
+    {
+      "date": "2026-12-24",
+      "hebrewDay": 14,
+      "hebrewMonth": "טבת",
+      "hebrewYear": 5787,
+      "printedDay": "24",
+      "weekday": "T",
+      "printedHebrew": "יד טבת",
+      "assignment": "41:1-7"
+    },
+    {
+      "date": "2026-12-25",
+      "hebrewDay": 15,
+      "hebrewMonth": "טבת",
+      "hebrewYear": 5787,
+      "printedDay": "25",
+      "weekday": "F",
+      "printedHebrew": "טו טבת",
+      "assignment": "41:8-42:5"
+    },
+    {
+      "date": "2026-12-26",
+      "hebrewDay": 16,
+      "hebrewMonth": "טבת",
+      "hebrewYear": 5787,
+      "printedDay": "26",
+      "weekday": "SH",
+      "printedHebrew": "טז טבת",
+      "assignment": "42:6-19"
+    },
+    {
+      "date": "2026-12-27",
+      "hebrewDay": 17,
+      "hebrewMonth": "טבת",
+      "hebrewYear": 5787,
+      "printedDay": "27",
+      "weekday": "S",
+      "printedHebrew": "יז טבת",
+      "assignment": "42:20-43:3"
+    },
+    {
+      "date": "2026-12-28",
+      "hebrewDay": 18,
+      "hebrewMonth": "טבת",
+      "hebrewYear": 5787,
+      "printedDay": "28",
+      "weekday": "M",
+      "printedHebrew": "יח טבת",
+      "assignment": "43:4-44:4"
+    },
+    {
+      "date": "2026-12-29",
+      "hebrewDay": 19,
+      "hebrewMonth": "טבת",
+      "hebrewYear": 5787,
+      "printedDay": "29",
+      "weekday": "T",
+      "printedHebrew": "יט טבת",
+      "assignment": "44:5-13"
+    },
+    {
+      "date": "2026-12-30",
+      "hebrewDay": 20,
+      "hebrewMonth": "טבת",
+      "hebrewYear": 5787,
+      "printedDay": "30",
+      "weekday": "W",
+      "printedHebrew": "כ טבת",
+      "assignment": "44:14-45:2"
+    },
+    {
+      "date": "2026-12-31",
+      "hebrewDay": 21,
+      "hebrewMonth": "טבת",
+      "hebrewYear": 5787,
+      "printedDay": "31",
+      "weekday": "T",
+      "printedHebrew": "כא טבת",
+      "assignment": "45:3-8"
+    },
+    {
+      "date": "2027-01-01",
+      "hebrewDay": 22,
+      "hebrewMonth": "טבת",
+      "hebrewYear": 5787,
+      "printedDay": "1",
+      "weekday": "F",
+      "printedHebrew": "כב טבת",
+      "assignment": "45:9-16"
+    },
+    {
+      "date": "2027-01-02",
+      "hebrewDay": 23,
+      "hebrewMonth": "טבת",
+      "hebrewYear": 5787,
+      "printedDay": "2",
+      "weekday": "SH",
+      "printedHebrew": "כג טבת",
+      "assignment": "45:17-46:3"
+    },
+    {
+      "date": "2027-01-03",
+      "hebrewDay": 24,
+      "hebrewMonth": "טבת",
+      "hebrewYear": 5787,
+      "printedDay": "3",
+      "weekday": "S",
+      "printedHebrew": "כד טבת",
+      "assignment": "46:4-16"
+    },
+    {
+      "date": "2027-01-04",
+      "hebrewDay": 25,
+      "hebrewMonth": "טבת",
+      "hebrewYear": 5787,
+      "printedDay": "4",
+      "weekday": "M",
+      "printedHebrew": "כה טבת",
+      "assignment": "46:17-29"
+    },
+    {
+      "date": "2027-01-05",
+      "hebrewDay": 26,
+      "hebrewMonth": "טבת",
+      "hebrewYear": 5787,
+      "printedDay": "5",
+      "weekday": "T",
+      "printedHebrew": "כו טבת",
+      "assignment": "46:30-40"
+    },
+    {
+      "date": "2027-01-06",
+      "hebrewDay": 27,
+      "hebrewMonth": "טבת",
+      "hebrewYear": 5787,
+      "printedDay": "6",
+      "weekday": "W",
+      "printedHebrew": "כז טבת",
+      "assignment": "46:41-47:7"
+    },
+    {
+      "date": "2027-01-07",
+      "hebrewDay": 28,
+      "hebrewMonth": "טבת",
+      "hebrewYear": 5787,
+      "printedDay": "7",
+      "weekday": "T",
+      "printedHebrew": "כח טבת",
+      "assignment": "47:8-21"
+    },
+    {
+      "date": "2027-01-08",
+      "hebrewDay": 29,
+      "hebrewMonth": "טבת",
+      "hebrewYear": 5787,
+      "printedDay": "8",
+      "weekday": "F",
+      "printedHebrew": "כט טבת",
+      "assignment": "47:22-48:5"
+    },
+    {
+      "date": "2027-01-09",
+      "hebrewDay": 1,
+      "hebrewMonth": "שבט",
+      "hebrewYear": 5787,
+      "printedDay": "9",
+      "weekday": "SH",
+      "printedHebrew": "א שבט",
+      "assignment": "48:6-End"
+    },
+    {
+      "date": "2027-01-10",
+      "hebrewDay": 2,
+      "hebrewMonth": "שבט",
+      "hebrewYear": 5787,
+      "printedDay": "10",
+      "weekday": "S",
+      "printedHebrew": "ב שבט",
+      "assignment": "49:1-6"
+    },
+    {
+      "date": "2027-01-11",
+      "hebrewDay": 3,
+      "hebrewMonth": "שבט",
+      "hebrewYear": 5787,
+      "printedDay": "11",
+      "weekday": "M",
+      "printedHebrew": "ג שבט",
+      "assignment": "49:7-50:2"
+    },
+    {
+      "date": "2027-01-12",
+      "hebrewDay": 4,
+      "hebrewMonth": "שבט",
+      "hebrewYear": 5787,
+      "printedDay": "12",
+      "weekday": "T",
+      "printedHebrew": "ד שבט",
+      "assignment": "50:3-10"
+    },
+    {
+      "date": "2027-01-13",
+      "hebrewDay": 5,
+      "hebrewMonth": "שבט",
+      "hebrewYear": 5787,
+      "printedDay": "13",
+      "weekday": "W",
+      "printedHebrew": "ה שבט",
+      "assignment": "50:11-51:1"
+    },
+    {
+      "date": "2027-01-14",
+      "hebrewDay": 6,
+      "hebrewMonth": "שבט",
+      "hebrewYear": 5787,
+      "printedDay": "14",
+      "weekday": "T",
+      "printedHebrew": "ו שבט",
+      "assignment": "51:2-7"
+    },
+    {
+      "date": "2027-01-15",
+      "hebrewDay": 7,
+      "hebrewMonth": "שבט",
+      "hebrewYear": 5787,
+      "printedDay": "15",
+      "weekday": "F",
+      "printedHebrew": "ז שבט",
+      "assignment": "51:8-End"
+    },
+    {
+      "date": "2027-01-16",
+      "hebrewDay": 8,
+      "hebrewMonth": "שבט",
+      "hebrewYear": 5787,
+      "printedDay": "16",
+      "weekday": "SH",
+      "printedHebrew": "ח שבט",
+      "assignment": "52:1-7"
+    },
+    {
+      "date": "2027-01-17",
+      "hebrewDay": 9,
+      "hebrewMonth": "שבט",
+      "hebrewYear": 5787,
+      "printedDay": "17",
+      "weekday": "S",
+      "printedHebrew": "ט שבט",
+      "assignment": "52:8-15"
+    },
+    {
+      "date": "2027-01-18",
+      "hebrewDay": 10,
+      "hebrewMonth": "שבט",
+      "hebrewYear": 5787,
+      "printedDay": "18",
+      "weekday": "M",
+      "printedHebrew": "י שבט",
+      "assignment": "52:16-53:2"
+    },
+    {
+      "date": "2027-01-19",
+      "hebrewDay": 11,
+      "hebrewMonth": "שבט",
+      "hebrewYear": 5787,
+      "printedDay": "19",
+      "weekday": "T",
+      "printedHebrew": "יא שבט",
+      "assignment": "53:3-54:3"
+    },
+    {
+      "date": "2027-01-20",
+      "hebrewDay": 12,
+      "hebrewMonth": "שבט",
+      "hebrewYear": 5787,
+      "printedDay": "20",
+      "weekday": "W",
+      "printedHebrew": "יב שבט",
+      "assignment": "54:4-55:1"
+    },
+    {
+      "date": "2027-01-21",
+      "hebrewDay": 13,
+      "hebrewMonth": "שבט",
+      "hebrewYear": 5787,
+      "printedDay": "21",
+      "weekday": "T",
+      "printedHebrew": "יג שבט",
+      "assignment": "55:2-56:5"
+    },
+    {
+      "date": "2027-01-22",
+      "hebrewDay": 14,
+      "hebrewMonth": "שבט",
+      "hebrewYear": 5787,
+      "printedDay": "22",
+      "weekday": "F",
+      "printedHebrew": "יד שבט",
+      "assignment": "56:6-57:5"
+    },
+    {
+      "date": "2027-01-23",
+      "hebrewDay": 15,
+      "hebrewMonth": "שבט",
+      "hebrewYear": 5787,
+      "printedDay": "23",
+      "weekday": "SH",
+      "printedHebrew": "טו שבט",
+      "assignment": "57:6-58:7"
+    },
+    {
+      "date": "2027-01-24",
+      "hebrewDay": 16,
+      "hebrewMonth": "שבט",
+      "hebrewYear": 5787,
+      "printedDay": "24",
+      "weekday": "S",
+      "printedHebrew": "טז שבט",
+      "assignment": "58:8-59:1"
+    },
+    {
+      "date": "2027-01-25",
+      "hebrewDay": 17,
+      "hebrewMonth": "שבט",
+      "hebrewYear": 5787,
+      "printedDay": "25",
+      "weekday": "M",
+      "printedHebrew": "יז שבט",
+      "assignment": "59:2-8"
+    },
+    {
+      "date": "2027-01-26",
+      "hebrewDay": 18,
+      "hebrewMonth": "שבט",
+      "hebrewYear": 5787,
+      "printedDay": "26",
+      "weekday": "T",
+      "printedHebrew": "יח שבט",
+      "assignment": "59:9-19"
+    },
+    {
+      "date": "2027-01-27",
+      "hebrewDay": 19,
+      "hebrewMonth": "שבט",
+      "hebrewYear": 5787,
+      "printedDay": "27",
+      "weekday": "W",
+      "printedHebrew": "יט שבט",
+      "assignment": "59:20-60:5"
+    },
+    {
+      "date": "2027-01-28",
+      "hebrewDay": 20,
+      "hebrewMonth": "שבט",
+      "hebrewYear": 5787,
+      "printedDay": "28",
+      "weekday": "T",
+      "printedHebrew": "כ שבט",
+      "assignment": "60:6-13"
+    },
+    {
+      "date": "2027-01-29",
+      "hebrewDay": 21,
+      "hebrewMonth": "שבט",
+      "hebrewYear": 5787,
+      "printedDay": "29",
+      "weekday": "F",
+      "printedHebrew": "כא שבט",
+      "assignment": "60:14-61:5"
+    },
+    {
+      "date": "2027-01-30",
+      "hebrewDay": 22,
+      "hebrewMonth": "שבט",
+      "hebrewYear": 5787,
+      "printedDay": "30",
+      "weekday": "SH",
+      "printedHebrew": "כב שבט",
+      "assignment": "61:6-62:3"
+    },
+    {
+      "date": "2027-01-31",
+      "hebrewDay": 23,
+      "hebrewMonth": "שבט",
+      "hebrewYear": 5787,
+      "printedDay": "31",
+      "weekday": "S",
+      "printedHebrew": "כג שבט",
+      "assignment": "62:4-14"
+    },
+    {
+      "date": "2027-02-01",
+      "hebrewDay": 24,
+      "hebrewMonth": "שבט",
+      "hebrewYear": 5787,
+      "printedDay": "1",
+      "weekday": "M",
+      "printedHebrew": "כד שבט",
+      "assignment": "62:15-63:1"
+    },
+    {
+      "date": "2027-02-02",
+      "hebrewDay": 25,
+      "hebrewMonth": "שבט",
+      "hebrewYear": 5787,
+      "printedDay": "2",
+      "weekday": "T",
+      "printedHebrew": "כה שבט",
+      "assignment": "63:2-64:End"
+    },
+    {
+      "date": "2027-02-03",
+      "hebrewDay": 26,
+      "hebrewMonth": "שבט",
+      "hebrewYear": 5787,
+      "printedDay": "3",
+      "weekday": "W",
+      "printedHebrew": "כו שבט",
+      "assignment": "65:1-8"
+    },
+    {
+      "date": "2027-02-04",
+      "hebrewDay": 27,
+      "hebrewMonth": "שבט",
+      "hebrewYear": 5787,
+      "printedDay": "4",
+      "weekday": "T",
+      "printedHebrew": "כז שבט",
+      "assignment": "65:9-15"
+    },
+    {
+      "date": "2027-02-05",
+      "hebrewDay": 28,
+      "hebrewMonth": "שבט",
+      "hebrewYear": 5787,
+      "printedDay": "5",
+      "weekday": "F",
+      "printedHebrew": "כח שבט",
+      "assignment": "65:16-22"
+    },
+    {
+      "date": "2027-02-06",
+      "hebrewDay": 29,
+      "hebrewMonth": "שבט",
+      "hebrewYear": 5787,
+      "printedDay": "6",
+      "weekday": "SH",
+      "printedHebrew": "כט שבט",
+      "assignment": "65:23-End"
+    },
+    {
+      "date": "2027-02-07",
+      "hebrewDay": 30,
+      "hebrewMonth": "שבט",
+      "hebrewYear": 5787,
+      "printedDay": "7*",
+      "weekday": "S",
+      "printedHebrew": "ל שבט",
+      "assignment": "66:1-6"
+    },
+    {
+      "date": "2027-02-08",
+      "hebrewDay": 1,
+      "hebrewMonth": "אדר א׳",
+      "hebrewYear": 5787,
+      "kind": "review",
+      "assignment": null
+    },
+    {
+      "date": "2027-02-09",
+      "hebrewDay": 2,
+      "hebrewMonth": "אדר א׳",
+      "hebrewYear": 5787,
+      "kind": "review",
+      "assignment": null
+    },
+    {
+      "date": "2027-02-10",
+      "hebrewDay": 3,
+      "hebrewMonth": "אדר א׳",
+      "hebrewYear": 5787,
+      "kind": "review",
+      "assignment": null
+    },
+    {
+      "date": "2027-02-11",
+      "hebrewDay": 4,
+      "hebrewMonth": "אדר א׳",
+      "hebrewYear": 5787,
+      "kind": "review",
+      "assignment": null
+    },
+    {
+      "date": "2027-02-12",
+      "hebrewDay": 5,
+      "hebrewMonth": "אדר א׳",
+      "hebrewYear": 5787,
+      "kind": "review",
+      "assignment": null
+    },
+    {
+      "date": "2027-02-13",
+      "hebrewDay": 6,
+      "hebrewMonth": "אדר א׳",
+      "hebrewYear": 5787,
+      "kind": "review",
+      "assignment": null
+    },
+    {
+      "date": "2027-02-14",
+      "hebrewDay": 7,
+      "hebrewMonth": "אדר א׳",
+      "hebrewYear": 5787,
+      "kind": "review",
+      "assignment": null
+    },
+    {
+      "date": "2027-02-15",
+      "hebrewDay": 8,
+      "hebrewMonth": "אדר א׳",
+      "hebrewYear": 5787,
+      "kind": "review",
+      "assignment": null
+    },
+    {
+      "date": "2027-02-16",
+      "hebrewDay": 9,
+      "hebrewMonth": "אדר א׳",
+      "hebrewYear": 5787,
+      "kind": "review",
+      "assignment": null
+    },
+    {
+      "date": "2027-02-17",
+      "hebrewDay": 10,
+      "hebrewMonth": "אדר א׳",
+      "hebrewYear": 5787,
+      "kind": "review",
+      "assignment": null
+    },
+    {
+      "date": "2027-02-18",
+      "hebrewDay": 11,
+      "hebrewMonth": "אדר א׳",
+      "hebrewYear": 5787,
+      "kind": "review",
+      "assignment": null
+    },
+    {
+      "date": "2027-02-19",
+      "hebrewDay": 12,
+      "hebrewMonth": "אדר א׳",
+      "hebrewYear": 5787,
+      "kind": "review",
+      "assignment": null
+    },
+    {
+      "date": "2027-02-20",
+      "hebrewDay": 13,
+      "hebrewMonth": "אדר א׳",
+      "hebrewYear": 5787,
+      "kind": "review",
+      "assignment": null
+    },
+    {
+      "date": "2027-02-21",
+      "hebrewDay": 14,
+      "hebrewMonth": "אדר א׳",
+      "hebrewYear": 5787,
+      "kind": "review",
+      "assignment": null
+    },
+    {
+      "date": "2027-02-22",
+      "hebrewDay": 15,
+      "hebrewMonth": "אדר א׳",
+      "hebrewYear": 5787,
+      "kind": "review",
+      "assignment": null
+    },
+    {
+      "date": "2027-02-23",
+      "hebrewDay": 16,
+      "hebrewMonth": "אדר א׳",
+      "hebrewYear": 5787,
+      "kind": "review",
+      "assignment": null
+    },
+    {
+      "date": "2027-02-24",
+      "hebrewDay": 17,
+      "hebrewMonth": "אדר א׳",
+      "hebrewYear": 5787,
+      "kind": "review",
+      "assignment": null
+    },
+    {
+      "date": "2027-02-25",
+      "hebrewDay": 18,
+      "hebrewMonth": "אדר א׳",
+      "hebrewYear": 5787,
+      "kind": "review",
+      "assignment": null
+    },
+    {
+      "date": "2027-02-26",
+      "hebrewDay": 19,
+      "hebrewMonth": "אדר א׳",
+      "hebrewYear": 5787,
+      "kind": "review",
+      "assignment": null
+    },
+    {
+      "date": "2027-02-27",
+      "hebrewDay": 20,
+      "hebrewMonth": "אדר א׳",
+      "hebrewYear": 5787,
+      "kind": "review",
+      "assignment": null
+    },
+    {
+      "date": "2027-02-28",
+      "hebrewDay": 21,
+      "hebrewMonth": "אדר א׳",
+      "hebrewYear": 5787,
+      "kind": "review",
+      "assignment": null
+    },
+    {
+      "date": "2027-03-01",
+      "hebrewDay": 22,
+      "hebrewMonth": "אדר א׳",
+      "hebrewYear": 5787,
+      "kind": "review",
+      "assignment": null
+    },
+    {
+      "date": "2027-03-02",
+      "hebrewDay": 23,
+      "hebrewMonth": "אדר א׳",
+      "hebrewYear": 5787,
+      "kind": "review",
+      "assignment": null
+    },
+    {
+      "date": "2027-03-03",
+      "hebrewDay": 24,
+      "hebrewMonth": "אדר א׳",
+      "hebrewYear": 5787,
+      "kind": "review",
+      "assignment": null
+    },
+    {
+      "date": "2027-03-04",
+      "hebrewDay": 25,
+      "hebrewMonth": "אדר א׳",
+      "hebrewYear": 5787,
+      "kind": "review",
+      "assignment": null
+    },
+    {
+      "date": "2027-03-05",
+      "hebrewDay": 26,
+      "hebrewMonth": "אדר א׳",
+      "hebrewYear": 5787,
+      "kind": "review",
+      "assignment": null
+    },
+    {
+      "date": "2027-03-06",
+      "hebrewDay": 27,
+      "hebrewMonth": "אדר א׳",
+      "hebrewYear": 5787,
+      "kind": "review",
+      "assignment": null
+    },
+    {
+      "date": "2027-03-07",
+      "hebrewDay": 28,
+      "hebrewMonth": "אדר א׳",
+      "hebrewYear": 5787,
+      "kind": "review",
+      "assignment": null
+    },
+    {
+      "date": "2027-03-08",
+      "hebrewDay": 29,
+      "hebrewMonth": "אדר א׳",
+      "hebrewYear": 5787,
+      "kind": "review",
+      "assignment": null
+    },
+    {
+      "date": "2027-03-09",
+      "hebrewDay": 30,
+      "hebrewMonth": "אדר א׳",
+      "hebrewYear": 5787,
+      "kind": "review",
+      "assignment": null
+    },
+    {
+      "date": "2027-03-10",
+      "hebrewDay": 1,
+      "hebrewMonth": "אדר ב׳",
+      "hebrewYear": 5787,
+      "printedDay": "10",
+      "weekday": "W",
+      "printedHebrew": "א אדר ב",
+      "assignment": "66:7-10"
+    },
+    {
+      "date": "2027-03-11",
+      "hebrewDay": 2,
+      "hebrewMonth": "אדר ב׳",
+      "hebrewYear": 5787,
+      "printedDay": "11",
+      "weekday": "T",
+      "printedHebrew": "ב אדר ב",
+      "assignment": "66:11-67:5"
+    },
+    {
+      "date": "2027-03-12",
+      "hebrewDay": 3,
+      "hebrewMonth": "אדר ב׳",
+      "hebrewYear": 5787,
+      "printedDay": "12",
+      "weekday": "F",
+      "printedHebrew": "ג אדר ב",
+      "assignment": "67:6-End"
+    },
+    {
+      "date": "2027-03-13",
+      "hebrewDay": 4,
+      "hebrewMonth": "אדר ב׳",
+      "hebrewYear": 5787,
+      "printedDay": "13",
+      "weekday": "SH",
+      "printedHebrew": "ד אדר ב",
+      "assignment": "68:1-7"
+    },
+    {
+      "date": "2027-03-14",
+      "hebrewDay": 5,
+      "hebrewMonth": "אדר ב׳",
+      "hebrewYear": 5787,
+      "printedDay": "14",
+      "weekday": "S",
+      "printedHebrew": "ה אדר ב",
+      "assignment": "68:8-69:1"
+    },
+    {
+      "date": "2027-03-15",
+      "hebrewDay": 6,
+      "hebrewMonth": "אדר ב׳",
+      "hebrewYear": 5787,
+      "printedDay": "15",
+      "weekday": "M",
+      "printedHebrew": "ו אדר ב",
+      "assignment": "69:2-7"
+    },
+    {
+      "date": "2027-03-16",
+      "hebrewDay": 7,
+      "hebrewMonth": "אדר ב׳",
+      "hebrewYear": 5787,
+      "printedDay": "16",
+      "weekday": "T",
+      "printedHebrew": "ז אדר ב",
+      "assignment": "69:8-70:End"
+    },
+    {
+      "date": "2027-03-17",
+      "hebrewDay": 8,
+      "hebrewMonth": "אדר ב׳",
+      "hebrewYear": 5787,
+      "printedDay": "17",
+      "weekday": "W",
+      "printedHebrew": "ח אדר ב",
+      "assignment": "71:1-4"
+    },
+    {
+      "date": "2027-03-18",
+      "hebrewDay": 9,
+      "hebrewMonth": "אדר ב׳",
+      "hebrewYear": 5787,
+      "printedDay": "18",
+      "weekday": "T",
+      "printedHebrew": "ט אדר ב",
+      "assignment": "71:5-72:4"
+    },
+    {
+      "date": "2027-03-19",
+      "hebrewDay": 10,
+      "hebrewMonth": "אדר ב׳",
+      "hebrewYear": 5787,
+      "printedDay": "19",
+      "weekday": "F",
+      "printedHebrew": "י אדר ב",
+      "assignment": "72:5-10"
+    },
+    {
+      "date": "2027-03-20",
+      "hebrewDay": 11,
+      "hebrewMonth": "אדר ב׳",
+      "hebrewYear": 5787,
+      "printedDay": "20",
+      "weekday": "SH",
+      "printedHebrew": "יא אדר ב",
+      "assignment": "140:1-141:3"
+    },
+    {
+      "date": "2027-03-21",
+      "hebrewDay": 12,
+      "hebrewMonth": "אדר ב׳",
+      "hebrewYear": 5787,
+      "printedDay": "21",
+      "weekday": "S",
+      "printedHebrew": "יב אדר ב",
+      "assignment": "141:4-13"
+    },
+    {
+      "date": "2027-03-22",
+      "hebrewDay": 13,
+      "hebrewMonth": "אדר ב׳",
+      "hebrewYear": 5787,
+      "printedDay": "22",
+      "weekday": "M",
+      "printedHebrew": "יג אדר ב",
+      "assignment": "141:14-21"
+    },
+    {
+      "date": "2027-03-23",
+      "hebrewDay": 14,
+      "hebrewMonth": "אדר ב׳",
+      "hebrewYear": 5787,
+      "printedDay": "23",
+      "weekday": "T",
+      "printedHebrew": "יד אדר ב",
+      "assignment": "141:22-142:5"
+    },
+    {
+      "date": "2027-03-24",
+      "hebrewDay": 15,
+      "hebrewMonth": "אדר ב׳",
+      "hebrewYear": 5787,
+      "printedDay": "24",
+      "weekday": "W",
+      "printedHebrew": "טו אדר ב",
+      "assignment": "142:6-End"
+    },
+    {
+      "date": "2027-03-25",
+      "hebrewDay": 16,
+      "hebrewMonth": "אדר ב׳",
+      "hebrewYear": 5787,
+      "printedDay": "25",
+      "weekday": "T",
+      "printedHebrew": "טז אדר ב",
+      "assignment": "72:11-19"
+    },
+    {
+      "date": "2027-03-26",
+      "hebrewDay": 17,
+      "hebrewMonth": "אדר ב׳",
+      "hebrewYear": 5787,
+      "printedDay": "26",
+      "weekday": "F",
+      "printedHebrew": "יז אדר ב",
+      "assignment": "72:20-73:4"
+    },
+    {
+      "date": "2027-03-27",
+      "hebrewDay": 18,
+      "hebrewMonth": "אדר ב׳",
+      "hebrewYear": 5787,
+      "printedDay": "27",
+      "weekday": "SH",
+      "printedHebrew": "יח אדר ב",
+      "assignment": "73:5-End"
+    },
+    {
+      "date": "2027-03-28",
+      "hebrewDay": 19,
+      "hebrewMonth": "אדר ב׳",
+      "hebrewYear": 5787,
+      "printedDay": "28",
+      "weekday": "S",
+      "printedHebrew": "יט אדר ב",
+      "assignment": "74:1-75:3"
+    },
+    {
+      "date": "2027-03-29",
+      "hebrewDay": 20,
+      "hebrewMonth": "אדר ב׳",
+      "hebrewYear": 5787,
+      "printedDay": "29",
+      "weekday": "M",
+      "printedHebrew": "כ אדר ב",
+      "assignment": "75:4-9"
+    },
+    {
+      "date": "2027-03-30",
+      "hebrewDay": 21,
+      "hebrewMonth": "אדר ב׳",
+      "hebrewYear": 5787,
+      "printedDay": "30",
+      "weekday": "T",
+      "printedHebrew": "כא אדר ב",
+      "assignment": "75:10-76:4"
+    },
+    {
+      "date": "2027-03-31",
+      "hebrewDay": 22,
+      "hebrewMonth": "אדר ב׳",
+      "hebrewYear": 5787,
+      "printedDay": "31",
+      "weekday": "W",
+      "printedHebrew": "כב אדר ב",
+      "assignment": "76:5-13"
+    },
+    {
+      "date": "2027-04-01",
+      "hebrewDay": 23,
+      "hebrewMonth": "אדר ב׳",
+      "hebrewYear": 5787,
+      "printedDay": "1",
+      "weekday": "T",
+      "printedHebrew": "כג אדר ב",
+      "assignment": "107:1-108:3"
+    },
+    {
+      "date": "2027-04-02",
+      "hebrewDay": 24,
+      "hebrewMonth": "אדר ב׳",
+      "hebrewYear": 5787,
+      "printedDay": "2",
+      "weekday": "F",
+      "printedHebrew": "כד אדר ב",
+      "assignment": "108:4-109:6"
+    },
+    {
+      "date": "2027-04-03",
+      "hebrewDay": 25,
+      "hebrewMonth": "אדר ב׳",
+      "hebrewYear": 5787,
+      "printedDay": "3",
+      "weekday": "SH",
+      "printedHebrew": "כה אדר ב",
+      "assignment": "109:7-110:5"
+    },
+    {
+      "date": "2027-04-04",
+      "hebrewDay": 26,
+      "hebrewMonth": "אדר ב׳",
+      "hebrewYear": 5787,
+      "printedDay": "4",
+      "weekday": "S",
+      "printedHebrew": "כו אדר ב",
+      "assignment": "110:6-12"
+    },
+    {
+      "date": "2027-04-05",
+      "hebrewDay": 27,
+      "hebrewMonth": "אדר ב׳",
+      "hebrewYear": 5787,
+      "printedDay": "5",
+      "weekday": "M",
+      "printedHebrew": "כז אדר ב",
+      "assignment": "110:13-111:6"
+    },
+    {
+      "date": "2027-04-06",
+      "hebrewDay": 28,
+      "hebrewMonth": "אדר ב׳",
+      "hebrewYear": 5787,
+      "printedDay": "6",
+      "weekday": "T",
+      "printedHebrew": "כח אדר ב",
+      "assignment": "111:7-13"
+    },
+    {
+      "date": "2027-04-07",
+      "hebrewDay": 29,
+      "hebrewMonth": "אדר ב׳",
+      "hebrewYear": 5787,
+      "printedDay": "7",
+      "weekday": "W",
+      "printedHebrew": "כט אדר ב",
+      "assignment": "111:14-112:4"
+    },
+    {
+      "date": "2027-04-08",
+      "hebrewDay": 1,
+      "hebrewMonth": "ניסן",
+      "hebrewYear": 5787,
+      "printedDay": "8",
+      "weekday": "T",
+      "printedHebrew": "א ניסן",
+      "assignment": "112:5-113:7"
+    },
+    {
+      "date": "2027-04-09",
+      "hebrewDay": 2,
+      "hebrewMonth": "ניסן",
+      "hebrewYear": 5787,
+      "printedDay": "9",
+      "weekday": "F",
+      "printedHebrew": "ב ניסן",
+      "assignment": "113:8-114:4"
+    },
+    {
+      "date": "2027-04-10",
+      "hebrewDay": 3,
+      "hebrewMonth": "ניסן",
+      "hebrewYear": 5787,
+      "printedDay": "10",
+      "weekday": "SH",
+      "printedHebrew": "ג ניסן",
+      "assignment": "114:5-12"
+    },
+    {
+      "date": "2027-04-11",
+      "hebrewDay": 4,
+      "hebrewMonth": "ניסן",
+      "hebrewYear": 5787,
+      "printedDay": "11",
+      "weekday": "S",
+      "printedHebrew": "ד ניסן",
+      "assignment": "114:13-115:3"
+    },
+    {
+      "date": "2027-04-12",
+      "hebrewDay": 5,
+      "hebrewMonth": "ניסן",
+      "hebrewYear": 5787,
+      "printedDay": "12",
+      "weekday": "M",
+      "printedHebrew": "ה ניסן",
+      "assignment": "115:4-116:4"
+    },
+    {
+      "date": "2027-04-13",
+      "hebrewDay": 6,
+      "hebrewMonth": "ניסן",
+      "hebrewYear": 5787,
+      "printedDay": "13",
+      "weekday": "T",
+      "printedHebrew": "ו ניסן",
+      "assignment": "116:5-14"
+    },
+    {
+      "date": "2027-04-14",
+      "hebrewDay": 7,
+      "hebrewMonth": "ניסן",
+      "hebrewYear": 5787,
+      "printedDay": "14",
+      "weekday": "W",
+      "printedHebrew": "ז ניסן",
+      "assignment": "116:15-117:4"
+    },
+    {
+      "date": "2027-04-15",
+      "hebrewDay": 8,
+      "hebrewMonth": "ניסן",
+      "hebrewYear": 5787,
+      "printedDay": "15",
+      "weekday": "T",
+      "printedHebrew": "ח ניסן",
+      "assignment": "117:5-11"
+    },
+    {
+      "date": "2027-04-16",
+      "hebrewDay": 9,
+      "hebrewMonth": "ניסן",
+      "hebrewYear": 5787,
+      "printedDay": "16",
+      "weekday": "F",
+      "printedHebrew": "ט ניסן",
+      "assignment": "117:12-118:4"
+    },
+    {
+      "date": "2027-04-17",
+      "hebrewDay": 10,
+      "hebrewMonth": "ניסן",
+      "hebrewYear": 5787,
+      "printedDay": "17",
+      "weekday": "SH",
+      "printedHebrew": "י ניסן",
+      "assignment": "118:5-8"
+    },
+    {
+      "date": "2027-04-18",
+      "hebrewDay": 11,
+      "hebrewMonth": "ניסן",
+      "hebrewYear": 5787,
+      "printedDay": "18",
+      "weekday": "S",
+      "printedHebrew": "יא ניסן",
+      "assignment": "118:9-119:2"
+    },
+    {
+      "date": "2027-04-19",
+      "hebrewDay": 12,
+      "hebrewMonth": "ניסן",
+      "hebrewYear": 5787,
+      "printedDay": "19",
+      "weekday": "M",
+      "printedHebrew": "יב ניסן",
+      "assignment": "119:3-5"
+    },
+    {
+      "date": "2027-04-20",
+      "hebrewDay": 13,
+      "hebrewMonth": "ניסן",
+      "hebrewYear": 5787,
+      "printedDay": "20",
+      "weekday": "T",
+      "printedHebrew": "יג ניסן",
+      "assignment": "119:6-8"
+    },
+    {
+      "date": "2027-04-21",
+      "hebrewDay": 14,
+      "hebrewMonth": "ניסן",
+      "hebrewYear": 5787,
+      "printedDay": "21",
+      "weekday": "W",
+      "printedHebrew": "יד ניסן",
+      "assignment": "119:9-End"
+    },
+    {
+      "date": "2027-04-22",
+      "hebrewDay": 15,
+      "hebrewMonth": "ניסן",
+      "hebrewYear": 5787,
+      "printedDay": "22",
+      "weekday": "T",
+      "printedHebrew": "טו ניסן",
+      "assignment": "120:1-End"
+    },
+    {
+      "date": "2027-04-23",
+      "hebrewDay": 16,
+      "hebrewMonth": "ניסן",
+      "hebrewYear": 5787,
+      "printedDay": "23",
+      "weekday": "F",
+      "printedHebrew": "טז ניסן",
+      "assignment": "101:1-102:1"
+    },
+    {
+      "date": "2027-04-24",
+      "hebrewDay": 17,
+      "hebrewMonth": "ניסן",
+      "hebrewYear": 5787,
+      "printedDay": "24",
+      "weekday": "SH",
+      "printedHebrew": "יז ניסן",
+      "assignment": "102:2-103:2"
+    },
+    {
+      "date": "2027-04-25",
+      "hebrewDay": 18,
+      "hebrewMonth": "ניסן",
+      "hebrewYear": 5787,
+      "printedDay": "25",
+      "weekday": "S",
+      "printedHebrew": "יח ניסן",
+      "assignment": "103:3-11"
+    },
+    {
+      "date": "2027-04-26",
+      "hebrewDay": 19,
+      "hebrewMonth": "ניסן",
+      "hebrewYear": 5787,
+      "printedDay": "26",
+      "weekday": "M",
+      "printedHebrew": "יט ניסן",
+      "assignment": "103:12-104:6"
+    },
+    {
+      "date": "2027-04-27",
+      "hebrewDay": 20,
+      "hebrewMonth": "ניסן",
+      "hebrewYear": 5787,
+      "printedDay": "27",
+      "weekday": "T",
+      "printedHebrew": "כ ניסן",
+      "assignment": "104:7-End"
+    },
+    {
+      "date": "2027-04-28",
+      "hebrewDay": 21,
+      "hebrewMonth": "ניסן",
+      "hebrewYear": 5787,
+      "printedDay": "28",
+      "weekday": "W",
+      "printedHebrew": "כא ניסן",
+      "assignment": "105:1-106:End"
+    },
+    {
+      "date": "2027-04-29",
+      "hebrewDay": 22,
+      "hebrewMonth": "ניסן",
+      "hebrewYear": 5787,
+      "printedDay": "29",
+      "weekday": "T",
+      "printedHebrew": "כב ניסן",
+      "assignment": "76:14-22"
+    },
+    {
+      "date": "2027-04-30",
+      "hebrewDay": 23,
+      "hebrewMonth": "ניסן",
+      "hebrewYear": 5787,
+      "printedDay": "30",
+      "weekday": "F",
+      "printedHebrew": "כג ניסן",
+      "assignment": "76:23-77:8"
+    },
+    {
+      "date": "2027-05-01",
+      "hebrewDay": 24,
+      "hebrewMonth": "ניסן",
+      "hebrewYear": 5787,
+      "printedDay": "1",
+      "weekday": "SH",
+      "printedHebrew": "כד ניסן",
+      "assignment": "77:9-15"
+    },
+    {
+      "date": "2027-05-02",
+      "hebrewDay": 25,
+      "hebrewMonth": "ניסן",
+      "hebrewYear": 5787,
+      "printedDay": "2",
+      "weekday": "S",
+      "printedHebrew": "כה ניסן",
+      "assignment": "77:16-End"
+    },
+    {
+      "date": "2027-05-03",
+      "hebrewDay": 26,
+      "hebrewMonth": "ניסן",
+      "hebrewYear": 5787,
+      "printedDay": "3",
+      "weekday": "M",
+      "printedHebrew": "כו ניסן",
+      "assignment": "78:1-7"
+    },
+    {
+      "date": "2027-05-04",
+      "hebrewDay": 27,
+      "hebrewMonth": "ניסן",
+      "hebrewYear": 5787,
+      "printedDay": "4",
+      "weekday": "T",
+      "printedHebrew": "כז ניסן",
+      "assignment": "78:8-79:1"
+    },
+    {
+      "date": "2027-05-05",
+      "hebrewDay": 28,
+      "hebrewMonth": "ניסן",
+      "hebrewYear": 5787,
+      "printedDay": "5",
+      "weekday": "W",
+      "printedHebrew": "כח ניסן",
+      "assignment": "79:2-End"
+    },
+    {
+      "date": "2027-05-06",
+      "hebrewDay": 29,
+      "hebrewMonth": "ניסן",
+      "hebrewYear": 5787,
+      "printedDay": "6",
+      "weekday": "T",
+      "printedHebrew": "כט ניסן",
+      "assignment": "80:1-8"
+    },
+    {
+      "date": "2027-05-07",
+      "hebrewDay": 30,
+      "hebrewMonth": "ניסן",
+      "hebrewYear": 5787,
+      "printedDay": "7",
+      "weekday": "F",
+      "printedHebrew": "ל ניסן",
+      "assignment": "80:9-16"
+    },
+    {
+      "date": "2027-05-08",
+      "hebrewDay": 1,
+      "hebrewMonth": "אייר",
+      "hebrewYear": 5787,
+      "printedDay": "8",
+      "weekday": "SH",
+      "printedHebrew": "א אייר",
+      "assignment": "80:17-26"
+    },
+    {
+      "date": "2027-05-09",
+      "hebrewDay": 2,
+      "hebrewMonth": "אייר",
+      "hebrewYear": 5787,
+      "printedDay": "9",
+      "weekday": "S",
+      "printedHebrew": "ב אייר",
+      "assignment": "80:27-35"
+    },
+    {
+      "date": "2027-05-10",
+      "hebrewDay": 3,
+      "hebrewMonth": "אייר",
+      "hebrewYear": 5787,
+      "printedDay": "10",
+      "weekday": "M",
+      "printedHebrew": "ג אייר",
+      "assignment": "80:36-45"
+    },
+    {
+      "date": "2027-05-11",
+      "hebrewDay": 4,
+      "hebrewMonth": "אייר",
+      "hebrewYear": 5787,
+      "printedDay": "11",
+      "weekday": "T",
+      "printedHebrew": "ד אייר",
+      "assignment": "80:46-60"
+    },
+    {
+      "date": "2027-05-12",
+      "hebrewDay": 5,
+      "hebrewMonth": "אייר",
+      "hebrewYear": 5787,
+      "printedDay": "12",
+      "weekday": "W",
+      "printedHebrew": "ה אייר",
+      "assignment": "80:61-67"
+    },
+    {
+      "date": "2027-05-13",
+      "hebrewDay": 6,
+      "hebrewMonth": "אייר",
+      "hebrewYear": 5787,
+      "printedDay": "13",
+      "weekday": "T",
+      "printedHebrew": "ו אייר",
+      "assignment": "80:68-76"
+    },
+    {
+      "date": "2027-05-14",
+      "hebrewDay": 7,
+      "hebrewMonth": "אייר",
+      "hebrewYear": 5787,
+      "printedDay": "14",
+      "weekday": "F",
+      "printedHebrew": "ז אייר",
+      "assignment": "80:77-86"
+    },
+    {
+      "date": "2027-05-15",
+      "hebrewDay": 8,
+      "hebrewMonth": "אייר",
+      "hebrewYear": 5787,
+      "printedDay": "15",
+      "weekday": "SH",
+      "printedHebrew": "ח אייר",
+      "assignment": "80:87-81:2"
+    },
+    {
+      "date": "2027-05-16",
+      "hebrewDay": 9,
+      "hebrewMonth": "אייר",
+      "hebrewYear": 5787,
+      "printedDay": "16",
+      "weekday": "S",
+      "printedHebrew": "ט אייר",
+      "assignment": "81:3-82:2"
+    },
+    {
+      "date": "2027-05-17",
+      "hebrewDay": 10,
+      "hebrewMonth": "אייר",
+      "hebrewYear": 5787,
+      "printedDay": "17",
+      "weekday": "M",
+      "printedHebrew": "י אייר",
+      "assignment": "82:3-8"
+    },
+    {
+      "date": "2027-05-18",
+      "hebrewDay": 11,
+      "hebrewMonth": "אייר",
+      "hebrewYear": 5787,
+      "printedDay": "18",
+      "weekday": "T",
+      "printedHebrew": "יא אייר",
+      "assignment": "82:9-83:2"
+    },
+    {
+      "date": "2027-05-19",
+      "hebrewDay": 12,
+      "hebrewMonth": "אייר",
+      "hebrewYear": 5787,
+      "printedDay": "19",
+      "weekday": "W",
+      "printedHebrew": "יב אייר",
+      "assignment": "83:3-84:4"
+    },
+    {
+      "date": "2027-05-20",
+      "hebrewDay": 13,
+      "hebrewMonth": "אייר",
+      "hebrewYear": 5787,
+      "printedDay": "20",
+      "weekday": "T",
+      "printedHebrew": "יג אייר",
+      "assignment": "84:5-15"
+    },
+    {
+      "date": "2027-05-21",
+      "hebrewDay": 14,
+      "hebrewMonth": "אייר",
+      "hebrewYear": 5787,
+      "printedDay": "21",
+      "weekday": "F",
+      "printedHebrew": "יד אייר",
+      "assignment": "84:16-85:3"
+    },
+    {
+      "date": "2027-05-22",
+      "hebrewDay": 15,
+      "hebrewMonth": "אייר",
+      "hebrewYear": 5787,
+      "printedDay": "22",
+      "weekday": "SH",
+      "printedHebrew": "טו אייר",
+      "assignment": "85:4-86:5"
+    },
+    {
+      "date": "2027-05-23",
+      "hebrewDay": 16,
+      "hebrewMonth": "אייר",
+      "hebrewYear": 5787,
+      "printedDay": "23",
+      "weekday": "S",
+      "printedHebrew": "טז אייר",
+      "assignment": "86:6-87:6"
+    },
+    {
+      "date": "2027-05-24",
+      "hebrewDay": 17,
+      "hebrewMonth": "אייר",
+      "hebrewYear": 5787,
+      "printedDay": "24",
+      "weekday": "M",
+      "printedHebrew": "יז אייר",
+      "assignment": "87:7-17"
+    },
+    {
+      "date": "2027-05-25",
+      "hebrewDay": 18,
+      "hebrewMonth": "אייר",
+      "hebrewYear": 5787,
+      "printedDay": "25",
+      "weekday": "T",
+      "printedHebrew": "יח אייר",
+      "assignment": "87:18-88:1"
+    },
+    {
+      "date": "2027-05-26",
+      "hebrewDay": 19,
+      "hebrewMonth": "אייר",
+      "hebrewYear": 5787,
+      "printedDay": "26",
+      "weekday": "W",
+      "printedHebrew": "יט אייר",
+      "assignment": "88:2-6"
+    },
+    {
+      "date": "2027-05-27",
+      "hebrewDay": 20,
+      "hebrewMonth": "אייר",
+      "hebrewYear": 5787,
+      "printedDay": "27",
+      "weekday": "T",
+      "printedHebrew": "כ אייר",
+      "assignment": "88:7-14"
+    },
+    {
+      "date": "2027-05-28",
+      "hebrewDay": 21,
+      "hebrewMonth": "אייר",
+      "hebrewYear": 5787,
+      "printedDay": "28",
+      "weekday": "F",
+      "printedHebrew": "כא אייר",
+      "assignment": "88:15-89:3"
+    },
+    {
+      "date": "2027-05-29",
+      "hebrewDay": 22,
+      "hebrewMonth": "אייר",
+      "hebrewYear": 5787,
+      "printedDay": "29",
+      "weekday": "SH",
+      "printedHebrew": "כב אייר",
+      "assignment": "89:4-90:4"
+    },
+    {
+      "date": "2027-05-30",
+      "hebrewDay": 23,
+      "hebrewMonth": "אייר",
+      "hebrewYear": 5787,
+      "printedDay": "30",
+      "weekday": "S",
+      "printedHebrew": "כג אייר",
+      "assignment": "90:5-14"
+    },
+    {
+      "date": "2027-05-31",
+      "hebrewDay": 24,
+      "hebrewMonth": "אייר",
+      "hebrewYear": 5787,
+      "printedDay": "31",
+      "weekday": "M",
+      "printedHebrew": "כד אייר",
+      "assignment": "90:15-91:1"
+    },
+    {
+      "date": "2027-06-01",
+      "hebrewDay": 25,
+      "hebrewMonth": "אייר",
+      "hebrewYear": 5787,
+      "printedDay": "1",
+      "weekday": "T",
+      "printedHebrew": "כה אייר",
+      "assignment": "91:2-13"
+    },
+    {
+      "date": "2027-06-02",
+      "hebrewDay": 26,
+      "hebrewMonth": "אייר",
+      "hebrewYear": 5787,
+      "printedDay": "2",
+      "weekday": "W",
+      "printedHebrew": "כו אייר",
+      "assignment": "91:14-92:2"
+    },
+    {
+      "date": "2027-06-03",
+      "hebrewDay": 27,
+      "hebrewMonth": "אייר",
+      "hebrewYear": 5787,
+      "printedDay": "3",
+      "weekday": "T",
+      "printedHebrew": "כז אייר",
+      "assignment": "92:3-End"
+    },
+    {
+      "date": "2027-06-04",
+      "hebrewDay": 28,
+      "hebrewMonth": "אייר",
+      "hebrewYear": 5787,
+      "printedDay": "4",
+      "weekday": "F",
+      "printedHebrew": "כח אייר",
+      "assignment": "93:1-94:2"
+    },
+    {
+      "date": "2027-06-05",
+      "hebrewDay": 29,
+      "hebrewMonth": "אייר",
+      "hebrewYear": 5787,
+      "printedDay": "5",
+      "weekday": "SH",
+      "printedHebrew": "כט אייר",
+      "assignment": "94:3-8"
+    },
+    {
+      "date": "2027-06-06",
+      "hebrewDay": 1,
+      "hebrewMonth": "סיוון",
+      "hebrewYear": 5787,
+      "printedDay": "6",
+      "weekday": "S",
+      "printedHebrew": "א סיון",
+      "assignment": "94:9-19"
+    },
+    {
+      "date": "2027-06-07",
+      "hebrewDay": 2,
+      "hebrewMonth": "סיוון",
+      "hebrewYear": 5787,
+      "printedDay": "7",
+      "weekday": "M",
+      "printedHebrew": "ב סיון",
+      "assignment": "94:20-95:1"
+    },
+    {
+      "date": "2027-06-08",
+      "hebrewDay": 3,
+      "hebrewMonth": "סיוון",
+      "hebrewYear": 5787,
+      "printedDay": "8",
+      "weekday": "T",
+      "printedHebrew": "ג סיון",
+      "assignment": "95:2-11"
+    },
+    {
+      "date": "2027-06-09",
+      "hebrewDay": 4,
+      "hebrewMonth": "סיוון",
+      "hebrewYear": 5787,
+      "printedDay": "9",
+      "weekday": "W",
+      "printedHebrew": "ד סיון",
+      "assignment": "95:12-End"
+    },
+    {
+      "date": "2027-06-10",
+      "hebrewDay": 5,
+      "hebrewMonth": "סיוון",
+      "hebrewYear": 5787,
+      "printedDay": "10",
+      "weekday": "T",
+      "printedHebrew": "ה סיון",
+      "assignment": "96:1-5"
+    },
+    {
+      "date": "2027-06-11",
+      "hebrewDay": 6,
+      "hebrewMonth": "סיוון",
+      "hebrewYear": 5787,
+      "printedDay": "11",
+      "weekday": "F",
+      "printedHebrew": "ו סיון",
+      "assignment": "96:6-14"
+    },
+    {
+      "date": "2027-06-12",
+      "hebrewDay": 7,
+      "hebrewMonth": "סיוון",
+      "hebrewYear": 5787,
+      "printedDay": "12",
+      "weekday": "SH",
+      "printedHebrew": "ז סיון",
+      "assignment": "96:15-97:9"
+    },
+    {
+      "date": "2027-06-13",
+      "hebrewDay": 8,
+      "hebrewMonth": "סיוון",
+      "hebrewYear": 5787,
+      "printedDay": "13",
+      "weekday": "S",
+      "printedHebrew": "ח סיון",
+      "assignment": "97:10-End"
+    },
+    {
+      "date": "2027-06-14",
+      "hebrewDay": 9,
+      "hebrewMonth": "סיוון",
+      "hebrewYear": 5787,
+      "printedDay": "14",
+      "weekday": "M",
+      "printedHebrew": "ט סיון",
+      "assignment": "143:1-9"
+    },
+    {
+      "date": "2027-06-15",
+      "hebrewDay": 10,
+      "hebrewMonth": "סיוון",
+      "hebrewYear": 5787,
+      "printedDay": "15",
+      "weekday": "T",
+      "printedHebrew": "י סיון",
+      "assignment": "143:10-18"
+    },
+    {
+      "date": "2027-06-16",
+      "hebrewDay": 11,
+      "hebrewMonth": "סיוון",
+      "hebrewYear": 5787,
+      "printedDay": "16",
+      "weekday": "W",
+      "printedHebrew": "יא סיון",
+      "assignment": "143:19-144:6"
+    },
+    {
+      "date": "2027-06-17",
+      "hebrewDay": 12,
+      "hebrewMonth": "סיוון",
+      "hebrewYear": 5787,
+      "printedDay": "17",
+      "weekday": "T",
+      "printedHebrew": "יב סיון",
+      "assignment": "144:7-145:6"
+    },
+    {
+      "date": "2027-06-18",
+      "hebrewDay": 13,
+      "hebrewMonth": "סיוון",
+      "hebrewYear": 5787,
+      "printedDay": "18",
+      "weekday": "F",
+      "printedHebrew": "יג סיון",
+      "assignment": "145:7-20"
+    },
+    {
+      "date": "2027-06-19",
+      "hebrewDay": 14,
+      "hebrewMonth": "סיוון",
+      "hebrewYear": 5787,
+      "printedDay": "19",
+      "weekday": "SH",
+      "printedHebrew": "יד סיון",
+      "assignment": "145:21-146:End"
+    },
+    {
+      "date": "2027-06-20",
+      "hebrewDay": 15,
+      "hebrewMonth": "סיוון",
+      "hebrewYear": 5787,
+      "printedDay": "20",
+      "weekday": "S",
+      "printedHebrew": "טו סיון",
+      "assignment": "147:1-148:End"
+    },
+    {
+      "date": "2027-06-21",
+      "hebrewDay": 16,
+      "hebrewMonth": "סיוון",
+      "hebrewYear": 5787,
+      "printedDay": "21",
+      "weekday": "M",
+      "printedHebrew": "טז סיון",
+      "assignment": "149:1-11"
+    },
+    {
+      "date": "2027-06-22",
+      "hebrewDay": 17,
+      "hebrewMonth": "סיוון",
+      "hebrewYear": 5787,
+      "printedDay": "22",
+      "weekday": "T",
+      "printedHebrew": "יז סיון",
+      "assignment": "149:12-150:5"
+    },
+    {
+      "date": "2027-06-23",
+      "hebrewDay": 18,
+      "hebrewMonth": "סיוון",
+      "hebrewYear": 5787,
+      "printedDay": "23",
+      "weekday": "W",
+      "printedHebrew": "יח סיון",
+      "assignment": "150:6-13"
+    },
+    {
+      "date": "2027-06-24",
+      "hebrewDay": 19,
+      "hebrewMonth": "סיוון",
+      "hebrewYear": 5787,
+      "printedDay": "24",
+      "weekday": "T",
+      "printedHebrew": "יט סיון",
+      "assignment": "150:14-151:5"
+    },
+    {
+      "date": "2027-06-25",
+      "hebrewDay": 20,
+      "hebrewMonth": "סיוון",
+      "hebrewYear": 5787,
+      "printedDay": "25",
+      "weekday": "F",
+      "printedHebrew": "כ סיון",
+      "assignment": "151:6-152:7"
+    },
+    {
+      "date": "2027-06-26",
+      "hebrewDay": 21,
+      "hebrewMonth": "סיוון",
+      "hebrewYear": 5787,
+      "printedDay": "26",
+      "weekday": "SH",
+      "printedHebrew": "כא סיון",
+      "assignment": "152:8-End"
+    },
+    {
+      "date": "2027-06-27",
+      "hebrewDay": 22,
+      "hebrewMonth": "סיוון",
+      "hebrewYear": 5787,
+      "printedDay": "27",
+      "weekday": "S",
+      "printedHebrew": "כב סיון",
+      "assignment": "153:1-9"
+    },
+    {
+      "date": "2027-06-28",
+      "hebrewDay": 23,
+      "hebrewMonth": "סיוון",
+      "hebrewYear": 5787,
+      "printedDay": "28",
+      "weekday": "M",
+      "printedHebrew": "כג סיון",
+      "assignment": "153:10-154:1"
+    },
+    {
+      "date": "2027-06-29",
+      "hebrewDay": 24,
+      "hebrewMonth": "סיוון",
+      "hebrewYear": 5787,
+      "printedDay": "29",
+      "weekday": "T",
+      "printedHebrew": "כד סיון",
+      "assignment": "154:2-End"
+    },
+    {
+      "date": "2027-06-30",
+      "hebrewDay": 25,
+      "hebrewMonth": "סיוון",
+      "hebrewYear": 5787,
+      "printedDay": "30",
+      "weekday": "W",
+      "printedHebrew": "כה סיון",
+      "assignment": "155:1-6"
+    },
+    {
+      "date": "2027-07-01",
+      "hebrewDay": 26,
+      "hebrewMonth": "סיוון",
+      "hebrewYear": 5787,
+      "printedDay": "1",
+      "weekday": "T",
+      "printedHebrew": "כו סיון",
+      "assignment": "155:7-End"
+    },
+    {
+      "date": "2027-07-02",
+      "hebrewDay": 27,
+      "hebrewMonth": "סיוון",
+      "hebrewYear": 5787,
+      "printedDay": "2",
+      "weekday": "F",
+      "printedHebrew": "כז סיון",
+      "assignment": "156:1-157:3"
+    },
+    {
+      "date": "2027-07-03",
+      "hebrewDay": 28,
+      "hebrewMonth": "סיוון",
+      "hebrewYear": 5787,
+      "printedDay": "3",
+      "weekday": "SH",
+      "printedHebrew": "כח סיון",
+      "assignment": "157:4-158:End"
+    },
+    {
+      "date": "2027-07-04",
+      "hebrewDay": 29,
+      "hebrewMonth": "סיוון",
+      "hebrewYear": 5787,
+      "printedDay": "4",
+      "weekday": "S",
+      "printedHebrew": "כט סיון",
+      "assignment": "159:1-6"
+    },
+    {
+      "date": "2027-07-05",
+      "hebrewDay": 30,
+      "hebrewMonth": "סיוון",
+      "hebrewYear": 5787,
+      "printedDay": "5",
+      "weekday": "M",
+      "printedHebrew": "ל סיון",
+      "assignment": "159:7-160:5"
+    },
+    {
+      "date": "2027-07-06",
+      "hebrewDay": 1,
+      "hebrewMonth": "תמוז",
+      "hebrewYear": 5787,
+      "printedDay": "6",
+      "weekday": "T",
+      "printedHebrew": "א תמוז",
+      "assignment": "160:6-161:8"
+    },
+    {
+      "date": "2027-07-07",
+      "hebrewDay": 2,
+      "hebrewMonth": "תמוז",
+      "hebrewYear": 5787,
+      "printedDay": "7",
+      "weekday": "W",
+      "printedHebrew": "ב תמוז",
+      "assignment": "161:9-17"
+    },
+    {
+      "date": "2027-07-08",
+      "hebrewDay": 3,
+      "hebrewMonth": "תמוז",
+      "hebrewYear": 5787,
+      "printedDay": "8",
+      "weekday": "T",
+      "printedHebrew": "ג תמוז",
+      "assignment": "161:18-162:5"
+    },
+    {
+      "date": "2027-07-09",
+      "hebrewDay": 4,
+      "hebrewMonth": "תמוז",
+      "hebrewYear": 5787,
+      "printedDay": "9",
+      "weekday": "F",
+      "printedHebrew": "ד תמוז",
+      "assignment": "162:6-11"
+    },
+    {
+      "date": "2027-07-10",
+      "hebrewDay": 5,
+      "hebrewMonth": "תמוז",
+      "hebrewYear": 5787,
+      "printedDay": "10",
+      "weekday": "SH",
+      "printedHebrew": "ה תמוז",
+      "assignment": "162:12-163:4"
+    },
+    {
+      "date": "2027-07-11",
+      "hebrewDay": 6,
+      "hebrewMonth": "תמוז",
+      "hebrewYear": 5787,
+      "printedDay": "11",
+      "weekday": "S",
+      "printedHebrew": "ו תמוז",
+      "assignment": "163:5-164:4"
+    },
+    {
+      "date": "2027-07-12",
+      "hebrewDay": 7,
+      "hebrewMonth": "תמוז",
+      "hebrewYear": 5787,
+      "printedDay": "12",
+      "weekday": "M",
+      "printedHebrew": "ז תמוז",
+      "assignment": "164:5-165:3"
+    },
+    {
+      "date": "2027-07-13",
+      "hebrewDay": 8,
+      "hebrewMonth": "תמוז",
+      "hebrewYear": 5787,
+      "printedDay": "13",
+      "weekday": "T",
+      "printedHebrew": "ח תמוז",
+      "assignment": "165:4-11"
+    },
+    {
+      "date": "2027-07-14",
+      "hebrewDay": 9,
+      "hebrewMonth": "תמוז",
+      "hebrewYear": 5787,
+      "printedDay": "14",
+      "weekday": "W",
+      "printedHebrew": "ט תמוז",
+      "assignment": "165:12-166:3"
+    },
+    {
+      "date": "2027-07-15",
+      "hebrewDay": 10,
+      "hebrewMonth": "תמוז",
+      "hebrewYear": 5787,
+      "printedDay": "15",
+      "weekday": "T",
+      "printedHebrew": "י תמוז",
+      "assignment": "166:4-167:End"
+    },
+    {
+      "date": "2027-07-16",
+      "hebrewDay": 11,
+      "hebrewMonth": "תמוז",
+      "hebrewYear": 5787,
+      "printedDay": "16",
+      "weekday": "F",
+      "printedHebrew": "יא תמוז",
+      "assignment": "168:1-5"
+    },
+    {
+      "date": "2027-07-17",
+      "hebrewDay": 12,
+      "hebrewMonth": "תמוז",
+      "hebrewYear": 5787,
+      "printedDay": "17",
+      "weekday": "SH",
+      "printedHebrew": "יב תמוז",
+      "assignment": "168:6-171:1"
+    },
+    {
+      "date": "2027-07-18",
+      "hebrewDay": 13,
+      "hebrewMonth": "תמוז",
+      "hebrewYear": 5787,
+      "printedDay": "18",
+      "weekday": "S",
+      "printedHebrew": "יג תמוז",
+      "assignment": "171:2-173:1"
+    },
+    {
+      "date": "2027-07-19",
+      "hebrewDay": 14,
+      "hebrewMonth": "תמוז",
+      "hebrewYear": 5787,
+      "printedDay": "19",
+      "weekday": "M",
+      "printedHebrew": "יד תמוז",
+      "assignment": "173:2-175:3"
+    },
+    {
+      "date": "2027-07-20",
+      "hebrewDay": 15,
+      "hebrewMonth": "תמוז",
+      "hebrewYear": 5787,
+      "printedDay": "20",
+      "weekday": "T",
+      "printedHebrew": "טו תמוז",
+      "assignment": "175:4-176:7"
+    },
+    {
+      "date": "2027-07-21",
+      "hebrewDay": 16,
+      "hebrewMonth": "תמוז",
+      "hebrewYear": 5787,
+      "printedDay": "21",
+      "weekday": "W",
+      "printedHebrew": "טז תמוז",
+      "assignment": "176:8-177:8"
+    },
+    {
+      "date": "2027-07-22",
+      "hebrewDay": 17,
+      "hebrewMonth": "תמוז",
+      "hebrewYear": 5787,
+      "printedDay": "22",
+      "weekday": "T",
+      "printedHebrew": "יז תמוז",
+      "assignment": "121:6-End"
+    },
+    {
+      "date": "2027-07-23",
+      "hebrewDay": 18,
+      "hebrewMonth": "תמוז",
+      "hebrewYear": 5787,
+      "printedDay": "23",
+      "weekday": "F",
+      "printedHebrew": "יח תמוז",
+      "assignment": "177:9-178:3"
+    },
+    {
+      "date": "2027-07-24",
+      "hebrewDay": 19,
+      "hebrewMonth": "תמוז",
+      "hebrewYear": 5787,
+      "printedDay": "24",
+      "weekday": "SH",
+      "printedHebrew": "יט תמוז",
+      "assignment": "178:4-179:8"
+    },
+    {
+      "date": "2027-07-25",
+      "hebrewDay": 20,
+      "hebrewMonth": "תמוז",
+      "hebrewYear": 5787,
+      "printedDay": "25",
+      "weekday": "S",
+      "printedHebrew": "כ תמוז",
+      "assignment": "179:9-180:8"
+    },
+    {
+      "date": "2027-07-26",
+      "hebrewDay": 21,
+      "hebrewMonth": "תמוז",
+      "hebrewYear": 5787,
+      "printedDay": "26",
+      "weekday": "M",
+      "printedHebrew": "כא תמוז",
+      "assignment": "180:9-181:4"
+    },
+    {
+      "date": "2027-07-27",
+      "hebrewDay": 22,
+      "hebrewMonth": "תמוז",
+      "hebrewYear": 5787,
+      "printedDay": "27",
+      "weekday": "T",
+      "printedHebrew": "כב תמוז",
+      "assignment": "181:5-13"
+    },
+    {
+      "date": "2027-07-28",
+      "hebrewDay": 23,
+      "hebrewMonth": "תמוז",
+      "hebrewYear": 5787,
+      "printedDay": "28",
+      "weekday": "W",
+      "printedHebrew": "כג תמוז",
+      "assignment": "181:14-182:1"
+    },
+    {
+      "date": "2027-07-29",
+      "hebrewDay": 24,
+      "hebrewMonth": "תמוז",
+      "hebrewYear": 5787,
+      "printedDay": "29",
+      "weekday": "T",
+      "printedHebrew": "כד תמוז",
+      "assignment": "182:2-11"
+    },
+    {
+      "date": "2027-07-30",
+      "hebrewDay": 25,
+      "hebrewMonth": "תמוז",
+      "hebrewYear": 5787,
+      "printedDay": "30",
+      "weekday": "F",
+      "printedHebrew": "כה תמוז",
+      "assignment": "182:12-183:3"
+    },
+    {
+      "date": "2027-07-31",
+      "hebrewDay": 26,
+      "hebrewMonth": "תמוז",
+      "hebrewYear": 5787,
+      "printedDay": "31",
+      "weekday": "SH",
+      "printedHebrew": "כו תמוז",
+      "assignment": "183:4-184:5"
+    },
+    {
+      "date": "2027-08-01",
+      "hebrewDay": 27,
+      "hebrewMonth": "תמוז",
+      "hebrewYear": 5787,
+      "printedDay": "1",
+      "weekday": "S",
+      "printedHebrew": "כז תמוז",
+      "assignment": "184:6-185:4"
+    },
+    {
+      "date": "2027-08-02",
+      "hebrewDay": 28,
+      "hebrewMonth": "תמוז",
+      "hebrewYear": 5787,
+      "printedDay": "2",
+      "weekday": "M",
+      "printedHebrew": "כח תמוז",
+      "assignment": "185:5-187:End"
+    },
+    {
+      "date": "2027-08-03",
+      "hebrewDay": 29,
+      "hebrewMonth": "תמוז",
+      "hebrewYear": 5787,
+      "printedDay": "3",
+      "weekday": "T",
+      "printedHebrew": "כט תמוז",
+      "assignment": "188:1-189:5"
+    },
+    {
+      "date": "2027-08-04",
+      "hebrewDay": 1,
+      "hebrewMonth": "אב",
+      "hebrewYear": 5787,
+      "printedDay": "4",
+      "weekday": "W",
+      "printedHebrew": "א אב",
+      "assignment": "189:6-191:End"
+    },
+    {
+      "date": "2027-08-05",
+      "hebrewDay": 2,
+      "hebrewMonth": "אב",
+      "hebrewYear": 5787,
+      "printedDay": "5",
+      "weekday": "T",
+      "printedHebrew": "ב אב",
+      "assignment": "122:1-6"
+    },
+    {
+      "date": "2027-08-06",
+      "hebrewDay": 3,
+      "hebrewMonth": "אב",
+      "hebrewYear": 5787,
+      "printedDay": "6",
+      "weekday": "F",
+      "printedHebrew": "ג אב",
+      "assignment": "122:7-11"
+    },
+    {
+      "date": "2027-08-07",
+      "hebrewDay": 4,
+      "hebrewMonth": "אב",
+      "hebrewYear": 5787,
+      "printedDay": "7",
+      "weekday": "SH",
+      "printedHebrew": "ד אב",
+      "assignment": "122:12-123:2"
+    },
+    {
+      "date": "2027-08-08",
+      "hebrewDay": 5,
+      "hebrewMonth": "אב",
+      "hebrewYear": 5787,
+      "printedDay": "8",
+      "weekday": "S",
+      "printedHebrew": "ה אב",
+      "assignment": "123:3-124:3"
+    },
+    {
+      "date": "2027-08-09",
+      "hebrewDay": 6,
+      "hebrewMonth": "אב",
+      "hebrewYear": 5787,
+      "printedDay": "9",
+      "weekday": "M",
+      "printedHebrew": "ו אב",
+      "assignment": "124:4-11"
+    },
+    {
+      "date": "2027-08-10",
+      "hebrewDay": 7,
+      "hebrewMonth": "אב",
+      "hebrewYear": 5787,
+      "printedDay": "10",
+      "weekday": "T",
+      "printedHebrew": "ז אב",
+      "assignment": "124:12-20"
+    },
+    {
+      "date": "2027-08-11",
+      "hebrewDay": 8,
+      "hebrewMonth": "אב",
+      "hebrewYear": 5787,
+      "printedDay": "11",
+      "weekday": "W",
+      "printedHebrew": "ח אב",
+      "assignment": "124:21-125:End"
+    },
+    {
+      "date": "2027-08-12",
+      "hebrewDay": 9,
+      "hebrewMonth": "אב",
+      "hebrewYear": 5787,
+      "printedDay": "12",
+      "weekday": "T",
+      "printedHebrew": "ט אב",
+      "assignment": "126:1-End"
+    },
+    {
+      "date": "2027-08-13",
+      "hebrewDay": 10,
+      "hebrewMonth": "אב",
+      "hebrewYear": 5787,
+      "printedDay": "13",
+      "weekday": "F",
+      "printedHebrew": "י אב",
+      "assignment": "127:1-10"
+    },
+    {
+      "date": "2027-08-14",
+      "hebrewDay": 11,
+      "hebrewMonth": "אב",
+      "hebrewYear": 5787,
+      "printedDay": "14",
+      "weekday": "SH",
+      "printedHebrew": "יא אב",
+      "assignment": "127:11-End"
+    },
+    {
+      "date": "2027-08-15",
+      "hebrewDay": 12,
+      "hebrewMonth": "אב",
+      "hebrewYear": 5787,
+      "printedDay": "15",
+      "weekday": "S",
+      "printedHebrew": "יב אב",
+      "assignment": "192:1-7"
+    },
+    {
+      "date": "2027-08-16",
+      "hebrewDay": 13,
+      "hebrewMonth": "אב",
+      "hebrewYear": 5787,
+      "printedDay": "16",
+      "weekday": "M",
+      "printedHebrew": "יג אב",
+      "assignment": "192:8-193:5"
+    },
+    {
+      "date": "2027-08-17",
+      "hebrewDay": 14,
+      "hebrewMonth": "אב",
+      "hebrewYear": 5787,
+      "printedDay": "17",
+      "weekday": "T",
+      "printedHebrew": "יד אב",
+      "assignment": "193:6-End"
+    },
+    {
+      "date": "2027-08-18",
+      "hebrewDay": 15,
+      "hebrewMonth": "אב",
+      "hebrewYear": 5787,
+      "printedDay": "18",
+      "weekday": "W",
+      "printedHebrew": "טו אב",
+      "assignment": "194:1-11"
+    },
+    {
+      "date": "2027-08-19",
+      "hebrewDay": 16,
+      "hebrewMonth": "אב",
+      "hebrewYear": 5787,
+      "printedDay": "19",
+      "weekday": "T",
+      "printedHebrew": "טז אב",
+      "assignment": "194:12-195:7"
+    },
+    {
+      "date": "2027-08-20",
+      "hebrewDay": 17,
+      "hebrewMonth": "אב",
+      "hebrewYear": 5787,
+      "printedDay": "20",
+      "weekday": "F",
+      "printedHebrew": "יז אב",
+      "assignment": "195:8-196:1"
+    },
+    {
+      "date": "2027-08-21",
+      "hebrewDay": 18,
+      "hebrewMonth": "אב",
+      "hebrewYear": 5787,
+      "printedDay": "21",
+      "weekday": "SH",
+      "printedHebrew": "יח אב",
+      "assignment": "196:2-8"
+    },
+    {
+      "date": "2027-08-22",
+      "hebrewDay": 19,
+      "hebrewMonth": "אב",
+      "hebrewYear": 5787,
+      "printedDay": "22",
+      "weekday": "S",
+      "printedHebrew": "יט אב",
+      "assignment": "196:9-19"
+    },
+    {
+      "date": "2027-08-23",
+      "hebrewDay": 20,
+      "hebrewMonth": "אב",
+      "hebrewYear": 5787,
+      "printedDay": "23",
+      "weekday": "M",
+      "printedHebrew": "כ אב",
+      "assignment": "196:20-197:5"
+    },
+    {
+      "date": "2027-08-24",
+      "hebrewDay": 21,
+      "hebrewMonth": "אב",
+      "hebrewYear": 5787,
+      "printedDay": "24",
+      "weekday": "T",
+      "printedHebrew": "כא אב",
+      "assignment": "197:6-198:3"
+    },
+    {
+      "date": "2027-08-25",
+      "hebrewDay": 22,
+      "hebrewMonth": "אב",
+      "hebrewYear": 5787,
+      "printedDay": "25",
+      "weekday": "W",
+      "printedHebrew": "כב אב",
+      "assignment": "198:4-14"
+    },
+    {
+      "date": "2027-08-26",
+      "hebrewDay": 23,
+      "hebrewMonth": "אב",
+      "hebrewYear": 5787,
+      "printedDay": "26",
+      "weekday": "T",
+      "printedHebrew": "כג אב",
+      "assignment": "198:15-199:9"
+    },
+    {
+      "date": "2027-08-27",
+      "hebrewDay": 24,
+      "hebrewMonth": "אב",
+      "hebrewYear": 5787,
+      "printedDay": "27",
+      "weekday": "F",
+      "printedHebrew": "כד אב",
+      "assignment": "199:10-200:2"
+    },
+    {
+      "date": "2027-08-28",
+      "hebrewDay": 25,
+      "hebrewMonth": "אב",
+      "hebrewYear": 5787,
+      "printedDay": "28",
+      "weekday": "SH",
+      "printedHebrew": "כה אב",
+      "assignment": "200:3-9"
+    },
+    {
+      "date": "2027-08-29",
+      "hebrewDay": 26,
+      "hebrewMonth": "אב",
+      "hebrewYear": 5787,
+      "printedDay": "29",
+      "weekday": "S",
+      "printedHebrew": "כו אב",
+      "assignment": "200:10-202:1"
+    },
+    {
+      "date": "2027-08-30",
+      "hebrewDay": 27,
+      "hebrewMonth": "אב",
+      "hebrewYear": 5787,
+      "printedDay": "30",
+      "weekday": "M",
+      "printedHebrew": "כז אב",
+      "assignment": "202:2-8"
+    },
+    {
+      "date": "2027-08-31",
+      "hebrewDay": 28,
+      "hebrewMonth": "אב",
+      "hebrewYear": 5787,
+      "printedDay": "31",
+      "weekday": "T",
+      "printedHebrew": "כח אב",
+      "assignment": "202:9-203:2"
+    },
+    {
+      "date": "2027-09-01",
+      "hebrewDay": 29,
+      "hebrewMonth": "אב",
+      "hebrewYear": 5787,
+      "printedDay": "1",
+      "weekday": "W",
+      "printedHebrew": "כט אב",
+      "assignment": "203:3-204:5"
+    },
+    {
+      "date": "2027-09-02",
+      "hebrewDay": 30,
+      "hebrewMonth": "אב",
+      "hebrewYear": 5787,
+      "printedDay": "2",
+      "weekday": "T",
+      "printedHebrew": "ל אב",
+      "assignment": "204:6-205:3"
+    },
+    {
+      "date": "2027-09-03",
+      "hebrewDay": 1,
+      "hebrewMonth": "אלול",
+      "hebrewYear": 5787,
+      "printedDay": "3",
+      "weekday": "F",
+      "printedHebrew": "א אלול",
+      "assignment": "205:4-206:6"
+    },
+    {
+      "date": "2027-09-04",
+      "hebrewDay": 2,
+      "hebrewMonth": "אלול",
+      "hebrewYear": 5787,
+      "printedDay": "4",
+      "weekday": "SH",
+      "printedHebrew": "ב אלול",
+      "assignment": "206:7-207:5"
+    },
+    {
+      "date": "2027-09-05",
+      "hebrewDay": 3,
+      "hebrewMonth": "אלול",
+      "hebrewYear": 5787,
+      "printedDay": "5",
+      "weekday": "S",
+      "printedHebrew": "ג אלול",
+      "assignment": "207:6-208:9"
+    },
+    {
+      "date": "2027-09-06",
+      "hebrewDay": 4,
+      "hebrewMonth": "אלול",
+      "hebrewYear": 5787,
+      "printedDay": "6",
+      "weekday": "M",
+      "printedHebrew": "ד אלול",
+      "assignment": "208:10-209:6"
+    },
+    {
+      "date": "2027-09-07",
+      "hebrewDay": 5,
+      "hebrewMonth": "אלול",
+      "hebrewYear": 5787,
+      "printedDay": "7",
+      "weekday": "T",
+      "printedHebrew": "ה אלול",
+      "assignment": "209:7-210:End"
+    },
+    {
+      "date": "2027-09-08",
+      "hebrewDay": 6,
+      "hebrewMonth": "אלול",
+      "hebrewYear": 5787,
+      "printedDay": "8",
+      "weekday": "W",
+      "printedHebrew": "ו אלול",
+      "assignment": "211:1-11"
+    },
+    {
+      "date": "2027-09-09",
+      "hebrewDay": 7,
+      "hebrewMonth": "אלול",
+      "hebrewYear": 5787,
+      "printedDay": "9",
+      "weekday": "T",
+      "printedHebrew": "ז אלול",
+      "assignment": "211:12-212:End"
+    },
+    {
+      "date": "2027-09-10",
+      "hebrewDay": 8,
+      "hebrewMonth": "אלול",
+      "hebrewYear": 5787,
+      "printedDay": "10",
+      "weekday": "F",
+      "printedHebrew": "ח אלול",
+      "assignment": "213:1-214:End"
+    },
+    {
+      "date": "2027-09-11",
+      "hebrewDay": 9,
+      "hebrewMonth": "אלול",
+      "hebrewYear": 5787,
+      "printedDay": "11",
+      "weekday": "SH",
+      "printedHebrew": "ט אלול",
+      "assignment": "215:1-216:End"
+    },
+    {
+      "date": "2027-09-12",
+      "hebrewDay": 10,
+      "hebrewMonth": "אלול",
+      "hebrewYear": 5787,
+      "printedDay": "12",
+      "weekday": "S",
+      "printedHebrew": "י אלול",
+      "assignment": "217:1-219:1"
+    },
+    {
+      "date": "2027-09-13",
+      "hebrewDay": 11,
+      "hebrewMonth": "אלול",
+      "hebrewYear": 5787,
+      "printedDay": "13",
+      "weekday": "M",
+      "printedHebrew": "יא אלול",
+      "assignment": "219:2-7"
+    },
+    {
+      "date": "2027-09-14",
+      "hebrewDay": 12,
+      "hebrewMonth": "אלול",
+      "hebrewYear": 5787,
+      "printedDay": "14",
+      "weekday": "T",
+      "printedHebrew": "יב אלול",
+      "assignment": "219:8-220:4"
+    },
+    {
+      "date": "2027-09-15",
+      "hebrewDay": 13,
+      "hebrewMonth": "אלול",
+      "hebrewYear": 5787,
+      "printedDay": "15",
+      "weekday": "W",
+      "printedHebrew": "יג אלול",
+      "assignment": "220:5-221:2"
+    },
+    {
+      "date": "2027-09-16",
+      "hebrewDay": 14,
+      "hebrewMonth": "אלול",
+      "hebrewYear": 5787,
+      "printedDay": "16",
+      "weekday": "T",
+      "printedHebrew": "יד אלול",
+      "assignment": "221:3-End"
+    },
+    {
+      "date": "2027-09-17",
+      "hebrewDay": 15,
+      "hebrewMonth": "אלול",
+      "hebrewYear": 5787,
+      "printedDay": "17",
+      "weekday": "F",
+      "printedHebrew": "טו אלול",
+      "assignment": "Klalim"
+    },
+    {
+      "date": "2027-09-18",
+      "hebrewDay": 16,
+      "hebrewMonth": "אלול",
+      "hebrewYear": 5787,
+      "printedDay": "18",
+      "weekday": "SH",
+      "printedHebrew": "טז אלול",
+      "assignment": "128:1-4"
+    },
+    {
+      "date": "2027-09-19",
+      "hebrewDay": 17,
+      "hebrewMonth": "אלול",
+      "hebrewYear": 5787,
+      "printedDay": "19",
+      "weekday": "S",
+      "printedHebrew": "יז אלול",
+      "assignment": "128:5-11"
+    },
+    {
+      "date": "2027-09-20",
+      "hebrewDay": 18,
+      "hebrewMonth": "אלול",
+      "hebrewYear": 5787,
+      "printedDay": "20",
+      "weekday": "M",
+      "printedHebrew": "יח אלול",
+      "assignment": "128:12-End"
+    },
+    {
+      "date": "2027-09-21",
+      "hebrewDay": 19,
+      "hebrewMonth": "אלול",
+      "hebrewYear": 5787,
+      "printedDay": "21",
+      "weekday": "T",
+      "printedHebrew": "יט אלול",
+      "assignment": "129:1-7"
+    },
+    {
+      "date": "2027-09-22",
+      "hebrewDay": 20,
+      "hebrewMonth": "אלול",
+      "hebrewYear": 5787,
+      "printedDay": "22",
+      "weekday": "W",
+      "printedHebrew": "כ אלול",
+      "assignment": "129:8-13"
+    },
+    {
+      "date": "2027-09-23",
+      "hebrewDay": 21,
+      "hebrewMonth": "אלול",
+      "hebrewYear": 5787,
+      "printedDay": "23",
+      "weekday": "T",
+      "printedHebrew": "כא אלול",
+      "assignment": "129:14-19"
+    },
+    {
+      "date": "2027-09-24",
+      "hebrewDay": 22,
+      "hebrewMonth": "אלול",
+      "hebrewYear": 5787,
+      "printedDay": "24",
+      "weekday": "F",
+      "printedHebrew": "כב אלול",
+      "assignment": "129:20-End"
+    },
+    {
+      "date": "2027-09-25",
+      "hebrewDay": 23,
+      "hebrewMonth": "אלול",
+      "hebrewYear": 5787,
+      "printedDay": "25",
+      "weekday": "SH",
+      "printedHebrew": "כג אלול",
+      "assignment": "130:1-End"
+    },
+    {
+      "date": "2027-09-26",
+      "hebrewDay": 24,
+      "hebrewMonth": "אלול",
+      "hebrewYear": 5787,
+      "printedDay": "26",
+      "weekday": "S",
+      "printedHebrew": "כד אלול",
+      "assignment": "131:1-4"
+    },
+    {
+      "date": "2027-09-27",
+      "hebrewDay": 25,
+      "hebrewMonth": "אלול",
+      "hebrewYear": 5787,
+      "printedDay": "27",
+      "weekday": "M",
+      "printedHebrew": "כה אלול",
+      "assignment": "131:5-9"
+    },
+    {
+      "date": "2027-09-28",
+      "hebrewDay": 26,
+      "hebrewMonth": "אלול",
+      "hebrewYear": 5787,
+      "printedDay": "28",
+      "weekday": "T",
+      "printedHebrew": "כו אלול",
+      "assignment": "131:10-16"
+    },
+    {
+      "date": "2027-09-29",
+      "hebrewDay": 27,
+      "hebrewMonth": "אלול",
+      "hebrewYear": 5787,
+      "printedDay": "29",
+      "weekday": "W",
+      "printedHebrew": "כז אלול",
+      "assignment": "131:17-132:End"
+    },
+    {
+      "date": "2027-09-30",
+      "hebrewDay": 28,
+      "hebrewMonth": "אלול",
+      "hebrewYear": 5787,
+      "printedDay": "30",
+      "weekday": "T",
+      "printedHebrew": "כח אלול",
+      "assignment": "133:1-8"
+    },
+    {
+      "date": "2027-10-01",
+      "hebrewDay": 29,
+      "hebrewMonth": "אלול",
+      "hebrewYear": 5787,
+      "printedDay": "1",
+      "weekday": "F",
+      "printedHebrew": "כט אלול",
+      "assignment": "133:9-15"
+    },
+    {
+      "date": "2027-10-02",
+      "hebrewDay": 1,
+      "hebrewMonth": "תשרי",
+      "hebrewYear": 5788,
+      "printedDay": "2",
+      "weekday": "SH",
+      "printedHebrew": "א תשרי",
+      "assignment": "133:16-21"
+    },
+    {
+      "date": "2027-10-03",
+      "hebrewDay": 2,
+      "hebrewMonth": "תשרי",
+      "hebrewYear": 5788,
+      "printedDay": "3",
+      "weekday": "S",
+      "printedHebrew": "ב תשרי",
+      "assignment": "133:22-26"
+    },
+    {
+      "date": "2027-10-04",
+      "hebrewDay": 3,
+      "hebrewMonth": "תשרי",
+      "hebrewYear": 5788,
+      "printedDay": "4",
+      "weekday": "M",
+      "printedHebrew": "ג תשרי",
+      "assignment": "133:27-134:1"
+    },
+    {
+      "date": "2027-10-05",
+      "hebrewDay": 4,
+      "hebrewMonth": "תשרי",
+      "hebrewYear": 5788,
+      "printedDay": "5",
+      "weekday": "T",
+      "printedHebrew": "ד תשרי",
+      "assignment": "134:2-6"
+    },
+    {
+      "date": "2027-10-06",
+      "hebrewDay": 5,
+      "hebrewMonth": "תשרי",
+      "hebrewYear": 5788,
+      "printedDay": "6",
+      "weekday": "W",
+      "printedHebrew": "ה תשרי",
+      "assignment": "134:7-12"
+    },
+    {
+      "date": "2027-10-07",
+      "hebrewDay": 6,
+      "hebrewMonth": "תשרי",
+      "hebrewYear": 5788,
+      "printedDay": "7",
+      "weekday": "T",
+      "printedHebrew": "ו תשרי",
+      "assignment": "134:13-135:2"
+    },
+    {
+      "date": "2027-10-08",
+      "hebrewDay": 7,
+      "hebrewMonth": "תשרי",
+      "hebrewYear": 5788,
+      "printedDay": "8",
+      "weekday": "F",
+      "printedHebrew": "ז תשרי",
+      "assignment": "135:3-6"
+    },
+    {
+      "date": "2027-10-09",
+      "hebrewDay": 8,
+      "hebrewMonth": "תשרי",
+      "hebrewYear": 5788,
+      "printedDay": "9",
+      "weekday": "SH",
+      "printedHebrew": "ח תשרי",
+      "assignment": "135:7-12"
+    },
+    {
+      "date": "2027-10-10",
+      "hebrewDay": 9,
+      "hebrewMonth": "תשרי",
+      "hebrewYear": 5788,
+      "printedDay": "10",
+      "weekday": "S",
+      "printedHebrew": "ט תשרי",
+      "assignment": "135:13-End"
+    },
+    {
+      "date": "2027-10-11",
+      "hebrewDay": 10,
+      "hebrewMonth": "תשרי",
+      "hebrewYear": 5788,
+      "printedDay": "11",
+      "weekday": "M",
+      "printedHebrew": "י תשרי",
+      "assignment": "136:1-2"
+    },
+    {
+      "date": "2027-10-12",
+      "hebrewDay": 11,
+      "hebrewMonth": "תשרי",
+      "hebrewYear": 5788,
+      "printedDay": "12",
+      "weekday": "T",
+      "printedHebrew": "יא תשרי",
+      "assignment": "136:3-End"
+    },
+    {
+      "date": "2027-10-13",
+      "hebrewDay": 12,
+      "hebrewMonth": "תשרי",
+      "hebrewYear": 5788,
+      "printedDay": "13",
+      "weekday": "W",
+      "printedHebrew": "יב תשרי",
+      "assignment": "137:1-7"
+    },
+    {
+      "date": "2027-10-14",
+      "hebrewDay": 13,
+      "hebrewMonth": "תשרי",
+      "hebrewYear": 5788,
+      "printedDay": "14",
+      "weekday": "T",
+      "printedHebrew": "יג תשרי",
+      "assignment": "137:8-138:1"
+    },
+    {
+      "date": "2027-10-15",
+      "hebrewDay": 14,
+      "hebrewMonth": "תשרי",
+      "hebrewYear": 5788,
+      "printedDay": "15",
+      "weekday": "F",
+      "printedHebrew": "יד תשרי",
+      "assignment": "138:2-End"
+    },
+    {
+      "date": "2027-10-16",
+      "hebrewDay": 15,
+      "hebrewMonth": "תשרי",
+      "hebrewYear": 5788,
+      "printedDay": "16",
+      "weekday": "SH",
+      "printedHebrew": "טו תשרי",
+      "assignment": "98:1-7"
+    },
+    {
+      "date": "2027-10-17",
+      "hebrewDay": 16,
+      "hebrewMonth": "תשרי",
+      "hebrewYear": 5788,
+      "printedDay": "17",
+      "weekday": "S",
+      "printedHebrew": "טז תשרי",
+      "assignment": "98:8-13"
+    },
+    {
+      "date": "2027-10-18",
+      "hebrewDay": 17,
+      "hebrewMonth": "תשרי",
+      "hebrewYear": 5788,
+      "printedDay": "18",
+      "weekday": "M",
+      "printedHebrew": "יז תשרי",
+      "assignment": "98:14-22"
+    },
+    {
+      "date": "2027-10-19",
+      "hebrewDay": 18,
+      "hebrewMonth": "תשרי",
+      "hebrewYear": 5788,
+      "printedDay": "19",
+      "weekday": "T",
+      "printedHebrew": "יח תשרי",
+      "assignment": "98:23-32"
+    },
+    {
+      "date": "2027-10-20",
+      "hebrewDay": 19,
+      "hebrewMonth": "תשרי",
+      "hebrewYear": 5788,
+      "printedDay": "20",
+      "weekday": "W",
+      "printedHebrew": "יט תשרי",
+      "assignment": "98:33-99:2"
+    },
+    {
+      "date": "2027-10-21",
+      "hebrewDay": 20,
+      "hebrewMonth": "תשרי",
+      "hebrewYear": 5788,
+      "printedDay": "21",
+      "weekday": "T",
+      "printedHebrew": "כ תשרי",
+      "assignment": "99:3-100:4"
+    },
+    {
+      "date": "2027-10-22",
+      "hebrewDay": 21,
+      "hebrewMonth": "תשרי",
+      "hebrewYear": 5788,
+      "printedDay": "22",
+      "weekday": "F",
+      "printedHebrew": "כא תשרי",
+      "assignment": "100:5-10"
+    },
+    {
+      "date": "2027-10-23",
+      "hebrewDay": 22,
+      "hebrewMonth": "תשרי",
+      "hebrewYear": 5788,
+      "printedDay": "23",
+      "weekday": "SH",
+      "printedHebrew": "כב תשרי",
+      "assignment": "100:11-16"
+    },
+    {
+      "date": "2027-10-24",
+      "hebrewDay": 23,
+      "hebrewMonth": "תשרי",
+      "hebrewYear": 5788,
+      "printedDay": "24",
+      "weekday": "S",
+      "printedHebrew": "כג תשרי",
+      "assignment": "100:17-End"
+    }
+  ]
+}

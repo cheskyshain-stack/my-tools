@@ -540,3 +540,13 @@ pagination, feedback filters, every feature-guide Open/Start control and the
 direct-site sign-in fallback link. Pagination records exist only in its isolated
 local database. SMS pagination uses the separate isolated PostgreSQL fixture and
 never sends a real text.
+
+## Kitzur and Learning Calendars
+
+`npm run test:kitzur` checks the separate ArtScroll yearly calendar. The data test
+uses Poppler independently of the extractor for every printed assignment, checks
+all daily hashes and preserves the source letters/digits in Hebrew and English.
+The browser test covers mixed-siman boundaries, six viewport sizes, the two source
+gaps, review dates, bookmarks/removal, cross-tab progress, refresh recovery, failed
+hash/retry, calendar download, printing and navigation through the new landing
+page. It verifies Kitzur changes leave Rambam's saved keys intact.

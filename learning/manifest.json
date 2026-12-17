@@ -1,0 +1,18 @@
+{
+  "name": "Learning Calendars",
+  "short_name": "Learning",
+  "description": "Choose Rambam Yomi or Kitzur Shulchan Aruch, with daily text and saved progress.",
+  "start_url": "/learning/",
+  "scope": "/learning/",
+  "display": "standalone",
+  "background_color": "#faf7f0",
+  "theme_color": "#faf7f0",
+  "icons": [
+    {
+      "src": "/learning/icon.png?v=1",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
