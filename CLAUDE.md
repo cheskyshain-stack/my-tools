@@ -258,13 +258,19 @@ English community translation (CC0). No silent edition mixing or AI rewriting.
 
 Save bookmark keeps a separate cjRambamBookmarkV1 reading place. Identify it
 with a small bookmark symbol by the paragraph number, never a yellow text/page
-background. Continue reading restores the actual date/chapter and paragraph.
+background. Continue learning restores the actual date/chapter and paragraph.
 Keep legacy English anchors and preserve malformed/failed saved records.
 The Bookmark action menu contains Save this place and Remove bookmark. Removal
-clears only cjRambamBookmarkV1, its marker and Continue reading shortcut; preserve
+clears only cjRambamBookmarkV1, its marker and Continue learning shortcut; preserve
 Done marks and per-tab refresh recovery. On remove failure retain the record.
 Compare the raw saved bookmark with the menu's review snapshot and reject stale
 removal if another tab changed it. Keep menu keyboard/outside-close/focus behavior.
+Above the calendar, saved bookmarks offer Continue learning and Start over.
+Continue learning restores the manual bookmark. Start over selects today and
+opens its first assigned part/seif without modifying the bookmark or Done marks.
+Automatic tab recovery may follow the newly opened reading independently. Outside
+the saved range, show a notice without substituting another day's reading. Kitzur
+review/appendix dates open their actual details without fetching unassigned text.
 Reader controls fit one top row (English, part, A−, A+) and one bottom row
 (Previous, Next, Bookmark, Mark done), with 44px touch heights. Use smaller date
 and chapter headings, abbreviate the selector, and remove redundant Mishneh Torah

@@ -350,8 +350,12 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
 #bookmark-menu-message{color:#9f2030}
 #bookmark-status{font-size:.7rem;line-height:1.5;margin:12px 0 0;color:#596476}
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-#resume-bookmark{width:100%;max-width:860px;margin:0 auto 9px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;background:#f4f1e7;text-align:left}
-#bookmark-description{font-size:.7rem;font-weight:400;overflow-wrap:anywhere}
+.learning-options{width:100%;max-width:860px;margin:0 auto 9px;padding:9px;background:#f4f1e7;border:1px solid #deded5;border-radius:7px}
+.learning-option-buttons{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#resume-bookmark{background:#142b46;color:#fff;border-color:#142b46}
+#resume-bookmark:hover{background:#203d5d;color:#fff}
+#bookmark-description{font-size:.7rem;font-weight:400;overflow-wrap:anywhere;margin:7px 0 0;color:#596476}
+#learning-options-note{font-size:.68rem;color:#596476;line-height:1.5;margin:5px 0 0}
 .reading-bookmarked .text-number::after{content:"🔖";position:absolute;inset-inline-start:-13px;top:0;font-size:12px}
 @media(max-width:450px){#text-scroll{padding:12px 14px}.text-tools{padding:4px 6px}.text-tools select{font-size:.68rem}}
 @media print{#text-dialog{display:none!important}}
@@ -373,7 +377,10 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
    <div class="views" role="group" aria-label="Calendar view"><button type="button" id="grid-view" aria-pressed="true">Month</button><button type="button" id="year-view" aria-pressed="false">Year</button><button type="button" id="list-view" aria-pressed="false">List</button></div>
    <button id="today" type="button">Today</button>
   </div>
-  <button id="resume-bookmark" type="button" hidden><span>Continue reading</span><span id="bookmark-description"></span></button>
+  <section class="learning-options" id="learning-options" aria-label="Learning options" hidden>
+   <div class="learning-option-buttons"><button id="resume-bookmark" type="button" hidden>Continue learning</button><button id="start-over" type="button" aria-describedby="learning-options-note">Start over</button></div>
+   <p id="bookmark-description"></p><p id="learning-options-note" role="status">Start over opens today’s reading. Your bookmark stays saved.</p>
+  </section>
   <section class="reader" id="calendar-reader" aria-labelledby="month-title">
    <div class="reader-chrome" id="reader-chrome">
     <div class="month-nav"><button class="arrow" id="previous-month" type="button" aria-label="Previous month">‹</button><div class="reader-heading"><h2 id="month-title"></h2><p id="hebrew-months" lang="he" dir="rtl"></p></div><button class="arrow" id="next-month" type="button" aria-label="Next month">›</button></div>
@@ -4472,11 +4479,11 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
  function loadBookmark(){
   try{const raw=localStorage.getItem(BOOKMARK_KEY);readingBookmark=raw===null?null:validBookmark(JSON.parse(raw));}
   catch{readingBookmark=null;}
-  $('resume-bookmark').hidden=!readingBookmark;updateReadButton();$('bookmark-menu-button').textContent=readingBookmark?'Bookmark ✓':'Bookmark';
+  $('learning-options').hidden=!readingBookmark;$('resume-bookmark').hidden=!readingBookmark;updateReadButton();$('bookmark-menu-button').textContent=readingBookmark?'Bookmark ✓':'Bookmark';
   if(readingBookmark)$('bookmark-description').textContent=dayFormat.format(asDate(readingBookmark.date))+' · '+readingBookmark.ref.replace('Mishneh Torah, ','')+' · Paragraph '+readingBookmark.paragraph;
   highlightBookmark();
  }
- function updateReadButton(){$('read-text').textContent=readingBookmark?.date===selected?'Continue reading':'Read text';}
+ function updateReadButton(){$('read-text').textContent=readingBookmark?.date===selected?'Continue learning':'Read text';}
  function readingTargets(){return [...$('text-segments').querySelectorAll('[data-reading-language]')].filter(e=>e.getClientRects().length&&!e.inert&&!e.closest('[inert]')&&getComputedStyle(e).visibility!=='hidden');}
  function captureReadingPosition(){
   if(!textPayload||!textDialog.open)return null;
@@ -4533,6 +4540,14 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
   }catch{bookmarkMenuError('Bookmark could not be removed. Your saved place has been kept.');}
  });
  $('resume-bookmark').addEventListener('click',()=>{loadBookmark();if(!readingBookmark)return;const saved={...readingBookmark};selectDate(saved.date,{open:true});openReading(saved);});
+ $('start-over').addEventListener('click',()=>{
+  const date=todayKey();
+  if(!byDate.has(date)){$('learning-options-note').textContent='Today is outside this saved calendar. Your bookmark stays saved.';return;}
+  $('learning-options-note').textContent='Start over opens today’s reading. Your bookmark stays saved.';
+  selectDate(date,{open:true});
+  const entry=byDate.get(date),key=entry.equivalentPdfDate||date;
+  if(JSON.parse($('text-catalog').textContent).files[key])openReading();
+ });
  window.addEventListener('storage',event=>{if(event.key===BOOKMARK_KEY||event.key===null)loadBookmark();});
  function translationReveal(content){const outer=node('div',undefined,'translation-reveal'),inner=node('div',undefined,'translation-inner');inner.append(content);outer.append(inner);return outer;}
  function translationAnchor(){

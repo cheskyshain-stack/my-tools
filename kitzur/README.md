@@ -69,3 +69,8 @@ also checked against ICU's Hebrew calendar. Browser verification covers all view
 six viewport sizes, split-siman boundaries, text/translation, source gaps, review,
 bookmark/remove, refresh, separate storage, cross-tab Done, failed-hash retry,
 385-date ICS, print and navigation through the portal iframe.
+
+When a bookmark exists, **Continue learning** restores it. **Start over** opens
+today's first assigned seif while keeping the manual bookmark and Done marks.
+Review and appendix dates open their day details, and an out-of-range Today is
+identified explicitly. Refresh recovery follows the current reading separately.

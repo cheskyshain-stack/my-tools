@@ -550,3 +550,8 @@ The browser test covers mixed-siman boundaries, six viewport sizes, the two sour
 gaps, review dates, bookmarks/removal, cross-tab progress, refresh recovery, failed
 hash/retry, calendar download, printing and navigation through the new landing
 page. It verifies Kitzur changes leave Rambam's saved keys intact.
+
+`npm run test:learning` fixes the local date and verifies Continue learning versus
+Start over on both calendars. It checks the saved paragraph, today's actual first
+assigned seif, exact bookmark and Done preservation, refresh, same-day bookmarks,
+review/appendix dates, out-of-range Today and 375/393/412px layouts.

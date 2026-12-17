@@ -240,10 +240,10 @@ Different source divisions retain their existing visible notice.
 
 **Bookmark → Save this place** stores the paragraph at the top of the reading area. A small
 bookmark symbol beside its number and the status message identify it. No yellow
-background or persistent paragraph/page coloring is applied. **Continue reading** on
+background or persistent paragraph/page coloring is applied. **Continue learning** on
 the calendar returns to its actual date, assigned chapter, language and paragraph
 after a refresh or break, including earlier Cycle 46 dates. The bookmarked day’s
-Read text button also becomes Continue reading, so a refresh into its open
+Read text button also becomes Continue learning, so a refresh into its open
 details can resume directly. One current bookmark
 is kept per browser; Save this place replaces it. No bookmark is saved
 on scrolling, reading, language changes or Done. Bookmarks never complete a day.
@@ -298,7 +298,7 @@ supports keyboard arrows, Home/End, Escape, outside dismissal and focus return.
 It closes on reader close/reload rather than restoring a pending command.
 
 Remove bookmark deletes only `cjRambamBookmarkV1`. Clear the paragraph marker,
-calendar Continue reading shortcut and saved-day button label after a successful
+calendar Continue learning shortcut and saved-day button label after a successful
 remove. Do not alter Done marks, the current reading, translation/font/part,
 or automatic per-tab refresh recovery. Failed removes retain the stored record
 and show an error in the open menu. Compare the raw bookmark with the snapshot
@@ -310,3 +310,14 @@ clear other tabs' markers without moving their reading.
 viewport sizes, checks menu fit, keyboard dismissal/removal, marker/shortcut
 clearing, persistence after refresh, failed remove, stale menu protection and
 unchanged progress/automatic recovery.
+
+## Continue learning or start over
+
+When a bookmark exists, the calendar offers **Continue learning** and **Start over**.
+Continue learning restores the saved actual date, part and paragraph. Start over
+opens the beginning of today's assigned reading, regardless of the displayed date
+or a same-day bookmark. It leaves the bookmark and every Done mark unchanged.
+The tab's automatic refresh position can follow the newly opened reading without
+changing the separate manual bookmark. Outside the saved date range, show a clear
+inline notice and keep all saved data. Kitzur inherits these choices; its review
+and appendix dates open their day details without requesting unassigned text.
