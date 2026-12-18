@@ -273,19 +273,22 @@ English community translation (CC0). No silent edition mixing or AI rewriting.
 
 Save bookmark keeps a separate cjRambamBookmarkV1 reading place. Identify it
 with a small bookmark symbol by the paragraph number, never a yellow text/page
-background. Continue learning restores the actual date/chapter and paragraph.
-Keep legacy English anchors and preserve malformed/failed saved records.
-The Bookmark action menu contains Save this place and Remove bookmark. Removal
-clears only cjRambamBookmarkV1, its marker and Continue learning shortcut; preserve
-Done marks and per-tab refresh recovery. On remove failure retain the record.
+background. In On mode, Continue learning restores this manual bookmark's actual
+date/chapter and paragraph. Keep legacy English anchors and preserve
+malformed/failed saved records. The Bookmark action menu contains Save this place
+and Remove bookmark, available in On mode. Removal clears only
+cjRambamBookmarkV1, its marker and manual resume shortcut; preserve automatic
+places, Done marks and per-tab refresh recovery. On remove failure retain the record.
 Compare the raw saved bookmark with the menu's review snapshot and reject stale
 removal if another tab changed it. Keep menu keyboard/outside-close/focus behavior.
 The existing top toolbar always shows small Continue learning and Start over
-buttons on both calendars. Continue learning is disabled without a valid saved
-bookmark in that calendar; Start over is available. Keep the saved place in the
-button description/title and remove the large bookmark panel.
-Continue learning restores the manual bookmark. Start over selects today and
-opens its first assigned part/seif without modifying the bookmark or Done marks.
+buttons on all learning calendars. Continue learning follows the bookmark mode:
+Auto opens the latest automatic place (or a manual bookmark if no automatic place
+exists), On opens the manual bookmark, and Off disables resume. It is disabled
+when the selected mode has no valid place. Keep the saved place in the button
+description/title and remove the large bookmark panel. Start over selects today
+and opens its first assigned part/seif without modifying the manual bookmark or
+Done marks.
 Automatic tab recovery may follow the newly opened reading independently. Outside
 the saved range, show a notice without substituting another day's reading. Kitzur
 review/appendix dates open their actual details without fetching unassigned text.
@@ -305,17 +308,28 @@ writes leave reading usable and show an actual save-failure message. Font change
 must not modify bookmarks, Done marks or reading text. Rebuild the one-chapter,
 Kitzur and Chok readers after changing this logic, and run `test:learning-size`.
 
-The Bookmark menu includes an opt-in automatic bookmark, shared across the four
-readers through `cjLearningAutoBookmarkV1` (`{version:1,enabled}`). Each reader
-stores its own last place per date under `cjRambamAutoPlaceV1:YYYY-MM-DD`, with
-prefix `cjRambamOne`, `cjKitzur` or `cjChok` for the other tracks. Each record has
-version, calendar identity, savedAt and a validated bookmark-shaped position.
-Read text resumes this day's automatic place. Explicit Continue learning still
-uses the manual bookmark; Start over bypasses automatic resume. Never change
-manual bookmarks or Done marks. Save on reading movement, before closing and on
+Bookmark offers Auto / On / Off in its menu and the calendar options disclosure.
+The shared preference is `cjLearningBookmarkModeV1` (`{version:1,mode}`). Auto
+remembers reading positions, On enables manual Save this place, and Off pauses
+bookmark capture and resume without deleting any saved places. With no new
+preference, legacy `cjLearningAutoBookmarkV1` enabled=true selects Auto, otherwise
+On. Do not rewrite legacy or malformed records on load. Report failed writes.
+Each reader stores its own last place per date under
+`cjRambamAutoPlaceV1:YYYY-MM-DD`, with prefix `cjRambamOne`, `cjKitzur` or `cjChok`
+for the other tracks. Each record has version, calendar identity, savedAt and a
+validated bookmark-shaped position. In Auto, Read text resumes that date and the
+main Continue learning opens the latest actively read date. Its separate
+`cjRambamAutoLatestV1` pointer (with each reader's prefix) has version, calendar,
+date and savedAt. A valid pointer wins over per-date timestamps, since background
+tabs can flush later without becoming the most recently active reading. Without
+a valid pointer, validate daily records in newest-first order to support old
+saved places. A stale tab must not overwrite another tab's latest pointer.
+Start over bypasses resume. Never change manual bookmarks or Done marks during
+automatic saving. Save on reading movement, before closing and on
 refresh/pagehide/hide. Separate keys preserve other dates; retain corrupt records
-and newer cross-tab places without moving this reader. Turning off keeps places.
-Run `test:learning-auto`, existing reader suites and rebuild all three derivatives.
+and newer cross-tab places without moving this reader. Off keeps all places and
+does not disable independent per-tab refresh recovery. Run `test:learning-auto`,
+existing reader suites and rebuild all three derivatives.
 
 Refresh recovery uses cjRambamReadingSessionV1 in per-tab sessionStorage,
 separate from manual bookmarks and Done marks. Restore open reader/day popups,

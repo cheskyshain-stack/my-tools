@@ -1,10 +1,14 @@
 # Chok L’Yisrael
 
-Bookmark includes an optional automatic bookmark for each day. Its shared setting
-is `cjLearningAutoBookmarkV1`; Chok's positions use `cjChokAutoPlaceV1:DATE`,
-calendar `chok-diaspora-v1`. Read text resumes the date's last part/paragraph.
-Manual Continue learning and Start over remain separate. Automatic saving never
-changes manual bookmarks or Done marks.
+Bookmark and the calendar options offer Auto / On / Off, with shared preference
+`cjLearningBookmarkModeV1`. Auto resumes the date's last part/paragraph through
+Read text and the latest active date through the main Continue learning button.
+Chok uses `cjChokAutoPlaceV1:DATE` and `cjChokAutoLatestV1`, calendar
+`chok-diaspora-v1`. On uses the fixed manual bookmark. Off pauses saving and resume
+while retaining all places. Start over bypasses resume. Automatic saving never
+changes manual bookmarks or Done marks. Legacy enabled automatic settings select
+Auto until a new mode is saved. See the Rambam README for record validation and
+stale-tab protection.
 
 `/chok/` is the third choice on `/learning/`, beside Rambam and Kitzur. It uses
 the same cream/navy calendar and compact reader, with six week rows, Shabbos

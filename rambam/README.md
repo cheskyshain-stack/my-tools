@@ -110,14 +110,22 @@ for Rambam and Kitzur, as the user subsequently requested.
 
 ## Progress
 
-Bookmark also offers **Automatic bookmark: Off/On**. This opt-in remembers each
-date's last part, paragraph and position. Read text resumes that day's place;
-explicit Continue learning uses the manual bookmark and Start over bypasses
-automatic resume. Automatic saving never changes manual bookmarks or Done marks.
-The other readers share the setting, while this track uses separate
-`cjRambamAutoPlaceV1:DATE` records. Corrupt records and newer cross-tab places
-are retained. These browser-local places are separate from the progress backup
-and per-tab refresh recovery.
+Bookmark offers **Auto / On / Off** in the reader menu and calendar options.
+**Auto** remembers each date's last part, paragraph and position. Read text resumes
+that day's place, and the main Continue learning opens the latest active reading.
+**On** enables manual Save this place and resumes that fixed bookmark. **Off**
+pauses bookmark saving and resume while keeping all saved places. Start over
+bypasses resume. Automatic saving never changes manual bookmarks or Done marks.
+
+The readers share `cjLearningBookmarkModeV1` (`{version:1,mode}`). If absent, the
+legacy `cjLearningAutoBookmarkV1` enabled=true selects Auto, otherwise On; loading
+does not rewrite old settings. This track uses separate
+`cjRambamAutoPlaceV1:DATE` records and a `cjRambamAutoLatestV1` latest-date pointer.
+A valid pointer wins over daily timestamps so a background tab's delayed save
+cannot replace the latest active date. Without a valid pointer, daily records are
+validated newest first, including places saved before this update. Corrupt records
+and newer cross-tab places are retained. These browser-local places are separate
+from the progress backup and per-tab refresh recovery.
 
 `cjRambamProgressV1` stores `{version:1, calendar:"rambam-yomi-3", done:[dates]}`.
 Only explicit user actions mark/unmark a day. Browsing and time never mark it.
@@ -251,12 +259,13 @@ Different source divisions retain their existing visible notice.
 **Bookmark → Save this place** stores the paragraph at the top of the reading area. A small
 bookmark symbol beside its number and the status message identify it. No yellow
 background or persistent paragraph/page coloring is applied. **Continue learning** on
-the calendar returns to its actual date, assigned chapter, language and paragraph
-after a refresh or break, including earlier Cycle 46 dates. The bookmarked day’s
+the calendar in On mode returns to its actual date, assigned chapter, language
+and paragraph after a refresh or break, including earlier Cycle 46 dates. The bookmarked day’s
 Read text button also becomes Continue learning, so a refresh into its open
 details can resume directly. One current bookmark
-is kept per browser; Save this place replaces it. No bookmark is saved
-on scrolling, reading, language changes or Done. Bookmarks never complete a day.
+is kept per browser; Save this place replaces it. The manual bookmark is never
+changed by scrolling, reading, language changes or Done. Bookmarks never complete
+a day. Auto places are saved separately when Auto is selected.
 
 `cjRambamBookmarkV1` is separate from progress and shared links:
 `{version:1,date,ref,paragraph,language,column,fraction}`. Validate known dates
@@ -275,7 +284,8 @@ popup, assigned chapter/paragraph/column/fraction, translation state, text size
 and expanded translator notes. Refresh restores that state after validating
 references and loading the same hash-verified readings. This automatic tab state
 never changes the user's manual bookmark or Done marks. Different tabs keep
-independent state. The manual bookmark remains the persistent browser shortcut.
+independent state. Persistent Continue learning uses the selected bookmark mode,
+independently of this tab recovery.
 
 Write tab state after interactions/scroll with a short debounce and immediately
 on beforeunload/pagehide. Do not replace it with intermediate loading positions
@@ -324,10 +334,12 @@ unchanged progress/automatic recovery.
 ## Continue learning or start over
 
 The calendar always offers compact **Continue learning** and **Start over** buttons
-in the existing top toolbar. Continue learning is disabled when that calendar has
-no valid bookmark; Start over remains available. The saved-place description is
-accessible through the button description/title, without a large visible panel.
-Continue learning restores the saved actual date, part and paragraph. Start over
+in the existing top toolbar. Continue learning uses the latest automatic place in
+Auto mode (falling back to the manual bookmark if needed), or the fixed manual
+bookmark in On mode. It is disabled in Off mode or when no valid place exists.
+Start over remains available. The saved-place description is accessible through
+the button description/title, without a large visible panel. Continue learning
+restores the saved actual date, part and paragraph. Start over
 opens the beginning of today's assigned reading, regardless of the displayed date
 or a same-day bookmark. It leaves the bookmark and every Done mark unchanged.
 The tab's automatic refresh position can follow the newly opened reading without

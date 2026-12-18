@@ -1,10 +1,14 @@
 # Kitzur Shulchan Aruch Yomi
 
-The Bookmark menu includes an optional automatic bookmark for each date. The
-on/off setting `cjLearningAutoBookmarkV1` is shared across the learning readers;
-positions use `cjKitzurAutoPlaceV1:DATE`, calendar `kitzur-artscroll-5787`.
-Read text resumes that day's last part/paragraph. Manual Continue learning and
-Start over remain separate. Manual bookmarks and Done marks are not changed.
+The Bookmark menu and calendar options offer Auto / On / Off through shared
+`cjLearningBookmarkModeV1`. Auto resumes each day's last part/paragraph through
+Read text and the latest active reading through the main Continue learning
+button. Positions use `cjKitzurAutoPlaceV1:DATE` and a `cjKitzurAutoLatestV1`
+pointer, calendar `kitzur-artscroll-5787`. On uses the fixed manual bookmark. Off
+pauses bookmark saving and resume while retaining all saved places. Start over
+bypasses resume; manual bookmarks and Done marks are not changed by automatic
+saving. Legacy enabled automatic settings select Auto until a new mode is saved.
+See the Rambam README for validation and stale-tab protection.
 
 Separate from `/rambam/`, reached through `/learning/`. The portal's original
 `rambam` pin identifier is retained for Learning Calendars so existing pins survive.
@@ -77,8 +81,9 @@ bookmark/remove, refresh, separate storage, cross-tab Done, failed-hash retry,
 385-date ICS, print and navigation through the portal iframe.
 
 **Continue learning** and **Start over** are always visible as compact buttons
-in the top toolbar. Continue learning is enabled when this calendar has a valid
-bookmark. **Start over** opens
+in the top toolbar. Continue learning follows the chosen bookmark mode: latest
+automatic place in Auto, fixed manual bookmark in On, disabled in Off or when no
+valid place exists. **Start over** opens
 today's first assigned seif while keeping the manual bookmark and Done marks.
 Review and appendix dates open their day details, and an out-of-range Today is
 identified explicitly. Refresh recovery follows the current reading separately.

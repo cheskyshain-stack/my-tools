@@ -1,9 +1,13 @@
 # Rambam Yomi: one chapter a day
 
-The shared automatic-bookmark option uses independent
-`cjRambamOneAutoPlaceV1:DATE` records, calendar identity `rambam-yomi-1`.
-Each day's last part/paragraph resumes through Read text. Manual bookmarks and
-Done marks stay separate; Start over bypasses automatic resume.
+The shared Auto / On / Off bookmark modes use `cjLearningBookmarkModeV1`.
+Auto resumes each day's last part/paragraph through Read text and the latest
+active reading through the main Continue learning button, using independent
+`cjRambamOneAutoPlaceV1:DATE` records and `cjRambamOneAutoLatestV1`, calendar
+identity `rambam-yomi-1`. On uses the fixed manual bookmark. Off pauses saving and
+resume without clearing saved places. Manual bookmarks and Done marks stay
+separate; Start over bypasses resume. See the parent README for legacy settings
+and stale-tab protection.
 
 The small segmented control in the blue Rambam header switches between three
 chapters and one chapter. This is the one-chapter view of the same app and PWA,

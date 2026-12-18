@@ -355,6 +355,11 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
 .bookmark-menu{position:absolute;bottom:calc(100% + 7px);right:0;width:min(220px,calc(75vw - 32px));max-height:calc(100dvh - 145px);overflow-y:auto;padding:6px;z-index:5;background:#fff;border:1px solid #c7d4df;border-radius:9px;box-shadow:0 5px 25px #142b4630;text-align:left}
 .bookmark-menu button{display:flex;justify-content:flex-start;min-height:44px;width:100%;padding:8px;font-size:.78rem;border:0;background:#fff}
 .bookmark-menu button:hover:not(:disabled){background:#edf3f7}
+.bookmark-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;border-top:1px solid #e1e6ed;padding-top:5px;margin-top:4px}
+.bookmark-menu .bookmark-modes button{justify-content:center;padding:6px 3px;border-radius:6px}
+.bookmark-menu .bookmark-modes button[aria-checked=true]{background:#142b46;color:#fff}
+.bookmark-setting{display:block;font-size:.82rem;font-weight:600;margin:14px 0 4px}
+#bookmark-mode-setting{display:block;min-height:44px;width:100%;max-width:360px;margin-top:5px;padding:8px;border:1px solid #c7d4df;border-radius:8px;background:white;color:#142b46;font:inherit}
 .bookmark-menu p{margin:5px 8px;font-size:.68rem;color:#596476;line-height:1.5;overflow-wrap:anywhere}
 #bookmark-menu-message{color:#9f2030}
 #bookmark-status{font-size:.7rem;line-height:1.5;margin:12px 0 0;color:#596476}
@@ -413,6 +418,7 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
  </div>
  <details class="options" id="options">
   <summary>Progress backup, calendar download &amp; print</summary><p>Daily assignments follow <a href="/kitzur/sources/artscroll-2026-2027.pdf" target="_blank" rel="noopener">ArtScroll’s 2026–2027 Kitzur Yomi calendar</a>. Adar I is for catch-up or review. Text: Torat Emet Hebrew and Metsudah English via Sefaria.</p>
+  <label class="bookmark-setting" for="bookmark-mode-setting">Bookmark mode<select id="bookmark-mode-setting"><option value="auto">Auto · Remember as I read</option><option value="on">On · Save a bookmark myself</option><option value="off">Off · Pause bookmarks</option></select></label><p id="bookmark-mode-setting-note"></p>
   <form class="jump" id="date-form" novalidate><label for="jump-date">Go to a date<input id="jump-date" type="date" min="2026-10-05" max="2027-10-24" required></label><button type="submit">Go</button></form>
   <p id="date-error" class="error" role="alert" hidden></p>
   <p>Your checkmarks are saved on this browser. Download a progress backup to keep a copy or move to another device.</p>
@@ -450,7 +456,7 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
   <p id="text-credit" hidden><a id="text-source" target="_blank" rel="noopener">Read on Sefaria</a> · <span id="text-edition"></span> · <a id="text-license" target="_blank" rel="noopener">License</a><br>Hebrew text via Sefaria. Source wording and paragraph numbers preserved; formatting simplified.</p>
   <div class="translation-reveal"><div class="translation-inner"><p id="english-credit" hidden><a id="english-source" target="_blank" rel="noopener">English on Sefaria</a> · <a id="english-license" target="_blank" rel="noopener">License</a><br><span id="english-attribution"></span></p></div></div>
  </div>
- <div class="text-bottom"><div class="reader-bottom-row" role="group" aria-label="Reading actions"><button id="text-previous" type="button" aria-label="Previous part" disabled>‹ Prev</button><button id="text-next" type="button" aria-label="Next part" disabled>Next ›</button><div class="bookmark-control" id="bookmark-control"><button id="bookmark-menu-button" type="button" aria-haspopup="menu" aria-controls="bookmark-menu" aria-expanded="false" disabled>Bookmark</button><div id="bookmark-menu" class="bookmark-menu" role="menu" aria-label="Bookmark options" aria-describedby="bookmark-menu-place" hidden><p id="bookmark-menu-place"></p><button id="save-bookmark" type="button" role="menuitem" disabled>Save this place</button><button id="remove-bookmark" type="button" role="menuitem" disabled>Remove bookmark</button><button id="auto-bookmark-toggle" type="button" role="menuitemcheckbox" aria-checked="false">Automatic bookmark: Off</button><p>When on, each day remembers its last part and paragraph in this browser. Your manual bookmark stays separate.</p><p id="bookmark-menu-message" role="alert" hidden></p></div></div><button id="text-mark-done" type="button" class="mark-done" aria-pressed="false">Mark done</button></div><p id="text-save-note" class="sr-only"></p><p id="text-progress-error" class="error" role="alert" hidden></p></div>
+ <div class="text-bottom"><div class="reader-bottom-row" role="group" aria-label="Reading actions"><button id="text-previous" type="button" aria-label="Previous part" disabled>‹ Prev</button><button id="text-next" type="button" aria-label="Next part" disabled>Next ›</button><div class="bookmark-control" id="bookmark-control"><button id="bookmark-menu-button" type="button" aria-haspopup="menu" aria-controls="bookmark-menu" aria-expanded="false" disabled>Bookmark</button><div id="bookmark-menu" class="bookmark-menu" role="menu" aria-label="Bookmark options" aria-describedby="bookmark-menu-place" hidden><p id="bookmark-menu-place"></p><button id="save-bookmark" type="button" role="menuitem" disabled>Save this place</button><button id="remove-bookmark" type="button" role="menuitem" disabled>Remove bookmark</button><div class="bookmark-modes" role="group" aria-label="Bookmark mode"><button id="bookmark-mode-auto" type="button" role="menuitemradio" aria-checked="false">Auto</button><button id="bookmark-mode-on" type="button" role="menuitemradio" aria-checked="true">On</button><button id="bookmark-mode-off" type="button" role="menuitemradio" aria-checked="false">Off</button></div><p id="bookmark-mode-help"></p><p id="bookmark-menu-message" role="alert" hidden></p></div></div><button id="text-mark-done" type="button" class="mark-done" aria-pressed="false">Mark done</button></div><p id="text-save-note" class="sr-only"></p><p id="text-progress-error" class="error" role="alert" hidden></p></div>
 </dialog>
 <dialog id="restore-dialog" aria-labelledby="restore-title">
  <div class="restore-body"><h2 id="restore-title">Restore progress?</h2><p id="restore-description"></p><p>Your existing checkmarks will be kept. The backup adds completed days; it does not clear any days.</p><p class="error" id="restore-error" role="alert" hidden></p><div class="restore-buttons"><button id="cancel-restore" type="button" autofocus>Cancel</button><button id="confirm-restore" type="button">Add saved progress</button></div></div>
@@ -517,7 +523,8 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
  let textLanguage='he',englishPayload=null,englishGeneration=0,englishBusy=false,englishFailed=false;
  const BOOKMARK_KEY='cjKitzurBookmarkV1';
  const AUTO_PREF_KEY='cjLearningAutoBookmarkV1',AUTO_PLACE_PREFIX='cjKitzurAutoPlaceV1:',AUTO_CALENDAR='kitzur-artscroll-5787';
- let automaticEnabled=false;
+ const BOOKMARK_MODE_KEY='cjLearningBookmarkModeV1',AUTO_LATEST_KEY='cjKitzurAutoLatestV1';
+ let automaticEnabled=false,bookmarkMode='on',automaticLatestExpected=null;
  const automaticExpected=new Map();
  let bookmarkMenuSnapshot=null,readingBookmark=null,pendingReadingPosition=null,readerResumeBookmark=null,readingColumn='he',positionFrame=0,translationMotionFrame=0,englishAnimateWhenReady=false;
  let restoringReadingSession=Boolean(reloadReadingSession),sessionSaveTimer=0,readerSessionResume=false,readerResumeNotes=[];
@@ -595,9 +602,17 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
   const position=value.position===null?null:validBookmark(value.position);if(position&&position.date!==value.date)throw new Error('Session date mismatch');
   return {...value,position};
  }
+ function readBookmarkMode(){
+  try{const raw=localStorage.getItem(BOOKMARK_MODE_KEY);if(raw!==null){const p=JSON.parse(raw);return p?.version===1&&['auto','on','off'].includes(p.mode)?p.mode:'on';}
+   const legacy=JSON.parse(localStorage.getItem(AUTO_PREF_KEY));return legacy?.version===1&&legacy.enabled===true?'auto':'on';
+  }catch{return 'on';}
+ }
  function automaticOptions(){
-  try{const p=JSON.parse(localStorage.getItem(AUTO_PREF_KEY));automaticEnabled=p?.version===1&&p.enabled===true;}catch{automaticEnabled=false;}
-  $('auto-bookmark-toggle').setAttribute('aria-checked',String(automaticEnabled));$('auto-bookmark-toggle').textContent='Automatic bookmark: '+(automaticEnabled?'On':'Off');
+  bookmarkMode=readBookmarkMode();automaticEnabled=bookmarkMode==='auto';
+  for(const mode of ['auto','on','off'])$('bookmark-mode-'+mode).setAttribute('aria-checked',String(mode===bookmarkMode));
+  if(document.activeElement!==$('bookmark-mode-setting'))$('bookmark-mode-setting').value=bookmarkMode;
+  const help=bookmarkMode==='auto'?'Auto remembers each day’s last part and paragraph. Continue learning opens your latest reading.':bookmarkMode==='on'?'On lets you save a bookmark yourself. Continue learning opens your saved bookmark.':'Off pauses bookmarks. Your existing saved places are kept.';
+  $('bookmark-mode-help').textContent=help;$('bookmark-mode-setting-note').textContent=help;
  }
  function automaticRecord(date){
   const raw=localStorage.getItem(AUTO_PLACE_PREFIX+date);if(raw===null)return null;
@@ -611,27 +626,52 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
   try{const record=automaticRecord(date);return record?{...record.position,automatic:true}:null;}catch{return null;}
  }
  function expectAutomaticPlace(){
-  if(!textDate)return;try{automaticExpected.set(textDate,localStorage.getItem(AUTO_PLACE_PREFIX+textDate));}catch{}
+  if(!textDate)return;try{automaticExpected.set(textDate,localStorage.getItem(AUTO_PLACE_PREFIX+textDate));automaticLatestExpected=localStorage.getItem(AUTO_LATEST_KEY);}catch{}
+ }
+ function setLatestAutomaticPlace(date){
+  try{const raw=localStorage.getItem(AUTO_LATEST_KEY);if(raw!==automaticLatestExpected)return;
+   if(raw!==null){const p=JSON.parse(raw);if(p?.version!==1||p.calendar!==AUTO_CALENDAR||!byDate.has(p.date)||!Number.isSafeInteger(p.savedAt)||p.savedAt<0)return;}
+   const next=JSON.stringify({version:1,calendar:AUTO_CALENDAR,date,savedAt:Date.now()});if(next!==raw)localStorage.setItem(AUTO_LATEST_KEY,next);automaticLatestExpected=next;
+  }catch{}
+ }
+ function latestAutomaticPlace(){
+  if(!automaticEnabled)return null;
+  let latest=null;
+  try{const p=JSON.parse(localStorage.getItem(AUTO_LATEST_KEY));if(p?.version===1&&p.calendar===AUTO_CALENDAR&&byDate.has(p.date)&&Number.isSafeInteger(p.savedAt)&&p.savedAt>=0){const r=automaticRecord(p.date);if(r)return {...r.position,automatic:true};}}catch{}
+  const candidates=[];
+  for(const e of entries){try{const r=JSON.parse(localStorage.getItem(AUTO_PLACE_PREFIX+e.date));if(r?.version===1&&r.calendar===AUTO_CALENDAR&&Number.isSafeInteger(r.savedAt)&&r.savedAt>=0)candidates.push({date:e.date,savedAt:r.savedAt});}catch{}}
+  candidates.sort((a,b)=>b.savedAt-a.savedAt||(a.date===selected?-1:b.date===selected?1:0));
+  for(const candidate of candidates){try{const r=automaticRecord(candidate.date);if(r){latest=r.position;break;}}catch{}}
+  return latest?{...latest,automatic:true}:null;
+ }
+ function continueReadingPlace(){return bookmarkMode==='off'?null:bookmarkMode==='auto'?(latestAutomaticPlace()||readingBookmark):readingBookmark;}
+ function updateContinueLearning(){
+  const place=continueReadingPlace();$('resume-bookmark').disabled=!place;
+  $('bookmark-description').textContent=place?(place.automatic?'Automatic bookmark · ':'')+dayFormat.format(asDate(place.date))+' · '+place.ref.replace('Mishneh Torah, ','')+' · Paragraph '+place.paragraph:bookmarkMode==='off'?'Bookmarks are off. Choose Auto or On in bookmark options.':bookmarkMode==='auto'?'No reading place saved yet. Open a day and start reading.':'No saved bookmark in this calendar yet. Save a bookmark in the reader to continue learning.';
+  $('resume-bookmark').title=$('bookmark-description').textContent;
  }
  function saveAutomaticPlace(){
-  if(!automaticEnabled||restoringReadingSession||!textDialog.open||!textPayload||$('text-content').hidden)return;
+  if(!automaticEnabled||readBookmarkMode()!=='auto'||restoringReadingSession||!textDialog.open||!textPayload||$('text-content').hidden)return;
   const position=pendingReadingPosition||captureReadingPosition();if(!position)return;
   try{
    const clean=validBookmark(position),key=AUTO_PLACE_PREFIX+clean.date,latestRaw=localStorage.getItem(key),latest=automaticRecord(clean.date);
-   if(latest&&JSON.stringify(latest.position)===JSON.stringify(clean)){automaticExpected.set(clean.date,latestRaw);return;}
+   if(latest&&JSON.stringify(latest.position)===JSON.stringify(clean)){automaticExpected.set(clean.date,latestRaw);setLatestAutomaticPlace(clean.date);updateContinueLearning();return;}
    if(automaticExpected.has(clean.date)&&latestRaw!==automaticExpected.get(clean.date)){bookmarkMessage('Another tab saved a newer automatic place. Your current reading has not moved.');return;}
-   const raw=JSON.stringify({version:1,calendar:AUTO_CALENDAR,savedAt:Date.now(),position:clean});localStorage.setItem(key,raw);automaticExpected.set(clean.date,raw);updateReadButton();
+   const raw=JSON.stringify({version:1,calendar:AUTO_CALENDAR,savedAt:Date.now(),position:clean});localStorage.setItem(key,raw);automaticExpected.set(clean.date,raw);setLatestAutomaticPlace(clean.date);updateContinueLearning();updateReadButton();
   }catch{bookmarkMessage('Your automatic bookmark could not be saved. Any existing saved place has been kept.');}
  }
  automaticOptions();
- $('auto-bookmark-toggle').addEventListener('click',()=>{
-  const next=!automaticEnabled;
-  try{localStorage.setItem(AUTO_PREF_KEY,JSON.stringify({version:1,enabled:next}));automaticOptions();expectAutomaticPlace();loadBookmark();
-   if(next)saveAutomaticPlace();bookmarkMessage(next?'Automatic bookmarks are on. Each day will remember its own last reading place.':'Automatic bookmarks are off. Your saved places and manual bookmark are kept.');
-  }catch{bookmarkMenuError('The automatic bookmark setting could not be saved.');}
- });
+ function setBookmarkMode(mode){
+  if(!['auto','on','off'].includes(mode))return;
+  try{localStorage.setItem(BOOKMARK_MODE_KEY,JSON.stringify({version:1,mode}));automaticOptions();expectAutomaticPlace();loadBookmark();
+   if(automaticEnabled)saveAutomaticPlace();const message=mode==='auto'?'Auto bookmark is on. Continue learning will open your latest reading.':mode==='on'?'Bookmark is on. Use Save this place to keep a fixed bookmark.':'Bookmarks are off. Your existing saved places are kept.';
+   bookmarkMessage(message);$('status').textContent=message;
+  }catch{automaticOptions();$('bookmark-mode-setting').value=bookmarkMode;bookmarkMenuError('The bookmark mode could not be saved.');$('status').textContent='The bookmark mode could not be saved.';}
+ }
+ for(const mode of ['auto','on','off'])$('bookmark-mode-'+mode).addEventListener('click',()=>setBookmarkMode(mode));
+ $('bookmark-mode-setting').addEventListener('change',()=>setBookmarkMode($('bookmark-mode-setting').value));
  for(const type of ['pointerdown','wheel','keydown','click','change'])textDialog.addEventListener(type,expectAutomaticPlace,{capture:true,passive:true});
- window.addEventListener('storage',event=>{if(event.key===AUTO_PREF_KEY||event.key===null){automaticOptions();loadBookmark();}else if(event.key?.startsWith(AUTO_PLACE_PREFIX))updateReadButton();});
+ window.addEventListener('storage',event=>{if(event.key===BOOKMARK_MODE_KEY||event.key===AUTO_PREF_KEY||event.key===null){automaticOptions();loadBookmark();}else if(event.key===AUTO_LATEST_KEY||event.key?.startsWith(AUTO_PLACE_PREFIX)){updateContinueLearning();updateReadButton();}});
  function saveReadingSession(){
   if(restoringReadingSession)return;
   if(!readingSessionWritable){saveAutomaticPlace();return;}
@@ -651,12 +691,11 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
  function loadBookmark(){
   try{const raw=localStorage.getItem(BOOKMARK_KEY);readingBookmark=raw===null?null:validBookmark(JSON.parse(raw));}
   catch{readingBookmark=null;}
-  $('resume-bookmark').disabled=!readingBookmark;updateReadButton();$('bookmark-menu-button').textContent=readingBookmark?'Bookmark ✓':'Bookmark';
-  $('bookmark-description').textContent=readingBookmark?dayFormat.format(asDate(readingBookmark.date))+' · '+readingBookmark.ref.replace('Mishneh Torah, ','')+' · Paragraph '+readingBookmark.paragraph:'No saved bookmark in this calendar yet. Save a bookmark in the reader to continue learning.';
-  $('resume-bookmark').title=$('bookmark-description').textContent;
+  updateContinueLearning();updateReadButton();$('bookmark-menu-button').textContent=bookmarkMode==='auto'?'Bookmark · Auto':bookmarkMode==='off'?'Bookmark · Off':readingBookmark?'Bookmark ✓':'Bookmark';
+  $('save-bookmark').disabled=!textPayload||bookmarkMode!=='on';$('remove-bookmark').disabled=bookmarkMode!=='on'||bookmarkMenuSnapshot===null;
   highlightBookmark();
  }
- function updateReadButton(){$('read-text').textContent=automaticPlace(selected)?'Continue reading':readingBookmark?.date===selected?'Continue learning':'Read text';}
+ function updateReadButton(){$('read-text').textContent=automaticPlace(selected)?'Continue reading':bookmarkMode!=='off'&&readingBookmark?.date===selected?'Continue learning':'Read text';}
  function readingTargets(){return [...$('text-segments').querySelectorAll('[data-reading-language]')].filter(e=>e.getClientRects().length&&!e.inert&&!e.closest('[inert]')&&getComputedStyle(e).visibility!=='hidden');}
  function captureReadingPosition(){
   if(!textPayload||!textDialog.open)return null;
@@ -673,7 +712,7 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
  }
  function highlightBookmark(){
   $('text-segments').querySelectorAll('.reading-bookmarked').forEach(e=>e.classList.remove('reading-bookmarked'));
-  if(!readingBookmark||readingBookmark.date!==textDate||!textPayload||readingBookmark.ref!==textPayload.units[textPart].ref)return;
+  if(bookmarkMode!=='on'||!readingBookmark||readingBookmark.date!==textDate||!textPayload||readingBookmark.ref!==textPayload.units[textPart].ref)return;
   const target=positionTarget(readingBookmark);if(target)(target.closest('.bilingual-paragraph')||target).classList.add('reading-bookmarked');
  }
  function queueReadingPosition(){
@@ -694,8 +733,8 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
  function closeBookmarkMenu(focus=true){$('bookmark-menu').hidden=true;$('bookmark-menu-button').setAttribute('aria-expanded','false');bookmarkMenuSnapshot=null;if(focus&&textDialog.open)$('bookmark-menu-button').focus({preventScroll:true});}
  function openBookmarkMenu(){
   automaticOptions();loadBookmark();bookmarkMenuSnapshot=null;try{const raw=localStorage.getItem(BOOKMARK_KEY);if(raw!==null){validBookmark(JSON.parse(raw));bookmarkMenuSnapshot=raw;}}catch{}
-  $('remove-bookmark').disabled=bookmarkMenuSnapshot===null;$('bookmark-menu-place').textContent=readingBookmark?dayFormat.format(asDate(readingBookmark.date))+' · '+readingBookmark.ref.replace('Mishneh Torah, ','')+' · Paragraph '+readingBookmark.paragraph:'No bookmark saved.';$('bookmark-menu-message').hidden=true;
-  $('bookmark-menu').hidden=false;$('bookmark-menu-button').setAttribute('aria-expanded','true');$('save-bookmark').focus({preventScroll:true});
+  $('remove-bookmark').disabled=bookmarkMode!=='on'||bookmarkMenuSnapshot===null;$('bookmark-menu-place').textContent=readingBookmark?'Manual bookmark · '+dayFormat.format(asDate(readingBookmark.date))+' · '+readingBookmark.ref.replace('Mishneh Torah, ','')+' · Paragraph '+readingBookmark.paragraph:'No manual bookmark saved.';$('bookmark-menu-message').hidden=true;
+  $('bookmark-menu').hidden=false;$('bookmark-menu-button').setAttribute('aria-expanded','true');($('save-bookmark').disabled?$('bookmark-mode-'+bookmarkMode):$('save-bookmark')).focus({preventScroll:true});
  }
  $('bookmark-menu-button').addEventListener('click',()=>{if($('bookmark-menu').hidden)openBookmarkMenu();else closeBookmarkMenu();});
  $('bookmark-control').addEventListener('keydown',event=>{if($('bookmark-menu').hidden){if(event.key==='ArrowDown'){event.preventDefault();openBookmarkMenu();}return;}const items=[...$('bookmark-menu').querySelectorAll('button:not(:disabled)')],index=items.indexOf(document.activeElement);if(event.key==='Escape'){event.preventDefault();event.stopPropagation();closeBookmarkMenu();}else if(['ArrowDown','ArrowUp','Home','End'].includes(event.key)){event.preventDefault();const next=event.key==='Home'?0:event.key==='End'?items.length-1:(index+(event.key==='ArrowDown'?1:-1)+items.length)%items.length;items[next]?.focus();}});
@@ -703,16 +742,18 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
  document.addEventListener('pointerdown',event=>{if(!$('bookmark-menu').hidden&&!$('bookmark-control').contains(event.target))closeBookmarkMenu(false);});
  function bookmarkMenuError(message){bookmarkMessage(message);$('bookmark-menu-message').textContent=message;$('bookmark-menu-message').hidden=false;}
  $('save-bookmark').addEventListener('click',()=>{
+  if(readBookmarkMode()!=='on')return;
   const position=captureReadingPosition();if(!position){bookmarkMenuError('Open a paragraph before saving a bookmark.');return;}
   try{const saved=validBookmark(position);localStorage.setItem(BOOKMARK_KEY,JSON.stringify(saved));readingBookmark=saved;loadBookmark();bookmarkMessage('Bookmark saved on this browser: paragraph '+saved.paragraph+'.');closeBookmarkMenu();}
   catch{bookmarkMenuError('Bookmark was not saved. Your existing bookmark has been kept.');}
  });
  $('remove-bookmark').addEventListener('click',()=>{
+  if(readBookmarkMode()!=='on')return;
   try{const latest=localStorage.getItem(BOOKMARK_KEY);if(latest===null){loadBookmark();bookmarkMessage('Bookmark removed.');closeBookmarkMenu();return;}if(bookmarkMenuSnapshot===null||latest!==bookmarkMenuSnapshot){loadBookmark();bookmarkMenuError('The bookmark changed in another tab. Reopen Bookmark to review it.');return;}
    validBookmark(JSON.parse(latest));localStorage.removeItem(BOOKMARK_KEY);readingBookmark=null;loadBookmark();bookmarkMessage('Bookmark removed.');closeBookmarkMenu();
   }catch{bookmarkMenuError('Bookmark could not be removed. Your saved place has been kept.');}
  });
- $('resume-bookmark').addEventListener('click',()=>{loadBookmark();if(!readingBookmark)return;const saved={...readingBookmark};selectDate(saved.date,{open:true});openReading(saved);});
+ $('resume-bookmark').addEventListener('click',()=>{automaticOptions();loadBookmark();const place=continueReadingPlace();if(!place)return;const saved={...place};selectDate(saved.date,{open:true});openReading(saved);});
  $('start-over').addEventListener('click',()=>{
   const date=todayKey();
   if(!byDate.has(date)){$('learning-options-note').classList.remove('sr-only');$('learning-options-note').textContent='Today is outside this saved calendar. Your bookmark stays saved.';return;}
@@ -760,7 +801,7 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
   $('text-credit').hidden=false;$('english-credit').hidden=!translated;
   if(translated){$('english-source').href=sefariaUrl(part.ref,translated.versionTitle,'en');$('english-attribution').textContent=translated.credit;$('english-license').textContent=translated.license.replaceAll('-',' ');$('english-license').href=translated.license==='CC-BY'?'https://creativecommons.org/licenses/by/4.0/':'https://creativecommons.org/licenses/by-nc/';if(translated.license==='Public Domain')$('english-license').href='https://creativecommons.org/publicdomain/mark/1.0/';}
   $('text-scroll').scrollTop=resetScroll?0:top;
-  $('save-bookmark').disabled=false;$('bookmark-menu-button').disabled=false;refreshLanguageButtons();highlightBookmark();queueReadingPosition();
+  $('save-bookmark').disabled=bookmarkMode!=='on';$('bookmark-menu-button').disabled=false;refreshLanguageButtons();highlightBookmark();queueReadingPosition();
   if(restoringReadingSession&&!pendingReadingPosition)requestAnimationFrame(finishReadingRestore);
   if(animateEnglish&&textLanguage==='both'&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const reveals=[...$('text-segments').querySelectorAll('.translation-reveal')];reveals.forEach(e=>e.classList.add('reveal-start'));$('text-segments').getBoundingClientRect();const anchor=translationAnchor(),generation=textGeneration;requestAnimationFrame(()=>{if(!textDialog.open||generation!==textGeneration||!reveals[0]?.isConnected)return;reveals.forEach(e=>e.classList.remove('reveal-start'));followTranslationMotion(anchor);});}
  }
@@ -801,7 +842,7 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
   }finally{if(generation===textGeneration){$('text-loading').hidden=true;$('text-scroll').removeAttribute('aria-busy');}}
  }
  function openReading(resume=null,options={}){saveAutomaticPlace();automaticOptions();if(!resume&&!options.startOver&&!options.sessionRestore)resume=automaticPlace(selected);readerSessionResume=Boolean(options.sessionRestore);readerResumeNotes=options.notes||[];preferredTextSize=savedTextSize()??preferredTextSize;if(preferredTextSize!==null)textSize=preferredTextSize;else if(options.font)textSize=options.font;if(options.translation)textLanguage=options.translation;readerResumeBookmark=resume;textDate=selected;expectAutomaticPlace();if(resume){textLanguage=resume.language==='he'?'he':'both';readingColumn=resume.column;}const e=byDate.get(textDate),hebrew=node('bdi',e.hebrew+' '+e.hebrewYear);hebrew.dir='rtl';hebrew.lang='he';$('text-date').replaceChildren(node('span',asDate(textDate).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'})),node('span',' · '),hebrew);if(!textDialog.open)textDialog.showModal();resizeText();renderProgress();loadText(resume);}
- $('read-text').addEventListener('click',()=>openReading(automaticPlace(selected)||(readingBookmark?.date===selected?{...readingBookmark}:null)));
+ $('read-text').addEventListener('click',()=>openReading(automaticPlace(selected)||(bookmarkMode!=='off'&&readingBookmark?.date===selected?{...readingBookmark}:null)));
  $('text-retry').addEventListener('click',()=>loadText(readerResumeBookmark));
  $('english-retry').addEventListener('click',loadEnglish);
  $('toggle-english').addEventListener('click',()=>{

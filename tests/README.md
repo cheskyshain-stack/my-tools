@@ -586,10 +586,14 @@ Back/Forward. Run the home directory suite for the new Games card and pins too.
 
 ## Chok L’Yisrael
 
-`npm run test:learning-auto` checks the optional per-day automatic bookmark in
-both Rambam tracks, Kitzur and Chok: independent dates, reopen/refresh, manual
-bookmark and Done preservation, Start over, on/off, phone menu geometry, corrupt
-or blocked storage, and newer cross-tab places without moving the active reader.
+`npm run test:learning-auto` checks Auto / On / Off in both Rambam tracks, Kitzur
+and Chok. The main Continue learning must open the latest automatic date even
+without a manual bookmark, including legacy daily records without a latest-date
+pointer. It checks independent dates, revisiting an older date, mode/reload
+persistence, manual bookmark and Done preservation, Start over, phone menu
+geometry, corrupt or blocked storage, and stale tabs that must not replace the
+latest active date or newer same-day places. Storage events update controls
+without moving the current reading.
 
 `npm run test:chok` independently checks all 377 dates against the reference
 Hebrew calendar, the published Diaspora parshiyos, exact sheet selections, daily
