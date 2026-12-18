@@ -76,3 +76,7 @@ html=html.replace('<summary>Progress backup, calendar download &amp; print</summ
 assert 'cjRambamBookmarkV1' not in html and 'cjRambamProgressV1' not in html
 (OUT/'index.html').write_text(html)
 print('Built 377 published one-chapter dates with exact pinned Hebrew and English units.')
+
+# Keep exact per-part progress and section milestones aligned with this calendar.
+import runpy
+runpy.run_path(str(ROOT/'scripts/learning/build-progress.py'))['integrate'](str(OUT.relative_to(ROOT)))

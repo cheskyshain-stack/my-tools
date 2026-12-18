@@ -110,3 +110,7 @@ assert "startsWith('Kitzur Shulchan Arukh ')" in html
 assert "p.license!=='CC-BY'" in html
 (OUT/'index.html').write_text(html)
 print('Built',len(entries),'dates,',len(catalog['files']),'daily texts;',len(gaps),'English source gaps')
+
+# Keep exact per-part progress and section milestones aligned with this calendar.
+import runpy
+runpy.run_path(str(ROOT/'scripts/learning/build-progress.py'))['integrate'](str(OUT.relative_to(ROOT)))

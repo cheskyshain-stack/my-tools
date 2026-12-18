@@ -133,7 +133,38 @@ validated newest first, including places saved before this update. Corrupt recor
 and newer cross-tab places are retained. These browser-local places are separate
 from the progress backup and per-tab refresh recovery.
 
-`cjRambamProgressV1` stores `{version:1, calendar:"rambam-yomi-3", done:[dates]}`.
+`cjRambamProgressV1` accepts the original
+`{version:1, calendar:"rambam-yomi-3", done:[dates]}` and the part-aware version 2:
+`{version:2,calendar:"rambam-yomi-3",done:[dates],parts:{date:[assignedRefs]}}`.
+The original record is not rewritten when loading. Marking a perek or restoring a
+v2 backup promotes it; clients that only understand v1 refuse to overwrite v2.
+Full dates are canonical in done and only incomplete dates appear in parts.
+
+At a perek's end, **Mark this perek done** saves that perek. The day details also
+have a Perakim disclosure with checkboxes for all assigned chapters. Introductory
+units are labeled reading parts. Blue fills a square proportionally; marking all
+parts completes the day. **Mark day done** marks every part together. Undoing a
+single perek keeps the other completed perakim, and undoing a whole day clears
+that date's part marks. Auto Continue learning selects the next unfinished part
+when the bookmarked part is complete; its original source paragraph anchor is
+preserved. Manual On stays at the fixed bookmark.
+
+The inline progress-map is generated from exact source assignments by
+`scripts/learning/build-progress.py`. Complete source coverage of a section makes
+all its contributing days gold, with a siyum marker on its last date. Separate
+cycles do not share credit. A mixed day can be gold for the finished section while
+its unrelated perek remains unfinished. Truncated sections at the saved range's
+boundary cannot be assumed complete. Undo removes the section's gold tint.
+Shabbos uses darker colors in every state. Adjacent-month dates show actual saved
+readings in gray and open their own month when tapped. Beyond the source range,
+only calendar dates are shown; no assignments are extrapolated.
+
+Part-aware backups include both partial and whole-day progress. Confirmed
+restores union with the latest record under the existing lock. Old v1 backups
+remain valid. Unknown/malformed records and failed writes are preserved. The
+maximum backup size is 1 MB; manual and automatic reading positions stay separate.
+
+
 Only explicit user actions mark/unmark a day. Browsing and time never mark it.
 Completed days have a navy check and the counter covers all 377 readings.
 Checkmarks stay in this browser, not shared links, ICS or a backend. Never write
@@ -355,8 +386,9 @@ and appendix dates open their day details without requesting unassigned text.
 
 ## Stable calendar height
 
-Every month has 42 cells, including gray leading/trailing filler cells and any
-fully empty sixth week. At each width/view, fitReader measures all saved month
+Every month has 42 cells, including gray leading/trailing neighboring-month
+cells and the sixth week. Their known assignments and Hebrew dates stay visible;
+Shabbos neighbors are darker. Unknown readings beyond the saved bounds stay empty. At each width/view, fitReader measures all saved month
 grids in an inert, hidden offscreen clone. It shares the maximum natural grid
 height with every month, keeping six rows, a 72px row minimum and complete bold
 readings. The clone has no IDs and is always removed. No source spelling, label

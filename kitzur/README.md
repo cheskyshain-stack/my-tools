@@ -1,5 +1,18 @@
 # Kitzur Shulchan Aruch Yomi
 
+Individual progress is saved with an in-flow Mark this part done button and
+the day dialog's expandable checklist. The original ProgressV1 key accepts v1
+whole-day marks unchanged; explicit part actions promote it to v2 with done dates
+and a parts map of exact assigned references. Partial days fill blue, and complete
+days fill fully. Mark day done and individual undo remain independent actions.
+A gold milestone requires a siman, only after every original source seif is covered. All contributing days
+share the gold tint; mixed days keep unrelated parts unfinished. Shabbos is darker
+in every state. Adjacent-month cells show saved readings and dates in gray.
+Backups preserve partials and whole days, with confirmed merging and failure
+protection. The build adapter generates its own inline progress-map, keeping the
+other calendars' data separate. See the Rambam README for the v2 schema.
+
+
 The Bookmark menu and calendar options offer Auto / On / Off through shared
 `cjLearningBookmarkModeV1`. Auto resumes each day's last part/paragraph through
 Read text and the latest active reading through the main Continue learning

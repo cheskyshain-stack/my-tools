@@ -41,10 +41,10 @@ try{
  const p=await c.newPage();watch(p);await p.clock.install({time:new Date('2026-12-16T15:00Z')});await p.goto(BASE+'/rambam/');await p.locator('#app').waitFor();
  assert.equal(await p.locator('#month-title').textContent(),'December 2026');assert.equal(await p.locator('#grid-view').getAttribute('aria-pressed'),'true');
  assert.deepEqual(JSON.parse(await p.locator('#schedule-data').textContent()),pdf);assert.deepEqual(JSON.parse(await p.locator('#earlier-data').textContent()),earlier);
- assert.equal(await p.locator('button.day:enabled').count(),377);assert.equal(await p.evaluate(key=>localStorage.getItem(key),KEY),null);
- assert.equal(await p.locator('.day.cycle-start').count(),1);assert.equal(await p.locator('.day.cycle-start').getAttribute('data-date'),'2027-01-08');
- assert.equal(await p.locator('.day.section-start').count(),91);
- assert.equal(await p.locator('.day.section-start .new-section-name').count(),91);assert.equal(await p.locator('.day:not(.section-start) .new-section-name').count(),0);
+ assert.equal(await p.locator('button.day[data-date]:enabled').count(),377);assert.equal(await p.evaluate(key=>localStorage.getItem(key),KEY),null);
+ assert.equal(await p.locator('.day[data-date].cycle-start').count(),1);assert.equal(await p.locator('.day[data-date].cycle-start').getAttribute('data-date'),'2027-01-08');
+ assert.equal(await p.locator('.day[data-date].section-start').count(),91);
+ assert.equal(await p.locator('.day[data-date].section-start .new-section-name').count(),91);assert.equal(await p.locator('.day:not(.section-start) .new-section-name').count(),0);
  assert.equal(await p.locator('.day[data-date="2027-01-15"] .new-section-name').textContent(),'דעות');
  const subtle=await p.locator('#month-2027-01').evaluate(month=>{const a=getComputedStyle(month.querySelector('[data-date="2027-01-12"]')),b=getComputedStyle(month.querySelector('[data-date="2027-01-13"]'));return a.backgroundColor===b.backgroundColor&&a.borderTopWidth===b.borderTopWidth;});assert.ok(subtle,'New sections change only the name color');
  for(const date of ['2026-12-03','2026-12-08','2027-01-12','2027-01-15','2027-02-02','2027-02-13','2027-03-04'])assert.ok(await p.locator('.day[data-date="'+date+'"]').evaluate(e=>e.classList.contains('section-start')));

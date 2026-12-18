@@ -612,3 +612,21 @@ and English, compact controls, independent bookmarks and progress, cross-tab
 Done/undo, font/paragraph refresh recovery, Thursday night, double parshiyos,
 holiday review, .ics, printing, stable six-row calendars, integrity retry and
 native portal navigation. Source gaps remain explicit, with original links.
+
+
+## Per-part learning progress and section completion
+
+`npm run test:learning-parts` independently compares every progress-map date,
+part, original paragraph anchor and section boundary to pinned sources. It checks
+all Rambam perakim, original Kitzur seif coverage, complete Chok weeks and separate
+Rambam cycles. Truncated one-chapter boundary sections must not receive credit.
+
+Browser checks cover all four readers: explicit part completion, no migration
+on load, promotion and preservation of v1 marks, partial Auto continuation, day
+completion and per-part undo, gold across a whole section, a mixed final day's
+unrelated unfinished reading, removal of gold after undo, complete neighboring
+month data/navigation, darker Shabbos in every progress state, six screen widths,
+backup downloads and confirmed unions, cross-tab part unions under a Web Lock,
+and corrupt/failed-write preservation. Existing reader and calendar suites retain
+checks for compact controls, full labels, stable six-row heights, bookmarks,
+refresh, data integrity, printing, calendar exports and portal navigation.

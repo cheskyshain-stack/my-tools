@@ -31,6 +31,7 @@
     "test:kitzur": "python3 kitzur-data-test.py && node kitzur-test.mjs",
     "test:learning": "node learning-start-test.mjs && node learning-calendar-layout-test.mjs",
     "test:rambam-one": "node rambam-one-data-test.mjs && node rambam-one-test.mjs",
+    "test:learning-parts": "python3 learning-part-data-test.py && node learning-part-progress-test.mjs",
     "test:learning-size": "node learning-text-size-test.mjs",
     "test:chok": "node chok-data-test.mjs && python3 chok-text-source-test.py && node chok-test.mjs",
     "test:learning-auto": "node learning-auto-bookmark-test.mjs && node learning-auto-advance-test.mjs",

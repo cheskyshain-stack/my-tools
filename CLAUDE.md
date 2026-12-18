@@ -228,7 +228,11 @@ gold selection and Shabbos tint. Their latest instruction overrides viewport
 fitting: center readings, never hide learning, and allow scrolling if needed.
 English dates stay top left and Hebrew dates bottom right, as the user clarified.
 Their latest request uses exactly six week rows and 42 cells for every month,
-including fully gray empty last weeks. Preserve the smaller bold full readings
+including fully gray last weeks. Neighboring-month squares now show their actual
+Gregorian/Hebrew dates and saved assignments in gray, and can open those dates.
+Unknown assignments outside the pinned range are never invented. Keep Shabbos
+darker in every state: unfinished, partial, done, completed-section and adjacent
+month. Preserve the smaller bold full readings
 and 72px row minimum. All months share the maximum natural six-row grid height
 at the current width, measured offscreen without hiding or shrinking learning.
 Gold marks the true cycle start. New sections at Perek 1 use only a subtle plum
@@ -249,7 +253,15 @@ Hebrew dates are daytime labels; .ics exports all 377 readings as all-day dates,
 without private checkmarks. The user removed All apps and the home shortcut. Their
 latest request makes the header logo link to `/learning/`, the study chooser.
 Each day's Read text opens the assigned Hebrew chapters in a separate reader,
-with part navigation, font controls and the existing whole-day Done toggle.
+with part navigation, font controls and the whole-day Mark day done toggle.
+At the end of each part, an in-flow Mark this perek/part done button saves that
+part only. Keep it outside the fixed toolbars. The day dialog's Perakim/Reading
+parts disclosure offers individual checkboxes with the actual Hebrew titles.
+Never mark from reading or scrolling. Completed parts fill the day proportionally
+in blue; all parts complete produces a full-day mark. Mark day done still marks
+all assignments, and undoing one part of a done day leaves the others complete.
+In Auto, Continue learning skips a completed part to the next unfinished assigned
+part, then advances after the whole day. Manual On bookmarks remain fixed.
 Use pinned same-origin Sefaria Hebrew snapshots, verify hashes before display,
 and keep stale responses from replacing another date. Earlier dates reuse
 verified reading payloads while keeping their actual date/progress. The reader
@@ -352,6 +364,34 @@ automatic reading state between tabs. Manual bookmarks/progress stay unchanged.
 Read rambam/README.md, texts/LICENSE.md and english/LICENSE.md before source updates.
 Test standalone, mobile, printing, .ics and navigation with
 `npm run test:rambam` and `node home-directory-test.mjs` from `tests/`.
+
+
+Per-part progress uses version 2 of each existing ProgressV1 key:
+`{version:2,calendar,done:[dates],parts:{date:[assignedRefs]}}`. Keep canonical
+partials only in parts; full days live in done. Legacy v1 whole-day marks imply
+all assigned parts and are not rewritten on load. Promote to v2 only on an
+explicit part action or confirmed v2 restore; old clients reject it instead of
+dropping partials. Validate exact assigned references, reject unknown versions,
+wrong calendars and malformed records, and retain failed writes. Under the
+existing Web Lock, reread the latest record and apply only the requested part.
+Keep the user's checkbox state while saving; after failure restore saved state.
+Backups include parts, accept v1, and confirmed restores union parts and full
+marks without losing either. Backups may be up to 1 MB. Per-calendar progress,
+manual bookmarks and automatic reading places remain separate.
+
+`scripts/learning/build-progress.py` creates each inline progress-map from exact
+pinned daily payloads. The three adapters run it after building; regenerate the
+root map with `python scripts/learning/build-progress.py rambam` after source
+assignment changes. No runtime text requests are needed for calendar progress.
+Section completion requires complete expected source coverage: all Rambam
+perakim in one actual cycle, all source seifim of a Kitzur siman, or the six
+assigned days and all parts of a complete Chok week. Truncated boundary sections
+never receive assumed credit. A finished section colors every contributing
+square gold, including mixed days, but does not mark unrelated parts done.
+Only its last date gets the small siyum label. Undo removes the section color
+from all affected squares without clearing other progress. Partial mixed days
+still show their own count. Run test:learning-parts and existing reader/layout,
+automatic bookmark and portal suites. Keep 42 cells and the shared natural height.
 
 ## Rambam one-chapter track
 

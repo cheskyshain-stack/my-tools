@@ -187,3 +187,7 @@ assert 'cjRambam' not in html and '/rambam/' not in html and "!/^Chok " in html
 assert 'Torat Emet \\d+' not in html and "p.license!==file.licenses[i]" in html
 (OUT/'index.html').write_text(html)
 print('Built',len(entries),'dates,',len(catalog['files']),'reading files;',len(gaps),'gap records')
+
+# Keep exact per-part progress and section milestones aligned with this calendar.
+import runpy
+runpy.run_path(str(ROOT/'scripts/learning/build-progress.py'))['integrate'](str(OUT.relative_to(ROOT)))
