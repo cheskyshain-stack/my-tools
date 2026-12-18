@@ -402,8 +402,11 @@ with and without bookmarks, including gray filler rows, complete labels and Year
 
 A small blue-header control switches between **3 chapters** and **1 chapter**.
 `/rambam/one/` is the one-chapter view of the same app, using the same manifest.
-It follows the independently pinned Hebcal one-chapter schedule for the same
-377 dates and copies the exact assigned source units. It does not truncate a
+It follows the independently pinned Hebcal one-chapter schedule for the full
+1,017-day cycle, February 3, 2026 through November 15, 2028, and copies exact
+assigned source units. The completed counter covers that cycle, with Day X of
+1,017 for the selected date. The previous 377-day window remains an unchanged
+subset with the same saved-record identities. It does not truncate a
 three-chapter day's reading. Existing three-chapter data and saved keys remain
 unchanged. Each track has its own progress, bookmark, view, language preference
 and per-tab recovery. See `one/README.md` for source, keys and build details.

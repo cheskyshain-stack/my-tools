@@ -4,7 +4,7 @@ import gzip,json,re,sys
 from collections import defaultdict
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
-INTRO={'Transmission of the Oral Law','Positive Mitzvot','Negative Mitzvot','Overview of Mishneh Torah Contents','Order of Prayer'}
+INTRO={'Transmission of the Oral Law','Positive Mitzvot','Negative Mitzvot','Overview of Mishneh Torah Contents','Order of Prayer','The Order of Prayer'}
 def read(path):return json.loads(Path(path).read_text())
 def integrate(route,entries=None):
  folder=ROOT/route

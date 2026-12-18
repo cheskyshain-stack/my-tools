@@ -400,10 +400,15 @@ automatic bookmark and portal suites. Keep 42 cells and the shared natural heigh
 
 The blue Rambam header has a small 3 chapters / 1 chapter control. The same app's
 one-chapter view is `/rambam/one/`, sharing the existing manifest/PWA identity.
-Its 377 dates use the separately pinned Hebcal one-chapter calendar, never the
+Its full cycle has 1,017 dates, February 3, 2026 through November 15, 2028. The
+next published introduction on November 16 delimits the end. The counter uses
+all 1,017 days, and Day X of 1,017 identifies the selected day. The original
+377-day window remains an unchanged subset, including file bytes and saved keys.
+Assignments use the separately pinned Hebcal one-chapter calendar, never the
 first chapter of that day's three-chapter reading or a calculated date offset.
 `scripts/rambam/build-one.py` copies the exact assigned Hebrew/English units from
-existing hash-verified snapshots. Preserve paragraph numbers, notes and licenses.
+existing hash-verified snapshots, including exact introductory ranges and the
+combined Prayer 4-5 assignment. Preserve paragraph numbers, notes and licenses.
 Read `rambam/one/README.md` before changing its schedule or source mapping.
 
 One-chapter study records use `cjRambamOne`, with progress calendar ID
@@ -412,7 +417,8 @@ unchanged and reject the other track's progress backups. The global
 `cjRambamTrackV1` preference only selects the last-used track. Fresh bare launches
 and the study chooser honor it; explicit legacy dated `/rambam/` links remain
 three-chapter links. Never redirect Back/Forward or reloads to another track.
-The switch preserves the selected calendar date; each track retains its own view
+The switch preserves the selected calendar date when supported. Dates outside
+the shorter three-chapter window open its nearest boundary. Each track retains its own view
 and reading state. One-chapter ICS has distinct UIDs and `/rambam/one/` URLs.
 
 Rebuild one chapter and Kitzur after changing the common Rambam template. The

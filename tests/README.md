@@ -564,12 +564,18 @@ calendar's screen position stays stable when a bookmark is added.
 ## Rambam one chapter
 
 `npm run test:rambam-one` independently parses the pinned published schedule for
-all 377 dates, checks 754 daily file hashes and compares every copied Hebrew and
-English unit with its original snapshot. Browser checks cover the header switch,
+the full 1,017-day cycle, including the two published introduction boundaries,
+checks 2,034 daily file hashes and compares every Hebrew and English extract
+with its original snapshot. A separate arithmetic Hebrew calendar independently
+verifies all dates, including leap years. Browser checks cover the header switch,
 actual assignments, independent saved records, refresh/start-over, translation,
 cross-tab progress, incompatible backup rejection, ICS/share/print, six viewport
 sizes, integrity retry, remembered selection and native portal Back/Forward. The
-learning layout suite includes the one-chapter mode and checks its full date range.
+learning layout suite includes all 34 one-chapter months at six viewport sizes.
+The full-cycle browser suite checks legacy saved progress, manual and automatic
+bookmarks, introductory subsets and multi-part assignments, year-specific Hebrew
+month labels, leap day, first/last dates, switching to the shorter track, all
+1,017 completion records, undo and complete backups.
 
 `npm run test:learning-size` checks text-size persistence after reader/calendar
 refresh, new tabs and reopening from browser storage. It covers both Rambam

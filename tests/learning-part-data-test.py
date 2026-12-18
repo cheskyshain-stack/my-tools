@@ -44,5 +44,9 @@ for route in ['rambam','rambam/one','kitzur','chok']:
  if route=='rambam':
   sanhedrin=[g for g in model['sections'] if g['id'].startswith('46:') and 'Sanhedrin' in g['id']][0]
   assert len(sanhedrin['expected'])==26 and sanhedrin['dates']==[f'2026-12-{day}' for day in range(12,21)]
- if route=='rambam/one':assert not any('Ritual Slaughter' in g['id'] for g in model['sections'])
+ if route=='rambam/one':
+  assert len(model['sections'])==83
+  slaughter=[g for g in model['sections'] if g['id']=='one:Ritual Slaughter'][0]
+  assert len(slaughter['expected'])==14
+  assert not any('The Order of Prayer' in g['id'] for g in model['sections'])
  print(route,': exact parts, original paragraph anchors, complete source boundaries and independent milestone coverage verified')
