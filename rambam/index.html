@@ -4556,10 +4556,16 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
   for(const candidate of candidates){try{const r=automaticRecord(candidate.date);if(r){latest=r.position;break;}}catch{}}
   return latest?{...latest,automatic:true}:null;
  }
- function continueReadingPlace(){return bookmarkMode==='off'?null:bookmarkMode==='auto'?(latestAutomaticPlace()||readingBookmark):readingBookmark;}
+ function continueReadingPlace(){
+  if(bookmarkMode==='off')return null;if(bookmarkMode==='on')return readingBookmark;
+  const saved=latestAutomaticPlace()||readingBookmark;if(!saved||!readable||!progress.done.includes(saved.date))return saved;
+  const done=new Set(progress.done),files=JSON.parse($('text-catalog').textContent).files;
+  const next=entries.find(e=>e.date>saved.date&&!done.has(e.date)&&files[e.equivalentPdfDate||e.date]);
+  return next?(automaticPlace(next.date)||{date:next.date,automatic:true,startOfDay:true}):null;
+ }
  function updateContinueLearning(){
   const place=continueReadingPlace();$('resume-bookmark').disabled=!place;
-  $('bookmark-description').textContent=place?(place.automatic?'Automatic bookmark · ':'')+dayFormat.format(asDate(place.date))+' · '+place.ref.replace('Mishneh Torah, ','')+' · Paragraph '+place.paragraph:bookmarkMode==='off'?'Bookmarks are off. Choose Auto or On in bookmark options.':bookmarkMode==='auto'?'No reading place saved yet. Open a day and start reading.':'No saved bookmark in this calendar yet. Save a bookmark in the reader to continue learning.';
+  $('bookmark-description').textContent=place?(place.automatic?'Automatic bookmark · ':'')+dayFormat.format(asDate(place.date))+' · '+(place.startOfDay?'Start of next reading':place.ref.replace('Mishneh Torah, ','')+' · Paragraph '+place.paragraph):bookmarkMode==='off'?'Bookmarks are off. Choose Auto or On in bookmark options.':bookmarkMode==='auto'?(latestAutomaticPlace()||readingBookmark?'No later unfinished readings in this saved calendar.':'No reading place saved yet. Open a day and start reading.'):'No saved bookmark in this calendar yet. Save a bookmark in the reader to continue learning.';
   $('resume-bookmark').title=$('bookmark-description').textContent;
  }
  function saveAutomaticPlace(){
@@ -4665,7 +4671,7 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
    validBookmark(JSON.parse(latest));localStorage.removeItem(BOOKMARK_KEY);readingBookmark=null;loadBookmark();bookmarkMessage('Bookmark removed.');closeBookmarkMenu();
   }catch{bookmarkMenuError('Bookmark could not be removed. Your saved place has been kept.');}
  });
- $('resume-bookmark').addEventListener('click',()=>{automaticOptions();loadBookmark();const place=continueReadingPlace();if(!place)return;const saved={...place};selectDate(saved.date,{open:true});openReading(saved);});
+ $('resume-bookmark').addEventListener('click',()=>{automaticOptions();loadProgress();loadBookmark();const place=continueReadingPlace();if(!place)return;const saved={...place};selectDate(saved.date,{open:true});if(saved.startOfDay)openReading(null,{startOver:true});else openReading(saved);});
  $('start-over').addEventListener('click',()=>{
   const date=todayKey();
   if(!byDate.has(date)){$('learning-options-note').classList.remove('sr-only');$('learning-options-note').textContent='Today is outside this saved calendar. Your bookmark stays saved.';return;}
@@ -4805,6 +4811,7 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
   const textMarked=done.has(textDate),textButton=$('text-mark-done');textButton.textContent=textMarked?'✓ Done':'Mark done';textButton.title=textMarked?'Mark this day not done':'Mark the entire day done';textButton.setAttribute('aria-label',textButton.title);textButton.setAttribute('aria-pressed',String(textMarked));textButton.disabled=progressBusy||!readable||!byDate.has(textDate);
   $('text-save-note').textContent=!readable?'Checkmarks cannot be saved right now.':textMarked?'Saved on this browser. Tap Day done to undo.':'Marks the whole day. Reading does not mark it automatically.';
   for(const id of ['progress-error','dialog-error','text-progress-error']){$(id).textContent=progressProblem;$(id).hidden=!progressProblem;}
+  updateContinueLearning();
  }
  async function saveProgress(change){
   if(progressBusy)return false;progressBusy=true;renderProgress();
@@ -4815,11 +4822,16 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
   }catch{progressProblem='Progress was not saved. Your existing checkmarks have been kept. Check browser storage and try again.';return false;}
   finally{progressBusy=false;renderProgress();}
  }
+ function progressChangeMessage(date,wanted){
+  let message=wanted?'Day marked done.':'Day marked not done.';
+  if(wanted&&bookmarkMode==='auto'&&(latestAutomaticPlace()||readingBookmark)?.date===date){const next=continueReadingPlace();message+=next?' Continue learning opens '+dayFormat.format(asDate(next.date))+'.':' No later unfinished readings in this saved calendar.';}
+  $('status').textContent=message;if(textDialog.open&&textDate===date)bookmarkMessage(message);
+ }
  $('mark-done').addEventListener('click',async()=>{
   const date=selected,wanted=!progress.done.includes(date);
-  if(await saveProgress(done=>{if(wanted)done.add(date);else done.delete(date);})){ $('status').textContent=wanted?'Day marked done.':'Day marked not done.'; }
+  if(await saveProgress(done=>{if(wanted)done.add(date);else done.delete(date);}))progressChangeMessage(date,wanted);
  });
- $('text-mark-done').addEventListener('click',async()=>{const date=textDate,wanted=!progress.done.includes(date);if(byDate.has(date)&&await saveProgress(done=>{if(wanted)done.add(date);else done.delete(date);}))$('status').textContent=wanted?'Day marked done.':'Day marked not done.';});
+ $('text-mark-done').addEventListener('click',async()=>{saveAutomaticPlace();const date=textDate,wanted=!progress.done.includes(date);if(byDate.has(date)&&await saveProgress(done=>{if(wanted)done.add(date);else done.delete(date);}))progressChangeMessage(date,wanted);});
  window.addEventListener('storage',event=>{if(event.key===PROGRESS_KEY||event.key===null)loadProgress();});
  function downloadFile(name,text,type){const url=URL.createObjectURL(new Blob([text],{type})),a=node('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}
  $('export-progress').addEventListener('click',()=>{

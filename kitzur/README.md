@@ -3,7 +3,11 @@
 The Bookmark menu and calendar options offer Auto / On / Off through shared
 `cjLearningBookmarkModeV1`. Auto resumes each day's last part/paragraph through
 Read text and the latest active reading through the main Continue learning
-button. Positions use `cjKitzurAutoPlaceV1:DATE` and a `cjKitzurAutoLatestV1`
+button. When that day is Done, Continue learning advances to the next unfinished
+assigned reading, resuming its existing place or starting its first part. Review
+and appendix dates without text are skipped without adding Done marks. Undo and
+failed-save protection remain available, and the saved schedule never wraps.
+Positions use `cjKitzurAutoPlaceV1:DATE` and a `cjKitzurAutoLatestV1`
 pointer, calendar `kitzur-artscroll-5787`. On uses the fixed manual bookmark. Off
 pauses bookmark saving and resume while retaining all saved places. Start over
 bypasses resume; manual bookmarks and Done marks are not changed by automatic

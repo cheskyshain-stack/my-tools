@@ -113,6 +113,12 @@ for Rambam and Kitzur, as the user subsequently requested.
 Bookmark offers **Auto / On / Off** in the reader menu and calendar options.
 **Auto** remembers each date's last part, paragraph and position. Read text resumes
 that day's place, and the main Continue learning opens the latest active reading.
+After explicitly marking that day Done, Continue learning moves to the next later
+unfinished assigned reading. It resumes that date's automatic place if already
+started, otherwise its first part at the top. It skips completed and nonreading
+review dates without adding checkmarks, and stops clearly at the schedule's end.
+Undo brings the completed day's place back until another reading becomes latest.
+Done remains a whole-day toggle; Next advances parts within the current day.
 **On** enables manual Save this place and resumes that fixed bookmark. **Off**
 pauses bookmark saving and resume while keeping all saved places. Start over
 bypasses resume. Automatic saving never changes manual bookmarks or Done marks.

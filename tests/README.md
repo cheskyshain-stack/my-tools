@@ -595,6 +595,14 @@ geometry, corrupt or blocked storage, and stale tabs that must not replace the
 latest active date or newer same-day places. Storage events update controls
 without moving the current reading.
 
+The same command also runs `learning-auto-advance-test.mjs`. It verifies that an
+explicit whole-day Done makes Auto continue to the next unfinished assignment in
+all four readers, including historical Rambam dates. It checks existing completed
+bookmarks, already-completed intervening dates, Kitzur's Adar I review gap,
+Chok's Shabbos gap, partial next-day positions, normal Next-part continuation,
+refresh, cross-tab Done/undo without reader movement, failed progress writes,
+manual bookmark preservation and the final saved date without wrapping.
+
 `npm run test:chok` independently checks all 377 dates against the reference
 Hebrew calendar, the published Diaspora parshiyos, exact sheet selections, daily
 hashes, Hebrew/Targum source words and licenses. Zohar excerpts must appear in the

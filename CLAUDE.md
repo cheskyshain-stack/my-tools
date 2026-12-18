@@ -318,7 +318,18 @@ Each reader stores its own last place per date under
 `cjRambamAutoPlaceV1:YYYY-MM-DD`, with prefix `cjRambamOne`, `cjKitzur` or `cjChok`
 for the other tracks. Each record has version, calendar identity, savedAt and a
 validated bookmark-shaped position. In Auto, Read text resumes that date and the
-main Continue learning opens the latest actively read date. Its separate
+main Continue learning opens the latest actively read date. If that date is
+explicitly marked Done, continue to the next later unfinished date with assigned
+text. Resume its existing automatic place if present; otherwise start its first
+part at the top. Skip completed dates and source-defined review/special dates
+without marking them done. Stop at the saved schedule boundary with a clear
+message, never wrap or invent assignments. Derive this target from validated
+progress without rewriting the finished day's place or the manual bookmark.
+Undo and cross-tab progress changes update the shortcut without moving the open
+reader. A failed Done write cannot advance. Capture the current automatic place
+before marking from the reader. Done still marks the entire day; the ordinary
+Next button handles parts within a day. Manual On mode keeps its fixed bookmark.
+Its separate
 `cjRambamAutoLatestV1` pointer (with each reader's prefix) has version, calendar,
 date and savedAt. A valid pointer wins over per-date timestamps, since background
 tabs can flush later without becoming the most recently active reading. Without

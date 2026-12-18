@@ -2,7 +2,11 @@
 
 The shared Auto / On / Off bookmark modes use `cjLearningBookmarkModeV1`.
 Auto resumes each day's last part/paragraph through Read text and the latest
-active reading through the main Continue learning button, using independent
+active reading through the main Continue learning button. After marking a day
+Done, Continue learning advances to the next unfinished assigned day, using its
+existing automatic place or starting at the beginning. Undo and failed-save
+protection remain available; completion never wraps past the saved schedule.
+This uses independent
 `cjRambamOneAutoPlaceV1:DATE` records and `cjRambamOneAutoLatestV1`, calendar
 identity `rambam-yomi-1`. On uses the fixed manual bookmark. Off pauses saving and
 resume without clearing saved places. Manual bookmarks and Done marks stay

@@ -3,6 +3,10 @@
 Bookmark and the calendar options offer Auto / On / Off, with shared preference
 `cjLearningBookmarkModeV1`. Auto resumes the date's last part/paragraph through
 Read text and the latest active date through the main Continue learning button.
+After marking the day Done, Continue learning advances to the next unfinished
+assigned reading, resuming its existing place or starting its first part.
+Shabbos/review dates without assignments are skipped without adding Done marks.
+Undo and failed-save protection remain available; the saved schedule never wraps.
 Chok uses `cjChokAutoPlaceV1:DATE` and `cjChokAutoLatestV1`, calendar
 `chok-diaspora-v1`. On uses the fixed manual bookmark. Off pauses saving and resume
 while retaining all places. Start over bypasses resume. Automatic saving never
