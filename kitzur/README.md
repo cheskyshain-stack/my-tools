@@ -6,8 +6,8 @@ whole-day marks unchanged; explicit part actions promote it to v2 with done date
 and a parts map of exact assigned references. Partial days fill blue, and complete
 days fill fully. Mark day done and individual undo remain independent actions.
 A gold milestone requires a siman, only after every original source seif is covered. All contributing days
-share the gold tint; mixed days keep unrelated parts unfinished. Shabbos is darker
-in every state. Adjacent-month cells show saved readings and dates in gray.
+share the gold tint; mixed days keep unrelated parts unfinished. Shabbos within the displayed month is darker in every state, including Done.
+Adjacent-month cells all use the same gray, with saved readings and dates.
 Backups preserve partials and whole days, with confirmed merging and failure
 protection. The build adapter generates its own inline progress-map, keeping the
 other calendars' data separate. See the Rambam README for the v2 schema.

@@ -625,7 +625,8 @@ Browser checks cover all four readers: explicit part completion, no migration
 on load, promotion and preservation of v1 marks, partial Auto continuation, day
 completion and per-part undo, gold across a whole section, a mixed final day's
 unrelated unfinished reading, removal of gold after undo, complete neighboring
-month data/navigation, darker Shabbos in every progress state, six screen widths,
+month data/navigation, darker rendered in-month Shabbos backgrounds in every progress state, uniformly
+gray neighboring months, six screen widths,
 backup downloads and confirmed unions, cross-tab part unions under a Web Lock,
 and corrupt/failed-write preservation. Existing reader and calendar suites retain
 checks for compact controls, full labels, stable six-row heights, bookmarks,

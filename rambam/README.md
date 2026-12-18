@@ -155,7 +155,8 @@ all its contributing days gold, with a siyum marker on its last date. Separate
 cycles do not share credit. A mixed day can be gold for the finished section while
 its unrelated perek remains unfinished. Truncated sections at the saved range's
 boundary cannot be assumed complete. Undo removes the section's gold tint.
-Shabbos uses darker colors in every state. Adjacent-month dates show actual saved
+Within the displayed month, Shabbos uses darker colors in every state, including
+Done. All neighboring-month cells use the same gray. Adjacent-month dates show actual saved
 readings in gray and open their own month when tapped. Beyond the source range,
 only calendar dates are shown; no assignments are extrapolated.
 
@@ -388,7 +389,7 @@ and appendix dates open their day details without requesting unassigned text.
 
 Every month has 42 cells, including gray leading/trailing neighboring-month
 cells and the sixth week. Their known assignments and Hebrew dates stay visible;
-Shabbos neighbors are darker. Unknown readings beyond the saved bounds stay empty. At each width/view, fitReader measures all saved month
+Shabbos neighbors use the same gray as the other neighboring days. Unknown readings beyond the saved bounds stay empty. At each width/view, fitReader measures all saved month
 grids in an inert, hidden offscreen clone. It shares the maximum natural grid
 height with every month, keeping six rows, a 72px row minimum and complete bold
 readings. The clone has no IDs and is always removed. No source spelling, label

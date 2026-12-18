@@ -384,10 +384,15 @@ button,.button,.jump input,.jump-month select{border-color:#deded5}
 /* Completion color remains distinct from Shabbos, selection and adjacent months. */
 .day,.list-day,.day.cycle-start,.list-day.cycle-start,.day.boundary{--learning-base:#fff;--learning-fill:#dcebf7;--learning-gold:#f1dfb0;--learning-ratio:0%;background:linear-gradient(to top,var(--learning-fill) var(--learning-ratio),var(--learning-base) var(--learning-ratio))}
 .day.shabbos,.list-day.shabbos,.day.cycle-start.shabbos,.list-day.cycle-start.shabbos,.day.boundary.shabbos{--learning-base:#d1d9e6;--learning-fill:#b8cde2;--learning-gold:#d8bd83}
+.day.shabbos,.list-day.shabbos{background:linear-gradient(to top,var(--learning-fill) var(--learning-ratio),var(--learning-base) var(--learning-ratio))}
+.day.shabbos:not(.outside-month) .hebrew-day,.list-day.shabbos .list-date small{color:#34445b}
+.day.shabbos:not(.outside-month) .new-section-name,.list-day.shabbos .new-section-name{color:#594766}
+.day.shabbos.section-completed:not(.outside-month) .done-mark,.list-day.shabbos.section-completed .done-mark{color:#604310}
 .day:hover:not(:disabled),.list-day:hover:not(:disabled){background:linear-gradient(to top,var(--learning-fill) var(--learning-ratio),var(--learning-base) var(--learning-ratio))}
 .day.section-completed,.list-day.section-completed,.day.section-completed:hover:not(:disabled),.list-day.section-completed:hover:not(:disabled){background:var(--learning-gold)}
 .day.outside-month,.day.outside-month:hover:not(:disabled),.day:disabled{background:#e6e8ed;color:#737984}
-.day.outside-month.shabbos,.day.outside-month.shabbos:hover:not(:disabled),.day.shabbos:disabled{background:#d1d7e2;color:#616b7b}
+.day.outside-month.shabbos,.day.outside-month.shabbos:hover:not(:disabled){background:#e6e8ed;color:#737984}
+.day.shabbos:disabled:not(.outside-month){background:#d1d7e2;color:#616b7b}
 .day.outside-month .cell-reading,.day.outside-month .hebrew-day,.day.outside-month .done-mark,.day:disabled .hebrew-day{color:inherit}
 .day.outside-month .new-section-name{color:inherit}
 .day.outside-month.cycle-start{border-top:1px solid #d1dce4}

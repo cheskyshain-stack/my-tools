@@ -230,9 +230,12 @@ English dates stay top left and Hebrew dates bottom right, as the user clarified
 Their latest request uses exactly six week rows and 42 cells for every month,
 including fully gray last weeks. Neighboring-month squares now show their actual
 Gregorian/Hebrew dates and saved assignments in gray, and can open those dates.
-Unknown assignments outside the pinned range are never invented. Keep Shabbos
-darker in every state: unfinished, partial, done, completed-section and adjacent
-month. Preserve the smaller bold full readings
+Unknown assignments outside the pinned range are never invented. Within the
+displayed month, keep Shabbos darker in every state: unfinished, partial, done
+and completed-section. All neighboring-month cells use the same gray, including
+Shabbos. Apply the Shabbos completion gradient explicitly so an old solid
+background cannot hide Done. Check the rendered background and label contrast,
+not only the palette variables. Preserve the smaller bold full readings
 and 72px row minimum. All months share the maximum natural six-row grid height
 at the current width, measured offscreen without hiding or shrinking learning.
 Gold marks the true cycle start. New sections at Perek 1 use only a subtle plum
