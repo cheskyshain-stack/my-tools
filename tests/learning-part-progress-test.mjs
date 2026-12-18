@@ -66,7 +66,7 @@ try{
    const f=await palette(friday),s=await palette(shabbos);for(const key of ['base','fill','gold'])assert(lum(s[key])<lum(f[key]),'Shabbos '+phase+' '+key+' must be darker');
    if(phase==='section')assert(lum(s.color)<lum(f.color));
   }
-  const colors=await p.locator('#month-2026-12 .outside-month').evaluateAll(es=>es.map(e=>({shabbos:e.classList.contains('shabbos'),color:getComputedStyle(e).backgroundColor})));assert(lum(colors.find(e=>e.shabbos).color)<lum(colors.find(e=>!e.shabbos).color));await c.close();
+  const colors=await p.locator('#month-2026-12 .outside-month').evaluateAll(es=>es.map(e=>({shabbos:e.classList.contains('shabbos'),color:getComputedStyle(e).backgroundColor})));assert(lum(colors.find(e=>e.shabbos).color)<lum(colors.find(e=>!e.shabbos).color));await seed(p,item,{version:2,calendar:item.calendar,done:Object.keys(item.map.days),parts:{}});assert.equal(await p.locator('.outside-month.section-completed .done-mark:not([hidden])').evaluateAll(es=>es.every(e=>getComputedStyle(e).color===getComputedStyle(e.closest('button')).color)),true,'Completed section markers in neighboring months are gray too');await c.close();
  }
  // Parts merge between tabs, and backups preserve both partial and whole-day progress.
  {
