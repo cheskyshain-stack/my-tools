@@ -4,35 +4,96 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#faf7f0">
-<meta name="description" content="Choose Rambam, Kitzur Shulchan Aruch, or Chok L’Yisrael, with daily text, bookmarks and saved progress.">
-<title>Learning Calendars | CJ Portal</title>
+<meta name="description" content="Yomi learning programs: Rambam, Kitzur Shulchan Aruch and Chok L’Yisrael.">
+<title>Yomi Programs | CJ Portal</title>
 <link rel="manifest" href="/learning/manifest.json?v=2">
 <link rel="icon" href="/learning/icon.png?v=1">
 <link rel="apple-touch-icon" href="/learning/icon.png?v=1">
 <style>
-*{box-sizing:border-box}html,body{margin:0;overscroll-behavior-y:none}html:root{--cj-bg:#faf7f0;--cj-text:#142b46;--cj-accent:#142b46}html:root,html:root body{background:#faf7f0;color:#142b46}body{line-height:1.55}.page{max-width:860px;margin:auto;padding:0 max(12px,env(safe-area-inset-right)) 30px max(12px,env(safe-area-inset-left))}header{display:flex;align-items:center;gap:10px;background:#142b46;color:#fff;padding:13px}header img{width:38px;height:38px;border-radius:8px}header h1{font:600 1.3rem/1.2 var(--cj-display);margin:0}main{padding-top:30px}h2{font:600 1.8rem/1.2 var(--cj-display);margin:0 0 10px}p{margin:0 0 24px;color:#657080}.choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:7px;background:#efeade;border:1px solid #deded5;border-radius:14px}.choices a{display:flex;flex-direction:column;justify-content:center;gap:5px;min-height:125px;padding:16px 10px;background:white;border:1px solid #deded5;border-radius:9px;color:#142b46;text-decoration:none;text-align:center;touch-action:manipulation}.choices strong{font-size:1.05rem;line-height:1.35}.choices span{font:1rem/1.5 Arial,sans-serif}.choices a:hover{background:#edf2f7}.choices a:focus-visible{outline:3px solid #4076bb;outline-offset:2px}.details{margin-top:24px;background:white;border:1px solid #deded5;border-radius:10px;padding:20px}.details p{margin:0 0 12px;font-size:.9rem}.details p:last-child{margin:0}.note{font-size:.8rem;margin-top:20px}@media(max-width:400px){.choices a{padding:12px 6px}.choices strong{font-size:.94rem}h2{font-size:1.6rem}}
+*{box-sizing:border-box}
+html,body{margin:0;overscroll-behavior-y:none}
+html:root{--cj-bg:#faf7f0;--cj-text:#142b46;--cj-accent:#142b46}
+html:root,html:root body{background:#faf7f0;color:#142b46}
+body{line-height:1.5}
+.page{max-width:860px;margin:auto;padding:0 max(12px,env(safe-area-inset-right)) 28px max(12px,env(safe-area-inset-left))}
+header{display:flex;align-items:center;gap:10px;background:#142b46;color:#fff;padding:13px}
+header img{width:38px;height:38px;border-radius:8px}
+header h1{font:600 1.4rem/1.2 var(--cj-display);margin:0;color:inherit}
+main{padding:35px 8px 12px}
+.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;align-items:start;max-width:740px;margin:auto}
+.choices .sefer{position:relative;display:block;width:100%;aspect-ratio:5/7;isolation:isolate;color:#f1dca5;text-decoration:none;touch-action:manipulation;transition:transform .2s ease}
+.sefer-pages{position:absolute;inset:8px 5px 0 3px;border:1px solid #c4baa5;border-radius:3px 9px 7px 4px;background:repeating-linear-gradient(to bottom,#ece5d6 0,#ece5d6 1px,#d7cdbb 1px,#d7cdbb 2px);box-shadow:2px 9px 13px #142b461c}
+.sefer-cover{position:absolute;inset:0 0 7px 0;display:flex;align-items:center;justify-content:center;padding:45px 29px 45px 18px;overflow:hidden;border:1px solid #12273c;border-radius:3px 9px 5px 3px;background:linear-gradient(105deg,#243f59 0,#1b344d 32%,#142b43 84%,#11263c 100%);box-shadow:inset 2px 0 3px #ffffff16,inset 0 -2px 2px #07182755,0 4px 7px #142b4629}
+.sefer-cover::before{content:"";position:absolute;inset:13px 26px 13px 12px;border:1px solid #cda85c9c;pointer-events:none}
+.sefer-cover::after{content:"";position:absolute;inset:17px 30px 17px 16px;border:1px solid #cda85c35;pointer-events:none}
+.sefer-spine{position:absolute;right:0;top:0;bottom:0;width:15px;border-radius:0 8px 4px 0;background:linear-gradient(90deg,#0c1f34 0,#28425a 45%,#152b42 100%);box-shadow:inset 1px 0 0 #ffffff12}
+.sefer-spine::before,.sefer-spine::after{content:"";position:absolute;left:2px;right:1px;height:6px;border-top:1px solid #be9950;border-bottom:1px solid #be995075}
+.sefer-spine::before{top:27px}.sefer-spine::after{bottom:28px}
+.sefer-title{position:relative;z-index:1;display:block;width:100%;text-align:center;font:700 clamp(27px,3.8vw,36px)/1.35 Georgia,"Times New Roman",serif;color:#f1dca5;text-shadow:0 1px 1px #091b2e;letter-spacing:0}
+.sefer-title span{display:block}
+.sefer-ornament{position:absolute;top:28px;left:12px;right:26px;display:flex;justify-content:center;color:#d1ad65}
+.sefer-ornament svg{width:47px;height:23px;display:block}
+.sefer-footer{position:absolute;bottom:30px;left:12px;right:26px;display:flex;justify-content:center;align-items:center;gap:7px;color:#d1ad65}
+.sefer-footer::before,.sefer-footer::after{content:"";display:block;width:22px;height:1px;background:currentColor;opacity:.65}
+.sefer-footer i{display:block;width:5px;height:5px;border:1px solid currentColor;transform:rotate(45deg)}
+.choices .sefer:hover{transform:translateY(-4px)}
+.choices .sefer:active{transform:translateY(0)}
+.choices .sefer:focus-visible{outline:3px solid #326994;outline-offset:7px;border-radius:5px}
+@media(max-width:600px){
+ main{padding:26px 4px 4px}
+ .choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 20px;max-width:390px}
+ .choices .sefer:last-child{grid-column:1/-1;justify-self:center;width:calc((100% - 20px)/2)}
+ .sefer-cover{padding:43px 23px 40px 12px}
+ .sefer-cover::before{inset:11px 22px 11px 9px}
+ .sefer-cover::after{inset:15px 26px 15px 13px}
+ .sefer-spine{width:13px}
+ .sefer-title{font-size:clamp(25px,7vw,30px)}
+ .sefer-ornament{top:24px;left:9px;right:22px}
+ .sefer-ornament svg{width:38px;height:19px}
+ .sefer-footer{bottom:25px;left:9px;right:22px}
+}
+@media(max-width:350px){
+ .sefer-title{font-size:23px;line-height:1.3}
+ .sefer-ornament{top:22px}
+ .sefer-ornament svg{width:34px;height:16px}
+}
+@media(prefers-reduced-motion:reduce){.choices .sefer{transition:none}.choices .sefer:hover{transform:none}}
 </style>
-<style>.choices{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:600px){.choices{grid-template-columns:1fr}.choices a{min-height:84px;padding:12px}.choices strong{font-size:1rem}}</style>
 <link rel="stylesheet" href="/assets/cj.css?v=5">
 </head>
 <body>
 <div class="page">
-<header><img src="/learning/icon.png?v=1" alt=""><h1>Learning Calendars</h1></header>
+<header><img src="/learning/icon.png?v=1" alt=""><h1>Yomi programs</h1></header>
 <main>
-<h2>What are you learning?</h2>
-<p>Choose a calendar to open its daily learning.</p>
-<nav class="choices" aria-label="Choose a learning calendar">
-<a id="rambam-option" href="/rambam/"><strong>Rambam Yomi</strong><span lang="he" dir="rtl">רמב״ם יומי</span></a>
-<a href="/kitzur/"><strong>Kitzur Shulchan Aruch</strong><span lang="he" dir="rtl">קיצור שולחן ערוך</span></a>
-<a href="/chok/"><strong>Chok L’Yisrael</strong><span lang="he" dir="rtl">חק לישראל</span></a>
+<nav class="choices" aria-label="Choose a Yomi learning program">
+<a id="rambam-option" class="sefer" href="/rambam/">
+ <span class="sefer-pages" aria-hidden="true"></span>
+ <span class="sefer-cover">
+  <span class="sefer-spine" aria-hidden="true"></span>
+  <span class="sefer-ornament" aria-hidden="true"><svg viewBox="0 0 48 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M3 15c7 0 5-8 12-8 4 0 6 4 9 4s5-4 9-4c7 0 5 8 12 8M8 18h32M24 3l4 4-4 4-4-4Z"/></svg></span>
+  <strong class="sefer-title" lang="he" dir="rtl"><span>רמב״ם</span><span>יומי</span></strong>
+  <span class="sefer-footer" aria-hidden="true"><i></i></span>
+ </span>
+</a>
+<a class="sefer" href="/kitzur/">
+ <span class="sefer-pages" aria-hidden="true"></span>
+ <span class="sefer-cover">
+  <span class="sefer-spine" aria-hidden="true"></span>
+  <span class="sefer-ornament" aria-hidden="true"><svg viewBox="0 0 48 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M3 15c7 0 5-8 12-8 4 0 6 4 9 4s5-4 9-4c7 0 5 8 12 8M8 18h32M24 3l4 4-4 4-4-4Z"/></svg></span>
+  <strong class="sefer-title" lang="he" dir="rtl"><span>קיצור</span><span>שולחן</span><span>ערוך</span></strong>
+  <span class="sefer-footer" aria-hidden="true"><i></i></span>
+ </span>
+</a>
+<a class="sefer" href="/chok/">
+ <span class="sefer-pages" aria-hidden="true"></span>
+ <span class="sefer-cover">
+  <span class="sefer-spine" aria-hidden="true"></span>
+  <span class="sefer-ornament" aria-hidden="true"><svg viewBox="0 0 48 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M3 15c7 0 5-8 12-8 4 0 6 4 9 4s5-4 9-4c7 0 5 8 12 8M8 18h32M24 3l4 4-4 4-4-4Z"/></svg></span>
+  <strong class="sefer-title" lang="he" dir="rtl"><span>חק</span><span>לישראל</span></strong>
+  <span class="sefer-footer" aria-hidden="true"><i></i></span>
+ </span>
+</a>
 </nav>
-<div class="details">
-<p><b>Rambam:</b> Choose one or three chapters a day, with Hebrew and English text.</p>
-<p><b>Kitzur:</b> ArtScroll’s 2026–2027 yearly schedule, with Hebrew and Metsudah English text from Sefaria.</p>
-<p><b>Chok:</b> Daily selections by the Diaspora weekly parsha, including Torah, Mishnah, Gemara, Zohar, halachah and mussar.</p>
-<p>All have bookmarks, Done marks, calendar downloads and reading recovery after refreshing.</p>
-</div>
-<p class="note">Each calendar keeps its own progress on this browser.</p>
 </main>
 </div>
 <script>try{if(localStorage.getItem('cjRambamTrackV1')==='1')document.getElementById('rambam-option').href='/rambam/one/';}catch{}</script>
