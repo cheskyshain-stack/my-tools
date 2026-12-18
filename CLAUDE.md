@@ -113,6 +113,19 @@ Use a 512x512 app icon with a light background and a distinctive, high-contrast 
 Check it at the size shown in the directory and in app headers. Version references
 when the art changes so installed icons and directory cards pick up the new artwork.
 
+## Mad Libs for Kids
+
+`/mad-libs/` is a public Music & Games entry with eight original short stories,
+plain grammar hints, one word per step, Surprise me, Back/Edit and copy/text
+download/print. Read `mad-libs/README.md` before changing templates or saved data.
+Inputs are literal text, never HTML or URL parameters. It needs no backend or
+AI key. `cjMadLibsV1` stores one current game. Preserve malformed records, focused
+words and newer other-tab saves. Replacing words by a new round/story or valid
+import confirms; stale confirmations cannot overwrite a newer game. JSON game
+backups and plain-text story downloads are separate. Keep all controls in normal
+flow with 44px targets and the light CJ style. Run `test:mad-libs` and the home
+directory suite; the new public card must not change existing pin IDs or privacy.
+
 ## Care Log
 
 `care-log/` is a light, browser-local medicine and symptom tracker, in the personal

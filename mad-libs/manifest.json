@@ -1,0 +1,11 @@
+{
+ "name":"Mad Libs for Kids",
+ "short_name":"Mad Libs",
+ "description":"Add silly words and make a funny, kid-friendly story.",
+ "start_url":"/mad-libs/",
+ "scope":"/mad-libs/",
+ "display":"standalone",
+ "background_color":"#f4f6fb",
+ "theme_color":"#f4f6fb",
+ "icons":[{"src":"/mad-libs/icon.png?v=1","sizes":"512x512","type":"image/png","purpose":"any"}]
+}

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#f4f6fb">
+<meta name="description" content="Make a silly story! Kid-friendly word games with simple hints, surprise words, and stories to copy or print.">
+<title>Mad Libs for Kids | CJ Portal</title>
+<link rel="manifest" href="/mad-libs/manifest.json?v=1">
+<link rel="icon" href="/mad-libs/icon.png?v=1">
+<link rel="apple-touch-icon" href="/mad-libs/icon.png?v=1">
+<style>
+*{box-sizing:border-box}html,body{margin:0;overscroll-behavior-y:none}body{min-height:100dvh;padding:12px max(14px,env(safe-area-inset-right)) 32px max(14px,env(safe-area-inset-left));line-height:1.6}button,input,textarea{font:inherit}button,a,summary{-webkit-tap-highlight-color:transparent}button{cursor:pointer;touch-action:manipulation}button:disabled{opacity:.5;cursor:default}[hidden]{display:none!important}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #225bb0;outline-offset:3px}.cj-page-header{max-width:760px;width:100%;padding:0;grid-template-columns:48px 1fr;gap:12px}.cj-page-header .cj-brand{width:48px;height:48px}.cj-page-header p{font-size:.78rem;color:#50617b;margin:2px 0 0}.page{max-width:760px;margin:24px auto 0}h2,h3{font-family:var(--cj-display,Georgia,serif);line-height:1.2;color:#152640}.intro{max-width:570px;margin:0 auto 25px;text-align:center}.eyebrow{font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:#106785;margin:0 0 9px}.intro h2{font-size:clamp(1.8rem,6.6vw,2.6rem);letter-spacing:-1px;margin:0 0 12px}.intro>p:last-of-type{margin:0;color:#50617b;font-size:.94rem}.how{display:flex;justify-content:center;gap:16px;margin:17px 0 0;font-size:.76rem;font-weight:700;color:#50617b}.how b{display:inline-grid;place-items:center;width:23px;height:23px;margin-right:3px;border-radius:50%;background:#e6edf8;color:#205bb0}#continue{margin:20px 0 0;width:100%}.stories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.story-card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:8px;min-height:155px;padding:18px;border:1px solid #d6e0ef;border-radius:20px;background:white;color:#152640;box-shadow:0 4px 15px #23365408;transition:transform .16s,border-color .16s}.story-card:hover{transform:translateY(-3px);border-color:#89a8d3}.story-card:active{transform:scale(.98)}.story-icon{display:grid;place-items:center;width:45px;height:45px;font-size:27px;border-radius:14px;background:var(--tint,#eaf1fc)}.story-card strong{font-size:.94rem;line-height:1.4}.story-card small{font-size:.72rem;color:#50617b;margin-top:auto}.game-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.back-link{border:0;background:transparent;color:#205bb0;font-size:.85rem;font-weight:700;min-height:44px;padding:4px 0}.story-label{font-size:.76rem;color:#50617b;text-align:right;margin:0;max-width:65%}.question,.result-card{background:#fff;border:1px solid #d6e0ef;border-radius:24px;padding:clamp(21px,5vw,36px);box-shadow:0 15px 35px #23365409}.progress-heading{display:flex;justify-content:space-between;font-size:.74rem;font-weight:700;color:#50617b;margin:0 0 8px}.progress-heading span:last-child{color:#106785}progress{display:block;width:100%;height:8px;border:0;border-radius:20px;background:#e8eef6;overflow:hidden}progress::-webkit-progress-bar{background:#e8eef6}progress::-webkit-progress-value{background:#106785;border-radius:20px}progress::-moz-progress-bar{background:#106785;border-radius:20px}.question .word-type{margin:26px 0 7px;color:#106785;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em}.question h2{font-size:clamp(1.6rem,6vw,2.2rem);margin:0 0 10px}.hint{font-size:.86rem;color:#50617b;line-height:1.65;margin:0 0 20px}.word-label{display:block;font-size:.78rem;font-weight:700;margin-bottom:7px}.word-input{display:block;width:100%;min-width:0;min-height:60px;padding:12px 15px;font-size:1.25rem;border:2px solid #c7d5e9;border-radius:13px;color:#152640;background:#fcfdff}.word-input:focus{outline:0;border-color:#205bb0;box-shadow:0 0 0 3px #205bb015}.word-input[aria-invalid=true]{border-color:#b4233b}.surprise{display:block;min-height:44px;padding:7px 1px;border:0;background:transparent;color:#205bb0;font-size:.83rem;font-weight:700;margin-top:7px}.actions{display:flex;gap:10px;margin-top:20px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:10px 16px;font-size:.86rem;font-weight:700;line-height:1.4;border:1px solid #d6e0ef;border-radius:12px;background:#edf3fa;color:#152640;text-decoration:none}.btn.primary{background:#205bb0;color:#fff;border-color:#205bb0}.actions .primary{flex:1}.error{font-size:.81rem;color:#a62137;margin:10px 0 0}.saved-note{font-size:.71rem;text-align:center;color:#50617b;margin:14px 0 0}.result-card .eyebrow{margin:0 0 10px}.result-card h2{font-size:clamp(1.65rem,5.8vw,2.15rem);margin:0 0 20px}.story-text{font-size:clamp(1rem,3.8vw,1.12rem);line-height:1.95;overflow-wrap:anywhere}.story-text p{margin:0 0 1.15em}.story-text p:last-child{margin-bottom:0}.answer{background:#fff1c8;color:#694500;padding:1px 3px;border-radius:4px;font-weight:700;box-decoration-break:clone;-webkit-box-decoration-break:clone}.result-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:16px}.result-actions .btn{width:100%}.next-round{display:flex;gap:10px;margin:16px 0}.next-round .btn{flex:1}#copy-fallback{width:100%;min-height:170px;padding:12px;border:1px solid #d6e0ef;border-radius:12px;margin-top:12px;font-size:.9rem}#feedback{min-height:0;margin:12px 0 0;font-size:.82rem;color:#106785}#save-warning{padding:12px 15px;font-size:.8rem;color:#875709;background:#fff7e3;border:1px solid #ead8a8;border-radius:12px;margin:16px 0}details{margin-top:24px;border-top:1px solid #d6e0ef;padding-top:8px;color:#50617b;font-size:.8rem}summary{min-height:44px;cursor:pointer;padding:10px 0;font-weight:700}.backup-actions{display:flex;flex-wrap:wrap;gap:8px}.backup-actions .btn{font-size:.78rem}details p{margin:10px 0}dialog{width:min(430px,calc(100% - 28px));max-height:calc(100dvh - 28px);overflow-y:auto;border:1px solid #d6e0ef;border-radius:22px;padding:25px;color:#152640;background:#fff;box-shadow:0 20px 70px #15264030}dialog::backdrop{background:#15264070}dialog h2{font-size:1.45rem;margin:0 0 12px}dialog p{font-size:.88rem;color:#50617b;margin:0 0 20px}dialog .actions{justify-content:flex-end}.fine{font-size:.71rem;color:#50617b;margin-top:18px;text-align:center}@media(min-width:680px){.stories{grid-template-columns:repeat(4,minmax(0,1fr))}.story-card{padding:17px;min-height:174px}}@media(max-width:360px){body{padding-inline:12px}.stories{gap:9px}.story-card{padding:14px}.how{gap:9px;font-size:.7rem}.question,.result-card{padding:19px}.btn{font-size:.8rem;padding-inline:12px}}@media(prefers-reduced-motion:reduce){.story-card{transition:none}}@media print{body{padding:0!important;color:#000!important}.cj-page-header,#menu-view,#words-view,.game-top,.result-actions,.next-round,details,#feedback,#save-warning,.fine,#copy-fallback{display:none!important}.page{max-width:none;margin:0}.result-card{padding:0;border:0;box-shadow:none}.result-card .eyebrow{display:none}.result-card h2{font-size:22pt;color:#000}.story-text{font:13pt/1.7 Georgia,serif}.answer{padding:0;background:none;color:#000;font-weight:bold}.story-text p{orphans:3;widows:3}}
+</style>
+<link rel="stylesheet" href="/assets/cj.css?v=5">
+</head>
+<body>
+<header class="cj-page-header"><a class="cj-brand" href="/" aria-label="CJ Portal home"><img src="/mad-libs/icon.png?v=1" alt=""></a><div><h1>Mad Libs</h1><p>Little words. Big giggles.</p></div></header>
+<main class="page">
+<noscript><p>Turn on JavaScript to play this word game.</p></noscript>
+<section id="menu-view" aria-labelledby="menu-title">
+ <div class="intro"><p class="eyebrow">A word game for kids</p><h2 id="menu-title">Let’s make a silly story.</h2><p>Pick an adventure. Add your words. See what happens!</p><div class="how" aria-label="How to play"><span><b>1</b> Pick</span><span><b>2</b> Fill in</span><span><b>3</b> Giggle</span></div><button class="btn primary" id="continue" hidden>Continue your story</button></div>
+ <div class="stories" id="story-choices" aria-label="Choose a story"></div>
+</section>
+<section id="words-view" aria-labelledby="prompt-heading" hidden>
+ <div class="game-top"><button class="back-link" data-menu>‹ All stories</button><p class="story-label" id="current-title"></p></div>
+ <form id="word-form" class="question" novalidate><div class="progress-heading"><span id="word-count"></span><span id="filled-count"></span></div><progress id="word-progress" value="0" max="8" aria-label="Words filled in"></progress><p class="word-type" id="word-type"></p><h2 id="prompt-heading" tabindex="-1"></h2><p class="hint" id="word-hint"></p><label for="word-input" class="word-label">Your word</label><input class="word-input" id="word-input" type="text" maxlength="60" autocomplete="off" autocapitalize="none" spellcheck="true" enterkeyhint="next" aria-describedby="word-hint word-error"><p class="error" id="word-error" role="alert" hidden></p><button class="surprise" type="button" id="surprise">🎲 Surprise me with a word</button><div class="actions"><button class="btn" id="previous-word" type="button">‹ Back</button><button class="btn primary" id="next-word" type="submit">Next word ›</button></div></form>
+ <p class="saved-note">Your place is saved automatically.</p>
+</section>
+<section id="result-view" aria-labelledby="story-heading" hidden>
+ <div class="game-top"><button class="back-link" data-menu>‹ All stories</button><p class="story-label">Made with your silly words</p></div>
+ <article class="result-card"><p class="eyebrow">Ta-da! Your story</p><h2 id="story-heading" tabindex="-1"></h2><div class="story-text" id="story-output"></div></article>
+ <div class="result-actions"><button class="btn" id="copy-story">Copy story</button><button class="btn" id="print-story">Print story</button><button class="btn" id="download-story">Download story</button><button class="btn" id="edit-words">Edit my words</button></div>
+ <textarea id="copy-fallback" aria-label="Story to copy" readonly hidden></textarea>
+ <div class="next-round"><button class="btn primary" id="play-again">Play again</button></div>
+</section>
+<p id="feedback" role="status"></p><p id="save-warning" role="status" hidden></p>
+<details id="saved-game"><summary>Save or open a game</summary><p>Keep a game to finish later, or open it on another device.</p><div class="backup-actions"><button class="btn" id="save-game">Download game backup</button><button class="btn" id="open-game">Open saved game</button><input type="file" id="game-file" accept="application/json,.json" hidden></div><p id="file-error" class="error" role="alert" hidden></p></details>
+<p class="fine">Eight original stories. Play on your own or take turns with a friend.</p>
+</main>
+<dialog id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-description"><h2 id="confirm-title"></h2><p id="confirm-description"></p><p class="error" id="confirm-error" role="alert" hidden></p><div class="actions"><button class="btn" id="cancel-action" autofocus>Cancel</button><button class="btn primary" id="confirm-action">Start story</button></div></dialog>
+<script>
+(()=>{
+'use strict';
+const TYPES={
+ adjective:{title:'A describing word',name:'Adjective',hint:'Describe something. Try fluffy, noisy, or tiny.',words:['wobbly','gigantic','sparkly','sleepy','squishy','bouncy','purple','invisible']},
+ animal:{title:'An animal',name:'Animal',hint:'Any animal you can think of, like a penguin or a giraffe.',words:['penguin','giraffe','hamster','elephant','turtle','kangaroo','duck','panda']},
+ noun:{title:'A thing',name:'Noun',hint:'A noun can be a thing, like a balloon, a shoe, or a sandwich.',words:['balloon','spoon','pillow','sandwich','trampoline','sock','toothbrush','umbrella']},
+ plural:{title:'More than one thing',name:'Plural noun',hint:'Pick a thing and make it more than one, like shoes or balloons.',words:['socks','cupcakes','umbrellas','pillows','bubbles','bananas','spoons','balloons']},
+ food:{title:'A food',name:'Food',hint:'Something you might eat, like pizza, soup, or a cookie.',words:['pizza','popcorn','spaghetti','broccoli','pudding','mashed potatoes','noodle soup','ice cream']},
+ place:{title:'A place',name:'Place',hint:'Somewhere you can go, like a park, a library, or the moon.',words:['the library','the playground','the moon','the grocery store','the beach','a treehouse','the backyard','the zoo']},
+ verb:{title:'An action word',name:'Verb',hint:'Something you can do. Try jump, wiggle, or dance.',words:['wiggle','dance','hop','spin','tiptoe','bounce','sneeze','zoom']},
+ ing:{title:'An action ending in “ing”',name:'Action + ing',hint:'Try dancing, jumping, or wiggling.',words:['dancing','jumping','wiggling','hopping','snoring','spinning','singing','bouncing']},
+ sound:{title:'A silly sound',name:'Sound',hint:'Make up a sound, like boing, splat, or kerplunk!',words:['BOING','kerplunk','splat','beep boop','quack','kaboom','whoosh','bloop']},
+ number:{title:'A number',name:'Number',hint:'Pick a number, like 3, 12, or 100.',words:['3','7','12','25','42','100','500','1000']},
+ color:{title:'A color',name:'Color',hint:'Try blue, orange, or purple.',words:['purple','blue','orange','pink','yellow','green','red','silver']}
+};
+const STORIES=[
+ {id:'zoo',title:'A Wacky Day at the Zoo',icon:'🐒',tint:'#ffecdf',words:['adjective','animal','noun','food','verb','sound','plural','number'],paragraphs:[
+ 'Our class went to the zoo on a very {0} morning. The first animal we saw was a {1} wearing a {2} as a hat.',
+ 'At lunchtime, the zookeeper brought out a giant bowl of {3}. “Before you eat, everybody must {4}!” the animal announced. Then it shouted, “{5}!”',
+ 'Suddenly, {6} began falling from the trees. We counted {7} of them before our teacher said, “That is enough zoo for one day!”']},
+ {id:'space',title:'Lunch on the Moon',icon:'🚀',tint:'#e8e9ff',words:['adjective','food','animal','color','noun','ing','sound','place'],paragraphs:[
+ 'Today I flew to the moon in a {0} rocket. I packed {1} for lunch and invited a {2} to come along.',
+ 'When we landed, we met a friendly astronaut wearing {3} boots. The astronaut handed me a {4} and said, “This is how we eat lunch up here!”',
+ 'We spent the whole meal {5}. The rocket made a loud “{6}!” and took us all the way to {7}. Next time, I am bringing a map.']},
+ {id:'school',title:'The Silliest School Day',icon:'🎒',tint:'#e3f2ff',words:['adjective','noun','animal','plural','verb','food','sound','number'],paragraphs:[
+ 'When I got to school, the classroom looked {0}. There was a {1} sitting in my chair!',
+ 'Our new teacher was a {2}. Instead of pencils, everyone had {3}. Our first lesson was learning how to {4} without falling over.',
+ 'For homework, we had to draw a picture of {5} and shout “{6}!” exactly {7} times. I think I am going to like this class.']},
+ {id:'birthday',title:'The Birthday Surprise',icon:'🎂',tint:'#ffedf3',words:['adjective','animal','food','plural','sound','ing','number','noun'],paragraphs:[
+ 'I planned a {0} birthday party for my favorite {1}. Instead of a cake, I made a mountain of {2}.',
+ 'Everyone wore {3} on their heads. When the birthday guest arrived, we all yelled, “{4}!”',
+ 'The best party game was {5} while counting to {6}. At the end, the birthday guest opened a present and found a {7}. Best birthday ever!']},
+ {id:'robot',title:'My Robot Helper',icon:'🤖',tint:'#e0f4f1',words:['adjective','noun','food','plural','ing','sound','animal','place'],paragraphs:[
+ 'I built a {0} robot to help with my chores. Its head was a {1}, and it ran on {2}.',
+ 'I asked it to clean my room. It put all my {3} in the bathtub and started {4}. “{5}!” said the robot proudly.',
+ 'Then it tried to teach a {6} how to tidy up. By bedtime, the robot had moved my whole bedroom to {7}. I think it needs a little more practice.']},
+ {id:'beach',title:'The Beach Mystery',icon:'🏖️',tint:'#fff4d8',words:['adjective','animal','noun','plural','food','verb','color','sound'],paragraphs:[
+ 'We found a {0} treasure map at the beach. A {1} said it would help us, but only if we carried its {2}.',
+ 'We followed a trail of {3} past a sandcastle made of {4}. The map told us to {5} three times and look under a {6} bucket.',
+ 'We lifted the bucket and heard “{7}!” Inside was a tiny note that said, “Your treasure is another adventure!”']},
+ {id:'kitchen',title:'The Great Kitchen Mix-Up',icon:'🥣',tint:'#f1e9fa',words:['adjective','food','noun','number','plural','ing','animal','sound'],paragraphs:[
+ 'I found a recipe for {0} pancakes. The first ingredient was {1}. The second was a {2}. This was already a very unusual recipe.',
+ 'The instructions said to stir {3} times, add a handful of {4}, and keep {5} until the batter looked happy.',
+ 'A {6} peeked through the window and shouted, “{7}!” We decided to order sandwiches instead.']},
+ {id:'camping',title:'Our Camping Adventure',icon:'⛺',tint:'#e9f2df',words:['adjective','animal','noun','food','sound','ing','plural','place'],paragraphs:[
+ 'We went camping in a {0} forest. Our guide was a {1}, and our tent was shaped like a {2}.',
+ 'For dinner, we cooked {3}. Just as we sat down, we heard “{4}!” from behind a tree. It was only our guide, who had started {5}.',
+ 'That night, we used {6} instead of sleeping bags. In the morning, we discovered our tent had somehow rolled all the way to {7}. What a trip!']}
+];
+const $=id=>document.getElementById(id),KEY='cjMadLibsV1';
+const byId=new Map(STORIES.map(s=>[s.id,s]));
+let state={version:1,screen:'menu',round:null},lastRaw=null,unreadable=false,storageAvailable=true,revision=0,pending=null,fileGeneration=0;
+function validate(value){
+ if(!value||value.version!==1||!['menu','words','result'].includes(value.screen))throw Error('This is not a saved game for Mad Libs.');
+ let round=null;
+ if(value.round!==null){const r=value.round,s=byId.get(r?.storyId);if(!s||!Array.isArray(r.answers)||r.answers.length!==s.words.length||r.answers.some(a=>typeof a!=='string'||a.length>60||/[\u0000-\u001f\u007f]/.test(a))||!Number.isInteger(r.index)||r.index<0||r.index>=s.words.length||typeof r.complete!=='boolean'||r.complete&&r.answers.some(a=>!a.trim()))throw Error('This saved game has missing or invalid words.');round={storyId:r.storyId,answers:[...r.answers],index:r.index,complete:r.complete};}
+ if(value.screen!=='menu'&&!round||value.screen==='result'&&!round?.complete)throw Error('This saved game cannot be opened.');
+ return {version:1,screen:value.screen,round};
+}
+try{lastRaw=localStorage.getItem(KEY);if(lastRaw!==null)state=validate(JSON.parse(lastRaw));}catch{unreadable=lastRaw!==null;storageAvailable=false;}
+function warn(message){$('save-warning').textContent=message;$('save-warning').hidden=!message;document.querySelector('.saved-note').textContent=message?'Download a game backup to keep your place.':'Your place is saved automatically.';}
+if(unreadable)warn('The saved game could not be opened. It has been kept. You can download a copy below.');
+else if(!storageAvailable)warn('This browser cannot save your place. You can still play and download your game.');
+function persist(force=false){
+ revision++;
+ try{const latest=localStorage.getItem(KEY);if(!force&&(unreadable||latest!==lastRaw)){warn('Another saved game is being kept in this browser. Your words are still here. Download a game backup to keep this one.');return;}const raw=JSON.stringify(validate(state));localStorage.setItem(KEY,raw);lastRaw=raw;unreadable=false;storageAvailable=true;warn('');}
+ catch{warn('Your game is still here, but this browser could not save it. Download a game backup to keep it.');}
+}
+function download(name,text,type){const url=URL.createObjectURL(new Blob([text],{type})),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function feedback(text=''){$('feedback').textContent=text;}
+function story(){return byId.get(state.round.storyId);}
+function storyText(){return story().title+'\n\n'+story().paragraphs.map(p=>p.replace(/\{(\d+)\}/g,(_,n)=>state.round.answers[Number(n)].trim())).join('\n\n');}
+function renderResult(){
+ $('story-heading').textContent=story().title;$('story-output').replaceChildren();
+ for(const paragraph of story().paragraphs){const p=document.createElement('p');let cursor=0;for(const m of paragraph.matchAll(/\{(\d+)\}/g)){p.append(document.createTextNode(paragraph.slice(cursor,m.index)));const mark=document.createElement('mark');mark.className='answer';mark.textContent=state.round.answers[Number(m[1])].trim();p.append(mark);cursor=m.index+m[0].length;}p.append(document.createTextNode(paragraph.slice(cursor)));$('story-output').append(p);}
+ $('copy-fallback').hidden=true;
+}
+function updateProgress(){const r=state.round,total=story().words.length,filled=r.answers.filter(a=>a.trim()).length;$('word-count').textContent='Word '+(r.index+1)+' of '+total;$('filled-count').textContent=filled+' filled in';$('word-progress').max=total;$('word-progress').value=filled;}
+function render(focus=false){
+ for(const screen of ['menu','words','result'])$(screen+'-view').hidden=state.screen!==screen;
+ $('continue').hidden=!state.round;$('continue').textContent=state.round?.complete?'Read your story':'Continue your story';$('save-game').disabled=!state.round&&!unreadable;
+ if(state.screen==='words'){
+  const r=state.round,type=TYPES[story().words[r.index]];$('current-title').textContent=story().title;$('word-type').textContent=type.name;$('prompt-heading').textContent=type.title;$('word-hint').textContent=type.hint;$('word-input').value=r.answers[r.index];$('word-input').placeholder='Try '+type.words[0];$('word-input').inputMode=story().words[r.index]==='number'?'numeric':'text';$('word-input').enterKeyHint=r.index===r.answers.length-1?'done':'next';$('word-error').hidden=true;$('word-input').removeAttribute('aria-invalid');$('previous-word').disabled=r.index===0;$('next-word').textContent=r.index===r.answers.length-1?'Read my story!':'Next word ›';updateProgress();
+ }else if(state.screen==='result')renderResult();
+ if(focus){window.scrollTo({top:0,behavior:'instant'});if(state.screen==='words')$('word-input').focus({preventScroll:true});else if(state.screen==='result')$('story-heading').focus({preventScroll:true});else $('menu-title').scrollIntoView({block:'start'});}
+}
+function review(title,message,label,run){
+ let raw;try{raw=localStorage.getItem(KEY);}catch{raw=lastRaw;}
+ pending={run,raw,revision,opener:document.activeElement};$('confirm-title').textContent=title;$('confirm-description').textContent=message;$('confirm-action').textContent=label;$('confirm-error').hidden=true;$('confirm-dialog').showModal();
+}
+function start(id){
+ const run=()=>{state={version:1,screen:'words',round:{storyId:id,answers:Array(byId.get(id).words.length).fill(''),index:0,complete:false}};persist(true);feedback();render(true);};
+ let changed=false;try{changed=localStorage.getItem(KEY)!==lastRaw;}catch{}
+ if(unreadable||changed||state.round?.answers.some(a=>a.trim()))review('Start a new story?','This will replace your current game. Choose Cancel to keep it, or save a game backup before starting a new one.','Start story',run);else run();
+}
+function returnToMenu(){state.screen='menu';persist();feedback();render();window.scrollTo({top:0,behavior:'instant'});}
+for(const s of STORIES){const button=document.createElement('button');button.type='button';button.className='story-card';button.dataset.story=s.id;button.style.setProperty('--tint',s.tint);const icon=document.createElement('span');icon.className='story-icon';icon.textContent=s.icon;icon.setAttribute('aria-hidden','true');const name=document.createElement('strong');name.textContent=s.title;const count=document.createElement('small');count.textContent=s.words.length+' words · short story';button.append(icon,name,count);button.addEventListener('click',()=>start(s.id));$('story-choices').append(button);}
+$('word-input').addEventListener('input',()=>{state.round.answers[state.round.index]=$('word-input').value;state.round.complete=false;$('word-error').hidden=true;$('word-input').removeAttribute('aria-invalid');updateProgress();persist();});
+$('surprise').addEventListener('click',()=>{const r=state.round,type=TYPES[story().words[r.index]],options=type.words.filter(w=>w!==r.answers[r.index]);const word=options[Math.floor(Math.random()*options.length)];$('word-input').value=word;$('word-input').dispatchEvent(new Event('input',{bubbles:true}));$('word-input').focus({preventScroll:true});});
+$('word-form').addEventListener('submit',e=>{e.preventDefault();const r=state.round,word=$('word-input').value.trim();if(!word){$('word-error').textContent='Type a word or tap Surprise me.';$('word-error').hidden=false;$('word-input').setAttribute('aria-invalid','true');$('word-input').focus();return;}r.answers[r.index]=word;if(r.index<r.answers.length-1)r.index++;else{const missing=r.answers.findIndex(w=>!w.trim());if(missing>=0)r.index=missing;else{r.complete=true;state.screen='result';}}persist();render(true);});
+$('previous-word').addEventListener('click',()=>{if(state.round.index>0){state.round.index--;persist();render(true);}});
+document.querySelectorAll('[data-menu]').forEach(button=>button.addEventListener('click',returnToMenu));
+$('continue').addEventListener('click',()=>{state.screen=state.round.complete?'result':'words';persist();feedback();render(true);});
+$('edit-words').addEventListener('click',()=>{state.round.index=0;state.round.complete=false;state.screen='words';persist();feedback();render(true);});
+$('play-again').addEventListener('click',()=>start(state.round.storyId));
+$('copy-story').addEventListener('click',async()=>{const text=storyText();try{await navigator.clipboard.writeText(text);feedback('Story copied!');}catch{$('copy-fallback').value=text;$('copy-fallback').hidden=false;$('copy-fallback').focus();$('copy-fallback').select();feedback('Select and copy your story below.');}});
+$('print-story').addEventListener('click',()=>window.print());
+$('download-story').addEventListener('click',()=>{download('my-'+state.round.storyId+'-story.txt',storyText()+'\n','text/plain;charset=utf-8');feedback('Your story was downloaded.');});
+$('save-game').addEventListener('click',()=>{const raw=unreadable&&!state.round?lastRaw:JSON.stringify(validate(state),null,2);if(raw===null)return;download(unreadable&&!state.round?'mad-libs-unreadable-game.json':'mad-libs-game.json',raw,'application/json');feedback('Game backup downloaded.');});
+$('open-game').addEventListener('click',()=>$('game-file').click());
+$('game-file').addEventListener('change',async()=>{
+ const file=$('game-file').files[0],generation=++fileGeneration;$('game-file').value='';if(!file)return;$('file-error').hidden=true;
+ try{if(file.size>30000)throw Error('This file is too large for a saved game.');const next=validate(JSON.parse(await file.text()));if(generation!==fileGeneration)return;if(!next.round)throw Error('This file has no story to open.');const s=byId.get(next.round.storyId),count=next.round.answers.filter(w=>w.trim()).length;
+  review('Open this saved game?',s.title+' · '+count+' of '+s.words.length+' words filled in. This will replace the current game.','Open game',()=>{state=next;persist(true);feedback('Saved game opened.');render(true);});
+ }catch(error){if(generation!==fileGeneration)return;$('file-error').textContent=error instanceof SyntaxError?'This file is not a saved game. Your current game was kept.':error.message;$('file-error').hidden=false;}
+});
+function closeConfirmation(){const previous=pending?.opener;pending=null;$('confirm-dialog').close();previous?.focus({preventScroll:true});}
+$('cancel-action').addEventListener('click',closeConfirmation);$('confirm-dialog').addEventListener('cancel',event=>{event.preventDefault();closeConfirmation();});
+$('confirm-action').addEventListener('click',()=>{if(!pending)return;try{if(pending.revision!==revision||localStorage.getItem(KEY)!==pending.raw){$('confirm-error').textContent='The saved game changed while this was open. Cancel and try again.';$('confirm-error').hidden=false;return;}}catch{}const run=pending.run;pending=null;$('confirm-dialog').close();run();});
+window.addEventListener('storage',e=>{if(e.key===KEY||e.key===null)warn('Another tab updated the saved game. Your words here have been kept. Download a backup before reloading if you want to keep this game.');});
+render();
+})();
+</script>
+<script src="/assets/cj-refresh.js" defer></script>
+</body>
+</html>

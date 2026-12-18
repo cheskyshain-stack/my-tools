@@ -576,6 +576,14 @@ refresh, new tabs and reopening from browser storage. It covers both Rambam
 tracks, Kitzur and Chok, precedence over stale recovery sizes, legacy size migration,
 unchanged learning records, size limits and malformed/blocked browser storage.
 
+## Mad Libs for Kids
+
+`npm run test:mad-libs` checks all eight original kids' stories, plain hints and
+surprise words, blank validation, Back/Edit, literal markup-looking answers,
+refresh/reopen, copy/fallback, real text/JSON downloads, confirmed restore/reset,
+clean print output, four widths, stale tabs, corrupt/blocked storage and portal
+Back/Forward. Run the home directory suite for the new Games card and pins too.
+
 ## Chok L’Yisrael
 
 `npm run test:learning-auto` checks the optional per-day automatic bookmark in

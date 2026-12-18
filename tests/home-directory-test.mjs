@@ -9,8 +9,9 @@ const expected = {
   family:['/shain-family/','/birthday/','/school/','/rewards/','/care-log/','/qwikpen/'],
   work:['/hours/','/label-cropper/','/simcha-king/','/catering/'],
   jewish:['/learning/','/horizon/','/sunset-weather/','/torah-codes/'],
-  play:['/music/','https://suno.com/@cjaffa','/chess/','/sudoku/','/tic-tac-toe/','/dreidel/']
+  play:['/music/','https://suno.com/@cjaffa','/chess/','/sudoku/','/tic-tac-toe/','/dreidel/','/mad-libs/']
 };
+const totalApps=Object.values(expected).flat().length;
 
 function watch(page) {
   page.setDefaultTimeout(10000);
@@ -56,7 +57,7 @@ try {
     assert.deepEqual(await appLinks(page),links);
     await page.getByRole('link',{name:'Home',exact:true}).click();
   }
-  assert.equal(new Set(Object.values(expected).flat()).size,30);
+  assert.equal(new Set(Object.values(expected).flat()).size,totalApps);
 
   for (const [width,height] of [[375,667],[393,760],[412,839]]) {
     await page.setViewportSize({width,height});
@@ -96,10 +97,10 @@ try {
   const unpinned = editor.locator('button[data-pin][aria-pressed="false"]');
   const names = await unpinned.evaluateAll(buttons => buttons.map(button => button.getAttribute('aria-label')));
   for (const name of names) await editor.getByRole('button',{name,exact:true}).click();
-  assert.equal(await editor.locator('#pin-count').textContent(),'30 pinned');
+  assert.equal(await editor.locator('#pin-count').textContent(),totalApps+' pinned');
   await editor.getByRole('button',{name:'Done',exact:true}).click();
   await page.reload();
-  assert.equal(await page.locator('.pin').count(),30);
+  assert.equal(await page.locator('.pin').count(),totalApps);
   await page.setViewportSize({width:375,height:667});
   await noOverflow(page);
   await page.getByRole('button',{name:'Share',exact:true}).click();

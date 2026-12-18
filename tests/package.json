@@ -33,7 +33,8 @@
     "test:rambam-one": "node rambam-one-data-test.mjs && node rambam-one-test.mjs",
     "test:learning-size": "node learning-text-size-test.mjs",
     "test:chok": "node chok-data-test.mjs && python3 chok-text-source-test.py && node chok-test.mjs",
-    "test:learning-auto": "node learning-auto-bookmark-test.mjs"
+    "test:learning-auto": "node learning-auto-bookmark-test.mjs",
+    "test:mad-libs": "node mad-libs-test.mjs"
   },
   "keywords": [],
   "author": "",
