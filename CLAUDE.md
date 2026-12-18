@@ -424,8 +424,9 @@ Kitzur builder strips the Rambam track markup and preference code. Run the new
 `/learning/` opens separate `/rambam/`, `/kitzur/` and `/chok/` calendars. The portal's
 Learning Calendars card keeps the original `rambam` pin ID for existing users.
 The chooser now has one short “Yomi programs” heading and three matching
-navy/gold sefer covers, with real Hebrew titles only: רמב״ם יומי, קיצור שולחן
-ערוך and חק לישראל. Do not restore the question, bilingual card headings,
+navy/gold sefer covers, with real Hebrew titles only: רמב״ם, קיצור שולחן
+ערוך and חק לישראל. Keep יומי off all three covers. Do not restore the question,
+bilingual card headings,
 program descriptions or storage footer. The covers are native links with a
 right-side spine, page edge and keyboard focus ring, two across with the third
 centered on phones, and three across on desktop. Keep `.choices a` and
