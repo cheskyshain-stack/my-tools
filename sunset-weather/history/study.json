@@ -13,10 +13,10 @@
   "automation": {
     "enabled": true,
     "schedule": "Every 4 hours",
-    "lastCheckAt": "2026-12-18T05:09:38.657Z",
+    "lastCheckAt": "2026-12-18T14:57:43.434Z",
     "lastOutcome": "weather_service_unavailable",
-    "nextCheckAfter": "2026-12-18T08:13:00.000Z",
-    "retryAfter": "2026-12-18T05:29:37.623Z",
+    "nextCheckAfter": "2026-12-18T16:13:00.000Z",
+    "retryAfter": "2026-12-18T15:17:42.137Z",
     "keptResults": 3624,
     "newResults": 0,
     "newUnavailable": 0,
